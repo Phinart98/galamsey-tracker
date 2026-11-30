@@ -1,5 +1,5 @@
 {
- "data_date": "2026-11-18",
+ "data_date": "2026-11-26",
  "radius_m": 1000,
  "towns": [
   {
@@ -8,16 +8,15 @@
    "district": "Atwima Mponua",
    "lat": 6.6985,
    "lon": -1.9416,
-   "ha": 47.3,
-   "no_licence_ha": 47.3,
-   "patches": 8,
+   "ha": 51.5,
+   "no_licence_ha": 51.5,
+   "patches": 7,
    "ids": [
     "2025-11-6696n1954w",
-    "2025-11-6702n1949w",
     "2026-03-6707n1945w",
+    "2026-03-6708n1937w",
     "2025-11-6693n1935w",
     "2026-02-6704n1937w",
-    "2026-03-6708n1937w",
     "2025-11-6691n1941w-2",
     "2025-11-6692n1947w"
    ]
@@ -28,18 +27,18 @@
    "district": "Tarkwa Nsuaem",
    "lat": 5.2593,
    "lon": -2.0655,
-   "ha": 40.0,
+   "ha": 42.1,
    "no_licence_ha": 0.0,
    "patches": 8,
    "ids": [
     "2025-11-5263n2065w",
     "2026-03-5265n2070w",
     "2026-01-5253n2058w",
-    "2026-03-5263n2063w",
-    "2025-11-5262n2071w",
     "2026-01-5257n2061w",
+    "2025-12-5261n2071w",
     "2025-12-5259n2064w",
-    "2026-01-5259n2068w"
+    "2026-01-5259n2068w",
+    "2026-04-5267n2066w"
    ]
   },
   {
@@ -48,19 +47,19 @@
    "district": "Atwima Mponua",
    "lat": 6.7057,
    "lon": -1.9422,
-   "ha": 30.5,
-   "no_licence_ha": 30.5,
+   "ha": 38.8,
+   "no_licence_ha": 38.8,
    "patches": 10,
    "ids": [
     "2025-11-6696n1954w",
-    "2025-11-6702n1949w",
     "2026-03-6707n1945w",
-    "2026-02-6704n1937w",
     "2026-03-6708n1937w",
+    "2026-02-6704n1937w",
     "2026-03-6705n1932w",
     "2026-03-6713n1947w",
     "2026-01-6708n1952w",
     "2026-01-6715n1942w",
+    "2026-02-6707n1934w",
     "2026-03-6715n1940w"
    ]
   },
@@ -86,36 +85,14 @@
    ]
   },
   {
-   "name": "Adadientam",
-   "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1678,
-   "lon": -0.5762,
-   "ha": 28.9,
-   "no_licence_ha": 28.9,
-   "patches": 10,
-   "ids": [
-    "2025-12-6165n0578w",
-    "2026-03-6168n0578w",
-    "2025-10-6166n0568w",
-    "2026-01-6163n0566w",
-    "2026-05-6171n0569w",
-    "2026-01-6166n0571w",
-    "2026-05-6173n0576w",
-    "2026-01-6166n0576w",
-    "2026-03-6161n0583w",
-    "2026-03-6171n0585w"
-   ]
-  },
-  {
    "name": "Ayem Adukrom",
    "place": "village",
    "district": "Abuakwa South",
    "lat": 6.2159,
    "lon": -0.5237,
-   "ha": 27.9,
-   "no_licence_ha": 27.9,
-   "patches": 7,
+   "ha": 29.1,
+   "no_licence_ha": 29.1,
+   "patches": 8,
    "ids": [
     "2025-10-6206n0527w",
     "2025-11-6215n0517w",
@@ -123,7 +100,30 @@
     "2026-01-6220n0515w",
     "2025-11-6221n0519w",
     "2025-11-6218n0529w",
-    "2026-01-6219n0517w"
+    "2026-01-6219n0517w",
+    "2026-01-6211n0520w"
+   ]
+  },
+  {
+   "name": "Adadientam",
+   "place": "village",
+   "district": "Abuakwa South",
+   "lat": 6.1678,
+   "lon": -0.5762,
+   "ha": 29.0,
+   "no_licence_ha": 29.0,
+   "patches": 10,
+   "ids": [
+    "2025-12-6165n0578w",
+    "2026-03-6168n0578w",
+    "2026-01-6163n0566w",
+    "2025-10-6166n0568w",
+    "2026-05-6171n0569w",
+    "2026-01-6166n0571w",
+    "2026-05-6173n0576w",
+    "2026-01-6166n0576w",
+    "2026-03-6161n0583w",
+    "2026-03-6171n0585w"
    ]
   },
   {
@@ -134,9 +134,25 @@
    "lon": -0.5739,
    "ha": 27.6,
    "no_licence_ha": 27.6,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2026-01-5944n0570w"
+    "2026-01-5944n0570w",
+    "2026-10-5941n0576w"
+   ]
+  },
+  {
+   "name": "Sempoakurom",
+   "place": "village",
+   "district": "Kwahu East",
+   "lat": 6.8417,
+   "lon": -0.7547,
+   "ha": 24.8,
+   "no_licence_ha": 24.8,
+   "patches": 3,
+   "ids": [
+    "2026-10-6840n0748w",
+    "2026-10-6838n0754w",
+    "2025-12-6847n0763w"
    ]
   },
   {
@@ -145,13 +161,50 @@
    "district": "Ayensuano",
    "lat": 5.9462,
    "lon": -0.5603,
-   "ha": 22.9,
-   "no_licence_ha": 22.9,
+   "ha": 23.1,
+   "no_licence_ha": 23.1,
    "patches": 3,
    "ids": [
     "2026-01-5944n0570w",
     "2026-06-5954n0559w",
     "2026-10-5949n0562w"
+   ]
+  },
+  {
+   "name": "Abompe",
+   "place": "village",
+   "district": "Ahafo Ano South East",
+   "lat": 6.7439,
+   "lon": -1.927,
+   "ha": 22.4,
+   "no_licence_ha": 22.4,
+   "patches": 6,
+   "ids": [
+    "2025-11-6757n1909w",
+    "2025-11-6750n1919w",
+    "2025-11-6743n1920w",
+    "2025-12-6738n1933w",
+    "2025-12-6740n1922w",
+    "2025-11-6739n1926w"
+   ]
+  },
+  {
+   "name": "Apampatia",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.2437,
+   "lon": -0.6176,
+   "ha": 21.8,
+   "no_licence_ha": 21.8,
+   "patches": 7,
+   "ids": [
+    "2026-01-6240n0619w",
+    "2025-11-6239n0614w",
+    "2025-11-6240n0622w",
+    "2025-10-6244n0613w",
+    "2026-01-6241n0610w",
+    "2026-01-6249n0617w",
+    "2026-01-6246n0615w"
    ]
   },
   {
@@ -170,56 +223,18 @@
    ]
   },
   {
-   "name": "Abompe",
-   "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.7439,
-   "lon": -1.927,
-   "ha": 21.2,
-   "no_licence_ha": 21.2,
-   "patches": 7,
-   "ids": [
-    "2025-11-6748n1916w",
-    "2025-11-6750n1919w",
-    "2025-11-6743n1920w",
-    "2025-12-6738n1933w",
-    "2025-12-6740n1922w",
-    "2025-11-6739n1926w",
-    "2025-11-6737n1927w"
-   ]
-  },
-  {
-   "name": "Sempoakurom",
+   "name": "Dadeaso",
    "place": "village",
    "district": "Kwahu East",
-   "lat": 6.8417,
-   "lon": -0.7547,
-   "ha": 20.5,
-   "no_licence_ha": 20.5,
+   "lat": 6.8209,
+   "lon": -0.7213,
+   "ha": 20.2,
+   "no_licence_ha": 20.2,
    "patches": 3,
    "ids": [
-    "2026-10-6840n0748w",
-    "2026-10-6838n0754w",
-    "2025-12-6847n0763w"
-   ]
-  },
-  {
-   "name": "Apampatia",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.2437,
-   "lon": -0.6176,
-   "ha": 19.6,
-   "no_licence_ha": 19.6,
-   "patches": 7,
-   "ids": [
-    "2026-01-6240n0619w",
-    "2025-11-6240n0622w",
-    "2025-11-6239n0614w",
-    "2025-10-6244n0613w",
-    "2026-01-6249n0617w",
-    "2026-01-6241n0610w",
-    "2026-01-6246n0615w"
+    "2026-10-6818n0726w",
+    "2026-10-6819n0719w",
+    "2026-10-6824n0728w"
    ]
   },
   {
@@ -260,13 +275,32 @@
    ]
   },
   {
+   "name": "Wenchi Akim",
+   "place": "village",
+   "district": "Denkyembour",
+   "lat": 5.9672,
+   "lon": -0.9309,
+   "ha": 19.0,
+   "no_licence_ha": 19.0,
+   "patches": 7,
+   "ids": [
+    "2025-11-5968n0925w",
+    "2026-04-5972n0928w",
+    "2025-12-5967n0922w",
+    "2026-01-5963n0934w",
+    "2026-01-5965n0936w",
+    "2026-10-5964n0932w",
+    "2026-04-5969n0928w"
+   ]
+  },
+  {
    "name": "Potrase",
    "place": "village",
    "district": "Abuakwa South",
    "lat": 6.1076,
    "lon": -0.5649,
-   "ha": 18.7,
-   "no_licence_ha": 18.7,
+   "ha": 18.8,
+   "no_licence_ha": 18.8,
    "patches": 4,
    "ids": [
     "2025-11-6102n0563w",
@@ -276,18 +310,38 @@
    ]
   },
   {
+   "name": "Birim Amona",
+   "place": "village",
+   "district": "Abuakwa South",
+   "lat": 6.1833,
+   "lon": -0.5438,
+   "ha": 18.7,
+   "no_licence_ha": 18.7,
+   "patches": 7,
+   "ids": [
+    "2026-01-6183n0555w",
+    "2026-01-6180n0537w",
+    "2026-03-6184n0540w",
+    "2025-10-6183n0536w",
+    "2026-05-6186n0550w",
+    "2026-01-6190n0537w",
+    "2025-12-6177n0538w"
+   ]
+  },
+  {
    "name": "Twenedaso",
    "place": "village",
    "district": "Atwima Mponua",
    "lat": 6.6897,
    "lon": -1.9372,
-   "ha": 18.5,
-   "no_licence_ha": 18.5,
-   "patches": 5,
+   "ha": 18.6,
+   "no_licence_ha": 18.6,
+   "patches": 6,
    "ids": [
     "2025-11-6693n1935w",
     "2026-03-6691n1931w",
     "2025-11-6691n1941w-2",
+    "2025-11-6692n1947w",
     "2025-10-6691n1927w",
     "2026-01-6692n1933w"
    ]
@@ -313,22 +367,18 @@
    ]
   },
   {
-   "name": "Birim Amona",
+   "name": "Takyiman",
    "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1833,
-   "lon": -0.5438,
-   "ha": 18.1,
-   "no_licence_ha": 18.1,
-   "patches": 7,
+   "district": "Kwaebibirem",
+   "lat": 6.1628,
+   "lon": -0.6666,
+   "ha": 18.2,
+   "no_licence_ha": 0.0,
+   "patches": 3,
    "ids": [
-    "2026-01-6183n0555w",
-    "2026-01-6180n0537w",
-    "2026-03-6184n0540w",
-    "2025-10-6183n0536w",
-    "2026-05-6186n0550w",
-    "2026-01-6190n0537w",
-    "2025-12-6177n0538w"
+    "2026-01-6163n0661w",
+    "2026-01-6158n0658w",
+    "2026-06-6162n0658w"
    ]
   },
   {
@@ -352,6 +402,41 @@
    ]
   },
   {
+   "name": "Odoyefe",
+   "place": "village",
+   "district": "Ahafo Ano South East",
+   "lat": 6.8313,
+   "lon": -1.9191,
+   "ha": 18.0,
+   "no_licence_ha": 18.0,
+   "patches": 3,
+   "ids": [
+    "2025-11-6833n1913w",
+    "2025-10-6836n1928w",
+    "2026-05-6835n1910w"
+   ]
+  },
+  {
+   "name": "Chiraa",
+   "place": "village",
+   "district": "Bibiani-anhwiaso-bekwai Municipal",
+   "lat": 6.1786,
+   "lon": -2.3395,
+   "ha": 18.0,
+   "no_licence_ha": 18.0,
+   "patches": 8,
+   "ids": [
+    "2025-12-6176n2346w",
+    "2026-01-6180n2351w",
+    "2026-01-6171n2343w",
+    "2025-11-6170n2340w",
+    "2026-01-6173n2344w",
+    "2026-01-6178n2350w",
+    "2026-04-6175n2336w",
+    "2026-11-6172n2335w"
+   ]
+  },
+  {
    "name": "Nyameadom Bredi",
    "place": "village",
    "district": "Ahafo Ano South East",
@@ -369,47 +454,38 @@
    ]
   },
   {
-   "name": "Takyiman",
+   "name": "Pano",
    "place": "village",
-   "district": "Kwaebibirem",
-   "lat": 6.1628,
-   "lon": -0.6666,
-   "ha": 17.9,
-   "no_licence_ha": 0.0,
-   "patches": 3,
+   "district": "Abuakwa South",
+   "lat": 6.1797,
+   "lon": -0.5444,
+   "ha": 17.1,
+   "no_licence_ha": 17.1,
+   "patches": 8,
    "ids": [
-    "2026-01-6163n0661w",
-    "2026-01-6158n0658w",
-    "2026-06-6162n0658w"
+    "2026-01-6183n0555w",
+    "2026-01-6180n0537w",
+    "2026-01-6171n0539w",
+    "2026-03-6184n0540w",
+    "2025-10-6183n0536w",
+    "2026-05-6186n0550w",
+    "2025-12-6177n0538w",
+    "2026-03-6175n0538w"
    ]
   },
   {
-   "name": "Odoyefe",
+   "name": "Samfifire",
    "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.8313,
-   "lon": -1.9191,
-   "ha": 17.6,
-   "no_licence_ha": 17.6,
+   "district": "Wassa Amenfi Central",
+   "lat": 6.0443,
+   "lon": -2.3759,
+   "ha": 16.9,
+   "no_licence_ha": 16.9,
    "patches": 3,
    "ids": [
-    "2025-11-6833n1913w",
-    "2025-10-6836n1928w",
-    "2026-05-6835n1910w"
-   ]
-  },
-  {
-   "name": "Dadeaso",
-   "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.8209,
-   "lon": -0.7213,
-   "ha": 17.0,
-   "no_licence_ha": 17.0,
-   "patches": 2,
-   "ids": [
-    "2026-10-6818n0726w",
-    "2026-10-6819n0719w"
+    "2025-11-6045n2369w",
+    "2026-03-6038n2371w",
+    "2026-01-6039n2373w"
    ]
   },
   {
@@ -449,66 +525,13 @@
    ]
   },
   {
-   "name": "Samfifire",
-   "place": "village",
-   "district": "Wassa Amenfi Central",
-   "lat": 6.0443,
-   "lon": -2.3759,
-   "ha": 16.8,
-   "no_licence_ha": 16.8,
-   "patches": 3,
-   "ids": [
-    "2025-11-6041n2376w-2",
-    "2026-03-6038n2371w",
-    "2026-01-6039n2373w"
-   ]
-  },
-  {
-   "name": "Wenchi Akim",
-   "place": "village",
-   "district": "Denkyembour",
-   "lat": 5.9672,
-   "lon": -0.9309,
-   "ha": 16.8,
-   "no_licence_ha": 16.8,
-   "patches": 6,
-   "ids": [
-    "2025-11-5967n0927w",
-    "2026-04-5972n0928w",
-    "2025-12-5967n0922w",
-    "2026-01-5963n0934w",
-    "2026-01-5965n0936w",
-    "2026-04-5969n0928w"
-   ]
-  },
-  {
-   "name": "Pano",
-   "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1797,
-   "lon": -0.5444,
-   "ha": 16.5,
-   "no_licence_ha": 16.5,
-   "patches": 8,
-   "ids": [
-    "2026-01-6183n0555w",
-    "2026-01-6180n0537w",
-    "2026-01-6171n0539w",
-    "2026-03-6184n0540w",
-    "2025-10-6183n0536w",
-    "2026-05-6186n0550w",
-    "2025-12-6177n0538w",
-    "2026-03-6175n0538w"
-   ]
-  },
-  {
    "name": "Ekoso",
    "place": "village",
    "district": "Atiwa West",
    "lat": 6.315,
    "lon": -0.6888,
-   "ha": 16.1,
-   "no_licence_ha": 16.1,
+   "ha": 16.6,
+   "no_licence_ha": 16.6,
    "patches": 7,
    "ids": [
     "2026-01-6320n0684w",
@@ -521,109 +544,13 @@
    ]
   },
   {
-   "name": "Asuogya Krobo",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.871,
-   "lon": -2.159,
-   "ha": 16.0,
-   "no_licence_ha": 16.0,
-   "patches": 8,
-   "ids": [
-    "2025-11-5870n2155w",
-    "2025-11-5867n2166w",
-    "2026-01-5867n2161w",
-    "2026-01-5865n2161w",
-    "2026-01-5862n2161w",
-    "2025-11-5866n2159w",
-    "2025-11-5870n2158w",
-    "2026-03-5876n2160w"
-   ]
-  },
-  {
-   "name": "Kwame Kura",
-   "place": "village",
-   "district": "Asene Akroso Manso",
-   "lat": 5.8877,
-   "lon": -0.8136,
-   "ha": 15.7,
-   "no_licence_ha": 15.7,
-   "patches": 3,
-   "ids": [
-    "2026-03-5892n0817w",
-    "2026-04-5890n0808w",
-    "2026-03-5885n0819w"
-   ]
-  },
-  {
-   "name": "Kojo Fordjourkrom",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.7369,
-   "lon": -1.9255,
-   "ha": 15.7,
-   "no_licence_ha": 15.7,
-   "patches": 7,
-   "ids": [
-    "2025-11-6743n1920w",
-    "2025-12-6738n1933w",
-    "2026-01-6733n1923w",
-    "2026-01-6730n1930w",
-    "2025-12-6740n1922w",
-    "2025-11-6739n1926w",
-    "2025-11-6737n1927w"
-   ]
-  },
-  {
-   "name": "Old Aboi",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6374,
-   "lon": -2.006,
-   "ha": 15.7,
-   "no_licence_ha": 15.7,
-   "patches": 10,
-   "ids": [
-    "2025-11-5640n2015w",
-    "2026-06-5638n1999w",
-    "2025-11-5632n2000w",
-    "2026-01-5643n1998w",
-    "2025-11-5635n2005w",
-    "2025-11-5639n2006w",
-    "2025-11-5633n2003w",
-    "2025-11-5641n2015w",
-    "2026-01-5638n2004w",
-    "2026-03-5638n2009w"
-   ]
-  },
-  {
-   "name": "Dwenase",
-   "place": "village",
-   "district": "Fanteakwa South",
-   "lat": 6.3686,
-   "lon": -0.4697,
-   "ha": 15.6,
-   "no_licence_ha": 15.6,
-   "patches": 8,
-   "ids": [
-    "2026-01-6374n0468w",
-    "2025-12-6360n0472w",
-    "2025-11-6363n0464w",
-    "2026-02-6378n0474w",
-    "2026-10-6377n0470w",
-    "2025-11-6371n0465w",
-    "2026-10-6364n0463w",
-    "2026-03-6373n0475w"
-   ]
-  },
-  {
    "name": "Pramkuma",
    "place": "village",
    "district": "Kwaebibirem",
    "lat": 6.1881,
    "lon": -0.6842,
-   "ha": 15.3,
-   "no_licence_ha": 15.3,
+   "ha": 16.5,
+   "no_licence_ha": 16.5,
    "patches": 5,
    "ids": [
     "2025-10-6199n0686w",
@@ -639,8 +566,8 @@
    "district": "Atwima Mponua",
    "lat": 6.7177,
    "lon": -2.2016,
-   "ha": 15.0,
-   "no_licence_ha": 15.0,
+   "ha": 15.9,
+   "no_licence_ha": 15.9,
    "patches": 2,
    "ids": [
     "2025-11-6721n2205w",
@@ -648,20 +575,100 @@
    ]
   },
   {
-   "name": "Dadieso",
-   "place": "town",
-   "district": "Wassa Amenfi East",
-   "lat": 5.8679,
-   "lon": -1.9934,
-   "ha": 15.0,
-   "no_licence_ha": 15.0,
-   "patches": 5,
+   "name": "Kwame Kura",
+   "place": "village",
+   "district": "Asene Akroso Manso",
+   "lat": 5.8877,
+   "lon": -0.8136,
+   "ha": 15.9,
+   "no_licence_ha": 15.9,
+   "patches": 3,
    "ids": [
-    "2025-11-5864n1995w",
-    "2025-10-5872n1986w",
-    "2025-12-5860n1997w",
-    "2025-12-5871n1989w",
-    "2025-12-5866n1987w"
+    "2026-03-5892n0817w",
+    "2026-04-5890n0808w",
+    "2026-03-5885n0819w"
+   ]
+  },
+  {
+   "name": "Old Aboi",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6374,
+   "lon": -2.006,
+   "ha": 15.6,
+   "no_licence_ha": 15.6,
+   "patches": 10,
+   "ids": [
+    "2026-06-5638n1999w",
+    "2025-11-5632n2000w",
+    "2026-01-5643n1998w",
+    "2025-11-5635n2005w",
+    "2025-11-5639n2006w",
+    "2025-11-5640n2015w",
+    "2025-11-5633n2003w",
+    "2026-01-5638n2004w",
+    "2025-11-5641n2015w",
+    "2026-03-5638n2009w"
+   ]
+  },
+  {
+   "name": "Wassa Dawurampong",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6847,
+   "lon": -2.0258,
+   "ha": 15.6,
+   "no_licence_ha": 15.6,
+   "patches": 9,
+   "ids": [
+    "2025-12-5687n2018w",
+    "2026-02-5687n2032w",
+    "2026-01-5693n2032w",
+    "2025-12-5692n2027w",
+    "2026-02-5692n2022w",
+    "2026-02-5694n2030w",
+    "2026-03-5690n2025w",
+    "2026-10-5677n2030w",
+    "2026-02-5677n2022w"
+   ]
+  },
+  {
+   "name": "Dwenase",
+   "place": "village",
+   "district": "Fanteakwa South",
+   "lat": 6.3686,
+   "lon": -0.4697,
+   "ha": 15.4,
+   "no_licence_ha": 15.4,
+   "patches": 8,
+   "ids": [
+    "2026-01-6374n0468w",
+    "2025-12-6360n0472w",
+    "2026-02-6378n0474w",
+    "2025-11-6363n0464w",
+    "2026-10-6377n0470w",
+    "2025-11-6371n0465w",
+    "2026-10-6364n0463w",
+    "2026-03-6373n0475w"
+   ]
+  },
+  {
+   "name": "Mensahkrom",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.7569,
+   "lon": -2.7688,
+   "ha": 15.3,
+   "no_licence_ha": 15.3,
+   "patches": 7,
+   "ids": [
+    "2026-09-5766n2774w",
+    "2026-05-5757n2762w",
+    "2026-08-5752n2766w",
+    "2026-03-5750n2771w",
+    "2026-10-5756n2768w",
+    "2026-08-5754n2764w",
+    "2026-06-5760n2769w"
    ]
   },
   {
@@ -670,12 +677,12 @@
    "district": "Atiwa West",
    "lat": 6.244,
    "lon": -0.6285,
-   "ha": 14.8,
-   "no_licence_ha": 14.8,
+   "ha": 15.1,
+   "no_licence_ha": 15.1,
    "patches": 8,
    "ids": [
     "2026-01-6240n0619w",
-    "2025-11-6243n0638w",
+    "2025-11-6247n0640w",
     "2025-11-6240n0622w",
     "2026-03-6247n0630w",
     "2026-01-6242n0636w",
@@ -685,43 +692,76 @@
    ]
   },
   {
-   "name": "Mensahkrom",
+   "name": "Ahwenease",
    "place": "village",
-   "district": "Aowin",
-   "lat": 5.7569,
-   "lon": -2.7688,
-   "ha": 14.7,
-   "no_licence_ha": 14.7,
+   "district": "Abuakwa South",
+   "lat": 6.162,
+   "lon": -0.5867,
+   "ha": 15.1,
+   "no_licence_ha": 15.1,
    "patches": 7,
    "ids": [
-    "2026-09-5766n2774w",
-    "2026-05-5757n2762w",
-    "2026-03-5750n2771w",
-    "2026-08-5752n2766w",
-    "2026-10-5756n2768w",
-    "2026-08-5754n2764w",
-    "2026-06-5760n2769w"
+    "2025-12-6165n0578w",
+    "2026-03-6168n0578w",
+    "2026-03-6160n0595w",
+    "2026-03-6161n0583w",
+    "2026-03-6160n0584w",
+    "2026-03-6171n0585w",
+    "2026-10-6156n0588w"
    ]
   },
   {
-   "name": "Kokotintin",
+   "name": "Kojo Fordjourkrom",
    "place": "village",
-   "district": "Adansi Akrofuom",
-   "lat": 6.1079,
-   "lon": -1.6915,
+   "district": "Atwima Mponua",
+   "lat": 6.7369,
+   "lon": -1.9255,
+   "ha": 14.9,
+   "no_licence_ha": 14.9,
+   "patches": 6,
+   "ids": [
+    "2025-11-6743n1920w",
+    "2025-12-6738n1933w",
+    "2026-01-6733n1923w",
+    "2026-01-6730n1930w",
+    "2025-12-6740n1922w",
+    "2025-11-6739n1926w"
+   ]
+  },
+  {
+   "name": "Nsuogya",
+   "place": "village",
+   "district": "Ayensuano",
+   "lat": 5.9908,
+   "lon": -0.5739,
+   "ha": 14.8,
+   "no_licence_ha": 9.8,
+   "patches": 7,
+   "ids": [
+    "2026-03-5989n0570w",
+    "2026-01-5994n0581w",
+    "2026-01-5995n0582w",
+    "2026-01-5990n0578w",
+    "2026-03-5986n0565w",
+    "2026-01-5987n0574w",
+    "2026-10-5988n0578w"
+   ]
+  },
+  {
+   "name": "Akyem-Awenare",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.2688,
+   "lon": -0.6244,
    "ha": 14.7,
    "no_licence_ha": 14.7,
-   "patches": 9,
+   "patches": 5,
    "ids": [
-    "2025-11-6109n1700w",
-    "2025-11-6101n1692w",
-    "2026-02-6115n1687w",
-    "2025-11-6111n1696w",
-    "2026-04-6103n1694w",
-    "2026-10-6102n1690w",
-    "2025-11-6115n1693w",
-    "2026-04-6105n1693w",
-    "2025-12-6105n1688w"
+    "2026-01-6272n0618w",
+    "2025-11-6277n0630w",
+    "2026-03-6270n0631w",
+    "2025-11-6265n0617w",
+    "2026-06-6278n0621w"
    ]
   },
   {
@@ -741,6 +781,27 @@
     "2025-11-6033n1878w",
     "2026-01-6027n1887w",
     "2025-11-6029n1877w"
+   ]
+  },
+  {
+   "name": "Kokotintin",
+   "place": "village",
+   "district": "Adansi Akrofuom",
+   "lat": 6.1079,
+   "lon": -1.6915,
+   "ha": 14.4,
+   "no_licence_ha": 14.4,
+   "patches": 9,
+   "ids": [
+    "2025-11-6109n1700w",
+    "2025-11-6101n1692w",
+    "2026-10-6102n1690w",
+    "2026-02-6115n1687w",
+    "2025-11-6111n1696w",
+    "2026-04-6103n1694w",
+    "2025-11-6115n1693w",
+    "2026-04-6105n1693w",
+    "2025-12-6105n1688w"
    ]
   },
   {
@@ -764,51 +825,17 @@
    ]
   },
   {
-   "name": "Akyem-Awenare",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.2688,
-   "lon": -0.6244,
-   "ha": 14.2,
-   "no_licence_ha": 14.2,
-   "patches": 5,
-   "ids": [
-    "2026-01-6272n0618w",
-    "2025-11-6277n0630w",
-    "2026-03-6270n0631w",
-    "2025-11-6265n0617w",
-    "2026-06-6278n0621w"
-   ]
-  },
-  {
    "name": "Densuso",
    "place": "village",
    "district": "Suhum Municipal",
    "lat": 6.101,
    "lon": -0.4827,
-   "ha": 14.1,
-   "no_licence_ha": 14.1,
+   "ha": 14.2,
+   "no_licence_ha": 14.2,
    "patches": 2,
    "ids": [
     "2026-03-6109n0484w",
     "2026-04-6096n0483w"
-   ]
-  },
-  {
-   "name": "Chiraa",
-   "place": "village",
-   "district": "Bibiani-anhwiaso-bekwai Municipal",
-   "lat": 6.1786,
-   "lon": -2.3395,
-   "ha": 14.1,
-   "no_licence_ha": 14.1,
-   "patches": 5,
-   "ids": [
-    "2025-12-6176n2346w",
-    "2026-01-6171n2343w",
-    "2026-01-6173n2344w",
-    "2025-11-6170n2340w",
-    "2026-01-6178n2350w"
    ]
   },
   {
@@ -817,8 +844,8 @@
    "district": "Atiwa East",
    "lat": 6.437,
    "lon": -0.5589,
-   "ha": 14.0,
-   "no_licence_ha": 14.0,
+   "ha": 14.1,
+   "no_licence_ha": 14.1,
    "patches": 4,
    "ids": [
     "2025-11-6436n0568w",
@@ -828,31 +855,13 @@
    ]
   },
   {
-   "name": "Ahwenease",
-   "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.162,
-   "lon": -0.5867,
-   "ha": 13.9,
-   "no_licence_ha": 13.9,
-   "patches": 6,
-   "ids": [
-    "2025-12-6165n0578w",
-    "2026-03-6168n0578w",
-    "2026-03-6160n0595w",
-    "2026-03-6161n0583w",
-    "2026-03-6160n0584w",
-    "2026-03-6171n0585w"
-   ]
-  },
-  {
    "name": "Anteado",
    "place": "village",
    "district": "Komenda-edina-eguafo-abirem Municipal",
    "lat": 5.0811,
    "lon": -1.5223,
-   "ha": 13.8,
-   "no_licence_ha": 13.8,
+   "ha": 14.0,
+   "no_licence_ha": 14.0,
    "patches": 6,
    "ids": [
     "2026-10-5084n1525w",
@@ -864,20 +873,77 @@
    ]
   },
   {
-   "name": "Nsuogya",
+   "name": "Komenda Dominase",
    "place": "village",
-   "district": "Ayensuano",
-   "lat": 5.9908,
-   "lon": -0.5739,
-   "ha": 13.4,
-   "no_licence_ha": 8.1,
+   "district": "Komenda-edina-eguafo-abirem Municipal",
+   "lat": 5.0818,
+   "lon": -1.5498,
+   "ha": 14.0,
+   "no_licence_ha": 14.0,
+   "patches": 2,
+   "ids": [
+    "2026-01-5083n1549w",
+    "2026-01-5089n1559w"
+   ]
+  },
+  {
+   "name": "Asuogya Krobo",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.871,
+   "lon": -2.159,
+   "ha": 13.8,
+   "no_licence_ha": 13.8,
+   "patches": 9,
+   "ids": [
+    "2025-11-5870n2155w",
+    "2025-11-5867n2166w",
+    "2026-01-5867n2161w",
+    "2026-01-5865n2161w",
+    "2025-11-5866n2159w",
+    "2026-01-5862n2161w",
+    "2025-11-5869n2156w",
+    "2025-11-5870n2158w",
+    "2026-03-5876n2160w"
+   ]
+  },
+  {
+   "name": "Ekoso-Birimso",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.3117,
+   "lon": -0.7009,
+   "ha": 13.8,
+   "no_licence_ha": 13.8,
+   "patches": 10,
+   "ids": [
+    "2025-11-6311n0712w",
+    "2026-01-6319n0697w",
+    "2026-02-6305n0705w",
+    "2026-01-6309n0706w",
+    "2026-10-6309n0702w",
+    "2026-03-6317n0708w",
+    "2025-10-6316n0694w",
+    "2026-03-6314n0710w",
+    "2026-04-6320n0696w",
+    "2026-03-6308n0702w"
+   ]
+  },
+  {
+   "name": "Dadieso",
+   "place": "town",
+   "district": "Wassa Amenfi East",
+   "lat": 5.8679,
+   "lon": -1.9934,
+   "ha": 13.8,
+   "no_licence_ha": 13.8,
    "patches": 5,
    "ids": [
-    "2026-01-5994n0581w",
-    "2026-03-5989n0570w",
-    "2026-01-5990n0578w",
-    "2026-03-5986n0565w",
-    "2026-01-5987n0574w"
+    "2025-10-5872n1986w",
+    "2025-12-5860n1997w",
+    "2025-11-5864n1995w",
+    "2025-12-5871n1989w",
+    "2025-12-5866n1987w"
    ]
   },
   {
@@ -890,7 +956,7 @@
    "no_licence_ha": 0.0,
    "patches": 8,
    "ids": [
-    "2025-10-6329n0486w",
+    "2026-03-6337n0487w",
     "2025-11-6321n0498w",
     "2026-03-6324n0504w",
     "2026-03-6318n0492w",
@@ -901,13 +967,32 @@
    ]
   },
   {
+   "name": "Anum Apapam",
+   "place": "village",
+   "district": "Ayensuano",
+   "lat": 5.9877,
+   "lon": -0.5826,
+   "ha": 13.3,
+   "no_licence_ha": 4.4,
+   "patches": 7,
+   "ids": [
+    "2025-12-5998n0583w",
+    "2026-01-5994n0581w",
+    "2026-04-5995n0588w",
+    "2026-01-5995n0582w",
+    "2026-01-5990n0578w",
+    "2026-01-5987n0574w",
+    "2026-10-5988n0578w"
+   ]
+  },
+  {
    "name": "Ahankrasu",
    "place": "village",
    "district": "Atiwa East",
    "lat": 6.4768,
    "lon": -0.5969,
-   "ha": 13.0,
-   "no_licence_ha": 13.0,
+   "ha": 13.1,
+   "no_licence_ha": 13.1,
    "patches": 6,
    "ids": [
     "2025-12-6470n0594w",
@@ -919,16 +1004,17 @@
    ]
   },
   {
-   "name": "Odabo",
+   "name": "Kunsu Camp",
    "place": "village",
-   "district": "Upper West Akim",
-   "lat": 5.8096,
-   "lon": -0.4665,
-   "ha": 13.0,
-   "no_licence_ha": 13.0,
-   "patches": 1,
+   "district": "Ahafo Ano South East",
+   "lat": 6.8264,
+   "lon": -1.9629,
+   "ha": 13.1,
+   "no_licence_ha": 13.1,
+   "patches": 2,
    "ids": [
-    "2026-01-5806n0468w"
+    "2026-03-6830n1957w",
+    "2026-03-6826n1955w"
    ]
   },
   {
@@ -949,73 +1035,16 @@
    ]
   },
   {
-   "name": "Wassa Nkyease",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.8092,
-   "lon": -2.0792,
-   "ha": 12.8,
-   "no_licence_ha": 10.2,
-   "patches": 6,
-   "ids": [
-    "2025-11-5817n2078w",
-    "2026-03-5802n2083w",
-    "2026-01-5814n2081w",
-    "2025-11-5808n2072w",
-    "2025-11-5816n2073w",
-    "2025-11-5814n2073w"
-   ]
-  },
-  {
-   "name": "Ekoso-Birimso",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.3117,
-   "lon": -0.7009,
-   "ha": 12.7,
-   "no_licence_ha": 12.7,
-   "patches": 10,
-   "ids": [
-    "2025-11-6311n0712w",
-    "2026-01-6319n0697w",
-    "2026-02-6305n0705w",
-    "2026-01-6309n0706w",
-    "2026-03-6317n0708w",
-    "2026-10-6309n0702w",
-    "2025-10-6316n0694w",
-    "2026-03-6314n0710w",
-    "2026-04-6320n0696w",
-    "2026-03-6308n0702w"
-   ]
-  },
-  {
-   "name": "Agyianakurom",
+   "name": "Odabo",
    "place": "village",
    "district": "Upper West Akim",
-   "lat": 5.801,
-   "lon": -0.4723,
-   "ha": 12.7,
-   "no_licence_ha": 12.7,
+   "lat": 5.8096,
+   "lon": -0.4665,
+   "ha": 12.6,
+   "no_licence_ha": 12.6,
    "patches": 1,
    "ids": [
     "2026-01-5806n0468w"
-   ]
-  },
-  {
-   "name": "Anum Apapam",
-   "place": "village",
-   "district": "Ayensuano",
-   "lat": 5.9877,
-   "lon": -0.5826,
-   "ha": 12.7,
-   "no_licence_ha": 3.5,
-   "patches": 5,
-   "ids": [
-    "2026-01-5994n0581w",
-    "2025-12-5998n0583w",
-    "2026-04-5995n0588w",
-    "2026-01-5990n0578w",
-    "2026-01-5987n0574w"
    ]
   },
   {
@@ -1024,8 +1053,8 @@
    "district": "Obuasi East",
    "lat": 6.2273,
    "lon": -1.578,
-   "ha": 11.9,
-   "no_licence_ha": 11.9,
+   "ha": 12.4,
+   "no_licence_ha": 12.4,
    "patches": 5,
    "ids": [
     "2026-03-6226n1575w",
@@ -1033,6 +1062,49 @@
     "2026-01-6230n1577w",
     "2026-03-6229n1581w",
     "2026-04-6221n1583w"
+   ]
+  },
+  {
+   "name": "Agyianakurom",
+   "place": "village",
+   "district": "Upper West Akim",
+   "lat": 5.801,
+   "lon": -0.4723,
+   "ha": 12.4,
+   "no_licence_ha": 12.4,
+   "patches": 1,
+   "ids": [
+    "2026-01-5806n0468w"
+   ]
+  },
+  {
+   "name": "Boatenkurom",
+   "place": "village",
+   "district": "Ahafo Ano South East",
+   "lat": 6.8099,
+   "lon": -1.9248,
+   "ha": 12.2,
+   "no_licence_ha": 12.2,
+   "patches": 4,
+   "ids": [
+    "2026-03-6816n1926w",
+    "2026-10-6815n1929w",
+    "2026-03-6804n1920w",
+    "2026-03-6809n1921w"
+   ]
+  },
+  {
+   "name": "Adipa",
+   "place": "village",
+   "district": "Nsawam Adoagyiri",
+   "lat": 5.8126,
+   "lon": -0.2865,
+   "ha": 11.8,
+   "no_licence_ha": 11.8,
+   "patches": 2,
+   "ids": [
+    "2026-05-5808n0280w",
+    "2026-10-5820n0283w"
    ]
   },
   {
@@ -1051,38 +1123,16 @@
    ]
   },
   {
-   "name": "Boatenkurom",
+   "name": "Apedwa Nkwanta",
    "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.8099,
-   "lon": -1.9248,
-   "ha": 11.8,
-   "no_licence_ha": 11.8,
-   "patches": 4,
+   "district": "Abuakwa South",
+   "lat": 6.1137,
+   "lon": -0.489,
+   "ha": 11.5,
+   "no_licence_ha": 11.5,
+   "patches": 1,
    "ids": [
-    "2026-03-6816n1926w",
-    "2026-10-6815n1929w",
-    "2026-03-6804n1920w",
-    "2026-03-6809n1921w"
-   ]
-  },
-  {
-   "name": "Wassa Dawurampong",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6847,
-   "lon": -2.0258,
-   "ha": 11.8,
-   "no_licence_ha": 11.8,
-   "patches": 7,
-   "ids": [
-    "2026-02-5687n2032w",
-    "2026-01-5693n2032w",
-    "2025-11-5692n2029w",
-    "2026-01-5685n2018w",
-    "2025-12-5687n2018w",
-    "2026-03-5690n2025w",
-    "2026-02-5692n2022w-2"
+    "2026-03-6109n0484w"
    ]
   },
   {
@@ -1102,59 +1152,36 @@
    ]
   },
   {
-   "name": "Apedwa Nkwanta",
+   "name": "Papueso",
    "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1137,
-   "lon": -0.489,
-   "ha": 11.4,
-   "no_licence_ha": 11.4,
-   "patches": 1,
+   "district": "Aowin",
+   "lat": 5.7464,
+   "lon": -2.7152,
+   "ha": 11.3,
+   "no_licence_ha": 11.3,
+   "patches": 4,
    "ids": [
-    "2026-03-6109n0484w"
+    "2025-11-5743n2716w",
+    "2025-12-5740n2715w",
+    "2025-12-5752n2713w",
+    "2026-01-5749n2713w"
    ]
   },
   {
-   "name": "Kunsu Camp",
+   "name": "Wassa Nkyease",
    "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.8264,
-   "lon": -1.9629,
+   "district": "Wassa Amenfi East",
+   "lat": 5.8092,
+   "lon": -2.0792,
    "ha": 11.3,
-   "no_licence_ha": 11.3,
-   "patches": 3,
+   "no_licence_ha": 8.7,
+   "patches": 5,
    "ids": [
-    "2026-03-6826n1955w",
-    "2026-03-6830n1957w",
-    "2026-05-6831n1962w"
-   ]
-  },
-  {
-   "name": "Komenda Dominase",
-   "place": "village",
-   "district": "Komenda-edina-eguafo-abirem Municipal",
-   "lat": 5.0818,
-   "lon": -1.5498,
-   "ha": 11.3,
-   "no_licence_ha": 11.3,
-   "patches": 2,
-   "ids": [
-    "2026-01-5083n1549w",
-    "2026-01-5089n1559w"
-   ]
-  },
-  {
-   "name": "Adipa",
-   "place": "village",
-   "district": "Nsawam Adoagyiri",
-   "lat": 5.8126,
-   "lon": -0.2865,
-   "ha": 11.3,
-   "no_licence_ha": 11.3,
-   "patches": 2,
-   "ids": [
-    "2026-05-5808n0280w",
-    "2026-10-5820n0283w"
+    "2025-11-5817n2078w",
+    "2026-03-5802n2083w",
+    "2026-01-5814n2081w",
+    "2025-11-5808n2072w",
+    "2026-03-5818n2084w"
    ]
   },
   {
@@ -1175,86 +1202,37 @@
    ]
   },
   {
-   "name": "Kwaokurom",
-   "place": "village",
-   "district": "Juaboso",
-   "lat": 6.4082,
-   "lon": -2.8856,
-   "ha": 10.9,
-   "no_licence_ha": 10.9,
-   "patches": 5,
-   "ids": [
-    "2025-11-6406n2883w",
-    "2025-11-6403n2886w",
-    "2026-01-6412n2889w",
-    "2025-11-6405n2891w",
-    "2025-11-6404n2893w"
-   ]
-  },
-  {
-   "name": "Betenase",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.1545,
-   "lon": -2.0393,
-   "ha": 10.7,
-   "no_licence_ha": 10.7,
-   "patches": 5,
-   "ids": [
-    "2025-11-6149n2037w",
-    "2025-11-6153n2037w",
-    "2025-11-6150n2031w",
-    "2025-11-6152n2033w",
-    "2025-11-6154n2031w"
-   ]
-  },
-  {
    "name": "Nkyemkyemso",
    "place": "village",
    "district": "Atwima Mponua",
    "lat": 6.6764,
    "lon": -2.0037,
-   "ha": 10.4,
+   "ha": 11.1,
    "no_licence_ha": 3.1,
-   "patches": 4,
-   "ids": [
-    "2025-10-6675n2013w",
-    "2025-11-6670n1999w",
-    "2025-11-6681n2010w",
-    "2026-03-6672n2003w"
-   ]
-  },
-  {
-   "name": "Nyamedema",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.9765,
-   "lon": -2.9005,
-   "ha": 10.4,
-   "no_licence_ha": 10.4,
-   "patches": 4,
-   "ids": [
-    "2025-11-5979n2908w",
-    "2025-11-5977n2903w",
-    "2025-11-5978n2901w",
-    "2025-11-5979n2900w"
-   ]
-  },
-  {
-   "name": "Akyem",
-   "place": "village",
-   "district": "Tarkwa Nsuaem",
-   "lat": 5.2517,
-   "lon": -1.9798,
-   "ha": 10.4,
-   "no_licence_ha": 0.0,
    "patches": 5,
    "ids": [
-    "2025-11-5244n1980w",
-    "2026-01-5255n1971w",
-    "2025-11-5257n1984w-2",
-    "2025-12-5246n1983w",
-    "2026-03-5253n1976w"
+    "2025-11-6675n2016w",
+    "2025-11-6670n1999w",
+    "2025-11-6681n2010w",
+    "2026-03-6672n2003w",
+    "2026-08-6676n2008w"
+   ]
+  },
+  {
+   "name": "Anwiafutu",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.6237,
+   "lon": -2.0381,
+   "ha": 11.0,
+   "no_licence_ha": 11.0,
+   "patches": 5,
+   "ids": [
+    "2025-11-6619n2035w",
+    "2025-12-6620n2031w",
+    "2025-10-6622n2030w",
+    "2026-10-6621n2043w",
+    "2026-03-6618n2037w"
    ]
   },
   {
@@ -1263,14 +1241,61 @@
    "district": "Wassa Amenfi East",
    "lat": 5.7415,
    "lon": -2.0729,
-   "ha": 10.4,
-   "no_licence_ha": 10.4,
+   "ha": 10.8,
+   "no_licence_ha": 10.8,
    "patches": 4,
    "ids": [
     "2025-12-5740n2067w",
-    "2025-12-5733n2069w",
+    "2025-12-5733n2068w",
     "2026-01-5745n2072w",
     "2025-12-5746n2071w"
+   ]
+  },
+  {
+   "name": "Amangoase",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.6032,
+   "lon": -2.0131,
+   "ha": 10.7,
+   "no_licence_ha": 10.7,
+   "patches": 3,
+   "ids": [
+    "2025-10-6607n2006w",
+    "2025-11-6595n2009w",
+    "2026-01-6598n2008w"
+   ]
+  },
+  {
+   "name": "Nkurakan",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.2811,
+   "lon": -0.7618,
+   "ha": 10.6,
+   "no_licence_ha": 10.6,
+   "patches": 3,
+   "ids": [
+    "2026-06-6288n0766w",
+    "2026-02-6284n0765w",
+    "2026-10-6280n0767w"
+   ]
+  },
+  {
+   "name": "Kisiedukrom",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6702,
+   "lon": -2.0544,
+   "ha": 10.5,
+   "no_licence_ha": 10.5,
+   "patches": 5,
+   "ids": [
+    "2025-12-5672n2056w",
+    "2026-03-5676n2055w",
+    "2026-01-5674n2058w",
+    "2026-04-5670n2060w",
+    "2026-10-5670n2051w"
    ]
   },
   {
@@ -1291,18 +1316,51 @@
    ]
   },
   {
-   "name": "Papueso",
+   "name": "Nsuaem No.2",
    "place": "village",
-   "district": "Aowin",
-   "lat": 5.7464,
-   "lon": -2.7152,
+   "district": "Bosome Freho",
+   "lat": 6.3635,
+   "lon": -1.3645,
    "ha": 10.2,
    "no_licence_ha": 10.2,
-   "patches": 3,
+   "patches": 5,
    "ids": [
-    "2025-11-5743n2716w",
-    "2025-11-5750n2712w",
-    "2025-12-5740n2715w"
+    "2025-11-6359n1360w",
+    "2026-03-6365n1374w",
+    "2026-01-6363n1360w",
+    "2026-01-6359n1367w",
+    "2026-04-6359n1371w"
+   ]
+  },
+  {
+   "name": "Site",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.4936,
+   "lon": -0.8169,
+   "ha": 10.2,
+   "no_licence_ha": 10.2,
+   "patches": 2,
+   "ids": [
+    "2025-11-6496n0824w",
+    "2026-10-6489n0819w"
+   ]
+  },
+  {
+   "name": "Sikaneasem",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 5.3131,
+   "lon": -2.2226,
+   "ha": 10.2,
+   "no_licence_ha": 10.2,
+   "patches": 5,
+   "ids": [
+    "2026-01-5319n2224w",
+    "2025-11-5311n2223w",
+    "2025-11-5316n2221w",
+    "2026-04-5322n2222w",
+    "2025-11-5318n2220w"
    ]
   },
   {
@@ -1311,7 +1369,7 @@
    "district": "Abuakwa South",
    "lat": 6.2632,
    "lon": -0.5048,
-   "ha": 10.0,
+   "ha": 10.1,
    "no_licence_ha": 5.0,
    "patches": 8,
    "ids": [
@@ -1321,8 +1379,8 @@
     "2026-04-6262n0510w",
     "2026-03-6260n0512w",
     "2026-04-6254n0505w",
-    "2026-03-6259n0501w",
-    "2026-10-6272n0502w"
+    "2026-10-6272n0502w",
+    "2026-03-6259n0501w"
    ]
   },
   {
@@ -1356,21 +1414,6 @@
    ]
   },
   {
-   "name": "Nkurakan",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.2811,
-   "lon": -0.7618,
-   "ha": 9.8,
-   "no_licence_ha": 9.8,
-   "patches": 3,
-   "ids": [
-    "2026-02-6284n0765w",
-    "2026-06-6288n0766w",
-    "2026-10-6280n0767w"
-   ]
-  },
-  {
    "name": "Asuasu",
    "place": "village",
    "district": "Upper West Akim",
@@ -1382,6 +1425,22 @@
    "ids": [
     "2026-03-5763n0533w",
     "2026-04-5760n0529w"
+   ]
+  },
+  {
+   "name": "Asuadei",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.1806,
+   "lon": -2.1189,
+   "ha": 9.7,
+   "no_licence_ha": 9.7,
+   "patches": 4,
+   "ids": [
+    "2026-02-6188n2119w",
+    "2026-02-6185n2122w",
+    "2025-11-6179n2121w",
+    "2026-10-6182n2113w"
    ]
   },
   {
@@ -1419,47 +1478,21 @@
    ]
   },
   {
-   "name": "Amangoase",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.6032,
-   "lon": -2.0131,
-   "ha": 9.5,
-   "no_licence_ha": 9.5,
-   "patches": 2,
-   "ids": [
-    "2025-10-6607n2006w",
-    "2025-11-6595n2009w"
-   ]
-  },
-  {
-   "name": "Nsuaem No.2",
-   "place": "village",
-   "district": "Bosome Freho",
-   "lat": 6.3635,
-   "lon": -1.3645,
+   "name": "Kwawu",
+   "place": "town",
+   "district": "Aowin",
+   "lat": 5.6691,
+   "lon": -2.7442,
    "ha": 9.4,
    "no_licence_ha": 9.4,
-   "patches": 5,
+   "patches": 6,
    "ids": [
-    "2025-11-6359n1360w",
-    "2026-03-6365n1374w",
-    "2026-01-6363n1360w",
-    "2026-01-6359n1367w",
-    "2026-04-6359n1371w"
-   ]
-  },
-  {
-   "name": "Masu",
-   "place": "village",
-   "district": "Dormaa Municipal",
-   "lat": 7.2401,
-   "lon": -2.8836,
-   "ha": 9.4,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2025-11-7234n2887w"
+    "2026-03-5669n2740w",
+    "2026-08-5663n2743w",
+    "2025-12-5663n2740w",
+    "2025-12-5675n2745w",
+    "2026-02-5675n2741w",
+    "2025-12-5672n2741w"
    ]
   },
   {
@@ -1479,20 +1512,36 @@
    ]
   },
   {
-   "name": "Dadease",
+   "name": "Abenaso",
    "place": "town",
-   "district": "Amansie South",
-   "lat": 6.3306,
-   "lon": -1.9808,
-   "ha": 9.2,
-   "no_licence_ha": 3.3,
+   "district": "Kwaebibirem",
+   "lat": 6.2175,
+   "lon": -0.7432,
+   "ha": 9.3,
+   "no_licence_ha": 9.3,
+   "patches": 4,
+   "ids": [
+    "2026-10-6217n0752w",
+    "2026-10-6219n0748w",
+    "2026-04-6216n0750w",
+    "2026-10-6225n0741w"
+   ]
+  },
+  {
+   "name": "Akwadaakrom",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6725,
+   "lon": -2.0423,
+   "ha": 9.3,
+   "no_licence_ha": 9.3,
    "patches": 5,
    "ids": [
-    "2025-11-6333n1991w",
-    "2026-02-6329n1988w",
-    "2025-12-6328n1974w",
-    "2025-11-6330n1972w",
-    "2026-02-6337n1983w"
+    "2025-11-5666n2040w",
+    "2026-01-5683n2039w",
+    "2026-03-5680n2046w",
+    "2025-11-5674n2045w",
+    "2026-10-5670n2051w"
    ]
   },
   {
@@ -1512,21 +1561,50 @@
    ]
   },
   {
-   "name": "Kwawu",
+   "name": "Dadease",
    "place": "town",
-   "district": "Aowin",
-   "lat": 5.6691,
-   "lon": -2.7442,
+   "district": "Amansie South",
+   "lat": 6.3306,
+   "lon": -1.9808,
    "ha": 9.2,
-   "no_licence_ha": 9.2,
-   "patches": 6,
+   "no_licence_ha": 3.2,
+   "patches": 5,
    "ids": [
-    "2026-03-5669n2740w",
-    "2026-08-5663n2743w",
-    "2025-12-5663n2740w",
-    "2025-12-5675n2745w",
-    "2026-02-5675n2741w",
-    "2025-12-5672n2741w"
+    "2025-11-6333n1991w",
+    "2026-02-6329n1988w",
+    "2025-12-6328n1974w",
+    "2026-02-6337n1983w",
+    "2025-11-6330n1972w"
+   ]
+  },
+  {
+   "name": "Afiesa",
+   "place": "village",
+   "district": "Abuakwa South",
+   "lat": 6.1555,
+   "lon": -0.5928,
+   "ha": 9.2,
+   "no_licence_ha": 8.8,
+   "patches": 5,
+   "ids": [
+    "2026-03-6160n0595w",
+    "2026-05-6149n0594w",
+    "2026-03-6160n0584w",
+    "2026-03-6164n0597w",
+    "2026-10-6156n0588w"
+   ]
+  },
+  {
+   "name": "Masu",
+   "place": "village",
+   "district": "Dormaa Municipal",
+   "lat": 7.2401,
+   "lon": -2.8836,
+   "ha": 9.1,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2025-11-7234n2887w"
    ]
   },
   {
@@ -1546,6 +1624,36 @@
    ]
   },
   {
+   "name": "Cocoa Station",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.496,
+   "lon": -0.8499,
+   "ha": 8.9,
+   "no_licence_ha": 8.9,
+   "patches": 2,
+   "ids": [
+    "2025-12-6486n0851w",
+    "2025-12-6499n0842w"
+   ]
+  },
+  {
+   "name": "Adeade",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.183,
+   "lon": -2.0909,
+   "ha": 8.9,
+   "no_licence_ha": 8.9,
+   "patches": 4,
+   "ids": [
+    "2025-11-6179n2089w",
+    "2026-03-6175n2092w",
+    "2026-04-6191n2087w",
+    "2026-01-6190n2083w"
+   ]
+  },
+  {
    "name": "New Nsutam",
    "place": "village",
    "district": "Fanteakwa South",
@@ -1562,32 +1670,35 @@
    ]
   },
   {
-   "name": "Bremang",
+   "name": "Baku",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.028,
-   "lon": -1.9485,
-   "ha": 8.7,
-   "no_licence_ha": 0.0,
-   "patches": 2,
+   "district": "Ellembelle",
+   "lat": 4.9702,
+   "lon": -2.5015,
+   "ha": 8.6,
+   "no_licence_ha": 8.6,
+   "patches": 4,
    "ids": [
-    "2025-11-6022n1960w",
-    "2025-11-6025n1950w"
+    "2025-12-4979n2510w",
+    "2026-08-4977n2500w",
+    "2026-08-4977n2495w",
+    "2026-02-4977n2498w"
    ]
   },
   {
-   "name": "Nkotumso",
+   "name": "Akyem",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 5.9997,
-   "lon": -1.9194,
+   "district": "Tarkwa Nsuaem",
+   "lat": 5.2517,
+   "lon": -1.9798,
    "ha": 8.6,
-   "no_licence_ha": 8.6,
-   "patches": 3,
+   "no_licence_ha": 0.0,
+   "patches": 4,
    "ids": [
-    "2025-11-6000n1914w",
-    "2025-11-6007n1920w",
-    "2026-01-6003n1915w"
+    "2025-11-5244n1980w",
+    "2026-01-5255n1971w",
+    "2025-12-5246n1983w",
+    "2026-03-5253n1976w"
    ]
   },
   {
@@ -1620,34 +1731,19 @@
    ]
   },
   {
-   "name": "Akwadaakrom",
+   "name": "Oda",
    "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6725,
-   "lon": -2.0423,
-   "ha": 8.5,
-   "no_licence_ha": 8.5,
-   "patches": 3,
-   "ids": [
-    "2025-11-5666n2040w",
-    "2026-03-5680n2046w",
-    "2025-11-5674n2045w"
-   ]
-  },
-  {
-   "name": "Baku",
-   "place": "village",
-   "district": "Ellembelle",
-   "lat": 4.9702,
-   "lon": -2.5015,
+   "district": "Wassa Amenfi West",
+   "lat": 5.8505,
+   "lon": -2.4857,
    "ha": 8.5,
    "no_licence_ha": 8.5,
    "patches": 4,
    "ids": [
-    "2025-12-4979n2510w",
-    "2026-08-4977n2500w",
-    "2026-08-4977n2495w",
-    "2026-02-4977n2498w"
+    "2025-11-5858n2489w",
+    "2025-10-5853n2489w",
+    "2025-11-5858n2484w",
+    "2025-11-5860n2486w"
    ]
   },
   {
@@ -1665,35 +1761,35 @@
    ]
   },
   {
-   "name": "Oda",
+   "name": "Bremang",
    "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.8505,
-   "lon": -2.4857,
-   "ha": 8.2,
-   "no_licence_ha": 8.2,
-   "patches": 4,
+   "district": "Upper Denkyira West",
+   "lat": 6.028,
+   "lon": -1.9485,
+   "ha": 8.3,
+   "no_licence_ha": 0.0,
+   "patches": 2,
    "ids": [
-    "2025-11-5858n2489w",
-    "2025-10-5853n2489w",
-    "2025-11-5858n2484w",
-    "2025-11-5860n2486w"
+    "2025-11-6022n1960w",
+    "2025-11-6025n1950w"
    ]
   },
   {
-   "name": "Asuadei",
+   "name": "Sagyimase",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.1806,
-   "lon": -2.1189,
+   "district": "Abuakwa South",
+   "lat": 6.2361,
+   "lon": -0.5179,
    "ha": 8.2,
    "no_licence_ha": 8.2,
-   "patches": 4,
+   "patches": 6,
    "ids": [
-    "2026-02-6188n2119w",
-    "2025-11-6179n2121w",
-    "2026-10-6182n2113w",
-    "2026-02-6185n2122w"
+    "2025-12-6246n0520w",
+    "2025-11-6242n0514w",
+    "2026-01-6245n0516w",
+    "2026-01-6234n0516w",
+    "2025-11-6235n0527w",
+    "2026-02-6241n0511w"
    ]
   },
   {
@@ -1714,35 +1810,37 @@
    ]
   },
   {
-   "name": "Kisiedukrom",
+   "name": "Kwaokurom",
    "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6702,
-   "lon": -2.0544,
+   "district": "Juaboso",
+   "lat": 6.4082,
+   "lon": -2.8856,
    "ha": 8.0,
    "no_licence_ha": 8.0,
-   "patches": 4,
+   "patches": 5,
    "ids": [
-    "2025-12-5672n2056w",
-    "2026-03-5676n2055w",
-    "2026-01-5674n2058w",
-    "2026-04-5670n2060w"
+    "2025-11-6403n2886w",
+    "2025-11-6406n2883w",
+    "2026-01-6412n2889w",
+    "2025-11-6404n2893w",
+    "2025-12-6404n2891w"
    ]
   },
   {
-   "name": "Anwiafutu",
+   "name": "Asempaneye",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.6237,
-   "lon": -2.0381,
+   "district": "Ayensuano",
+   "lat": 5.9846,
+   "lon": -0.5774,
    "ha": 7.9,
-   "no_licence_ha": 7.9,
-   "patches": 4,
+   "no_licence_ha": 5.5,
+   "patches": 5,
    "ids": [
-    "2025-11-6619n2035w",
-    "2025-12-6620n2031w",
-    "2026-03-6618n2037w",
-    "2025-10-6622n2030w"
+    "2026-03-5989n0570w",
+    "2026-01-5994n0581w",
+    "2026-01-5990n0578w",
+    "2026-01-5987n0574w",
+    "2026-10-5988n0578w"
    ]
   },
   {
@@ -1762,33 +1860,36 @@
    ]
   },
   {
-   "name": "Afiesa",
-   "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1555,
-   "lon": -0.5928,
+   "name": "Pankese",
+   "place": "town",
+   "district": "Birim North",
+   "lat": 6.5114,
+   "lon": -0.8448,
    "ha": 7.8,
-   "no_licence_ha": 7.4,
-   "patches": 4,
+   "no_licence_ha": 7.8,
+   "patches": 5,
    "ids": [
-    "2026-03-6160n0595w",
-    "2026-05-6149n0594w",
-    "2026-03-6160n0584w",
-    "2026-03-6164n0597w"
+    "2025-12-6511n0839w",
+    "2025-12-6509n0836w",
+    "2025-12-6506n0840w",
+    "2026-04-6518n0846w",
+    "2026-05-6509n0838w"
    ]
   },
   {
-   "name": "Nyankamam",
-   "place": "village",
+   "name": "Akotombra Nkwanta",
+   "place": "town",
    "district": "Aowin",
-   "lat": 5.8475,
-   "lon": -2.7996,
-   "ha": 7.7,
-   "no_licence_ha": 7.7,
-   "patches": 2,
+   "lat": 5.9779,
+   "lon": -2.9423,
+   "ha": 7.8,
+   "no_licence_ha": 7.8,
+   "patches": 4,
    "ids": [
-    "2025-10-5846n2805w",
-    "2026-02-5844n2803w"
+    "2026-04-5987n2942w",
+    "2026-03-5978n2939w",
+    "2026-01-5972n2939w",
+    "2026-03-5981n2942w"
    ]
   },
   {
@@ -1805,18 +1906,19 @@
    ]
   },
   {
-   "name": "Ntobroso",
+   "name": "Larbikrom",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.5336,
-   "lon": -2.0452,
+   "district": "Kwaebibirem",
+   "lat": 6.3583,
+   "lon": -0.9531,
    "ha": 7.7,
    "no_licence_ha": 7.7,
-   "patches": 3,
+   "patches": 4,
    "ids": [
-    "2025-11-6534n2039w",
-    "2025-11-6529n2044w",
-    "2025-11-6534n2037w-2"
+    "2026-01-6356n0959w",
+    "2026-05-6357n0956w",
+    "2026-01-6350n0955w",
+    "2025-11-6357n0957w"
    ]
   },
   {
@@ -1834,33 +1936,6 @@
    ]
   },
   {
-   "name": "Nkroma",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.6172,
-   "lon": -1.9826,
-   "ha": 7.7,
-   "no_licence_ha": 7.7,
-   "patches": 2,
-   "ids": [
-    "2025-11-6613n1990w",
-    "2025-10-6615n1975w"
-   ]
-  },
-  {
-   "name": "Cocoa Station",
-   "place": "village",
-   "district": "Birim North",
-   "lat": 6.496,
-   "lon": -0.8499,
-   "ha": 7.7,
-   "no_licence_ha": 7.7,
-   "patches": 1,
-   "ids": [
-    "2025-12-6486n0851w"
-   ]
-  },
-  {
    "name": "Ateneata",
    "place": "village",
    "district": "Kwahu East",
@@ -1871,55 +1946,55 @@
    "patches": 4,
    "ids": [
     "2026-10-6766n0784w",
-    "2026-10-6757n0791w",
     "2026-06-6766n0779w",
+    "2026-10-6757n0791w",
     "2026-10-6754n0783w"
    ]
   },
   {
-   "name": "Akotombra Nkwanta",
-   "place": "town",
-   "district": "Aowin",
-   "lat": 5.9779,
-   "lon": -2.9423,
-   "ha": 7.7,
-   "no_licence_ha": 7.7,
-   "patches": 4,
-   "ids": [
-    "2026-04-5987n2942w",
-    "2026-03-5978n2939w",
-    "2026-01-5972n2939w",
-    "2026-03-5981n2942w"
-   ]
-  },
-  {
-   "name": "Afigya",
-   "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.7948,
-   "lon": -1.8898,
-   "ha": 7.6,
-   "no_licence_ha": 7.6,
-   "patches": 2,
-   "ids": [
-    "2025-11-6800n1891w",
-    "2026-02-6799n1888w"
-   ]
-  },
-  {
-   "name": "Amadaa",
+   "name": "Abasua",
    "place": "village",
    "district": "Atwima Mponua",
-   "lat": 6.6451,
-   "lon": -1.991,
+   "lat": 6.7237,
+   "lon": -1.9358,
    "ha": 7.6,
    "no_licence_ha": 7.6,
    "patches": 4,
    "ids": [
-    "2025-11-6653n1986w",
-    "2025-11-6649n1986w",
-    "2026-05-6646n1998w",
-    "2025-11-6646n1985w"
+    "2026-07-6722n1927w",
+    "2026-02-6718n1931w",
+    "2026-01-6730n1930w",
+    "2026-04-6717n1940w"
+   ]
+  },
+  {
+   "name": "Kwamang",
+   "place": "town",
+   "district": "Kwaebibirem",
+   "lat": 6.2086,
+   "lon": -0.7188,
+   "ha": 7.6,
+   "no_licence_ha": 7.6,
+   "patches": 3,
+   "ids": [
+    "2026-02-6204n0711w",
+    "2026-02-6208n0711w",
+    "2026-02-6210n0714w"
+   ]
+  },
+  {
+   "name": "Tenkyemso",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.4812,
+   "lon": -0.9138,
+   "ha": 7.6,
+   "no_licence_ha": 7.6,
+   "patches": 3,
+   "ids": [
+    "2025-12-6488n0913w",
+    "2025-12-6484n0920w",
+    "2026-03-6489n0910w"
    ]
   },
   {
@@ -1939,33 +2014,19 @@
    ]
   },
   {
-   "name": "Kwamang",
-   "place": "town",
-   "district": "Kwaebibirem",
-   "lat": 6.2086,
-   "lon": -0.7188,
-   "ha": 7.5,
-   "no_licence_ha": 7.5,
-   "patches": 3,
-   "ids": [
-    "2026-02-6204n0711w",
-    "2026-02-6208n0711w",
-    "2026-02-6210n0714w"
-   ]
-  },
-  {
-   "name": "Tenkyemso",
+   "name": "Kwahu",
    "place": "village",
-   "district": "Birim North",
-   "lat": 6.4812,
-   "lon": -0.9138,
+   "district": "Amansie West",
+   "lat": 6.4536,
+   "lon": -1.8969,
    "ha": 7.5,
    "no_licence_ha": 7.5,
-   "patches": 3,
+   "patches": 4,
    "ids": [
-    "2025-12-6488n0913w",
-    "2026-03-6489n0910w",
-    "2025-12-6484n0920w"
+    "2025-11-6445n1901w",
+    "2026-03-6448n1896w",
+    "2025-11-6456n1906w",
+    "2026-02-6451n1894w"
    ]
   },
   {
@@ -1983,21 +2044,48 @@
    ]
   },
   {
-   "name": "Sagyimase",
+   "name": "Afigya",
    "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.2361,
-   "lon": -0.5179,
+   "district": "Ahafo Ano South East",
+   "lat": 6.7948,
+   "lon": -1.8898,
    "ha": 7.4,
    "no_licence_ha": 7.4,
-   "patches": 6,
+   "patches": 2,
    "ids": [
-    "2025-12-6246n0520w",
-    "2025-11-6241n0513w",
-    "2026-01-6245n0516w",
-    "2026-01-6234n0516w",
-    "2025-11-6235n0527w",
-    "2026-02-6241n0511w"
+    "2025-11-6800n1891w",
+    "2026-02-6799n1888w"
+   ]
+  },
+  {
+   "name": "Yiwabra Nkwanta",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.7799,
+   "lon": -2.6583,
+   "ha": 7.4,
+   "no_licence_ha": 7.4,
+   "patches": 2,
+   "ids": [
+    "2025-10-5780n2664w",
+    "2026-04-5784n2653w"
+   ]
+  },
+  {
+   "name": "Amadaa",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.6451,
+   "lon": -1.991,
+   "ha": 7.4,
+   "no_licence_ha": 7.4,
+   "patches": 5,
+   "ids": [
+    "2025-11-6653n1986w",
+    "2025-12-6649n1986w",
+    "2026-05-6646n1998w",
+    "2026-01-6652n1998w",
+    "2025-11-6646n1985w"
    ]
   },
   {
@@ -2017,24 +2105,6 @@
    ]
   },
   {
-   "name": "Tamakloe",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.8828,
-   "lon": -2.0783,
-   "ha": 7.4,
-   "no_licence_ha": 4.9,
-   "patches": 6,
-   "ids": [
-    "2026-01-5873n2077w",
-    "2026-01-5886n2071w",
-    "2026-01-5883n2088w",
-    "2026-01-5889n2072w",
-    "2026-01-5884n2071w",
-    "2026-01-5879n2076w"
-   ]
-  },
-  {
    "name": "Ajumako",
    "place": "village",
    "district": "Gomoa Central",
@@ -2046,23 +2116,6 @@
    "ids": [
     "2026-01-5354n0779w",
     "2026-02-5355n0776w"
-   ]
-  },
-  {
-   "name": "Akwasi Akwasiso",
-   "place": "village",
-   "district": "Amansie South",
-   "lat": 6.3649,
-   "lon": -1.952,
-   "ha": 7.3,
-   "no_licence_ha": 0.0,
-   "patches": 5,
-   "ids": [
-    "2026-03-6374n1951w",
-    "2025-11-6357n1947w",
-    "2025-11-6366n1945w",
-    "2025-12-6364n1944w",
-    "2026-03-6371n1953w"
    ]
   },
   {
@@ -2078,20 +2131,6 @@
     "2026-01-6592n1526w",
     "2026-02-6599n1517w",
     "2026-03-6590n1517w"
-   ]
-  },
-  {
-   "name": "Yiwabra Nkwanta",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.7799,
-   "lon": -2.6583,
-   "ha": 7.3,
-   "no_licence_ha": 7.3,
-   "patches": 2,
-   "ids": [
-    "2025-10-5780n2664w",
-    "2026-04-5784n2653w"
    ]
   },
   {
@@ -2123,79 +2162,20 @@
    ]
   },
   {
-   "name": "Afepaye",
+   "name": "Akwasi Akwasiso",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.431,
-   "lon": -2.0488,
-   "ha": 7.1,
-   "no_licence_ha": 7.1,
-   "patches": 2,
+   "district": "Amansie South",
+   "lat": 6.3649,
+   "lon": -1.952,
+   "ha": 7.2,
+   "no_licence_ha": 0.0,
+   "patches": 5,
    "ids": [
-    "2025-11-6436n2049w",
-    "2026-04-6428n2051w"
-   ]
-  },
-  {
-   "name": "Larbikrom",
-   "place": "village",
-   "district": "Kwaebibirem",
-   "lat": 6.3583,
-   "lon": -0.9531,
-   "ha": 7.1,
-   "no_licence_ha": 7.1,
-   "patches": 4,
-   "ids": [
-    "2026-05-6357n0956w",
-    "2026-01-6356n0959w",
-    "2026-01-6350n0955w",
-    "2025-11-6357n0957w"
-   ]
-  },
-  {
-   "name": "Abasua",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.7237,
-   "lon": -1.9358,
-   "ha": 7.1,
-   "no_licence_ha": 7.1,
-   "patches": 4,
-   "ids": [
-    "2026-07-6722n1927w",
-    "2026-02-6718n1931w",
-    "2026-01-6730n1930w",
-    "2026-04-6717n1940w"
-   ]
-  },
-  {
-   "name": "Sang",
-   "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.8453,
-   "lon": -2.4174,
-   "ha": 7.1,
-   "no_licence_ha": 7.1,
-   "patches": 4,
-   "ids": [
-    "2025-10-5841n2423w",
-    "2026-01-5852n2414w",
-    "2025-11-5844n2426w",
-    "2026-02-5838n2417w"
-   ]
-  },
-  {
-   "name": "Site",
-   "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.4936,
-   "lon": -0.8169,
-   "ha": 7.0,
-   "no_licence_ha": 7.0,
-   "patches": 2,
-   "ids": [
-    "2025-11-6496n0824w",
-    "2026-10-6489n0819w"
+    "2026-03-6374n1951w",
+    "2025-11-6366n1945w",
+    "2025-12-6364n1944w",
+    "2026-03-6371n1953w",
+    "2025-12-6357n1948w"
    ]
   },
   {
@@ -2204,8 +2184,8 @@
    "district": "Ahanta West Municipal",
    "lat": 4.8302,
    "lon": -1.8905,
-   "ha": 7.0,
-   "no_licence_ha": 7.0,
+   "ha": 7.2,
+   "no_licence_ha": 7.2,
    "patches": 3,
    "ids": [
     "2026-04-4836n1889w",
@@ -2214,21 +2194,17 @@
    ]
   },
   {
-   "name": "Abompe",
+   "name": "Afepaye",
    "place": "village",
-   "district": "Fanteakwa South",
-   "lat": 6.3792,
-   "lon": -0.4779,
-   "ha": 7.0,
-   "no_licence_ha": 7.0,
-   "patches": 6,
+   "district": "Atwima Mponua",
+   "lat": 6.431,
+   "lon": -2.0488,
+   "ha": 7.2,
+   "no_licence_ha": 7.2,
+   "patches": 2,
    "ids": [
-    "2025-11-6381n0489w",
-    "2026-02-6378n0474w",
-    "2026-03-6370n0481w",
-    "2026-10-6377n0470w",
-    "2026-03-6373n0475w",
-    "2026-04-6375n0484w"
+    "2025-11-6436n2049w",
+    "2026-04-6428n2051w"
    ]
   },
   {
@@ -2237,14 +2213,95 @@
    "district": "Akwapem South",
    "lat": 5.7594,
    "lon": -0.225,
-   "ha": 7.0,
-   "no_licence_ha": 7.0,
+   "ha": 7.2,
+   "no_licence_ha": 7.2,
    "patches": 4,
    "ids": [
     "2026-03-5764n0228w",
     "2026-10-5765n0231w",
     "2026-10-5756n0217w",
     "2026-03-5757n0219w"
+   ]
+  },
+  {
+   "name": "Abompe",
+   "place": "village",
+   "district": "Fanteakwa South",
+   "lat": 6.3792,
+   "lon": -0.4779,
+   "ha": 7.1,
+   "no_licence_ha": 7.1,
+   "patches": 6,
+   "ids": [
+    "2025-11-6381n0489w",
+    "2026-02-6378n0474w",
+    "2026-10-6377n0470w",
+    "2026-03-6370n0481w",
+    "2026-03-6373n0475w",
+    "2026-04-6375n0484w"
+   ]
+  },
+  {
+   "name": "Nyamedema",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.9765,
+   "lon": -2.9005,
+   "ha": 7.0,
+   "no_licence_ha": 7.0,
+   "patches": 3,
+   "ids": [
+    "2025-11-5979n2908w",
+    "2025-12-5978n2906w",
+    "2025-11-5977n2903w"
+   ]
+  },
+  {
+   "name": "Tamakloe",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.8828,
+   "lon": -2.0783,
+   "ha": 7.0,
+   "no_licence_ha": 4.5,
+   "patches": 6,
+   "ids": [
+    "2026-01-5873n2077w",
+    "2026-01-5886n2071w",
+    "2026-01-5883n2088w",
+    "2026-01-5889n2072w",
+    "2026-01-5884n2071w",
+    "2026-01-5877n2072w"
+   ]
+  },
+  {
+   "name": "Wisiwusiw",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5199,
+   "lon": -0.8287,
+   "ha": 7.0,
+   "no_licence_ha": 0.0,
+   "patches": 3,
+   "ids": [
+    "2025-11-6527n0825w",
+    "2026-10-6518n0832w",
+    "2025-12-6527n0827w"
+   ]
+  },
+  {
+   "name": "Abuoso",
+   "place": "village",
+   "district": "Fanteakwa North",
+   "lat": 6.5174,
+   "lon": -0.2692,
+   "ha": 7.0,
+   "no_licence_ha": 7.0,
+   "patches": 3,
+   "ids": [
+    "2026-10-6522n0262w",
+    "2026-10-6524n0267w",
+    "2026-10-6525n0266w"
    ]
   },
   {
@@ -2264,6 +2321,51 @@
    ]
   },
   {
+   "name": "Akyem Akrofufu",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.3504,
+   "lon": -0.6237,
+   "ha": 6.9,
+   "no_licence_ha": 4.8,
+   "patches": 4,
+   "ids": [
+    "2025-12-6341n0626w",
+    "2025-12-6346n0632w",
+    "2026-03-6358n0626w",
+    "2025-12-6358n0624w"
+   ]
+  },
+  {
+   "name": "Nyankamam",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.8475,
+   "lon": -2.7996,
+   "ha": 6.9,
+   "no_licence_ha": 6.9,
+   "patches": 2,
+   "ids": [
+    "2025-10-5846n2805w",
+    "2026-02-5844n2803w"
+   ]
+  },
+  {
+   "name": "Abransa",
+   "place": "village",
+   "district": "Komenda-edina-eguafo-abirem Municipal",
+   "lat": 5.0784,
+   "lon": -1.5389,
+   "ha": 6.9,
+   "no_licence_ha": 6.9,
+   "patches": 3,
+   "ids": [
+    "2026-01-5083n1549w",
+    "2026-04-5084n1530w",
+    "2026-03-5078n1537w"
+   ]
+  },
+  {
    "name": "Nyaboo",
    "place": "village",
    "district": "Asante Akim Central Municipal",
@@ -2280,35 +2382,48 @@
    ]
   },
   {
-   "name": "Akyem Akrofufu",
+   "name": "Odumase",
    "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.3504,
-   "lon": -0.6237,
-   "ha": 6.9,
-   "no_licence_ha": 4.7,
-   "patches": 4,
+   "district": "Amansie Central",
+   "lat": 6.3234,
+   "lon": -1.6398,
+   "ha": 6.8,
+   "no_licence_ha": 6.8,
+   "patches": 2,
    "ids": [
-    "2025-12-6341n0626w",
-    "2025-12-6346n0632w",
-    "2026-03-6358n0626w",
-    "2025-12-6358n0624w"
+    "2025-11-6319n1633w",
+    "2025-11-6323n1637w"
    ]
   },
   {
-   "name": "Aniamoa",
+   "name": "Amponyase",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.5376,
-   "lon": -2.0313,
+   "district": "Adansi Akrofuom",
+   "lat": 6.054,
+   "lon": -1.7323,
+   "ha": 6.7,
+   "no_licence_ha": 6.7,
+   "patches": 3,
+   "ids": [
+    "2025-11-6056n1724w",
+    "2026-01-6053n1736w",
+    "2026-03-6049n1733w"
+   ]
+  },
+  {
+   "name": "Ngalekyi",
+   "place": "village",
+   "district": "Ellembelle",
+   "lat": 4.9686,
+   "lon": -2.4947,
    "ha": 6.7,
    "no_licence_ha": 6.7,
    "patches": 4,
    "ids": [
-    "2025-11-6534n2039w",
-    "2025-11-6539n2024w",
-    "2025-11-6534n2037w-2",
-    "2026-03-6536n2034w"
+    "2026-08-4977n2500w",
+    "2026-10-4975n2488w",
+    "2026-08-4977n2495w",
+    "2026-02-4977n2498w"
    ]
   },
   {
@@ -2359,94 +2474,18 @@
    ]
   },
   {
-   "name": "Odumase",
+   "name": "Adumasa",
    "place": "village",
-   "district": "Amansie Central",
-   "lat": 6.3234,
-   "lon": -1.6398,
-   "ha": 6.6,
-   "no_licence_ha": 6.6,
-   "patches": 2,
-   "ids": [
-    "2025-11-6319n1633w",
-    "2025-11-6323n1637w"
-   ]
-  },
-  {
-   "name": "Sikaneasem",
-   "place": "village",
-   "district": "Nzema East",
-   "lat": 5.3131,
-   "lon": -2.2226,
+   "district": "Atwima Mponua",
+   "lat": 6.601,
+   "lon": -2.0139,
    "ha": 6.6,
    "no_licence_ha": 6.6,
    "patches": 3,
    "ids": [
-    "2025-11-5318n2223w",
-    "2025-11-5311n2223w",
-    "2025-11-5318n2220w"
-   ]
-  },
-  {
-   "name": "Bomaa",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.2889,
-   "lon": -0.5899,
-   "ha": 6.5,
-   "no_licence_ha": 6.5,
-   "patches": 4,
-   "ids": [
-    "2026-01-6284n0596w",
-    "2025-11-6294n0597w",
-    "2025-12-6289n0600w",
-    "2026-01-6284n0585w"
-   ]
-  },
-  {
-   "name": "Afiefiso",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.2088,
-   "lon": -2.0439,
-   "ha": 6.5,
-   "no_licence_ha": 6.5,
-   "patches": 3,
-   "ids": [
-    "2025-11-6211n2041w-2",
-    "2025-11-6204n2049w",
-    "2025-11-6209n2042w"
-   ]
-  },
-  {
-   "name": "Ngalekyi",
-   "place": "village",
-   "district": "Ellembelle",
-   "lat": 4.9686,
-   "lon": -2.4947,
-   "ha": 6.5,
-   "no_licence_ha": 6.5,
-   "patches": 4,
-   "ids": [
-    "2026-08-4977n2500w",
-    "2026-10-4975n2488w",
-    "2026-08-4977n2495w",
-    "2026-02-4977n2498w"
-   ]
-  },
-  {
-   "name": "Wisiwusiw",
-   "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5199,
-   "lon": -0.8287,
-   "ha": 6.4,
-   "no_licence_ha": 0.0,
-   "patches": 3,
-   "ids": [
-    "2025-11-6527n0825w",
-    "2025-12-6527n0827w",
-    "2026-10-6518n0832w"
+    "2025-10-6607n2006w",
+    "2025-11-6595n2009w",
+    "2026-01-6598n2008w"
    ]
   },
   {
@@ -2465,80 +2504,13 @@
    ]
   },
   {
-   "name": "Kwahu",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.4536,
-   "lon": -1.8969,
-   "ha": 6.4,
-   "no_licence_ha": 6.4,
-   "patches": 3,
-   "ids": [
-    "2025-11-6445n1901w",
-    "2026-03-6448n1896w",
-    "2025-11-6456n1906w"
-   ]
-  },
-  {
-   "name": "Samankrom",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6468,
-   "lon": -2.0296,
-   "ha": 6.4,
-   "no_licence_ha": 6.4,
-   "patches": 6,
-   "ids": [
-    "2025-11-5651n2024w",
-    "2026-01-5654n2024w",
-    "2025-11-5653n2030w",
-    "2026-03-5644n2027w",
-    "2026-03-5651n2031w",
-    "2026-01-5646n2020w"
-   ]
-  },
-  {
-   "name": "Adeade",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.183,
-   "lon": -2.0909,
-   "ha": 6.3,
-   "no_licence_ha": 6.3,
-   "patches": 4,
-   "ids": [
-    "2025-11-6179n2089w",
-    "2026-03-6175n2092w",
-    "2026-01-6190n2083w",
-    "2026-04-6191n2087w"
-   ]
-  },
-  {
-   "name": "New Achiase",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.4803,
-   "lon": -2.0382,
-   "ha": 6.3,
-   "no_licence_ha": 6.3,
-   "patches": 6,
-   "ids": [
-    "2025-11-6473n2045w",
-    "2025-11-6476n2031w",
-    "2025-11-6471n2036w",
-    "2025-12-6480n2030w",
-    "2025-11-6478n2045w",
-    "2026-01-6473n2036w"
-   ]
-  },
-  {
    "name": "Kramokrom",
    "place": "village",
    "district": "Aowin",
    "lat": 5.7691,
    "lon": -2.7868,
-   "ha": 6.3,
-   "no_licence_ha": 6.3,
+   "ha": 6.4,
+   "no_licence_ha": 6.4,
    "patches": 4,
    "ids": [
     "2026-09-5766n2774w",
@@ -2553,8 +2525,8 @@
    "district": "Fanteakwa North",
    "lat": 6.5081,
    "lon": -0.2186,
-   "ha": 6.3,
-   "no_licence_ha": 6.3,
+   "ha": 6.4,
+   "no_licence_ha": 6.4,
    "patches": 4,
    "ids": [
     "2026-10-6514n0214w",
@@ -2564,18 +2536,18 @@
    ]
   },
   {
-   "name": "Abenaso",
-   "place": "town",
-   "district": "Kwaebibirem",
-   "lat": 6.2175,
-   "lon": -0.7432,
-   "ha": 6.3,
-   "no_licence_ha": 6.3,
+   "name": "Bomaa",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.2889,
+   "lon": -0.5899,
+   "ha": 6.4,
+   "no_licence_ha": 6.4,
    "patches": 3,
    "ids": [
-    "2026-10-6217n0752w",
-    "2026-04-6216n0750w",
-    "2026-10-6225n0741w"
+    "2026-01-6284n0596w",
+    "2025-11-6294n0597w",
+    "2026-01-6284n0585w"
    ]
   },
   {
@@ -2584,44 +2556,13 @@
    "district": "Bekwai Municipal",
    "lat": 6.4502,
    "lon": -1.5211,
-   "ha": 6.2,
-   "no_licence_ha": 6.2,
+   "ha": 6.3,
+   "no_licence_ha": 6.3,
    "patches": 3,
    "ids": [
     "2026-10-6453n1517w",
     "2026-04-6458n1521w",
     "2026-04-6443n1518w"
-   ]
-  },
-  {
-   "name": "Asempaneye",
-   "place": "village",
-   "district": "Ayensuano",
-   "lat": 5.9846,
-   "lon": -0.5774,
-   "ha": 6.2,
-   "no_licence_ha": 4.2,
-   "patches": 4,
-   "ids": [
-    "2026-01-5994n0581w",
-    "2026-03-5989n0570w",
-    "2026-01-5990n0578w",
-    "2026-01-5987n0574w"
-   ]
-  },
-  {
-   "name": "Yadeaya",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.5071,
-   "lon": -1.8001,
-   "ha": 6.2,
-   "no_licence_ha": 6.2,
-   "patches": 3,
-   "ids": [
-    "2025-11-6505n1803w",
-    "2025-11-6512n1797w",
-    "2026-02-6504n1794w"
    ]
   },
   {
@@ -2636,23 +2577,54 @@
    "ids": [
     "2025-11-6687n1970w",
     "2026-03-6691n1957w",
-    "2026-03-6687n1965w",
-    "2025-11-6692n1960w-2"
+    "2026-03-6680n1966w",
+    "2026-03-6687n1965w"
    ]
   },
   {
-   "name": "Abransa",
+   "name": "Asamang Tamfoe",
    "place": "village",
-   "district": "Komenda-edina-eguafo-abirem Municipal",
-   "lat": 5.0784,
-   "lon": -1.5389,
+   "district": "Atiwa East",
+   "lat": 6.3679,
+   "lon": -0.5284,
+   "ha": 6.2,
+   "no_licence_ha": 5.7,
+   "patches": 4,
+   "ids": [
+    "2026-01-6374n0527w",
+    "2026-10-6370n0520w",
+    "2025-12-6359n0527w",
+    "2025-10-6372n0522w"
+   ]
+  },
+  {
+   "name": "Nkwantanang",
+   "place": "village",
+   "district": "Kwahu East",
+   "lat": 6.786,
+   "lon": -0.7022,
    "ha": 6.2,
    "no_licence_ha": 6.2,
    "patches": 3,
    "ids": [
-    "2026-01-5083n1549w",
-    "2026-04-5084n1530w",
-    "2026-03-5078n1537w"
+    "2026-11-6796n0697w",
+    "2026-09-6790n0697w",
+    "2026-10-6793n0703w"
+   ]
+  },
+  {
+   "name": "Abakoase",
+   "place": "town",
+   "district": "Atiwa East",
+   "lat": 6.4194,
+   "lon": -0.6314,
+   "ha": 6.1,
+   "no_licence_ha": 6.1,
+   "patches": 3,
+   "ids": [
+    "2025-11-6422n0623w",
+    "2026-03-6423n0634w",
+    "2026-10-6426n0633w"
    ]
   },
   {
@@ -2670,18 +2642,17 @@
    ]
   },
   {
-   "name": "Abuoso",
+   "name": "Akomfere",
    "place": "village",
-   "district": "Fanteakwa North",
-   "lat": 6.5174,
-   "lon": -0.2692,
-   "ha": 6.1,
-   "no_licence_ha": 6.1,
-   "patches": 3,
+   "district": "Atwima Mponua",
+   "lat": 6.5355,
+   "lon": -2.0687,
+   "ha": 6.0,
+   "no_licence_ha": 6.0,
+   "patches": 2,
    "ids": [
-    "2026-10-6522n0262w",
-    "2026-10-6525n0266w",
-    "2026-10-6524n0267w"
+    "2026-01-6538n2065w",
+    "2026-04-6530n2067w"
    ]
   },
   {
@@ -2695,22 +2666,6 @@
    "patches": 1,
    "ids": [
     "2026-02-6778n1522w"
-   ]
-  },
-  {
-   "name": "Wassa Ankonsia",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6894,
-   "lon": -2.1336,
-   "ha": 5.9,
-   "no_licence_ha": 5.9,
-   "patches": 4,
-   "ids": [
-    "2025-11-5681n2137w",
-    "2025-11-5690n2129w",
-    "2025-11-5693n2139w",
-    "2026-02-5693n2124w"
    ]
   },
   {
@@ -2743,33 +2698,31 @@
    ]
   },
   {
-   "name": "Abakoase",
-   "place": "town",
-   "district": "Atiwa East",
-   "lat": 6.4194,
-   "lon": -0.6314,
+   "name": "Nkroma",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.6172,
+   "lon": -1.9826,
    "ha": 5.9,
    "no_licence_ha": 5.9,
    "patches": 3,
    "ids": [
-    "2025-11-6422n0623w",
-    "2026-03-6423n0634w",
-    "2026-10-6426n0633w"
+    "2025-11-6611n1990w",
+    "2025-10-6615n1975w",
+    "2025-11-6614n1991w"
    ]
   },
   {
-   "name": "Pakyi",
+   "name": "Kwasitwukrom",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.5997,
-   "lon": -1.9603,
+   "district": "Agona East",
+   "lat": 5.5607,
+   "lon": -0.6239,
    "ha": 5.8,
-   "no_licence_ha": 3.4,
-   "patches": 3,
+   "no_licence_ha": 5.8,
+   "patches": 1,
    "ids": [
-    "2025-11-6600n1955w",
-    "2025-12-6596n1962w",
-    "2026-04-6604n1965w"
+    "2026-10-5567n0628w"
    ]
   },
   {
@@ -2814,31 +2767,122 @@
    ]
   },
   {
+   "name": "Nsuaem No.1",
+   "place": "village",
+   "district": "Bosome Freho",
+   "lat": 6.3586,
+   "lon": -1.376,
+   "ha": 5.8,
+   "no_licence_ha": 5.8,
+   "patches": 4,
+   "ids": [
+    "2025-11-6368n1376w",
+    "2026-03-6365n1374w",
+    "2026-01-6359n1367w",
+    "2026-04-6359n1371w"
+   ]
+  },
+  {
+   "name": "Yadeaya",
+   "place": "village",
+   "district": "Amansie West",
+   "lat": 6.5071,
+   "lon": -1.8001,
+   "ha": 5.8,
+   "no_licence_ha": 5.8,
+   "patches": 3,
+   "ids": [
+    "2025-11-6505n1803w",
+    "2025-11-6513n1796w",
+    "2026-02-6504n1794w"
+   ]
+  },
+  {
+   "name": "Afraso",
+   "place": "village",
+   "district": "Amansie South",
+   "lat": 6.3107,
+   "lon": -1.9762,
+   "ha": 5.8,
+   "no_licence_ha": 5.8,
+   "patches": 1,
+   "ids": [
+    "2025-11-6307n1981w"
+   ]
+  },
+  {
+   "name": "Amoamang",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.7743,
+   "lon": -2.4748,
+   "ha": 5.8,
+   "no_licence_ha": 5.8,
+   "patches": 3,
+   "ids": [
+    "2026-02-5776n2477w",
+    "2026-03-5781n2471w",
+    "2026-01-5775n2483w"
+   ]
+  },
+  {
+   "name": "Kwameanson",
+   "place": "village",
+   "district": "Kwahu East",
+   "lat": 6.7454,
+   "lon": -0.8903,
+   "ha": 5.7,
+   "no_licence_ha": 5.7,
+   "patches": 5,
+   "ids": [
+    "2026-10-6742n0880w",
+    "2026-10-6750n0890w",
+    "2026-10-6742n0899w",
+    "2026-10-6748n0890w",
+    "2026-10-6751n0885w"
+   ]
+  },
+  {
+   "name": "Nyinawusu",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.6497,
+   "lon": -1.9577,
+   "ha": 5.7,
+   "no_licence_ha": 5.7,
+   "patches": 3,
+   "ids": [
+    "2025-12-6647n1958w",
+    "2025-11-6645n1952w",
+    "2026-03-6654n1961w"
+   ]
+  },
+  {
+   "name": "Krobo",
+   "place": "town",
+   "district": "Kwaebibirem",
+   "lat": 6.236,
+   "lon": -0.7888,
+   "ha": 5.7,
+   "no_licence_ha": 5.7,
+   "patches": 2,
+   "ids": [
+    "2026-01-6233n0791w",
+    "2025-11-6228n0791w"
+   ]
+  },
+  {
    "name": "Dompim",
    "place": "village",
    "district": "Kwaebibirem",
    "lat": 6.1724,
    "lon": -0.6341,
-   "ha": 5.7,
+   "ha": 5.6,
    "no_licence_ha": 1.4,
    "patches": 2,
    "ids": [
     "2025-11-6167n0633w",
     "2026-03-6180n0630w"
-   ]
-  },
-  {
-   "name": "Kofihiakrom",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.6172,
-   "lon": -1.9755,
-   "ha": 5.6,
-   "no_licence_ha": 5.6,
-   "patches": 2,
-   "ids": [
-    "2025-10-6615n1975w",
-    "2025-11-6625n1974w"
    ]
   },
   {
@@ -2897,17 +2941,19 @@
    ]
   },
   {
-   "name": "Agrosum",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.414,
-   "lon": -1.878,
+   "name": "Nyamebekyere",
+   "place": "town",
+   "district": "Ahafo Ano South West",
+   "lat": 7.0129,
+   "lon": -1.9936,
    "ha": 5.5,
    "no_licence_ha": 5.5,
-   "patches": 2,
+   "patches": 4,
    "ids": [
-    "2025-11-6419n1877w",
-    "2025-11-6410n1874w"
+    "2026-02-7011n1999w",
+    "2026-01-7016n1998w",
+    "2026-05-7009n1988w",
+    "2026-02-7006n1996w"
    ]
   },
   {
@@ -2925,17 +2971,33 @@
    ]
   },
   {
-   "name": "Amponyase",
+   "name": "Besease",
    "place": "village",
-   "district": "Adansi Akrofuom",
-   "lat": 6.054,
-   "lon": -1.7323,
+   "district": "Kwahu West",
+   "lat": 6.5335,
+   "lon": -0.8361,
    "ha": 5.5,
-   "no_licence_ha": 5.5,
+   "no_licence_ha": 0.0,
    "patches": 2,
    "ids": [
-    "2025-11-6056n1724w",
-    "2026-01-6053n1736w"
+    "2025-11-6536n0829w",
+    "2026-03-6531n0833w"
+   ]
+  },
+  {
+   "name": "Samankrom",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6468,
+   "lon": -2.0296,
+   "ha": 5.5,
+   "no_licence_ha": 5.5,
+   "patches": 4,
+   "ids": [
+    "2025-11-5651n2024w",
+    "2026-03-5644n2027w",
+    "2026-01-5654n2024w",
+    "2026-03-5651n2031w"
    ]
   },
   {
@@ -2954,78 +3016,17 @@
    ]
   },
   {
-   "name": "New Aboi",
+   "name": "Agrosum",
    "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6356,
-   "lon": -2.0303,
-   "ha": 5.4,
-   "no_licence_ha": 5.4,
-   "patches": 3,
-   "ids": [
-    "2025-11-5632n2025w",
-    "2026-03-5644n2027w",
-    "2026-01-5629n2027w"
-   ]
-  },
-  {
-   "name": "Nanapa",
-   "place": "village",
-   "district": "Atiwa East",
-   "lat": 6.462,
-   "lon": -0.5709,
-   "ha": 5.4,
-   "no_licence_ha": 5.4,
-   "patches": 5,
-   "ids": [
-    "2025-11-6466n0559w",
-    "2025-12-6452n0567w",
-    "2025-11-6461n0564w",
-    "2025-12-6458n0573w",
-    "2025-12-6467n0564w"
-   ]
-  },
-  {
-   "name": "Nsuaem No.1",
-   "place": "village",
-   "district": "Bosome Freho",
-   "lat": 6.3586,
-   "lon": -1.376,
-   "ha": 5.4,
-   "no_licence_ha": 5.4,
-   "patches": 4,
-   "ids": [
-    "2025-11-6368n1376w",
-    "2026-03-6365n1374w",
-    "2026-01-6359n1367w",
-    "2026-04-6359n1371w"
-   ]
-  },
-  {
-   "name": "Adumasa",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.601,
-   "lon": -2.0139,
+   "district": "Amansie West",
+   "lat": 6.414,
+   "lon": -1.878,
    "ha": 5.4,
    "no_licence_ha": 5.4,
    "patches": 2,
    "ids": [
-    "2025-10-6607n2006w",
-    "2025-11-6595n2009w"
-   ]
-  },
-  {
-   "name": "Mmofranfadwen",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.614,
-   "lon": -1.9951,
-   "ha": 5.4,
-   "no_licence_ha": 5.4,
-   "patches": 1,
-   "ids": [
-    "2025-11-6613n1990w"
+    "2025-11-6419n1877w",
+    "2025-11-6410n1874w"
    ]
   },
   {
@@ -3044,17 +3045,48 @@
    ]
   },
   {
-   "name": "Besease",
+   "name": "Akrofuom",
    "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5335,
-   "lon": -0.8361,
+   "district": "Adansi North",
+   "lat": 6.2929,
+   "lon": -1.5941,
    "ha": 5.4,
-   "no_licence_ha": 0.0,
+   "no_licence_ha": 5.4,
    "patches": 2,
    "ids": [
-    "2025-11-6536n0829w",
-    "2026-03-6531n0833w"
+    "2026-04-6290n1596w",
+    "2026-01-6294n1588w"
+   ]
+  },
+  {
+   "name": "Yiwabra",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.7565,
+   "lon": -2.6614,
+   "ha": 5.4,
+   "no_licence_ha": 5.4,
+   "patches": 3,
+   "ids": [
+    "2026-02-5750n2661w",
+    "2026-10-5754n2669w",
+    "2026-01-5754n2665w"
+   ]
+  },
+  {
+   "name": "Odumase",
+   "place": "village",
+   "district": "Obuasi Municipal",
+   "lat": 6.1572,
+   "lon": -1.6555,
+   "ha": 5.3,
+   "no_licence_ha": 5.3,
+   "patches": 4,
+   "ids": [
+    "2026-02-6165n1654w",
+    "2025-11-6153n1649w",
+    "2025-12-6155n1659w",
+    "2025-12-6154n1657w"
    ]
   },
   {
@@ -3073,35 +3105,6 @@
    ]
   },
   {
-   "name": "Krobo",
-   "place": "town",
-   "district": "Kwaebibirem",
-   "lat": 6.236,
-   "lon": -0.7888,
-   "ha": 5.3,
-   "no_licence_ha": 5.3,
-   "patches": 2,
-   "ids": [
-    "2026-01-6233n0791w",
-    "2025-11-6228n0791w"
-   ]
-  },
-  {
-   "name": "Jedua",
-   "place": "village",
-   "district": "Wassa Amenfi Central",
-   "lat": 5.8913,
-   "lon": -2.3078,
-   "ha": 5.3,
-   "no_licence_ha": 5.3,
-   "patches": 3,
-   "ids": [
-    "2026-03-5887n2310w",
-    "2026-03-5885n2304w",
-    "2025-11-5884n2311w"
-   ]
-  },
-  {
    "name": "Abiram",
    "place": "village",
    "district": "Amansie South",
@@ -3116,19 +3119,45 @@
    ]
   },
   {
-   "name": "Amoamang",
+   "name": "Asikasu",
    "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.7743,
-   "lon": -2.4748,
-   "ha": 5.1,
-   "no_licence_ha": 5.1,
-   "patches": 4,
+   "district": "Amansie Central",
+   "lat": 6.3632,
+   "lon": -1.6321,
+   "ha": 5.2,
+   "no_licence_ha": 5.2,
+   "patches": 3,
    "ids": [
-    "2025-11-5767n2468w",
-    "2026-03-5781n2471w",
-    "2026-02-5776n2477w",
-    "2026-01-5775n2483w"
+    "2025-12-6362n1626w",
+    "2025-12-6364n1623w",
+    "2025-12-6358n1629w"
+   ]
+  },
+  {
+   "name": "Bonwire",
+   "place": "village",
+   "district": "Ejisu Municipal",
+   "lat": 6.7933,
+   "lon": -1.4732,
+   "ha": 5.2,
+   "no_licence_ha": 5.2,
+   "patches": 1,
+   "ids": [
+    "2025-11-6787n1477w"
+   ]
+  },
+  {
+   "name": "Anyinasu",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5277,
+   "lon": -0.8091,
+   "ha": 5.1,
+   "no_licence_ha": 2.9,
+   "patches": 2,
+   "ids": [
+    "2026-04-6527n0803w",
+    "2026-10-6531n0813w"
    ]
   },
   {
@@ -3146,17 +3175,35 @@
    ]
   },
   {
-   "name": "Asuokor",
+   "name": "New Achiase",
    "place": "village",
-   "district": "Ahafo Ano South West",
-   "lat": 6.7355,
-   "lon": -2.2273,
+   "district": "Atwima Mponua",
+   "lat": 6.4803,
+   "lon": -2.0382,
    "ha": 5.1,
    "no_licence_ha": 5.1,
-   "patches": 2,
+   "patches": 5,
    "ids": [
-    "2025-11-6734n2229w",
-    "2025-11-6740n2221w"
+    "2025-11-6473n2045w",
+    "2025-11-6476n2031w",
+    "2025-11-6471n2036w",
+    "2025-12-6480n2030w",
+    "2026-01-6473n2036w"
+   ]
+  },
+  {
+   "name": "Mposo",
+   "place": "village",
+   "district": "Ahafo Ano South East",
+   "lat": 6.8036,
+   "lon": -1.9877,
+   "ha": 5.1,
+   "no_licence_ha": 5.1,
+   "patches": 3,
+   "ids": [
+    "2026-03-6808n1992w",
+    "2025-11-6812n1990w",
+    "2025-11-6806n1983w"
    ]
   },
   {
@@ -3175,75 +3222,17 @@
    ]
   },
   {
-   "name": "Nyamebekyere",
-   "place": "town",
-   "district": "Ahafo Ano South West",
-   "lat": 7.0129,
-   "lon": -1.9936,
-   "ha": 5.0,
-   "no_licence_ha": 5.0,
-   "patches": 4,
-   "ids": [
-    "2026-01-7016n1998w",
-    "2026-02-7011n1999w",
-    "2026-05-7009n1988w",
-    "2026-02-7006n1996w"
-   ]
-  },
-  {
-   "name": "Afraso",
+   "name": "Ntobroso",
    "place": "village",
-   "district": "Amansie South",
-   "lat": 6.3107,
-   "lon": -1.9762,
-   "ha": 5.0,
-   "no_licence_ha": 5.0,
-   "patches": 1,
-   "ids": [
-    "2025-11-6307n1981w"
-   ]
-  },
-  {
-   "name": "Akrofuom",
-   "place": "village",
-   "district": "Adansi North",
-   "lat": 6.2929,
-   "lon": -1.5941,
+   "district": "Atwima Mponua",
+   "lat": 6.5336,
+   "lon": -2.0452,
    "ha": 5.0,
    "no_licence_ha": 5.0,
    "patches": 2,
    "ids": [
-    "2026-04-6290n1596w",
-    "2026-01-6294n1588w"
-   ]
-  },
-  {
-   "name": "Mposo",
-   "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.8036,
-   "lon": -1.9877,
-   "ha": 5.0,
-   "no_licence_ha": 5.0,
-   "patches": 3,
-   "ids": [
-    "2026-03-6808n1992w",
-    "2025-11-6812n1990w",
-    "2025-11-6806n1983w"
-   ]
-  },
-  {
-   "name": "Nkakaa",
-   "place": "village",
-   "district": "Wassa Amenfi Central",
-   "lat": 5.6206,
-   "lon": -2.2035,
-   "ha": 5.0,
-   "no_licence_ha": 0.0,
-   "patches": 2,
-   "ids": [
-    "2025-11-5615n2207w",
-    "2026-02-5615n2196w"
+    "2025-11-6534n2039w",
+    "2026-01-6530n2045w"
    ]
   },
   {
@@ -3253,10 +3242,10 @@
    "lat": 6.3716,
    "lon": -0.5043,
    "ha": 5.0,
-   "no_licence_ha": 0.7,
+   "no_licence_ha": 5.0,
    "patches": 2,
    "ids": [
-    "2025-11-6373n0512w",
+    "2025-10-6375n0519w",
     "2025-11-6379n0498w"
    ]
   },
@@ -3274,33 +3263,16 @@
    ]
   },
   {
-   "name": "Biribiwomang",
+   "name": "Asikuma",
    "place": "village",
-   "district": "Amansie Central",
-   "lat": 6.3357,
-   "lon": -1.6464,
-   "ha": 5.0,
-   "no_licence_ha": 5.0,
-   "patches": 3,
-   "ids": [
-    "2025-12-6332n1650w",
-    "2025-11-6343n1647w",
-    "2026-03-6335n1650w"
-   ]
-  },
-  {
-   "name": "Gyampomani",
-   "place": "village",
-   "district": "Fanteakwa South",
-   "lat": 6.3613,
-   "lon": -0.452,
+   "district": "Kwahu East",
+   "lat": 6.6229,
+   "lon": -0.8977,
    "ha": 4.9,
-   "no_licence_ha": 2.5,
-   "patches": 3,
+   "no_licence_ha": 0.0,
+   "patches": 1,
    "ids": [
-    "2025-11-6360n0461w",
-    "2026-05-6361n0443w",
-    "2025-11-6358n0460w"
+    "2026-03-6627n0891w"
    ]
   },
   {
@@ -3320,47 +3292,33 @@
    ]
   },
   {
-   "name": "Kibi",
-   "place": "town",
-   "district": "Abuakwa South",
-   "lat": 6.1657,
-   "lon": -0.5503,
+   "name": "Adomanu",
+   "place": "village",
+   "district": "Adansi North",
+   "lat": 6.303,
+   "lon": -1.6811,
    "ha": 4.9,
    "no_licence_ha": 4.9,
    "patches": 3,
    "ids": [
-    "2025-11-6175n0556w",
-    "2025-10-6165n0538w",
-    "2025-11-6160n0546w-2"
+    "2025-11-6300n1691w",
+    "2025-11-6296n1682w",
+    "2026-03-6298n1677w"
    ]
   },
   {
-   "name": "Agona Port",
+   "name": "Gyampomani",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.1453,
-   "lon": -2.1251,
+   "district": "Fanteakwa South",
+   "lat": 6.3613,
+   "lon": -0.452,
    "ha": 4.8,
-   "no_licence_ha": 4.8,
-   "patches": 4,
+   "no_licence_ha": 2.5,
+   "patches": 3,
    "ids": [
-    "2025-11-6154n2130w",
-    "2025-11-6148n2133w",
-    "2026-03-6143n2122w",
-    "2025-11-6142n2133w"
-   ]
-  },
-  {
-   "name": "Bonwire",
-   "place": "village",
-   "district": "Ejisu Municipal",
-   "lat": 6.7933,
-   "lon": -1.4732,
-   "ha": 4.8,
-   "no_licence_ha": 4.8,
-   "patches": 1,
-   "ids": [
-    "2025-11-6787n1477w"
+    "2025-11-6360n0461w",
+    "2026-05-6361n0443w",
+    "2025-12-6358n0460w"
    ]
   },
   {
@@ -3380,31 +3338,31 @@
    ]
   },
   {
-   "name": "Adomanu",
-   "place": "village",
-   "district": "Adansi North",
-   "lat": 6.303,
-   "lon": -1.6811,
+   "name": "Kibi",
+   "place": "town",
+   "district": "Abuakwa South",
+   "lat": 6.1657,
+   "lon": -0.5503,
    "ha": 4.8,
    "no_licence_ha": 4.8,
-   "patches": 3,
+   "patches": 2,
    "ids": [
-    "2025-11-6300n1691w",
-    "2025-11-6296n1682w",
-    "2026-03-6298n1677w"
+    "2025-11-6175n0556w",
+    "2025-11-6160n0546w-2"
    ]
   },
   {
-   "name": "Akomfere",
+   "name": "Mmofranfadwen",
    "place": "village",
    "district": "Atwima Mponua",
-   "lat": 6.5355,
-   "lon": -2.0687,
+   "lat": 6.614,
+   "lon": -1.9951,
    "ha": 4.8,
    "no_licence_ha": 4.8,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2026-01-6538n2065w"
+    "2025-11-6611n1990w",
+    "2025-11-6614n1991w"
    ]
   },
   {
@@ -3422,6 +3380,20 @@
    ]
   },
   {
+   "name": "Rama",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.4649,
+   "lon": -0.8824,
+   "ha": 4.8,
+   "no_licence_ha": 4.8,
+   "patches": 2,
+   "ids": [
+    "2026-01-6462n0881w",
+    "2026-10-6460n0879w"
+   ]
+  },
+  {
    "name": "Hutinbo",
    "place": "village",
    "district": "Aowin",
@@ -3436,6 +3408,22 @@
    ]
   },
   {
+   "name": "Agona Port",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.1453,
+   "lon": -2.1251,
+   "ha": 4.8,
+   "no_licence_ha": 4.8,
+   "patches": 4,
+   "ids": [
+    "2025-11-6158n2131w",
+    "2025-11-6148n2133w",
+    "2026-03-6143n2122w",
+    "2025-11-6142n2133w"
+   ]
+  },
+  {
    "name": "Kumpese",
    "place": "village",
    "district": "Amansie West",
@@ -3446,6 +3434,20 @@
    "patches": 1,
    "ids": [
     "2026-03-6374n1951w"
+   ]
+  },
+  {
+   "name": "Nkakaa",
+   "place": "village",
+   "district": "Wassa Amenfi Central",
+   "lat": 5.6206,
+   "lon": -2.2035,
+   "ha": 4.7,
+   "no_licence_ha": 0.0,
+   "patches": 2,
+   "ids": [
+    "2025-11-5615n2207w",
+    "2026-02-5615n2196w"
    ]
   },
   {
@@ -3466,46 +3468,6 @@
    ]
   },
   {
-   "name": "Anyinasu",
-   "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5277,
-   "lon": -0.8091,
-   "ha": 4.7,
-   "no_licence_ha": 2.6,
-   "patches": 2,
-   "ids": [
-    "2026-04-6527n0803w",
-    "2026-10-6531n0813w"
-   ]
-  },
-  {
-   "name": "Bensuoso",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.4713,
-   "lon": -1.7795,
-   "ha": 4.7,
-   "no_licence_ha": 4.7,
-   "patches": 1,
-   "ids": [
-    "2025-11-6470n1785w"
-   ]
-  },
-  {
-   "name": "Gyasikrom",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.9108,
-   "lon": -2.6808,
-   "ha": 4.7,
-   "no_licence_ha": 4.7,
-   "patches": 1,
-   "ids": [
-    "2026-02-5917n2679w"
-   ]
-  },
-  {
    "name": "Dome",
    "place": "village",
    "district": "Fanteakwa South",
@@ -3520,19 +3482,47 @@
    ]
   },
   {
-   "name": "Kwameanson",
+   "name": "Aniamoa",
    "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.7454,
-   "lon": -0.8903,
+   "district": "Atwima Mponua",
+   "lat": 6.5376,
+   "lon": -2.0313,
+   "ha": 4.7,
+   "no_licence_ha": 4.7,
+   "patches": 3,
+   "ids": [
+    "2025-11-6534n2039w",
+    "2025-11-6539n2024w",
+    "2026-03-6536n2034w"
+   ]
+  },
+  {
+   "name": "Wassa Berekum",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.5302,
+   "lon": -2.5674,
    "ha": 4.6,
    "no_licence_ha": 4.6,
-   "patches": 4,
+   "patches": 2,
    "ids": [
-    "2026-10-6742n0880w",
-    "2026-10-6750n0890w",
-    "2026-10-6742n0899w",
-    "2026-10-6748n0890w"
+    "2025-12-5538n2563w",
+    "2025-12-5531n2574w"
+   ]
+  },
+  {
+   "name": "Akua Nsia",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.8142,
+   "lon": -2.6575,
+   "ha": 4.6,
+   "no_licence_ha": 4.6,
+   "patches": 3,
+   "ids": [
+    "2026-10-5810n2652w",
+    "2025-12-5820n2660w",
+    "2025-10-5822n2662w"
    ]
   },
   {
@@ -3545,23 +3535,37 @@
    "no_licence_ha": 4.6,
    "patches": 2,
    "ids": [
-    "2025-10-6241n1490w",
+    "2026-01-6242n1489w",
     "2025-12-6248n1481w"
    ]
   },
   {
-   "name": "Asamang Tamfoe",
+   "name": "Abokyi",
    "place": "village",
-   "district": "Atiwa East",
-   "lat": 6.3679,
-   "lon": -0.5284,
+   "district": "West Akim",
+   "lat": 5.9355,
+   "lon": -0.5821,
    "ha": 4.6,
-   "no_licence_ha": 4.1,
+   "no_licence_ha": 4.6,
+   "patches": 2,
+   "ids": [
+    "2026-10-5941n0576w",
+    "2026-10-5932n0574w"
+   ]
+  },
+  {
+   "name": "Abomosu",
+   "place": "town",
+   "district": "Atiwa West",
+   "lat": 6.3025,
+   "lon": -0.7252,
+   "ha": 4.6,
+   "no_licence_ha": 4.6,
    "patches": 3,
    "ids": [
-    "2026-01-6374n0527w",
-    "2026-10-6370n0520w",
-    "2025-12-6359n0527w"
+    "2026-06-6294n0730w",
+    "2026-03-6301n0721w",
+    "2026-10-6303n0718w"
    ]
   },
   {
@@ -3579,17 +3583,45 @@
    ]
   },
   {
-   "name": "Agyakwa Kwahu",
+   "name": "Beposo",
    "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.7088,
-   "lon": -0.8255,
+   "district": "Atwima Mponua",
+   "lat": 6.7312,
+   "lon": -1.9122,
+   "ha": 4.6,
+   "no_licence_ha": 4.6,
+   "patches": 3,
+   "ids": [
+    "2026-02-6738n1909w",
+    "2026-02-6733n1916w",
+    "2025-12-6734n1913w"
+   ]
+  },
+  {
+   "name": "Gyasikrom",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.9108,
+   "lon": -2.6808,
+   "ha": 4.6,
+   "no_licence_ha": 4.6,
+   "patches": 1,
+   "ids": [
+    "2026-02-5917n2679w"
+   ]
+  },
+  {
+   "name": "Kotokuom",
+   "place": "village",
+   "district": "Ellembelle",
+   "lat": 5.0478,
+   "lon": -2.2743,
    "ha": 4.6,
    "no_licence_ha": 4.6,
    "patches": 2,
    "ids": [
-    "2026-10-6704n0827w",
-    "2026-07-6704n0822w"
+    "2025-11-5050n2274w",
+    "2025-12-5053n2272w"
    ]
   },
   {
@@ -3607,63 +3639,17 @@
    ]
   },
   {
-   "name": "Ameyaw",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.2131,
-   "lon": -2.0533,
-   "ha": 4.5,
-   "no_licence_ha": 4.5,
-   "patches": 5,
-   "ids": [
-    "2025-11-6223n2052w",
-    "2025-11-6217n2058w",
-    "2026-01-6204n2055w",
-    "2026-01-6210n2059w",
-    "2026-03-6211n2057w"
-   ]
-  },
-  {
-   "name": "Nyinawusu",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.6497,
-   "lon": -1.9577,
-   "ha": 4.5,
-   "no_licence_ha": 4.5,
-   "patches": 2,
-   "ids": [
-    "2025-12-6647n1958w",
-    "2025-11-6645n1952w"
-   ]
-  },
-  {
-   "name": "Kotokuom",
-   "place": "village",
-   "district": "Ellembelle",
-   "lat": 5.0478,
-   "lon": -2.2743,
-   "ha": 4.5,
-   "no_licence_ha": 4.5,
-   "patches": 2,
-   "ids": [
-    "2025-11-5050n2274w",
-    "2025-12-5053n2272w"
-   ]
-  },
-  {
-   "name": "Asikasu",
+   "name": "Akokwaso",
    "place": "village",
    "district": "Amansie Central",
-   "lat": 6.3632,
-   "lon": -1.6321,
+   "lat": 6.3283,
+   "lon": -1.6342,
    "ha": 4.5,
    "no_licence_ha": 4.5,
-   "patches": 3,
+   "patches": 2,
    "ids": [
-    "2025-12-6362n1626w",
-    "2025-12-6364n1623w",
-    "2025-12-6358n1629w"
+    "2025-11-6319n1633w",
+    "2025-11-6323n1637w"
    ]
   },
   {
@@ -3681,31 +3667,50 @@
    ]
   },
   {
-   "name": "Wassa Berekum",
+   "name": "Mim",
    "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.5302,
-   "lon": -2.5674,
+   "district": "Amansie West",
+   "lat": 6.4196,
+   "lon": -1.854,
    "ha": 4.5,
    "no_licence_ha": 4.5,
-   "patches": 2,
+   "patches": 3,
    "ids": [
-    "2025-12-5538n2563w",
-    "2025-12-5531n2574w"
+    "2025-12-6418n1863w",
+    "2026-03-6421n1863w",
+    "2025-12-6413n1858w"
    ]
   },
   {
-   "name": "Abokyi",
+   "name": "Nanapa",
    "place": "village",
-   "district": "West Akim",
-   "lat": 5.9355,
-   "lon": -0.5821,
-   "ha": 4.5,
-   "no_licence_ha": 4.5,
-   "patches": 2,
+   "district": "Atiwa East",
+   "lat": 6.462,
+   "lon": -0.5709,
+   "ha": 4.4,
+   "no_licence_ha": 4.4,
+   "patches": 5,
    "ids": [
-    "2026-10-5941n0576w",
-    "2026-10-5932n0574w"
+    "2025-11-6466n0559w",
+    "2025-12-6452n0567w",
+    "2025-12-6458n0573w",
+    "2025-11-6461n0564w",
+    "2025-12-6467n0564w"
+   ]
+  },
+  {
+   "name": "Bawdie",
+   "place": "town",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6355,
+   "lon": -2.0962,
+   "ha": 4.4,
+   "no_licence_ha": 4.4,
+   "patches": 3,
+   "ids": [
+    "2026-03-5640n2089w",
+    "2026-03-5631n2096w",
+    "2026-03-5633n2088w"
    ]
   },
   {
@@ -3724,18 +3729,17 @@
    ]
   },
   {
-   "name": "Akua Nsia",
+   "name": "Kofihiakrom",
    "place": "village",
-   "district": "Aowin",
-   "lat": 5.8142,
-   "lon": -2.6575,
+   "district": "Atwima Mponua",
+   "lat": 6.6172,
+   "lon": -1.9755,
    "ha": 4.4,
    "no_licence_ha": 4.4,
-   "patches": 3,
+   "patches": 2,
    "ids": [
-    "2025-10-5822n2662w",
-    "2025-12-5820n2660w",
-    "2026-10-5810n2652w"
+    "2025-11-6625n1974w",
+    "2025-10-6615n1975w"
    ]
   },
   {
@@ -3753,21 +3757,6 @@
    ]
   },
   {
-   "name": "Abomosu",
-   "place": "town",
-   "district": "Atiwa West",
-   "lat": 6.3025,
-   "lon": -0.7252,
-   "ha": 4.3,
-   "no_licence_ha": 4.3,
-   "patches": 3,
-   "ids": [
-    "2026-06-6294n0730w",
-    "2026-03-6301n0721w",
-    "2026-10-6303n0718w"
-   ]
-  },
-  {
    "name": "Kokobin",
    "place": "village",
    "district": "Bosome Freho",
@@ -3778,20 +3767,6 @@
    "patches": 1,
    "ids": [
     "2026-03-6448n1369w"
-   ]
-  },
-  {
-   "name": "Beposo",
-   "place": "village",
-   "district": "Bosomtwe",
-   "lat": 6.5069,
-   "lon": -1.3443,
-   "ha": 4.3,
-   "no_licence_ha": 4.3,
-   "patches": 2,
-   "ids": [
-    "2025-11-6504n1349w",
-    "2026-01-6509n1349w"
    ]
   },
   {
@@ -3808,17 +3783,16 @@
    ]
   },
   {
-   "name": "Akokwaso",
+   "name": "Manukrom",
    "place": "village",
-   "district": "Amansie Central",
-   "lat": 6.3283,
-   "lon": -1.6342,
+   "district": "Adansi Akrofuom",
+   "lat": 6.0147,
+   "lon": -1.7643,
    "ha": 4.3,
    "no_licence_ha": 4.3,
-   "patches": 2,
+   "patches": 1,
    "ids": [
-    "2025-11-6319n1633w",
-    "2025-11-6323n1637w"
+    "2026-01-6013n1765w"
    ]
   },
   {
@@ -3867,17 +3841,17 @@
    ]
   },
   {
-   "name": "Diewuoso",
+   "name": "Beposo",
    "place": "village",
-   "district": "Obuasi East",
-   "lat": 6.1734,
-   "lon": -1.6275,
+   "district": "Bosomtwe",
+   "lat": 6.5069,
+   "lon": -1.3443,
    "ha": 4.2,
    "no_licence_ha": 4.2,
    "patches": 2,
    "ids": [
-    "2026-01-6176n1632w",
-    "2025-11-6178n1632w"
+    "2025-11-6504n1349w",
+    "2026-01-6509n1349w"
    ]
   },
   {
@@ -3895,18 +3869,43 @@
    ]
   },
   {
-   "name": "Nkaasu",
+   "name": "Bensuoso",
    "place": "village",
    "district": "Amansie West",
-   "lat": 6.4629,
-   "lon": -1.9422,
+   "lat": 6.4713,
+   "lon": -1.7795,
    "ha": 4.2,
    "no_licence_ha": 4.2,
-   "patches": 3,
+   "patches": 1,
    "ids": [
-    "2026-01-6468n1944w",
-    "2025-11-6462n1946w",
-    "2025-11-6461n1943w"
+    "2025-11-6470n1785w"
+   ]
+  },
+  {
+   "name": "Nnaama",
+   "place": "village",
+   "district": "Sekyere East",
+   "lat": 6.8598,
+   "lon": -1.3339,
+   "ha": 4.2,
+   "no_licence_ha": 4.2,
+   "patches": 1,
+   "ids": [
+    "2026-04-6864n1329w"
+   ]
+  },
+  {
+   "name": "Doale",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 5.0406,
+   "lon": -2.2288,
+   "ha": 4.2,
+   "no_licence_ha": 0.0,
+   "patches": 2,
+   "ids": [
+    "2026-05-5047n2232w",
+    "2026-01-5040n2234w"
    ]
   },
   {
@@ -3924,16 +3923,74 @@
    ]
   },
   {
-   "name": "Manukrom",
+   "name": "Bontomuruso",
    "place": "village",
-   "district": "Adansi Akrofuom",
-   "lat": 6.0147,
-   "lon": -1.7643,
+   "district": "Atwima Mponua",
+   "lat": 6.5633,
+   "lon": -2.0329,
+   "ha": 4.2,
+   "no_licence_ha": 4.2,
+   "patches": 4,
+   "ids": [
+    "2026-01-6555n2028w",
+    "2026-03-6565n2038w",
+    "2025-11-6568n2028w",
+    "2026-01-6556n2029w"
+   ]
+  },
+  {
+   "name": "New Aboi",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6356,
+   "lon": -2.0303,
+   "ha": 4.2,
+   "no_licence_ha": 4.2,
+   "patches": 3,
+   "ids": [
+    "2025-11-5632n2025w",
+    "2026-03-5644n2027w",
+    "2026-01-5629n2027w"
+   ]
+  },
+  {
+   "name": "Diewuoso",
+   "place": "village",
+   "district": "Obuasi East",
+   "lat": 6.1734,
+   "lon": -1.6275,
+   "ha": 4.1,
+   "no_licence_ha": 4.1,
+   "patches": 2,
+   "ids": [
+    "2026-01-6176n1632w",
+    "2025-11-6178n1632w"
+   ]
+  },
+  {
+   "name": "Nyamebekyere",
+   "place": "village",
+   "district": "Sefwi-wiawso",
+   "lat": 6.206,
+   "lon": -2.4483,
    "ha": 4.1,
    "no_licence_ha": 4.1,
    "patches": 1,
    "ids": [
-    "2026-01-6013n1765w"
+    "2026-05-6209n2446w"
+   ]
+  },
+  {
+   "name": "Penakrom",
+   "place": "village",
+   "district": "Sefwi-wiawso",
+   "lat": 6.2026,
+   "lon": -2.4438,
+   "ha": 4.1,
+   "no_licence_ha": 4.1,
+   "patches": 1,
+   "ids": [
+    "2026-05-6209n2446w"
    ]
   },
   {
@@ -3954,19 +4011,34 @@
    ]
   },
   {
-   "name": "Bontomuruso",
+   "name": "Omanpe",
+   "place": "town",
+   "district": "Aowin",
+   "lat": 5.6108,
+   "lon": -2.7343,
+   "ha": 4.1,
+   "no_licence_ha": 3.7,
+   "patches": 2,
+   "ids": [
+    "2025-12-5603n2730w",
+    "2026-04-5613n2732w"
+   ]
+  },
+  {
+   "name": "Ameyaw",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.5633,
-   "lon": -2.0329,
+   "district": "Upper Denkyira West",
+   "lat": 6.2131,
+   "lon": -2.0533,
    "ha": 4.1,
    "no_licence_ha": 4.1,
-   "patches": 4,
+   "patches": 5,
    "ids": [
-    "2026-01-6555n2028w",
-    "2026-03-6565n2038w",
-    "2025-11-6568n2028w",
-    "2026-01-6556n2029w"
+    "2026-01-6204n2055w",
+    "2026-01-6210n2059w",
+    "2025-11-6223n2051w",
+    "2025-11-6217n2058w",
+    "2026-03-6211n2057w"
    ]
   },
   {
@@ -3984,29 +4056,31 @@
    ]
   },
   {
-   "name": "Kukubuso",
+   "name": "Agyakwa Kwahu",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.7027,
-   "lon": -1.9187,
-   "ha": 4.0,
-   "no_licence_ha": 4.0,
-   "patches": 1,
+   "district": "Kwahu East",
+   "lat": 6.7088,
+   "lon": -0.8255,
+   "ha": 4.1,
+   "no_licence_ha": 4.1,
+   "patches": 2,
    "ids": [
-    "2025-11-6699n1923w"
+    "2026-10-6704n0827w",
+    "2026-07-6704n0822w"
    ]
   },
   {
-   "name": "Akyem Amanfrom",
+   "name": "Nkotumso",
    "place": "village",
-   "district": "Birim North",
-   "lat": 6.3378,
-   "lon": -1.0598,
+   "district": "Upper Denkyira West",
+   "lat": 5.9997,
+   "lon": -1.9194,
    "ha": 4.0,
-   "no_licence_ha": 0.0,
-   "patches": 1,
+   "no_licence_ha": 4.0,
+   "patches": 2,
    "ids": [
-    "2025-12-6335n1053w"
+    "2026-01-5999n1912w",
+    "2026-01-6003n1915w"
    ]
   },
   {
@@ -4033,7 +4107,34 @@
    "no_licence_ha": 4.0,
    "patches": 1,
    "ids": [
-    "2025-10-6241n1490w"
+    "2026-01-6242n1489w"
+   ]
+  },
+  {
+   "name": "Kukubuso",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.7027,
+   "lon": -1.9187,
+   "ha": 4.0,
+   "no_licence_ha": 4.0,
+   "patches": 1,
+   "ids": [
+    "2025-11-6699n1923w"
+   ]
+  },
+  {
+   "name": "Asarekrom",
+   "place": "village",
+   "district": "Amansie West",
+   "lat": 6.4996,
+   "lon": -1.8076,
+   "ha": 4.0,
+   "no_licence_ha": 4.0,
+   "patches": 2,
+   "ids": [
+    "2025-11-6505n1803w",
+    "2025-11-6497n1800w"
    ]
   },
   {
@@ -4052,18 +4153,16 @@
    ]
   },
   {
-   "name": "Odumase",
+   "name": "Akyem Amanfrom",
    "place": "village",
-   "district": "Obuasi Municipal",
-   "lat": 6.1572,
-   "lon": -1.6555,
+   "district": "Birim North",
+   "lat": 6.3378,
+   "lon": -1.0598,
    "ha": 4.0,
-   "no_licence_ha": 4.0,
-   "patches": 3,
+   "no_licence_ha": 0.0,
+   "patches": 1,
    "ids": [
-    "2026-02-6165n1654w",
-    "2025-12-6154n1657w",
-    "2025-12-6155n1659w"
+    "2025-12-6335n1053w"
    ]
   },
   {
@@ -4080,6 +4179,20 @@
    ]
   },
   {
+   "name": "Akim Apapam",
+   "place": "village",
+   "district": "Abuakwa South",
+   "lat": 6.1474,
+   "lon": -0.5964,
+   "ha": 4.0,
+   "no_licence_ha": 4.0,
+   "patches": 2,
+   "ids": [
+    "2026-05-6149n0594w",
+    "2026-04-6142n0597w"
+   ]
+  },
+  {
    "name": "Gyapongkrom",
    "place": "village",
    "district": "Suaman",
@@ -4090,34 +4203,35 @@
    "patches": 2,
    "ids": [
     "2025-12-6169n2986w",
-    "2025-11-6157n2991w"
+    "2026-02-6158n2991w"
    ]
   },
   {
-   "name": "Asarekrom",
+   "name": "Dome",
    "place": "village",
    "district": "Amansie West",
-   "lat": 6.4996,
-   "lon": -1.8076,
+   "lat": 6.4321,
+   "lon": -1.7992,
    "ha": 3.9,
    "no_licence_ha": 3.9,
    "patches": 2,
    "ids": [
-    "2025-11-6505n1803w",
-    "2025-11-6497n1800w"
+    "2026-01-6428n1803w",
+    "2026-02-6439n1797w"
    ]
   },
   {
-   "name": "Nnaama",
+   "name": "Biribiwomang",
    "place": "village",
-   "district": "Sekyere East",
-   "lat": 6.8598,
-   "lon": -1.3339,
+   "district": "Amansie Central",
+   "lat": 6.3357,
+   "lon": -1.6464,
    "ha": 3.9,
    "no_licence_ha": 3.9,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2026-04-6864n1329w"
+    "2025-12-6332n1650w",
+    "2026-03-6335n1650w"
    ]
   },
   {
@@ -4136,60 +4250,46 @@
    ]
   },
   {
-   "name": "Nsuaem Bibiani",
+   "name": "Bopa",
    "place": "village",
-   "district": "Nzema East",
-   "lat": 5.2636,
-   "lon": -2.169,
+   "district": "Sefwi Akontombra",
+   "lat": 6.0862,
+   "lon": -2.5734,
    "ha": 3.8,
    "no_licence_ha": 3.8,
    "patches": 3,
    "ids": [
-    "2025-11-5257n2175w",
-    "2025-12-5273n2171w",
-    "2025-11-5258n2177w-2"
+    "2026-05-6086n2565w",
+    "2026-04-6088n2568w",
+    "2026-04-6090n2571w"
    ]
   },
   {
-   "name": "Adum Banso",
+   "name": "Amobaka",
    "place": "village",
-   "district": "Mpohor",
-   "lat": 5.0654,
-   "lon": -1.8975,
-   "ha": 3.8,
-   "no_licence_ha": 1.1,
-   "patches": 2,
-   "ids": [
-    "2025-11-5070n1891w",
-    "2026-01-5059n1898w"
-   ]
-  },
-  {
-   "name": "Omanpe",
-   "place": "town",
-   "district": "Aowin",
-   "lat": 5.6108,
-   "lon": -2.7343,
-   "ha": 3.8,
-   "no_licence_ha": 3.4,
-   "patches": 2,
-   "ids": [
-    "2025-12-5603n2730w",
-    "2026-04-5613n2732w"
-   ]
-  },
-  {
-   "name": "Dome",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.4321,
-   "lon": -1.7992,
+   "district": "Upper Denkyira West",
+   "lat": 6.1997,
+   "lon": -2.1778,
    "ha": 3.8,
    "no_licence_ha": 3.8,
    "patches": 2,
    "ids": [
-    "2026-01-6428n1803w",
-    "2026-02-6439n1797w"
+    "2026-03-6193n2177w",
+    "2025-11-6208n2178w"
+   ]
+  },
+  {
+   "name": "Aferikurom",
+   "place": "village",
+   "district": "Kwahu East",
+   "lat": 6.6389,
+   "lon": -0.9746,
+   "ha": 3.8,
+   "no_licence_ha": 3.8,
+   "patches": 2,
+   "ids": [
+    "2026-10-6645n0972w",
+    "2026-05-6631n0977w"
    ]
   },
   {
@@ -4206,6 +4306,20 @@
    ]
   },
   {
+   "name": "Adum Banso",
+   "place": "village",
+   "district": "Mpohor",
+   "lat": 5.0654,
+   "lon": -1.8975,
+   "ha": 3.7,
+   "no_licence_ha": 1.1,
+   "patches": 2,
+   "ids": [
+    "2025-11-5070n1891w",
+    "2026-01-5059n1898w"
+   ]
+  },
+  {
    "name": "Gyamaase No.2",
    "place": "village",
    "district": "Kwahu West",
@@ -4217,21 +4331,6 @@
    "ids": [
     "2025-11-6552n0953w",
     "2025-10-6550n0957w"
-   ]
-  },
-  {
-   "name": "Bopa",
-   "place": "village",
-   "district": "Sefwi Akontombra",
-   "lat": 6.0862,
-   "lon": -2.5734,
-   "ha": 3.7,
-   "no_licence_ha": 3.7,
-   "patches": 3,
-   "ids": [
-    "2026-05-6086n2565w",
-    "2026-04-6088n2568w",
-    "2026-04-6090n2571w"
    ]
   },
   {
@@ -4263,6 +4362,62 @@
    ]
   },
   {
+   "name": "Pakyi",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.5997,
+   "lon": -1.9603,
+   "ha": 3.7,
+   "no_licence_ha": 3.7,
+   "patches": 2,
+   "ids": [
+    "2025-12-6596n1962w",
+    "2026-04-6604n1965w"
+   ]
+  },
+  {
+   "name": "New Adakwai",
+   "place": "village",
+   "district": "Adansi North",
+   "lat": 6.3672,
+   "lon": -1.4948,
+   "ha": 3.7,
+   "no_licence_ha": 3.7,
+   "patches": 2,
+   "ids": [
+    "2026-04-6372n1491w",
+    "2026-03-6373n1495w"
+   ]
+  },
+  {
+   "name": "Asuokor",
+   "place": "village",
+   "district": "Ahafo Ano South West",
+   "lat": 6.7355,
+   "lon": -2.2273,
+   "ha": 3.7,
+   "no_licence_ha": 3.7,
+   "patches": 2,
+   "ids": [
+    "2025-11-6740n2221w",
+    "2025-11-6734n2229w"
+   ]
+  },
+  {
+   "name": "Akango",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 5.0335,
+   "lon": -2.2331,
+   "ha": 3.7,
+   "no_licence_ha": 0.0,
+   "patches": 2,
+   "ids": [
+    "2026-03-5026n2237w",
+    "2026-01-5040n2234w"
+   ]
+  },
+  {
    "name": "Sika Nti",
    "place": "village",
    "district": "Wassa Amenfi West",
@@ -4275,6 +4430,20 @@
     "2025-12-5912n2393w",
     "2026-01-5903n2401w",
     "2026-03-5907n2403w"
+   ]
+  },
+  {
+   "name": "Jedua",
+   "place": "village",
+   "district": "Wassa Amenfi Central",
+   "lat": 5.8913,
+   "lon": -2.3078,
+   "ha": 3.7,
+   "no_licence_ha": 3.7,
+   "patches": 2,
+   "ids": [
+    "2026-03-5887n2310w",
+    "2026-03-5885n2304w"
    ]
   },
   {
@@ -4305,21 +4474,6 @@
    ]
   },
   {
-   "name": "Nsuaem",
-   "place": "town",
-   "district": "Tarkwa Nsuaem",
-   "lat": 5.0052,
-   "lon": -2.0283,
-   "ha": 3.6,
-   "no_licence_ha": 3.6,
-   "patches": 3,
-   "ids": [
-    "2025-11-5012n2020w",
-    "2026-01-5009n2021w",
-    "2025-11-5003n2022w"
-   ]
-  },
-  {
    "name": "Nkwanta Mmiensa",
    "place": "village",
    "district": "Kwaebibirem",
@@ -4336,17 +4490,18 @@
    ]
   },
   {
-   "name": "Adaboi",
+   "name": "Anyinase",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.0919,
-   "lon": -1.9853,
+   "district": "Bosome Freho",
+   "lat": 6.407,
+   "lon": -1.3338,
    "ha": 3.6,
    "no_licence_ha": 3.6,
-   "patches": 2,
+   "patches": 3,
    "ids": [
-    "2025-11-6094n1984w",
-    "2025-11-6090n1988w"
+    "2026-01-6411n1330w",
+    "2026-02-6412n1337w",
+    "2026-03-6408n1330w"
    ]
   },
   {
@@ -4375,6 +4530,19 @@
    "ids": [
     "2026-10-6791n0782w",
     "2026-10-6790n0779w"
+   ]
+  },
+  {
+   "name": "Ampeha",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5392,
+   "lon": -0.8535,
+   "ha": 3.6,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2025-12-6541n0851w"
    ]
   },
   {
@@ -4407,21 +4575,6 @@
    ]
   },
   {
-   "name": "Manso Dominase",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.4643,
-   "lon": -1.9058,
-   "ha": 3.6,
-   "no_licence_ha": 3.6,
-   "patches": 3,
-   "ids": [
-    "2025-11-6473n1906w",
-    "2025-11-6456n1906w",
-    "2025-11-6457n1910w"
-   ]
-  },
-  {
    "name": "Mansi",
    "place": "village",
    "district": "Bibiani-anhwiaso-bekwai Municipal",
@@ -4437,6 +4590,20 @@
    ]
   },
   {
+   "name": "Denkyira",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5336,
+   "lon": -0.8041,
+   "ha": 3.6,
+   "no_licence_ha": 2.9,
+   "patches": 2,
+   "ids": [
+    "2026-04-6527n0803w",
+    "2026-10-6531n0813w"
+   ]
+  },
+  {
    "name": "Nsuta",
    "place": "village",
    "district": "Ahafo Ano South West",
@@ -4446,52 +4613,66 @@
    "no_licence_ha": 3.5,
    "patches": 3,
    "ids": [
-    "2026-01-7016n1998w",
     "2026-02-7011n1999w",
+    "2026-01-7016n1998w",
     "2025-11-7008n2003w"
    ]
   },
   {
-   "name": "Pankese",
-   "place": "town",
-   "district": "Birim North",
-   "lat": 6.5114,
-   "lon": -0.8448,
+   "name": "Adaboi",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.0919,
+   "lon": -1.9853,
+   "ha": 3.5,
+   "no_licence_ha": 3.5,
+   "patches": 2,
+   "ids": [
+    "2025-11-6094n1984w",
+    "2025-11-6090n1988w"
+   ]
+  },
+  {
+   "name": "Manso Dominase",
+   "place": "village",
+   "district": "Amansie West",
+   "lat": 6.4643,
+   "lon": -1.9058,
    "ha": 3.5,
    "no_licence_ha": 3.5,
    "patches": 3,
    "ids": [
-    "2025-12-6506n0840w",
-    "2026-04-6518n0846w",
-    "2026-05-6509n0838w"
+    "2025-11-6473n1906w",
+    "2025-11-6456n1906w",
+    "2025-11-6457n1910w"
    ]
   },
   {
-   "name": "Nwiniso No.2",
+   "name": "Antoakrom",
    "place": "village",
-   "district": "Atwima Kwanwoma",
-   "lat": 6.5337,
-   "lon": -1.7967,
+   "district": "Amansie West",
+   "lat": 6.4495,
+   "lon": -1.7921,
    "ha": 3.4,
    "no_licence_ha": 3.4,
    "patches": 2,
    "ids": [
-    "2026-02-6537n1804w",
-    "2025-11-6538n1802w"
+    "2026-01-6453n1800w",
+    "2026-01-6451n1799w"
    ]
   },
   {
-   "name": "Beposo",
+   "name": "Trado",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.7312,
-   "lon": -1.9122,
+   "district": "Kwahu West",
+   "lat": 6.5432,
+   "lon": -0.7512,
    "ha": 3.4,
    "no_licence_ha": 3.4,
    "patches": 2,
    "ids": [
-    "2026-02-6738n1909w",
-    "2026-02-6733n1916w"
+    "2026-03-6541n0758w",
+    "2026-03-6537n0748w"
    ]
   },
   {
@@ -4504,7 +4685,7 @@
    "no_licence_ha": 3.4,
    "patches": 1,
    "ids": [
-    "2026-01-5979n1942w"
+    "2026-01-5979n1941w"
    ]
   },
   {
@@ -4522,18 +4703,16 @@
    ]
   },
   {
-   "name": "Jomoro",
+   "name": "Nkwanta",
    "place": "village",
-   "district": "Aowin",
-   "lat": 5.7597,
-   "lon": -2.5912,
+   "district": "Bosomtwe",
+   "lat": 6.571,
+   "lon": -1.5735,
    "ha": 3.4,
    "no_licence_ha": 3.4,
-   "patches": 3,
+   "patches": 1,
    "ids": [
-    "2026-10-5758n2599w",
-    "2025-12-5759n2582w",
-    "2025-11-5755n2595w"
+    "2025-11-6563n1576w"
    ]
   },
   {
@@ -4549,6 +4728,48 @@
     "2026-03-5094n1439w",
     "2026-03-5092n1441w",
     "2026-03-5092n1444w"
+   ]
+  },
+  {
+   "name": "Praso Amoada",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.5072,
+   "lon": -0.9838,
+   "ha": 3.4,
+   "no_licence_ha": 3.4,
+   "patches": 2,
+   "ids": [
+    "2026-01-6501n0983w",
+    "2025-12-6499n0986w"
+   ]
+  },
+  {
+   "name": "Sang",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.8453,
+   "lon": -2.4174,
+   "ha": 3.3,
+   "no_licence_ha": 3.3,
+   "patches": 2,
+   "ids": [
+    "2026-01-5852n2414w",
+    "2026-02-5838n2417w"
+   ]
+  },
+  {
+   "name": "Nwiniso No.2",
+   "place": "village",
+   "district": "Atwima Kwanwoma",
+   "lat": 6.5337,
+   "lon": -1.7967,
+   "ha": 3.3,
+   "no_licence_ha": 3.3,
+   "patches": 2,
+   "ids": [
+    "2026-02-6537n1804w",
+    "2025-11-6538n1802w"
    ]
   },
   {
@@ -4580,16 +4801,43 @@
    ]
   },
   {
-   "name": "Nkwanta",
+   "name": "Okragyei",
    "place": "village",
-   "district": "Bosomtwe",
-   "lat": 6.571,
-   "lon": -1.5735,
+   "district": "Kwahu South",
+   "lat": 6.7014,
+   "lon": -0.4799,
    "ha": 3.3,
    "no_licence_ha": 3.3,
    "patches": 1,
    "ids": [
-    "2025-11-6563n1576w"
+    "2026-11-6695n0477w"
+   ]
+  },
+  {
+   "name": "Ahodwo",
+   "place": "village",
+   "district": "Kwabre East",
+   "lat": 6.7831,
+   "lon": -1.5093,
+   "ha": 3.3,
+   "no_licence_ha": 3.3,
+   "patches": 2,
+   "ids": [
+    "2026-06-6779n1507w",
+    "2026-03-6780n1510w"
+   ]
+  },
+  {
+   "name": "Beposo",
+   "place": "village",
+   "district": "Wassa Amenfi Central",
+   "lat": 6.0737,
+   "lon": -2.3651,
+   "ha": 3.3,
+   "no_licence_ha": 3.3,
+   "patches": 1,
+   "ids": [
+    "2026-01-6073n2358w"
    ]
   },
   {
@@ -4607,17 +4855,17 @@
    ]
   },
   {
-   "name": "Praso Amoada",
+   "name": "Asafo",
    "place": "village",
-   "district": "Birim North",
-   "lat": 6.5072,
-   "lon": -0.9838,
+   "district": "Abuakwa South",
+   "lat": 6.1769,
+   "lon": -0.4696,
    "ha": 3.3,
    "no_licence_ha": 3.3,
    "patches": 2,
    "ids": [
-    "2026-01-6501n0983w",
-    "2025-12-6499n0986w"
+    "2026-10-6169n0471w",
+    "2026-10-6170n0475w"
    ]
   },
   {
@@ -4635,17 +4883,17 @@
    ]
   },
   {
-   "name": "Antoakrom",
+   "name": "Labikurom",
    "place": "village",
-   "district": "Amansie West",
-   "lat": 6.4495,
-   "lon": -1.7921,
-   "ha": 3.2,
-   "no_licence_ha": 3.2,
+   "district": "Atiwa West",
+   "lat": 6.1718,
+   "lon": -0.6231,
+   "ha": 3.3,
+   "no_licence_ha": 3.1,
    "patches": 2,
    "ids": [
-    "2026-01-6453n1800w",
-    "2026-01-6451n1799w"
+    "2025-11-6177n0617w",
+    "2025-11-6167n0633w"
    ]
   },
   {
@@ -4662,16 +4910,17 @@
    ]
   },
   {
-   "name": "Nkra",
+   "name": "Pemenase",
    "place": "village",
-   "district": "Juaboso",
-   "lat": 6.4865,
-   "lon": -2.9161,
+   "district": "Ejisu Municipal",
+   "lat": 6.5251,
+   "lon": -1.3112,
    "ha": 3.2,
    "no_licence_ha": 3.2,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2025-10-6494n2917w"
+    "2026-10-6529n1307w",
+    "2026-10-6534n1308w"
    ]
   },
   {
@@ -4691,58 +4940,43 @@
    ]
   },
   {
-   "name": "Takyikroum",
+   "name": "Kwasi Lame",
    "place": "village",
-   "district": "Dormaa Municipal",
-   "lat": 7.2378,
-   "lon": -2.9589,
-   "ha": 3.2,
-   "no_licence_ha": 2.6,
-   "patches": 2,
-   "ids": [
-    "2025-10-7230n2957w",
-    "2025-11-7234n2950w"
-   ]
-  },
-  {
-   "name": "Pemenase",
-   "place": "village",
-   "district": "Ejisu Municipal",
-   "lat": 6.5251,
-   "lon": -1.3112,
+   "district": "Nsawam Adoagyiri",
+   "lat": 5.7945,
+   "lon": -0.3721,
    "ha": 3.2,
    "no_licence_ha": 3.2,
    "patches": 2,
    "ids": [
-    "2026-10-6529n1307w",
-    "2026-10-6534n1308w"
+    "2026-01-5785n0369w",
+    "2025-11-5802n0371w"
    ]
   },
   {
-   "name": "Denkyira",
+   "name": "Afiefiso",
    "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5336,
-   "lon": -0.8041,
-   "ha": 3.2,
-   "no_licence_ha": 2.6,
-   "patches": 2,
-   "ids": [
-    "2026-04-6527n0803w",
-    "2026-10-6531n0813w"
-   ]
-  },
-  {
-   "name": "Oda Anwiam",
-   "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.8412,
-   "lon": -2.4957,
+   "district": "Upper Denkyira West",
+   "lat": 6.2088,
+   "lon": -2.0439,
    "ha": 3.2,
    "no_licence_ha": 3.2,
    "patches": 1,
    "ids": [
-    "2025-10-5841n2492w"
+    "2025-11-6211n2041w-3"
+   ]
+  },
+  {
+   "name": "Busua",
+   "place": "town",
+   "district": "Ahanta West Municipal",
+   "lat": 4.8067,
+   "lon": -1.9389,
+   "ha": 3.2,
+   "no_licence_ha": 3.2,
+   "patches": 1,
+   "ids": [
+    "2026-04-4808n1946w"
    ]
   },
   {
@@ -4772,30 +5006,46 @@
    ]
   },
   {
-   "name": "Bawdie",
-   "place": "town",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6355,
-   "lon": -2.0962,
+   "name": "Owuratwum",
+   "place": "village",
+   "district": "Abuakwa South",
+   "lat": 6.1078,
+   "lon": -0.5488,
+   "ha": 3.1,
+   "no_licence_ha": 3.1,
+   "patches": 3,
+   "ids": [
+    "2025-10-6098n0549w",
+    "2026-01-6100n0550w",
+    "2026-01-6101n0553w"
+   ]
+  },
+  {
+   "name": "Kayera",
+   "place": "village",
+   "district": "Offinso Municipal",
+   "lat": 7.0283,
+   "lon": -1.7091,
    "ha": 3.1,
    "no_licence_ha": 3.1,
    "patches": 2,
    "ids": [
-    "2026-03-5640n2089w",
-    "2026-03-5631n2096w"
+    "2026-10-7036n1710w",
+    "2026-01-7028n1701w"
    ]
   },
   {
-   "name": "Beposo",
+   "name": "Kabreso",
    "place": "village",
-   "district": "Wassa Amenfi Central",
-   "lat": 6.0737,
-   "lon": -2.3651,
+   "district": "West Akim",
+   "lat": 6.0295,
+   "lon": -0.6751,
    "ha": 3.1,
    "no_licence_ha": 3.1,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2026-01-6073n2358w"
+    "2026-01-6029n0683w",
+    "2026-01-6025n0670w"
    ]
   },
   {
@@ -4812,43 +5062,29 @@
    ]
   },
   {
-   "name": "Amobaka",
+   "name": "Twapease",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.1997,
-   "lon": -2.1778,
+   "district": "Birim North",
+   "lat": 6.3821,
+   "lon": -0.9127,
    "ha": 3.1,
-   "no_licence_ha": 3.1,
-   "patches": 2,
+   "no_licence_ha": 0.0,
+   "patches": 1,
    "ids": [
-    "2026-03-6193n2177w",
-    "2025-11-6208n2178w"
+    "2025-11-6376n0910w"
    ]
   },
   {
-   "name": "Busua",
-   "place": "town",
-   "district": "Ahanta West Municipal",
-   "lat": 4.8067,
-   "lon": -1.9389,
+   "name": "Oda Anwiam",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.8412,
+   "lon": -2.4957,
    "ha": 3.1,
    "no_licence_ha": 3.1,
    "patches": 1,
    "ids": [
-    "2026-04-4808n1946w"
-   ]
-  },
-  {
-   "name": "Kwasi Lame",
-   "place": "village",
-   "district": "Nsawam Adoagyiri",
-   "lat": 5.7945,
-   "lon": -0.3721,
-   "ha": 3.1,
-   "no_licence_ha": 3.1,
-   "patches": 1,
-   "ids": [
-    "2025-11-5802n0371w"
+    "2025-12-5841n2493w"
    ]
   },
   {
@@ -4863,20 +5099,6 @@
    "ids": [
     "2026-01-6168n1709w",
     "2026-03-6166n1713w"
-   ]
-  },
-  {
-   "name": "Apoli North",
-   "place": "village",
-   "district": "Akyem Mansa",
-   "lat": 5.9546,
-   "lon": -1.149,
-   "ha": 3.1,
-   "no_licence_ha": 3.1,
-   "patches": 2,
-   "ids": [
-    "2025-11-5953n1154w",
-    "2025-11-5954n1152w"
    ]
   },
   {
@@ -4908,47 +5130,17 @@
    ]
   },
   {
-   "name": "Esaase",
+   "name": "Jensue",
    "place": "village",
-   "district": "Amansie West",
-   "lat": 6.558,
-   "lon": -1.8908,
-   "ha": 3.1,
-   "no_licence_ha": 0.0,
-   "patches": 2,
-   "ids": [
-    "2025-11-6559n1898w",
-    "2025-11-6560n1900w"
-   ]
-  },
-  {
-   "name": "Owuratwum",
-   "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1078,
-   "lon": -0.5488,
+   "district": "Aowin",
+   "lat": 5.8407,
+   "lon": -2.8448,
    "ha": 3.0,
    "no_licence_ha": 3.0,
-   "patches": 3,
+   "patches": 2,
    "ids": [
-    "2025-10-6098n0549w",
-    "2026-01-6100n0550w",
-    "2026-01-6101n0553w"
-   ]
-  },
-  {
-   "name": "Wassa Adesu",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.8031,
-   "lon": -2.0736,
-   "ha": 3.0,
-   "no_licence_ha": 2.0,
-   "patches": 3,
-   "ids": [
-    "2026-03-5810n2066w",
-    "2026-03-5802n2083w",
-    "2025-11-5808n2072w"
+    "2025-12-5847n2847w",
+    "2025-12-5846n2854w"
    ]
   },
   {
@@ -4962,33 +5154,6 @@
    "patches": 1,
    "ids": [
     "2026-01-5922n0391w"
-   ]
-  },
-  {
-   "name": "Twapease",
-   "place": "village",
-   "district": "Birim North",
-   "lat": 6.3821,
-   "lon": -0.9127,
-   "ha": 3.0,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2025-11-6376n0910w"
-   ]
-  },
-  {
-   "name": "Awadua Nkwanta",
-   "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.9071,
-   "lon": -1.9669,
-   "ha": 3.0,
-   "no_licence_ha": 3.0,
-   "patches": 2,
-   "ids": [
-    "2025-11-6906n1974w",
-    "2025-11-6909n1973w"
    ]
   },
   {
@@ -5006,31 +5171,17 @@
    ]
   },
   {
-   "name": "Abuakwa Nkwanta",
+   "name": "Nkaasu",
    "place": "village",
-   "district": "Upper Denkyira East Municipal",
-   "lat": 5.9409,
-   "lon": -1.7635,
+   "district": "Amansie West",
+   "lat": 6.4629,
+   "lon": -1.9422,
    "ha": 3.0,
    "no_licence_ha": 3.0,
    "patches": 2,
    "ids": [
-    "2026-01-5936n1768w",
-    "2025-12-5945n1769w"
-   ]
-  },
-  {
-   "name": "Mmradan",
-   "place": "village",
-   "district": "Upper Denkyira East Municipal",
-   "lat": 5.9417,
-   "lon": -1.7718,
-   "ha": 3.0,
-   "no_licence_ha": 3.0,
-   "patches": 2,
-   "ids": [
-    "2026-01-5936n1768w",
-    "2025-12-5945n1769w"
+    "2026-01-6468n1944w",
+    "2025-11-6462n1946w"
    ]
   },
   {
@@ -5048,6 +5199,21 @@
    ]
   },
   {
+   "name": "Nsuaem Bibiani",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 5.2636,
+   "lon": -2.169,
+   "ha": 2.9,
+   "no_licence_ha": 2.9,
+   "patches": 3,
+   "ids": [
+    "2025-11-5257n2175w",
+    "2025-12-5273n2171w",
+    "2025-11-5258n2177w-2"
+   ]
+  },
+  {
    "name": "Adankwame",
    "place": "village",
    "district": "Atwima Nwabiagya North",
@@ -5059,6 +5225,34 @@
    "ids": [
     "2025-11-6805n1721w",
     "2026-03-6808n1712w"
+   ]
+  },
+  {
+   "name": "Sewum",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.67,
+   "lon": -2.8212,
+   "ha": 2.9,
+   "no_licence_ha": 2.9,
+   "patches": 2,
+   "ids": [
+    "2025-10-5681n2822w",
+    "2026-02-5669n2826w"
+   ]
+  },
+  {
+   "name": "Wassa Wantram",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.8592,
+   "lon": -2.1072,
+   "ha": 2.9,
+   "no_licence_ha": 0.0,
+   "patches": 2,
+   "ids": [
+    "2025-11-5863n2104w",
+    "2025-12-5860n2102w"
    ]
   },
   {
@@ -5075,68 +5269,13 @@
    ]
   },
   {
-   "name": "Trado",
-   "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5432,
-   "lon": -0.7512,
-   "ha": 2.9,
-   "no_licence_ha": 2.9,
-   "patches": 2,
-   "ids": [
-    "2026-03-6541n0758w",
-    "2026-03-6537n0748w"
-   ]
-  },
-  {
-   "name": "Gyedu",
-   "place": "village",
-   "district": "Asutifi North",
-   "lat": 7.0661,
-   "lon": -2.3229,
-   "ha": 2.8,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-10-7069n2330w"
-   ]
-  },
-  {
-   "name": "Wassa Wantram",
-   "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.8592,
-   "lon": -2.1072,
-   "ha": 2.8,
-   "no_licence_ha": 0.0,
-   "patches": 2,
-   "ids": [
-    "2025-11-5863n2104w",
-    "2025-12-5860n2102w"
-   ]
-  },
-  {
-   "name": "Ayanfuri",
-   "place": "town",
-   "district": "Upper Denkyira West",
-   "lat": 5.9602,
-   "lon": -1.8951,
-   "ha": 2.8,
-   "no_licence_ha": 0.0,
-   "patches": 2,
-   "ids": [
-    "2026-01-5958n1902w",
-    "2025-12-5955n1900w"
-   ]
-  },
-  {
    "name": "Akooko",
    "place": "village",
    "district": "Abuakwa South",
    "lat": 6.1609,
    "lon": -0.4861,
-   "ha": 2.8,
-   "no_licence_ha": 2.8,
+   "ha": 2.9,
+   "no_licence_ha": 2.9,
    "patches": 2,
    "ids": [
     "2026-02-6154n0486w",
@@ -5144,30 +5283,32 @@
    ]
   },
   {
-   "name": "Sompre Junction",
+   "name": "Krobo",
    "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.9323,
-   "lon": -2.4318,
-   "ha": 2.8,
-   "no_licence_ha": 2.8,
+   "district": "Kwabre East",
+   "lat": 6.7729,
+   "lon": -1.5043,
+   "ha": 2.9,
+   "no_licence_ha": 2.9,
    "patches": 2,
    "ids": [
-    "2025-11-5931n2428w",
-    "2025-11-5929n2427w"
+    "2026-06-6779n1507w",
+    "2026-03-6780n1510w"
    ]
   },
   {
-   "name": "Ampeha",
+   "name": "Wassa Adesu",
    "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5392,
-   "lon": -0.8535,
+   "district": "Wassa Amenfi East",
+   "lat": 5.8031,
+   "lon": -2.0736,
    "ha": 2.8,
-   "no_licence_ha": 0.0,
-   "patches": 1,
+   "no_licence_ha": 1.8,
+   "patches": 3,
    "ids": [
-    "2025-12-6541n0851w"
+    "2026-03-5810n2066w",
+    "2026-03-5802n2083w",
+    "2025-11-5808n2072w"
    ]
   },
   {
@@ -5186,16 +5327,43 @@
    ]
   },
   {
-   "name": "Ahwitieso",
+   "name": "Gyedu",
    "place": "village",
-   "district": "Tarkwa Nsuaem",
-   "lat": 5.2338,
-   "lon": -2.0117,
+   "district": "Asutifi North",
+   "lat": 7.0661,
+   "lon": -2.3229,
    "ha": 2.8,
    "no_licence_ha": 0.0,
    "patches": 1,
    "ids": [
-    "2025-11-5228n2007w"
+    "2026-10-7069n2330w"
+   ]
+  },
+  {
+   "name": "Ayanfuri",
+   "place": "town",
+   "district": "Upper Denkyira West",
+   "lat": 5.9602,
+   "lon": -1.8951,
+   "ha": 2.8,
+   "no_licence_ha": 0.0,
+   "patches": 2,
+   "ids": [
+    "2026-01-5958n1902w",
+    "2025-12-5955n1900w"
+   ]
+  },
+  {
+   "name": "Afua Kuntukurom",
+   "place": "village",
+   "district": "Afigya Kwabre North",
+   "lat": 6.9569,
+   "lon": -1.6178,
+   "ha": 2.8,
+   "no_licence_ha": 2.8,
+   "patches": 1,
+   "ids": [
+    "2026-03-6961n1625w"
    ]
   },
   {
@@ -5212,17 +5380,18 @@
    ]
   },
   {
-   "name": "Asafo",
+   "name": "Twereso",
    "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1769,
-   "lon": -0.4696,
-   "ha": 2.7,
-   "no_licence_ha": 2.7,
-   "patches": 2,
+   "district": "Atiwa East",
+   "lat": 6.4101,
+   "lon": -0.5821,
+   "ha": 2.8,
+   "no_licence_ha": 0.0,
+   "patches": 3,
    "ids": [
-    "2026-10-6169n0471w",
-    "2026-10-6170n0475w"
+    "2025-10-6410n0574w",
+    "2026-10-6412n0574w",
+    "2025-11-6420n0580w"
    ]
   },
   {
@@ -5240,20 +5409,6 @@
    ]
   },
   {
-   "name": "Mim",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.4196,
-   "lon": -1.854,
-   "ha": 2.7,
-   "no_licence_ha": 2.7,
-   "patches": 2,
-   "ids": [
-    "2025-12-6418n1863w",
-    "2025-12-6413n1858w"
-   ]
-  },
-  {
    "name": "Asante Asamang",
    "place": "village",
    "district": "Sekyere South",
@@ -5264,6 +5419,20 @@
    "patches": 1,
    "ids": [
     "2025-11-6898n1440w"
+   ]
+  },
+  {
+   "name": "Abuakwa Nkwanta",
+   "place": "village",
+   "district": "Upper Denkyira East Municipal",
+   "lat": 5.9409,
+   "lon": -1.7635,
+   "ha": 2.7,
+   "no_licence_ha": 2.7,
+   "patches": 2,
+   "ids": [
+    "2026-01-5936n1768w",
+    "2025-12-5945n1769w-2"
    ]
   },
   {
@@ -5293,16 +5462,17 @@
    ]
   },
   {
-   "name": "Afua Kuntukurom",
+   "name": "Mmradan",
    "place": "village",
-   "district": "Afigya Kwabre North",
-   "lat": 6.9569,
-   "lon": -1.6178,
+   "district": "Upper Denkyira East Municipal",
+   "lat": 5.9417,
+   "lon": -1.7718,
    "ha": 2.7,
    "no_licence_ha": 2.7,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2026-03-6961n1625w"
+    "2026-01-5936n1768w",
+    "2025-12-5945n1769w-2"
    ]
   },
   {
@@ -5345,30 +5515,16 @@
    ]
   },
   {
-   "name": "Apoli South",
-   "place": "village",
-   "district": "Birim South",
-   "lat": 5.9462,
-   "lon": -1.1572,
-   "ha": 2.7,
-   "no_licence_ha": 2.7,
-   "patches": 2,
-   "ids": [
-    "2025-11-5953n1154w",
-    "2025-11-5954n1152w"
-   ]
-  },
-  {
    "name": "Gyedam",
    "place": "village",
    "district": "Atiwa East",
    "lat": 6.367,
    "lon": -0.5061,
    "ha": 2.7,
-   "no_licence_ha": 0.0,
+   "no_licence_ha": 2.7,
    "patches": 1,
    "ids": [
-    "2025-11-6373n0512w"
+    "2025-10-6375n0519w"
    ]
   },
   {
@@ -5384,6 +5540,34 @@
     "2026-02-6376n1699w",
     "2026-02-6368n1692w",
     "2025-12-6361n1693w"
+   ]
+  },
+  {
+   "name": "Asougya",
+   "place": "village",
+   "district": "Prestea/huni Valley",
+   "lat": 5.4825,
+   "lon": -1.8305,
+   "ha": 2.7,
+   "no_licence_ha": 0.0,
+   "patches": 2,
+   "ids": [
+    "2025-11-5477n1838w",
+    "2026-01-5484n1826w"
+   ]
+  },
+  {
+   "name": "Nyanney Camp",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.7951,
+   "lon": -2.6754,
+   "ha": 2.6,
+   "no_licence_ha": 2.6,
+   "patches": 2,
+   "ids": [
+    "2026-10-5806n2677w",
+    "2026-04-5802n2680w"
    ]
   },
   {
@@ -5411,20 +5595,6 @@
    "patches": 1,
    "ids": [
     "2026-04-6443n2505w"
-   ]
-  },
-  {
-   "name": "Bensaase",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.3867,
-   "lon": -1.8172,
-   "ha": 2.6,
-   "no_licence_ha": 2.6,
-   "patches": 2,
-   "ids": [
-    "2025-11-6395n1818w",
-    "2026-03-6392n1819w"
    ]
   },
   {
@@ -5469,6 +5639,21 @@
    ]
   },
   {
+   "name": "Wassa Ankonsia",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6894,
+   "lon": -2.1336,
+   "ha": 2.6,
+   "no_licence_ha": 2.6,
+   "patches": 3,
+   "ids": [
+    "2025-11-5681n2137w",
+    "2026-02-5693n2124w",
+    "2025-12-5693n2139w"
+   ]
+  },
+  {
    "name": "Danso",
    "place": "village",
    "district": "Upper West Akim",
@@ -5509,6 +5694,20 @@
    ]
   },
   {
+   "name": "Nimebeso",
+   "place": "village",
+   "district": "Amansie Central",
+   "lat": 6.0787,
+   "lon": -1.8569,
+   "ha": 2.5,
+   "no_licence_ha": 2.5,
+   "patches": 2,
+   "ids": [
+    "2026-01-6083n1855w",
+    "2026-04-6078n1863w"
+   ]
+  },
+  {
    "name": "Anamanampa",
    "place": "village",
    "district": "Akwapem South",
@@ -5522,44 +5721,45 @@
    ]
   },
   {
-   "name": "Akim Apapam",
+   "name": "Jomoro",
    "place": "village",
-   "district": "Abuakwa South",
-   "lat": 6.1474,
-   "lon": -0.5964,
-   "ha": 2.5,
-   "no_licence_ha": 2.5,
-   "patches": 1,
-   "ids": [
-    "2026-05-6149n0594w"
-   ]
-  },
-  {
-   "name": "Kayera",
-   "place": "village",
-   "district": "Offinso Municipal",
-   "lat": 7.0283,
-   "lon": -1.7091,
+   "district": "Aowin",
+   "lat": 5.7597,
+   "lon": -2.5912,
    "ha": 2.5,
    "no_licence_ha": 2.5,
    "patches": 2,
    "ids": [
-    "2026-01-7028n1701w",
-    "2026-10-7036n1710w"
+    "2026-10-5758n2599w",
+    "2025-12-5759n2582w"
    ]
   },
   {
-   "name": "Wabiri",
+   "name": "Dominase",
    "place": "village",
-   "district": "Ejisu Municipal",
-   "lat": 6.474,
-   "lon": -1.2951,
+   "district": "Upper Denkyira West",
+   "lat": 6.0475,
+   "lon": -1.9608,
    "ha": 2.5,
    "no_licence_ha": 2.5,
    "patches": 2,
    "ids": [
-    "2026-03-6467n1289w",
-    "2026-03-6467n1292w"
+    "2026-03-6052n1964w",
+    "2026-04-6056n1957w"
+   ]
+  },
+  {
+   "name": "Betenase",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.1545,
+   "lon": -2.0393,
+   "ha": 2.4,
+   "no_licence_ha": 2.4,
+   "patches": 2,
+   "ids": [
+    "2025-11-6150n2031w",
+    "2026-01-6152n2033w"
    ]
   },
   {
@@ -5576,30 +5776,16 @@
    ]
   },
   {
-   "name": "Yiwabra",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.7565,
-   "lon": -2.6614,
+   "name": "Diaso",
+   "place": "town",
+   "district": "Upper Denkyira West",
+   "lat": 6.1531,
+   "lon": -2.153,
    "ha": 2.4,
    "no_licence_ha": 2.4,
    "patches": 1,
    "ids": [
-    "2026-02-5750n2661w"
-   ]
-  },
-  {
-   "name": "Anyinase",
-   "place": "village",
-   "district": "Bosome Freho",
-   "lat": 6.407,
-   "lon": -1.3338,
-   "ha": 2.4,
-   "no_licence_ha": 2.4,
-   "patches": 2,
-   "ids": [
-    "2026-01-6411n1330w",
-    "2026-02-6412n1337w"
+    "2026-01-6153n2159w"
    ]
   },
   {
@@ -5613,32 +5799,6 @@
    "patches": 1,
    "ids": [
     "2025-12-6517n1126w"
-   ]
-  },
-  {
-   "name": "Boinzan",
-   "place": "village",
-   "district": "Juaboso",
-   "lat": 6.384,
-   "lon": -2.8772,
-   "ha": 2.4,
-   "no_licence_ha": 2.4,
-   "patches": 1,
-   "ids": [
-    "2026-01-6387n2884w"
-   ]
-  },
-  {
-   "name": "Abrokofe",
-   "place": "village",
-   "district": "Juaboso",
-   "lat": 6.3869,
-   "lon": -2.8905,
-   "ha": 2.4,
-   "no_licence_ha": 2.4,
-   "patches": 1,
-   "ids": [
-    "2026-01-6387n2884w"
    ]
   },
   {
@@ -5681,17 +5841,17 @@
    ]
   },
   {
-   "name": "Wassa Mamieso",
+   "name": "Wabiri",
    "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.8811,
-   "lon": -2.1176,
+   "district": "Ejisu Municipal",
+   "lat": 6.474,
+   "lon": -1.2951,
    "ha": 2.4,
    "no_licence_ha": 2.4,
    "patches": 2,
    "ids": [
-    "2025-11-5886n2118w",
-    "2026-03-5888n2119w"
+    "2026-03-6467n1289w",
+    "2026-03-6467n1292w"
    ]
   },
   {
@@ -5705,21 +5865,6 @@
    "patches": 1,
    "ids": [
     "2025-12-6328n1974w"
-   ]
-  },
-  {
-   "name": "Twereso",
-   "place": "village",
-   "district": "Atiwa East",
-   "lat": 6.4101,
-   "lon": -0.5821,
-   "ha": 2.4,
-   "no_licence_ha": 0.0,
-   "patches": 3,
-   "ids": [
-    "2025-10-6410n0574w",
-    "2025-11-6420n0580w",
-    "2026-10-6412n0574w"
    ]
   },
   {
@@ -5737,31 +5882,17 @@
    ]
   },
   {
-   "name": "Kabreso",
-   "place": "village",
-   "district": "West Akim",
-   "lat": 6.0295,
-   "lon": -0.6751,
+   "name": "Nsuaem",
+   "place": "town",
+   "district": "Tarkwa Nsuaem",
+   "lat": 5.0052,
+   "lon": -2.0283,
    "ha": 2.4,
    "no_licence_ha": 2.4,
    "patches": 2,
    "ids": [
-    "2026-01-6029n0683w",
-    "2026-01-6025n0670w"
-   ]
-  },
-  {
-   "name": "Labikurom",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.1718,
-   "lon": -0.6231,
-   "ha": 2.4,
-   "no_licence_ha": 2.2,
-   "patches": 2,
-   "ids": [
-    "2025-11-6177n0617w",
-    "2025-11-6167n0633w"
+    "2025-11-5012n2020w",
+    "2026-01-5009n2021w"
    ]
   },
   {
@@ -5833,34 +5964,6 @@
    ]
   },
   {
-   "name": "Atakroasi",
-   "place": "village",
-   "district": "Ajumako-enyan-essiam",
-   "lat": 5.3989,
-   "lon": -0.9023,
-   "ha": 2.3,
-   "no_licence_ha": 2.3,
-   "patches": 2,
-   "ids": [
-    "2026-02-5400n0906w",
-    "2026-01-5400n0905w"
-   ]
-  },
-  {
-   "name": "Jukwa Hemang",
-   "place": "village",
-   "district": "Wassa Amenfi Central",
-   "lat": 5.9523,
-   "lon": -2.1683,
-   "ha": 2.3,
-   "no_licence_ha": 2.3,
-   "patches": 2,
-   "ids": [
-    "2026-01-5946n2170w",
-    "2025-11-5949n2163w"
-   ]
-  },
-  {
    "name": "Poano",
    "place": "village",
    "district": "Bekwai Municipal",
@@ -5871,20 +5974,6 @@
    "patches": 1,
    "ids": [
     "2025-12-6434n1680w"
-   ]
-  },
-  {
-   "name": "Bentekrom",
-   "place": "village",
-   "district": "Atwima Nwabiagya South",
-   "lat": 6.7337,
-   "lon": -1.8899,
-   "ha": 2.3,
-   "no_licence_ha": 2.3,
-   "patches": 2,
-   "ids": [
-    "2026-03-6739n1895w",
-    "2026-03-6728n1890w"
    ]
   },
   {
@@ -5936,7 +6025,7 @@
    "no_licence_ha": 2.3,
    "patches": 2,
    "ids": [
-    "2026-10-6771n0653w",
+    "2026-10-6774n0656w",
     "2026-04-6775n0660w"
    ]
   },
@@ -5954,29 +6043,17 @@
    ]
   },
   {
-   "name": "Gyamase",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.2378,
-   "lon": -0.7116,
+   "name": "Esuaso",
+   "place": "town",
+   "district": "Tarkwa Nsuaem",
+   "lat": 5.1975,
+   "lon": -1.9323,
    "ha": 2.3,
    "no_licence_ha": 2.3,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2026-03-6239n0701w"
-   ]
-  },
-  {
-   "name": "Aburi",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.2732,
-   "lon": -2.0633,
-   "ha": 2.3,
-   "no_licence_ha": 2.3,
-   "patches": 1,
-   "ids": [
-    "2025-11-6282n2066w"
+    "2026-03-5202n1925w",
+    "2026-01-5201n1935w"
    ]
   },
   {
@@ -6021,6 +6098,20 @@
    ]
   },
   {
+   "name": "Atakroasi",
+   "place": "village",
+   "district": "Ajumako-enyan-essiam",
+   "lat": 5.3989,
+   "lon": -0.9023,
+   "ha": 2.2,
+   "no_licence_ha": 2.2,
+   "patches": 2,
+   "ids": [
+    "2026-01-5400n0905w",
+    "2026-02-5400n0906w"
+   ]
+  },
+  {
    "name": "Twinuasi",
    "place": "village",
    "district": "Atwima Kwanwoma",
@@ -6060,20 +6151,6 @@
    ]
   },
   {
-   "name": "Asougya",
-   "place": "village",
-   "district": "Prestea/huni Valley",
-   "lat": 5.4825,
-   "lon": -1.8305,
-   "ha": 2.2,
-   "no_licence_ha": 0.0,
-   "patches": 2,
-   "ids": [
-    "2025-11-5477n1838w",
-    "2026-01-5484n1826w"
-   ]
-  },
-  {
    "name": "Nwinso",
    "place": "village",
    "district": "Birim North",
@@ -6084,6 +6161,46 @@
    "patches": 1,
    "ids": [
     "2026-04-6466n0947w"
+   ]
+  },
+  {
+   "name": "Gyamase",
+   "place": "village",
+   "district": "Atiwa West",
+   "lat": 6.2378,
+   "lon": -0.7116,
+   "ha": 2.2,
+   "no_licence_ha": 2.2,
+   "patches": 1,
+   "ids": [
+    "2026-03-6239n0701w"
+   ]
+  },
+  {
+   "name": "Gomoa Abamkrom",
+   "place": "village",
+   "district": "Gomoa West",
+   "lat": 5.5111,
+   "lon": -0.8603,
+   "ha": 2.2,
+   "no_licence_ha": 2.2,
+   "patches": 2,
+   "ids": [
+    "2026-02-5517n0865w",
+    "2026-03-5520n0864w"
+   ]
+  },
+  {
+   "name": "Kwaso",
+   "place": "village",
+   "district": "Ejisu Municipal",
+   "lat": 6.6301,
+   "lon": -1.4511,
+   "ha": 2.2,
+   "no_licence_ha": 2.2,
+   "patches": 1,
+   "ids": [
+    "2026-01-6628n1459w"
    ]
   },
   {
@@ -6126,17 +6243,16 @@
    ]
   },
   {
-   "name": "Nimebeso",
+   "name": "Oframase",
    "place": "village",
-   "district": "Amansie Central",
-   "lat": 6.0787,
-   "lon": -1.8569,
+   "district": "Kwahu West",
+   "lat": 6.5284,
+   "lon": -0.7265,
    "ha": 2.2,
    "no_licence_ha": 2.2,
-   "patches": 2,
+   "patches": 1,
    "ids": [
-    "2026-01-6083n1855w",
-    "2026-04-6078n1863w"
+    "2026-01-6529n0734w"
    ]
   },
   {
@@ -6166,6 +6282,19 @@
    ]
   },
   {
+   "name": "Wompam",
+   "place": "town",
+   "district": "Upper Denkyira West",
+   "lat": 5.9739,
+   "lon": -1.8727,
+   "ha": 2.2,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-02-5977n1872w"
+   ]
+  },
+  {
    "name": "Twifo Ntafrewaso",
    "place": "village",
    "district": "Twifo Atti-morkwa",
@@ -6179,45 +6308,6 @@
    ]
   },
   {
-   "name": "Rama",
-   "place": "village",
-   "district": "Birim North",
-   "lat": 6.4649,
-   "lon": -0.8824,
-   "ha": 2.2,
-   "no_licence_ha": 2.2,
-   "patches": 1,
-   "ids": [
-    "2026-01-6462n0881w"
-   ]
-  },
-  {
-   "name": "Aferikurom",
-   "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.6389,
-   "lon": -0.9746,
-   "ha": 2.2,
-   "no_licence_ha": 2.2,
-   "patches": 1,
-   "ids": [
-    "2026-10-6645n0972w"
-   ]
-  },
-  {
-   "name": "Asikuma",
-   "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.6229,
-   "lon": -0.8977,
-   "ha": 2.2,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-03-6627n0891w"
-   ]
-  },
-  {
    "name": "Amate",
    "place": "village",
    "district": "Kwahu South",
@@ -6228,6 +6318,19 @@
    "patches": 1,
    "ids": [
     "2026-10-6659n0404w"
+   ]
+  },
+  {
+   "name": "Tibieamanfrom",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5305,
+   "lon": -0.7347,
+   "ha": 2.2,
+   "no_licence_ha": 2.2,
+   "patches": 1,
+   "ids": [
+    "2026-01-6529n0734w"
    ]
   },
   {
@@ -6257,6 +6360,19 @@
    ]
   },
   {
+   "name": "Adaase",
+   "place": "village",
+   "district": "Obuasi Municipal",
+   "lat": 6.2459,
+   "lon": -1.7009,
+   "ha": 2.2,
+   "no_licence_ha": 2.2,
+   "patches": 1,
+   "ids": [
+    "2025-12-6244n1706w"
+   ]
+  },
+  {
    "name": "Ankokrom",
    "place": "village",
    "district": "Ajumako-enyan-essiam",
@@ -6280,6 +6396,19 @@
    "patches": 1,
    "ids": [
     "2025-11-6563n1576w"
+   ]
+  },
+  {
+   "name": "Omanekurom",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.385,
+   "lon": -0.9078,
+   "ha": 2.1,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2025-11-6376n0910w"
    ]
   },
   {
@@ -6325,20 +6454,6 @@
    ]
   },
   {
-   "name": "Hiakose",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.5385,
-   "lon": -1.8275,
-   "ha": 2.1,
-   "no_licence_ha": 2.1,
-   "patches": 2,
-   "ids": [
-    "2025-10-6539n1818w",
-    "2025-11-6535n1819w"
-   ]
-  },
-  {
    "name": "Dida",
    "place": "village",
    "district": "Atwima Kwanwoma",
@@ -6352,44 +6467,30 @@
    ]
   },
   {
-   "name": "Akosonu",
-   "place": "village",
-   "district": "Nzema East",
-   "lat": 5.0699,
-   "lon": -2.225,
-   "ha": 2.1,
-   "no_licence_ha": 2.1,
-   "patches": 2,
-   "ids": [
-    "2025-11-5073n2230w",
-    "2026-01-5063n2232w"
-   ]
-  },
-  {
-   "name": "Anwianwia",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.051,
-   "lon": -2.0024,
-   "ha": 2.1,
-   "no_licence_ha": 2.1,
-   "patches": 2,
-   "ids": [
-    "2025-11-6050n1997w",
-    "2026-01-6042n1999w"
-   ]
-  },
-  {
-   "name": "Kwaso",
+   "name": "Achinakrom",
    "place": "village",
    "district": "Ejisu Municipal",
-   "lat": 6.6301,
-   "lon": -1.4511,
+   "lat": 6.6613,
+   "lon": -1.4681,
+   "ha": 2.1,
+   "no_licence_ha": 2.1,
+   "patches": 2,
+   "ids": [
+    "2026-10-6668n1463w",
+    "2026-03-6665n1467w"
+   ]
+  },
+  {
+   "name": "Odumase",
+   "place": "village",
+   "district": "Bekwai Municipal",
+   "lat": 6.4423,
+   "lon": -1.5509,
    "ha": 2.1,
    "no_licence_ha": 2.1,
    "patches": 1,
    "ids": [
-    "2026-01-6628n1459w"
+    "2026-02-6438n1546w"
    ]
   },
   {
@@ -6403,19 +6504,6 @@
    "patches": 1,
    "ids": [
     "2026-01-5584n2040w"
-   ]
-  },
-  {
-   "name": "Adaase",
-   "place": "village",
-   "district": "Obuasi Municipal",
-   "lat": 6.2459,
-   "lon": -1.7009,
-   "ha": 2.1,
-   "no_licence_ha": 2.1,
-   "patches": 1,
-   "ids": [
-    "2025-12-6244n1706w"
    ]
   },
   {
@@ -6456,48 +6544,21 @@
    "no_licence_ha": 2.0,
    "patches": 2,
    "ids": [
-    "2026-02-5862n2457w",
-    "2025-11-5863n2452w"
+    "2025-11-5863n2452w",
+    "2026-02-5862n2457w"
    ]
   },
   {
-   "name": "Omanekurom",
+   "name": "Doboro",
    "place": "village",
-   "district": "Birim North",
-   "lat": 6.385,
-   "lon": -0.9078,
-   "ha": 2.0,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2025-11-6376n0910w"
-   ]
-  },
-  {
-   "name": "Esuaso",
-   "place": "town",
-   "district": "Tarkwa Nsuaem",
-   "lat": 5.1975,
-   "lon": -1.9323,
-   "ha": 2.0,
-   "no_licence_ha": 2.0,
-   "patches": 2,
-   "ids": [
-    "2026-03-5202n1925w",
-    "2026-01-5201n1935w"
-   ]
-  },
-  {
-   "name": "Diaso",
-   "place": "town",
-   "district": "Upper Denkyira West",
-   "lat": 6.1531,
-   "lon": -2.153,
+   "district": "Nsawam Adoagyiri",
+   "lat": 5.8148,
+   "lon": -0.291,
    "ha": 2.0,
    "no_licence_ha": 2.0,
    "patches": 1,
    "ids": [
-    "2026-01-6153n2159w"
+    "2026-05-5808n0280w"
    ]
   },
   {
@@ -6511,6 +6572,45 @@
    "patches": 1,
    "ids": [
     "2026-03-6965n1456w"
+   ]
+  },
+  {
+   "name": "Bamanase",
+   "place": "village",
+   "district": "Denkyembour",
+   "lat": 6.0118,
+   "lon": -0.7712,
+   "ha": 2.0,
+   "no_licence_ha": 2.0,
+   "patches": 1,
+   "ids": [
+    "2026-05-6006n0773w"
+   ]
+  },
+  {
+   "name": "Otwenkwanta",
+   "place": "village",
+   "district": "West Akim",
+   "lat": 6.0008,
+   "lon": -0.7695,
+   "ha": 2.0,
+   "no_licence_ha": 2.0,
+   "patches": 1,
+   "ids": [
+    "2026-05-6006n0773w"
+   ]
+  },
+  {
+   "name": "Asantekrom",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.7747,
+   "lon": -2.6212,
+   "ha": 2.0,
+   "no_licence_ha": 2.0,
+   "patches": 1,
+   "ids": [
+    "2025-12-5772n2628w"
    ]
   },
   {
@@ -6566,44 +6666,31 @@
    ]
   },
   {
-   "name": "Sewum",
+   "name": "Hiakose",
    "place": "village",
-   "district": "Aowin",
-   "lat": 5.67,
-   "lon": -2.8212,
+   "district": "Amansie West",
+   "lat": 6.5385,
+   "lon": -1.8275,
    "ha": 1.9,
    "no_licence_ha": 1.9,
    "patches": 2,
    "ids": [
-    "2025-10-5681n2822w",
-    "2026-02-5669n2826w"
+    "2025-11-6538n1819w",
+    "2025-11-6535n1819w"
    ]
   },
   {
-   "name": "Abirem",
-   "place": "town",
-   "district": "Birim North",
-   "lat": 6.3017,
-   "lon": -1.0066,
+   "name": "Kwabenase",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5574,
+   "lon": -0.8708,
    "ha": 1.9,
-   "no_licence_ha": 0.0,
+   "no_licence_ha": 1.5,
    "patches": 2,
    "ids": [
-    "2025-11-6310n1011w",
-    "2026-10-6304n1012w"
-   ]
-  },
-  {
-   "name": "Doboro",
-   "place": "village",
-   "district": "Nsawam Adoagyiri",
-   "lat": 5.8148,
-   "lon": -0.291,
-   "ha": 1.9,
-   "no_licence_ha": 1.9,
-   "patches": 1,
-   "ids": [
-    "2026-05-5808n0280w"
+    "2026-03-6552n0875w",
+    "2026-02-6560n0862w"
    ]
   },
   {
@@ -6660,32 +6747,6 @@
    ]
   },
   {
-   "name": "Bamanase",
-   "place": "village",
-   "district": "Denkyembour",
-   "lat": 6.0118,
-   "lon": -0.7712,
-   "ha": 1.9,
-   "no_licence_ha": 1.9,
-   "patches": 1,
-   "ids": [
-    "2026-05-6006n0773w"
-   ]
-  },
-  {
-   "name": "Otwenkwanta",
-   "place": "village",
-   "district": "West Akim",
-   "lat": 6.0008,
-   "lon": -0.7695,
-   "ha": 1.9,
-   "no_licence_ha": 1.9,
-   "patches": 1,
-   "ids": [
-    "2026-05-6006n0773w"
-   ]
-  },
-  {
    "name": "Ntonso",
    "place": "village",
    "district": "Kwabre East",
@@ -6696,32 +6757,6 @@
    "patches": 1,
    "ids": [
     "2026-02-6835n1526w"
-   ]
-  },
-  {
-   "name": "Nkwanta no 2",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.7359,
-   "lon": -2.774,
-   "ha": 1.9,
-   "no_licence_ha": 1.9,
-   "patches": 1,
-   "ids": [
-    "2025-11-5743n2775w"
-   ]
-  },
-  {
-   "name": "Asantekrom",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.7747,
-   "lon": -2.6212,
-   "ha": 1.9,
-   "no_licence_ha": 1.9,
-   "patches": 1,
-   "ids": [
-    "2025-12-5772n2628w"
    ]
   },
   {
@@ -6764,6 +6799,33 @@
    ]
   },
   {
+   "name": "Fotobi",
+   "place": "village",
+   "district": "Nsawam Adoagyiri",
+   "lat": 5.812,
+   "lon": -0.2694,
+   "ha": 1.9,
+   "no_licence_ha": 1.9,
+   "patches": 2,
+   "ids": [
+    "2026-05-5808n0280w",
+    "2026-10-5810n0275w"
+   ]
+  },
+  {
+   "name": "Peposo",
+   "place": "town",
+   "district": "Prestea/huni Valley",
+   "lat": 5.3297,
+   "lon": -2.146,
+   "ha": 1.9,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-03-5321n2147w"
+   ]
+  },
+  {
    "name": "Ayem",
    "place": "village",
    "district": "Amansie South",
@@ -6778,31 +6840,16 @@
    ]
   },
   {
-   "name": "Jensue",
+   "name": "Sefi",
    "place": "village",
-   "district": "Aowin",
-   "lat": 5.8407,
-   "lon": -2.8448,
+   "district": "Kwahu West",
+   "lat": 6.5351,
+   "lon": -0.728,
    "ha": 1.8,
    "no_licence_ha": 1.8,
-   "patches": 2,
+   "patches": 1,
    "ids": [
-    "2025-11-5846n2845w",
-    "2025-12-5846n2854w"
-   ]
-  },
-  {
-   "name": "Jameso Nkwanta",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.1364,
-   "lon": -2.1165,
-   "ha": 1.8,
-   "no_licence_ha": 1.8,
-   "patches": 2,
-   "ids": [
-    "2025-11-6131n2124w",
-    "2026-03-6143n2122w"
+    "2026-01-6529n0734w"
    ]
   },
   {
@@ -6845,6 +6892,19 @@
    ]
   },
   {
+   "name": "Avrebo",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 4.9214,
+   "lon": -2.1632,
+   "ha": 1.8,
+   "no_licence_ha": 1.8,
+   "patches": 1,
+   "ids": [
+    "2026-03-4928n2167w"
+   ]
+  },
+  {
    "name": "Chirebroso",
    "place": "village",
    "district": "Adansi Asokwa",
@@ -6884,19 +6944,6 @@
    ]
   },
   {
-   "name": "New Adakwai",
-   "place": "village",
-   "district": "Adansi North",
-   "lat": 6.3672,
-   "lon": -1.4948,
-   "ha": 1.8,
-   "no_licence_ha": 1.8,
-   "patches": 1,
-   "ids": [
-    "2026-04-6372n1491w"
-   ]
-  },
-  {
    "name": "Sefwi Ewiakyiren",
    "place": "village",
    "district": "Bibiani-anhwiaso-bekwai Municipal",
@@ -6920,6 +6967,19 @@
    "patches": 1,
    "ids": [
     "2025-12-6110n1194w"
+   ]
+  },
+  {
+   "name": "Nkwanta no 2",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.7359,
+   "lon": -2.774,
+   "ha": 1.8,
+   "no_licence_ha": 1.8,
+   "patches": 1,
+   "ids": [
+    "2025-11-5743n2775w"
    ]
   },
   {
@@ -6949,32 +7009,6 @@
    ]
   },
   {
-   "name": "Wompam",
-   "place": "town",
-   "district": "Upper Denkyira West",
-   "lat": 5.9739,
-   "lon": -1.8727,
-   "ha": 1.8,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-02-5977n1872w"
-   ]
-  },
-  {
-   "name": "Kwamang",
-   "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5774,
-   "lon": -0.8087,
-   "ha": 1.8,
-   "no_licence_ha": 1.8,
-   "patches": 1,
-   "ids": [
-    "2025-11-6572n0814w"
-   ]
-  },
-  {
    "name": "Okansseri",
    "place": "village",
    "district": "Yilo Krobo",
@@ -6985,32 +7019,6 @@
    "patches": 1,
    "ids": [
     "2026-03-6247n0228w"
-   ]
-  },
-  {
-   "name": "Akango",
-   "place": "village",
-   "district": "Nzema East",
-   "lat": 5.0335,
-   "lon": -2.2331,
-   "ha": 1.8,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-01-5040n2234w"
-   ]
-  },
-  {
-   "name": "Doale",
-   "place": "village",
-   "district": "Nzema East",
-   "lat": 5.0406,
-   "lon": -2.2288,
-   "ha": 1.8,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-01-5040n2234w"
    ]
   },
   {
@@ -7027,6 +7035,19 @@
    ]
   },
   {
+   "name": "Amoah",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.5223,
+   "lon": -0.9651,
+   "ha": 1.8,
+   "no_licence_ha": 1.8,
+   "patches": 1,
+   "ids": [
+    "2026-10-6529n0960w"
+   ]
+  },
+  {
    "name": "Akwani Doboro",
    "place": "village",
    "district": "Nsawam Adoagyiri",
@@ -7038,6 +7059,19 @@
    "ids": [
     "2026-03-5830n0302w",
     "2026-03-5828n0304w"
+   ]
+  },
+  {
+   "name": "Surano",
+   "place": "village",
+   "district": "Sefwi-wiawso",
+   "lat": 6.2634,
+   "lon": -2.3543,
+   "ha": 1.8,
+   "no_licence_ha": 1.8,
+   "patches": 1,
+   "ids": [
+    "2026-10-6258n2348w"
    ]
   },
   {
@@ -7068,16 +7102,17 @@
    ]
   },
   {
-   "name": "Hweakwai",
+   "name": "Obuoho",
    "place": "village",
-   "district": "Birim North",
-   "lat": 6.3446,
-   "lon": -1.0533,
+   "district": "Ayensuano",
+   "lat": 6.0177,
+   "lon": -0.6253,
    "ha": 1.7,
    "no_licence_ha": 0.0,
-   "patches": 1,
+   "patches": 2,
    "ids": [
-    "2025-12-6335n1053w"
+    "2025-10-6028n0626w",
+    "2025-10-6017n0628w"
    ]
   },
   {
@@ -7107,42 +7142,29 @@
    ]
   },
   {
-   "name": "Dominase",
+   "name": "Boinzan",
    "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.0475,
-   "lon": -1.9608,
+   "district": "Juaboso",
+   "lat": 6.384,
+   "lon": -2.8772,
    "ha": 1.7,
    "no_licence_ha": 1.7,
    "patches": 1,
    "ids": [
-    "2026-03-6052n1964w"
+    "2026-01-6387n2884w"
    ]
   },
   {
-   "name": "Nkwantanang",
+   "name": "Abrokofe",
    "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.786,
-   "lon": -0.7022,
+   "district": "Juaboso",
+   "lat": 6.3869,
+   "lon": -2.8905,
    "ha": 1.7,
    "no_licence_ha": 1.7,
    "patches": 1,
    "ids": [
-    "2026-09-6790n0697w"
-   ]
-  },
-  {
-   "name": "Odumase",
-   "place": "village",
-   "district": "Bekwai Municipal",
-   "lat": 6.4423,
-   "lon": -1.5509,
-   "ha": 1.7,
-   "no_licence_ha": 1.7,
-   "patches": 1,
-   "ids": [
-    "2026-02-6438n1546w"
+    "2026-01-6387n2884w"
    ]
   },
   {
@@ -7185,6 +7207,19 @@
    ]
   },
   {
+   "name": "Kwamang",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5774,
+   "lon": -0.8087,
+   "ha": 1.7,
+   "no_licence_ha": 1.7,
+   "patches": 1,
+   "ids": [
+    "2025-11-6572n0814w"
+   ]
+  },
+  {
    "name": "Apitiso No.2",
    "place": "village",
    "district": "Obuasi Municipal",
@@ -7198,16 +7233,16 @@
    ]
   },
   {
-   "name": "Amoah",
+   "name": "Pawudu",
    "place": "village",
-   "district": "Birim North",
-   "lat": 6.5223,
-   "lon": -0.9651,
+   "district": "Akyem Mansa",
+   "lat": 6.0615,
+   "lon": -1.2064,
    "ha": 1.7,
    "no_licence_ha": 1.7,
    "patches": 1,
    "ids": [
-    "2026-10-6529n0960w"
+    "2026-01-6065n1214w"
    ]
   },
   {
@@ -7237,30 +7272,16 @@
    ]
   },
   {
-   "name": "Peposo",
-   "place": "town",
-   "district": "Prestea/huni Valley",
-   "lat": 5.3297,
-   "lon": -2.146,
-   "ha": 1.7,
+   "name": "Hweakwai",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.3446,
+   "lon": -1.0533,
+   "ha": 1.6,
    "no_licence_ha": 0.0,
    "patches": 1,
    "ids": [
-    "2026-03-5321n2147w"
-   ]
-  },
-  {
-   "name": "Obuoho",
-   "place": "village",
-   "district": "Ayensuano",
-   "lat": 6.0177,
-   "lon": -0.6253,
-   "ha": 1.6,
-   "no_licence_ha": 0.0,
-   "patches": 2,
-   "ids": [
-    "2025-10-6028n0626w",
-    "2025-10-6017n0628w"
+    "2025-12-6335n1053w"
    ]
   },
   {
@@ -7274,19 +7295,6 @@
    "patches": 1,
    "ids": [
     "2025-12-6611n1539w"
-   ]
-  },
-  {
-   "name": "Konkoma",
-   "place": "village",
-   "district": "Bosomtwe",
-   "lat": 6.5146,
-   "lon": -1.3532,
-   "ha": 1.6,
-   "no_licence_ha": 1.6,
-   "patches": 1,
-   "ids": [
-    "2026-01-6509n1349w"
    ]
   },
   {
@@ -7316,6 +7324,45 @@
    ]
   },
   {
+   "name": "Abirem",
+   "place": "town",
+   "district": "Birim North",
+   "lat": 6.3017,
+   "lon": -1.0066,
+   "ha": 1.6,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-10-6304n1012w"
+   ]
+  },
+  {
+   "name": "Awadua Nkwanta",
+   "place": "village",
+   "district": "Ahafo Ano South East",
+   "lat": 6.9071,
+   "lon": -1.9669,
+   "ha": 1.6,
+   "no_licence_ha": 1.6,
+   "patches": 1,
+   "ids": [
+    "2025-11-6906n1974w"
+   ]
+  },
+  {
+   "name": "Sompre Junction",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.9323,
+   "lon": -2.4318,
+   "ha": 1.6,
+   "no_licence_ha": 1.6,
+   "patches": 1,
+   "ids": [
+    "2025-11-5931n2428w"
+   ]
+  },
+  {
    "name": "Ankaase",
    "place": "village",
    "district": "Afigya Kwabre South",
@@ -7329,16 +7376,16 @@
    ]
   },
   {
-   "name": "Nyanney Camp",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.7951,
-   "lon": -2.6754,
+   "name": "Banso",
+   "place": "town",
+   "district": "Nzema East",
+   "lat": 5.1186,
+   "lon": -2.2382,
    "ha": 1.6,
-   "no_licence_ha": 1.6,
+   "no_licence_ha": 0.0,
    "patches": 1,
    "ids": [
-    "2026-04-5802n2680w"
+    "2026-03-5113n2233w"
    ]
   },
   {
@@ -7407,6 +7454,45 @@
    ]
   },
   {
+   "name": "Konkoma",
+   "place": "village",
+   "district": "Bosomtwe",
+   "lat": 6.5146,
+   "lon": -1.3532,
+   "ha": 1.5,
+   "no_licence_ha": 1.5,
+   "patches": 1,
+   "ids": [
+    "2026-01-6509n1349w"
+   ]
+  },
+  {
+   "name": "Apoli South",
+   "place": "village",
+   "district": "Birim South",
+   "lat": 5.9462,
+   "lon": -1.1572,
+   "ha": 1.5,
+   "no_licence_ha": 1.5,
+   "patches": 1,
+   "ids": [
+    "2025-11-5953n1154w"
+   ]
+  },
+  {
+   "name": "Apoli North",
+   "place": "village",
+   "district": "Akyem Mansa",
+   "lat": 5.9546,
+   "lon": -1.149,
+   "ha": 1.5,
+   "no_licence_ha": 1.5,
+   "patches": 1,
+   "ids": [
+    "2025-11-5953n1154w"
+   ]
+  },
+  {
    "name": "Afirimkrom",
    "place": "village",
    "district": "Sefwi-wiawso",
@@ -7443,19 +7529,6 @@
    "patches": 1,
    "ids": [
     "2025-12-5764n2739w"
-   ]
-  },
-  {
-   "name": "Tettey Junction",
-   "place": "village",
-   "district": "Aowin",
-   "lat": 5.8562,
-   "lon": -2.6553,
-   "ha": 1.5,
-   "no_licence_ha": 1.5,
-   "patches": 1,
-   "ids": [
-    "2025-11-5859n2650w"
    ]
   },
   {
@@ -7537,16 +7610,16 @@
    ]
   },
   {
-   "name": "Banso",
-   "place": "town",
-   "district": "Nzema East",
-   "lat": 5.1186,
-   "lon": -2.2382,
+   "name": "Nyamebekyere",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6338,
+   "lon": -1.9514,
    "ha": 1.5,
-   "no_licence_ha": 0.0,
+   "no_licence_ha": 1.5,
    "patches": 1,
    "ids": [
-    "2026-03-5113n2233w"
+    "2026-10-5639n1948w"
    ]
   },
   {
@@ -7576,6 +7649,19 @@
    ]
   },
   {
+   "name": "Anokyi",
+   "place": "village",
+   "district": "Ellembelle",
+   "lat": 4.9736,
+   "lon": -2.522,
+   "ha": 1.5,
+   "no_licence_ha": 1.5,
+   "patches": 1,
+   "ids": [
+    "2025-12-4979n2516w"
+   ]
+  },
+  {
    "name": "Sureso",
    "place": "village",
    "district": "Wassa Amenfi Central",
@@ -7602,6 +7688,20 @@
    ]
   },
   {
+   "name": "Mpatasie",
+   "place": "village",
+   "district": "Amansie West",
+   "lat": 6.3829,
+   "lon": -1.8433,
+   "ha": 1.5,
+   "no_licence_ha": 1.5,
+   "patches": 2,
+   "ids": [
+    "2026-03-6387n1851w",
+    "2026-01-6380n1851w"
+   ]
+  },
+  {
    "name": "Huntado",
    "place": "village",
    "district": "Bekwai Municipal",
@@ -7615,16 +7715,29 @@
    ]
   },
   {
-   "name": "Gomoa Abamkrom",
+   "name": "Aburokyire",
    "place": "village",
-   "district": "Gomoa West",
-   "lat": 5.5111,
-   "lon": -0.8603,
+   "district": "Offinso Municipal",
+   "lat": 7.0737,
+   "lon": -1.7138,
    "ha": 1.4,
    "no_licence_ha": 1.4,
    "patches": 1,
    "ids": [
-    "2026-02-5517n0865w"
+    "2026-10-7070n1714w"
+   ]
+  },
+  {
+   "name": "Adontekurom",
+   "place": "village",
+   "district": "Kwahu East",
+   "lat": 6.6317,
+   "lon": -0.9742,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 1,
+   "ids": [
+    "2026-05-6631n0977w"
    ]
   },
   {
@@ -7719,6 +7832,32 @@
    ]
   },
   {
+   "name": "Subrisu",
+   "place": "village",
+   "district": "Atiwa East",
+   "lat": 6.4075,
+   "lon": -0.6599,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 1,
+   "ids": [
+    "2026-02-6404n0665w"
+   ]
+  },
+  {
+   "name": "Ohiamiasi",
+   "place": "village",
+   "district": "Bosome Freho",
+   "lat": 6.297,
+   "lon": -1.2486,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 1,
+   "ids": [
+    "2026-01-6294n1247w"
+   ]
+  },
+  {
    "name": "Samahu",
    "place": "village",
    "district": "Prestea/huni Valley",
@@ -7754,33 +7893,7 @@
    "no_licence_ha": 1.4,
    "patches": 1,
    "ids": [
-    "2025-11-6474n0870w"
-   ]
-  },
-  {
-   "name": "Nyamebekyere",
-   "place": "village",
-   "district": "Sefwi-wiawso",
-   "lat": 6.206,
-   "lon": -2.4483,
-   "ha": 1.4,
-   "no_licence_ha": 1.4,
-   "patches": 1,
-   "ids": [
-    "2026-05-6209n2446w"
-   ]
-  },
-  {
-   "name": "Penakrom",
-   "place": "village",
-   "district": "Sefwi-wiawso",
-   "lat": 6.2026,
-   "lon": -2.4438,
-   "ha": 1.4,
-   "no_licence_ha": 1.4,
-   "patches": 1,
-   "ids": [
-    "2026-05-6209n2446w"
+    "2025-12-6474n0870w"
    ]
   },
   {
@@ -7811,16 +7924,16 @@
    ]
   },
   {
-   "name": "Anokyi",
-   "place": "village",
-   "district": "Ellembelle",
-   "lat": 4.9736,
-   "lon": -2.522,
+   "name": "Akrofuom",
+   "place": "town",
+   "district": "Adansi Akrofuom",
+   "lat": 6.1191,
+   "lon": -1.6532,
    "ha": 1.4,
    "no_licence_ha": 1.4,
    "patches": 1,
    "ids": [
-    "2025-12-4979n2516w"
+    "2026-01-6126n1649w"
    ]
   },
   {
@@ -7834,6 +7947,20 @@
    "patches": 1,
    "ids": [
     "2026-02-5779n0311w"
+   ]
+  },
+  {
+   "name": "Jameso Nkwanta",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.1364,
+   "lon": -2.1165,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 2,
+   "ids": [
+    "2026-03-6143n2122w",
+    "2025-11-6130n2123w"
    ]
   },
   {
@@ -7902,16 +8029,16 @@
    ]
   },
   {
-   "name": "Kakatire",
+   "name": "Besease",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.3681,
-   "lon": -2.1755,
+   "district": "Upper Denkyira West",
+   "lat": 6.0407,
+   "lon": -2.0102,
    "ha": 1.4,
    "no_licence_ha": 1.4,
    "patches": 1,
    "ids": [
-    "2025-11-6365n2175w"
+    "2026-04-6041n2007w"
    ]
   },
   {
@@ -7954,16 +8081,29 @@
    ]
   },
   {
-   "name": "Ohiamiasi",
+   "name": "Buko",
    "place": "village",
-   "district": "Bosome Freho",
-   "lat": 6.297,
-   "lon": -1.2486,
+   "district": "Suhum Municipal",
+   "lat": 6.024,
+   "lon": -0.4812,
    "ha": 1.4,
    "no_licence_ha": 1.4,
    "patches": 1,
    "ids": [
-    "2026-01-6294n1247w"
+    "2026-04-6029n0482w"
+   ]
+  },
+  {
+   "name": "Merechuso",
+   "place": "village",
+   "district": "Upper Denkyira East Municipal",
+   "lat": 5.9071,
+   "lon": -1.8496,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 1,
+   "ids": [
+    "2026-04-5908n1854w"
    ]
   },
   {
@@ -7977,6 +8117,19 @@
    "patches": 1,
    "ids": [
     "2025-12-5176n2043w"
+   ]
+  },
+  {
+   "name": "Aniamote",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.6648,
+   "lon": -1.9838,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 1,
+   "ids": [
+    "2025-12-5666n1987w"
    ]
   },
   {
@@ -8032,6 +8185,19 @@
    ]
   },
   {
+   "name": "Egyirkrom",
+   "place": "village",
+   "district": "Abura-asebu-kwamankese",
+   "lat": 5.2955,
+   "lon": -1.1805,
+   "ha": 1.4,
+   "no_licence_ha": 1.4,
+   "patches": 1,
+   "ids": [
+    "2026-02-5298n1176w"
+   ]
+  },
+  {
    "name": "Ndumsuazo",
    "place": "village",
    "district": "Jomoro",
@@ -8042,32 +8208,6 @@
    "patches": 1,
    "ids": [
     "2026-09-5026n2717w"
-   ]
-  },
-  {
-   "name": "Pawudu",
-   "place": "village",
-   "district": "Akyem Mansa",
-   "lat": 6.0615,
-   "lon": -1.2064,
-   "ha": 1.3,
-   "no_licence_ha": 1.3,
-   "patches": 1,
-   "ids": [
-    "2026-01-6065n1214w"
-   ]
-  },
-  {
-   "name": "Akrofuom",
-   "place": "town",
-   "district": "Adansi Akrofuom",
-   "lat": 6.1191,
-   "lon": -1.6532,
-   "ha": 1.3,
-   "no_licence_ha": 1.3,
-   "patches": 1,
-   "ids": [
-    "2026-01-6126n1649w"
    ]
   },
   {
@@ -8107,6 +8247,20 @@
    "patches": 1,
    "ids": [
     "2025-11-6646n1487w"
+   ]
+  },
+  {
+   "name": "Biemso No.1",
+   "place": "village",
+   "district": "Ahafo Ano South East",
+   "lat": 6.8793,
+   "lon": -1.8532,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 2,
+   "ids": [
+    "2025-11-6870n1849w",
+    "2025-12-6887n1859w"
    ]
   },
   {
@@ -8162,6 +8316,19 @@
    ]
   },
   {
+   "name": "Jukwa Hemang",
+   "place": "village",
+   "district": "Wassa Amenfi Central",
+   "lat": 5.9523,
+   "lon": -2.1683,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 1,
+   "ids": [
+    "2026-01-5946n2170w"
+   ]
+  },
+  {
    "name": "Agogoso",
    "place": "town",
    "district": "Atwima Mponua",
@@ -8172,6 +8339,19 @@
    "patches": 1,
    "ids": [
     "2026-03-6608n2061w"
+   ]
+  },
+  {
+   "name": "Abrem Berase",
+   "place": "village",
+   "district": "Komenda-edina-eguafo-abirem Municipal",
+   "lat": 5.1902,
+   "lon": -1.3952,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 1,
+   "ids": [
+    "2026-07-5197n1395w"
    ]
   },
   {
@@ -8214,16 +8394,16 @@
    ]
   },
   {
-   "name": "Buko",
+   "name": "Kakatire",
    "place": "village",
-   "district": "Suhum Municipal",
-   "lat": 6.024,
-   "lon": -0.4812,
+   "district": "Atwima Mponua",
+   "lat": 6.3681,
+   "lon": -2.1755,
    "ha": 1.3,
    "no_licence_ha": 1.3,
    "patches": 1,
    "ids": [
-    "2026-04-6029n0482w"
+    "2025-11-6365n2175w"
    ]
   },
   {
@@ -8237,19 +8417,6 @@
    "patches": 1,
    "ids": [
     "2026-03-6490n0836w"
-   ]
-  },
-  {
-   "name": "Subrisu",
-   "place": "village",
-   "district": "Atiwa East",
-   "lat": 6.4075,
-   "lon": -0.6599,
-   "ha": 1.3,
-   "no_licence_ha": 1.3,
-   "patches": 1,
-   "ids": [
-    "2026-02-6404n0665w"
    ]
   },
   {
@@ -8279,16 +8446,55 @@
    ]
   },
   {
-   "name": "Aniamote",
+   "name": "Bentekrom",
    "place": "village",
-   "district": "Wassa Amenfi East",
-   "lat": 5.6648,
-   "lon": -1.9838,
+   "district": "Atwima Nwabiagya South",
+   "lat": 6.7337,
+   "lon": -1.8899,
    "ha": 1.3,
    "no_licence_ha": 1.3,
    "patches": 1,
    "ids": [
-    "2025-12-5666n1987w"
+    "2026-03-6739n1895w"
+   ]
+  },
+  {
+   "name": "Kofi Gyan",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.9268,
+   "lon": -2.409,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 1,
+   "ids": [
+    "2026-03-5923n2412w"
+   ]
+  },
+  {
+   "name": "Annorkrom",
+   "place": "village",
+   "district": "Aowin",
+   "lat": 5.4838,
+   "lon": -2.7049,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 1,
+   "ids": [
+    "2026-05-5480n2701w"
+   ]
+  },
+  {
+   "name": "Mmofranfadwene",
+   "place": "village",
+   "district": "Akyem Mansa",
+   "lat": 6.0888,
+   "lon": -1.1913,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 1,
+   "ids": [
+    "2025-11-6092n1196w"
    ]
   },
   {
@@ -8318,6 +8524,32 @@
    ]
   },
   {
+   "name": "Kwadua",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5669,
+   "lon": -0.8625,
+   "ha": 1.3,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-02-6560n0862w"
+   ]
+  },
+  {
+   "name": "Odumasua",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.562,
+   "lon": -0.8658,
+   "ha": 1.3,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-02-6560n0862w"
+   ]
+  },
+  {
    "name": "Twimakuraa",
    "place": "village",
    "district": "Kwahu West",
@@ -8328,6 +8560,19 @@
    "patches": 1,
    "ids": [
     "2026-03-6537n0748w"
+   ]
+  },
+  {
+   "name": "Atwebanso",
+   "place": "village",
+   "district": "Jomoro",
+   "lat": 5.0411,
+   "lon": -2.8404,
+   "ha": 1.3,
+   "no_licence_ha": 1.3,
+   "patches": 1,
+   "ids": [
+    "2026-04-5048n2838w"
    ]
   },
   {
@@ -8344,6 +8589,19 @@
    ]
   },
   {
+   "name": "Adasua",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5761,
+   "lon": -0.8677,
+   "ha": 1.2,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2025-12-6585n0865w"
+   ]
+  },
+  {
    "name": "Essamang",
    "place": "village",
    "district": "Tarkwa Nsuaem",
@@ -8357,20 +8615,6 @@
    ]
   },
   {
-   "name": "Biemso No.1",
-   "place": "village",
-   "district": "Ahafo Ano South East",
-   "lat": 6.8793,
-   "lon": -1.8532,
-   "ha": 1.2,
-   "no_licence_ha": 1.2,
-   "patches": 2,
-   "ids": [
-    "2025-11-6870n1849w",
-    "2025-12-6887n1859w"
-   ]
-  },
-  {
    "name": "Begroase",
    "place": "village",
    "district": "Amansie Central",
@@ -8381,6 +8625,19 @@
    "patches": 1,
    "ids": [
     "2025-11-6378n1606w"
+   ]
+  },
+  {
+   "name": "Gyarman",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.7704,
+   "lon": -2.4176,
+   "ha": 1.2,
+   "no_licence_ha": 1.2,
+   "patches": 1,
+   "ids": [
+    "2026-01-5777n2424w"
    ]
   },
   {
@@ -8449,29 +8706,29 @@
    ]
   },
   {
-   "name": "Akyedum",
+   "name": "Banka",
    "place": "village",
-   "district": "Adansi South",
-   "lat": 6.077,
-   "lon": -1.2091,
+   "district": "Asante Akim South",
+   "lat": 6.2974,
+   "lon": -1.2118,
    "ha": 1.2,
    "no_licence_ha": 1.2,
    "patches": 1,
    "ids": [
-    "2025-11-6073n1209w"
+    "2026-01-6296n1218w"
    ]
   },
   {
-   "name": "Avrebo",
+   "name": "Wassa Mamieso",
    "place": "village",
-   "district": "Nzema East",
-   "lat": 4.9214,
-   "lon": -2.1632,
+   "district": "Wassa Amenfi East",
+   "lat": 5.8811,
+   "lon": -2.1176,
    "ha": 1.2,
    "no_licence_ha": 1.2,
    "patches": 1,
    "ids": [
-    "2026-03-4928n2167w"
+    "2026-03-5888n2119w"
    ]
   },
   {
@@ -8488,6 +8745,19 @@
    ]
   },
   {
+   "name": "Bensaase",
+   "place": "village",
+   "district": "Amansie West",
+   "lat": 6.3867,
+   "lon": -1.8172,
+   "ha": 1.2,
+   "no_licence_ha": 1.2,
+   "patches": 1,
+   "ids": [
+    "2026-03-6392n1819w"
+   ]
+  },
+  {
    "name": "Kwankyeabo",
    "place": "village",
    "district": "Amansie West",
@@ -8501,16 +8771,29 @@
    ]
   },
   {
-   "name": "Besease",
-   "place": "village",
-   "district": "Upper Denkyira West",
-   "lat": 6.0407,
-   "lon": -2.0102,
+   "name": "Akrokerri",
+   "place": "town",
+   "district": "Adansi North",
+   "lat": 6.2986,
+   "lon": -1.6289,
    "ha": 1.2,
    "no_licence_ha": 1.2,
    "patches": 1,
    "ids": [
-    "2026-04-6041n2007w"
+    "2026-02-6302n1636w"
+   ]
+  },
+  {
+   "name": "Mampamhwe",
+   "place": "village",
+   "district": "Obuasi East",
+   "lat": 6.2322,
+   "lon": -1.6097,
+   "ha": 1.2,
+   "no_licence_ha": 1.2,
+   "patches": 1,
+   "ids": [
+    "2026-04-6227n1611w"
    ]
   },
   {
@@ -8540,6 +8823,19 @@
    ]
   },
   {
+   "name": "Beredane",
+   "place": "village",
+   "district": "Kwahu West",
+   "lat": 6.5068,
+   "lon": -0.7266,
+   "ha": 1.2,
+   "no_licence_ha": 1.2,
+   "patches": 1,
+   "ids": [
+    "2026-10-6511n0721w"
+   ]
+  },
+  {
    "name": "K. Baoteng",
    "place": "village",
    "district": "Wassa Amenfi Central",
@@ -8553,19 +8849,6 @@
    ]
   },
   {
-   "name": "Kofi Gyan",
-   "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.9268,
-   "lon": -2.409,
-   "ha": 1.2,
-   "no_licence_ha": 1.2,
-   "patches": 1,
-   "ids": [
-    "2026-03-5923n2412w"
-   ]
-  },
-  {
    "name": "Koforidua",
    "place": "village",
    "district": "Offinso Municipal",
@@ -8576,19 +8859,6 @@
    "patches": 1,
    "ids": [
     "2026-03-7092n1717w"
-   ]
-  },
-  {
-   "name": "Mmofranfadwene",
-   "place": "village",
-   "district": "Akyem Mansa",
-   "lat": 6.0888,
-   "lon": -1.1913,
-   "ha": 1.2,
-   "no_licence_ha": 1.2,
-   "patches": 1,
-   "ids": [
-    "2025-11-6092n1196w"
    ]
   },
   {
@@ -8618,16 +8888,16 @@
    ]
   },
   {
-   "name": "Ahodwo",
+   "name": "Swedru",
    "place": "village",
-   "district": "Kwabre East",
-   "lat": 6.7831,
-   "lon": -1.5093,
+   "district": "Adansi South",
+   "lat": 6.0957,
+   "lon": -1.2887,
    "ha": 1.2,
    "no_licence_ha": 1.2,
    "patches": 1,
    "ids": [
-    "2026-03-6780n1510w"
+    "2026-11-6102n1287w"
    ]
   },
   {
@@ -8696,19 +8966,6 @@
    ]
   },
   {
-   "name": "Atwebanso",
-   "place": "village",
-   "district": "Jomoro",
-   "lat": 5.0411,
-   "lon": -2.8404,
-   "ha": 1.2,
-   "no_licence_ha": 1.2,
-   "patches": 1,
-   "ids": [
-    "2026-04-5048n2838w"
-   ]
-  },
-  {
    "name": "Sonsuazo",
    "place": "village",
    "district": "Jomoro",
@@ -8758,6 +9015,19 @@
    "patches": 1,
    "ids": [
     "2026-03-6657n1837w"
+   ]
+  },
+  {
+   "name": "Mpeasem",
+   "place": "village",
+   "district": "Jomoro",
+   "lat": 5.3705,
+   "lon": -2.6637,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2025-12-5366n2671w"
    ]
   },
   {
@@ -8839,6 +9109,19 @@
    ]
   },
   {
+   "name": "Wuwuso",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.7066,
+   "lon": -1.867,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-10-5709n1869w"
+   ]
+  },
+  {
    "name": "Azuleloanu",
    "place": "village",
    "district": "Ellembelle",
@@ -8891,42 +9174,29 @@
    ]
   },
   {
-   "name": "Mandu",
+   "name": "Adiemmra",
    "place": "village",
-   "district": "Komenda-edina-eguafo-abirem Municipal",
-   "lat": 5.0698,
-   "lon": -1.4667,
+   "district": "Dormaa West",
+   "lat": 6.9805,
+   "lon": -2.8657,
    "ha": 1.1,
    "no_licence_ha": 1.1,
    "patches": 1,
    "ids": [
-    "2026-09-5074n1469w-2"
+    "2026-04-6976n2859w"
    ]
   },
   {
-   "name": "Akrokerri",
-   "place": "town",
-   "district": "Adansi North",
-   "lat": 6.2986,
-   "lon": -1.6289,
-   "ha": 1.1,
-   "no_licence_ha": 1.1,
-   "patches": 1,
-   "ids": [
-    "2026-02-6302n1636w"
-   ]
-  },
-  {
-   "name": "Mampamhwe",
+   "name": "Nyamesomyede",
    "place": "village",
    "district": "Obuasi East",
-   "lat": 6.2322,
-   "lon": -1.6097,
+   "lat": 6.2018,
+   "lon": -1.5798,
    "ha": 1.1,
    "no_licence_ha": 1.1,
    "patches": 1,
    "ids": [
-    "2026-04-6227n1611w"
+    "2026-10-6196n1580w"
    ]
   },
   {
@@ -8956,6 +9226,19 @@
    ]
   },
   {
+   "name": "Abora",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.0626,
+   "lon": -1.9811,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-04-6067n1977w"
+   ]
+  },
+  {
    "name": "Bokaso",
    "place": "village",
    "district": "Sefwi Akontombra",
@@ -8969,6 +9252,32 @@
    ]
   },
   {
+   "name": "Addo Nkwanta",
+   "place": "village",
+   "district": "Abuakwa South",
+   "lat": 6.171,
+   "lon": -0.426,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-01-6166n0432w"
+   ]
+  },
+  {
+   "name": "Ewuoku",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 4.8644,
+   "lon": -2.1981,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-10-4859n2196w"
+   ]
+  },
+  {
    "name": "Fordjour",
    "place": "village",
    "district": "Upper West Akim",
@@ -8979,6 +9288,19 @@
    "patches": 1,
    "ids": [
     "2026-03-5791n0505w"
+   ]
+  },
+  {
+   "name": "Daaman",
+   "place": "village",
+   "district": "Wassa Amenfi East",
+   "lat": 5.7026,
+   "lon": -1.8727,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-10-5709n1869w"
    ]
   },
   {
@@ -9008,6 +9330,19 @@
    ]
   },
   {
+   "name": "Kyekyewere",
+   "place": "village",
+   "district": "Dormaa West",
+   "lat": 6.9723,
+   "lon": -2.8524,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-04-6976n2859w"
+   ]
+  },
+  {
    "name": "Aboterɛ Yɛ",
    "place": "village",
    "district": "Aowin",
@@ -9018,6 +9353,19 @@
    "patches": 1,
    "ids": [
     "2026-10-5936n2662w"
+   ]
+  },
+  {
+   "name": "Asunafo",
+   "place": "village",
+   "district": "Wassa Amenfi West",
+   "lat": 5.619,
+   "lon": -2.4383,
+   "ha": 1.1,
+   "no_licence_ha": 1.1,
+   "patches": 1,
+   "ids": [
+    "2026-10-5616n2440w"
    ]
   },
   {
@@ -9112,6 +9460,19 @@
    ]
   },
   {
+   "name": "Nwirem",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.7285,
+   "lon": -2.024,
+   "ha": 1.1,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-10-6731n2023w"
+   ]
+  },
+  {
    "name": "Gyankobo",
    "place": "town",
    "district": "Twifo Hemang Lower Denkyira",
@@ -9122,58 +9483,6 @@
    "patches": 1,
    "ids": [
     "2026-03-5405n1459w"
-   ]
-  },
-  {
-   "name": "Kutukrom",
-   "place": "village",
-   "district": "Nzema East",
-   "lat": 5.3037,
-   "lon": -2.2058,
-   "ha": 1.1,
-   "no_licence_ha": 1.1,
-   "patches": 1,
-   "ids": [
-    "2025-11-5301n2212w"
-   ]
-  },
-  {
-   "name": "Akwaduso",
-   "place": "village",
-   "district": "Atiwa West",
-   "lat": 6.2925,
-   "lon": -0.6908,
-   "ha": 1.1,
-   "no_licence_ha": 1.1,
-   "patches": 1,
-   "ids": [
-    "2026-03-6284n0688w"
-   ]
-  },
-  {
-   "name": "Adasua",
-   "place": "village",
-   "district": "Kwahu West",
-   "lat": 6.5761,
-   "lon": -0.8677,
-   "ha": 1.1,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2025-12-6585n0865w"
-   ]
-  },
-  {
-   "name": "Mpeasem",
-   "place": "village",
-   "district": "Jomoro",
-   "lat": 5.3705,
-   "lon": -2.6637,
-   "ha": 1.1,
-   "no_licence_ha": 1.1,
-   "patches": 1,
-   "ids": [
-    "2025-12-5366n2671w"
    ]
   },
   {
@@ -9229,32 +9538,6 @@
    ]
   },
   {
-   "name": "Gyarman",
-   "place": "village",
-   "district": "Wassa Amenfi West",
-   "lat": 5.7704,
-   "lon": -2.4176,
-   "ha": 1.0,
-   "no_licence_ha": 1.0,
-   "patches": 1,
-   "ids": [
-    "2026-01-5777n2424w"
-   ]
-  },
-  {
-   "name": "Achinakrom",
-   "place": "village",
-   "district": "Ejisu Municipal",
-   "lat": 6.6613,
-   "lon": -1.4681,
-   "ha": 1.0,
-   "no_licence_ha": 1.0,
-   "patches": 1,
-   "ids": [
-    "2026-10-6668n1463w"
-   ]
-  },
-  {
    "name": "Assasam",
    "place": "village",
    "district": "Ajumako-enyan-essiam",
@@ -9278,6 +9561,32 @@
    "patches": 1,
    "ids": [
     "2025-11-5957n1729w"
+   ]
+  },
+  {
+   "name": "Potsin",
+   "place": "village",
+   "district": "Gomoa East",
+   "lat": 5.4494,
+   "lon": -0.5817,
+   "ha": 1.0,
+   "no_licence_ha": 1.0,
+   "patches": 1,
+   "ids": [
+    "2025-11-5456n0576w"
+   ]
+  },
+  {
+   "name": "Afosu",
+   "place": "town",
+   "district": "Birim North",
+   "lat": 6.3739,
+   "lon": -0.998,
+   "ha": 1.0,
+   "no_licence_ha": 1.0,
+   "patches": 1,
+   "ids": [
+    "2026-04-6365n0995w"
    ]
   },
   {
@@ -9360,6 +9669,19 @@
    ]
   },
   {
+   "name": "Anomabo",
+   "place": "village",
+   "district": "Asene Akroso Manso",
+   "lat": 5.8952,
+   "lon": -0.7816,
+   "ha": 0.9,
+   "no_licence_ha": 0.9,
+   "patches": 1,
+   "ids": [
+    "2026-04-5886n0784w"
+   ]
+  },
+  {
    "name": "Dwinase",
    "place": "village",
    "district": "Denkyembour",
@@ -9374,6 +9696,19 @@
    ]
   },
   {
+   "name": "Bepoh",
+   "place": "town",
+   "district": "Prestea/huni Valley",
+   "lat": 5.6029,
+   "lon": -2.0606,
+   "ha": 0.9,
+   "no_licence_ha": 0.9,
+   "patches": 1,
+   "ids": [
+    "2026-10-5612n2058w"
+   ]
+  },
+  {
    "name": "Fankyeneko",
    "place": "village",
    "district": "Fanteakwa South",
@@ -9384,19 +9719,6 @@
    "patches": 1,
    "ids": [
     "2026-05-6361n0443w"
-   ]
-  },
-  {
-   "name": "Anomabo",
-   "place": "village",
-   "district": "Asene Akroso Manso",
-   "lat": 5.8952,
-   "lon": -0.7816,
-   "ha": 0.9,
-   "no_licence_ha": 0.9,
-   "patches": 1,
-   "ids": [
-    "2026-04-5886n0784w"
    ]
   },
   {
@@ -9449,32 +9771,6 @@
    "patches": 1,
    "ids": [
     "2026-01-5799n0413w"
-   ]
-  },
-  {
-   "name": "Afosu",
-   "place": "town",
-   "district": "Birim North",
-   "lat": 6.3739,
-   "lon": -0.998,
-   "ha": 0.8,
-   "no_licence_ha": 0.8,
-   "patches": 1,
-   "ids": [
-    "2026-04-6365n0995w"
-   ]
-  },
-  {
-   "name": "Surano",
-   "place": "village",
-   "district": "Sefwi-wiawso",
-   "lat": 6.2634,
-   "lon": -2.3543,
-   "ha": 0.8,
-   "no_licence_ha": 0.8,
-   "patches": 1,
-   "ids": [
-    "2026-10-6258n2348w"
    ]
   },
   {
@@ -9543,6 +9839,19 @@
    ]
   },
   {
+   "name": "Aburi",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.2732,
+   "lon": -2.0633,
+   "ha": 0.7,
+   "no_licence_ha": 0.7,
+   "patches": 1,
+   "ids": [
+    "2025-12-6282n2066w"
+   ]
+  },
+  {
    "name": "Sanfo",
    "place": "village",
    "district": "Bekwai Municipal",
@@ -9554,19 +9863,6 @@
    "ids": [
     "2025-11-6397n1548w",
     "2026-01-6397n1553w"
-   ]
-  },
-  {
-   "name": "Krobo",
-   "place": "village",
-   "district": "Kwabre East",
-   "lat": 6.7729,
-   "lon": -1.5043,
-   "ha": 0.7,
-   "no_licence_ha": 0.7,
-   "patches": 1,
-   "ids": [
-    "2026-03-6780n1510w"
    ]
   },
   {
@@ -9596,6 +9892,19 @@
    ]
   },
   {
+   "name": "Takyikroum",
+   "place": "village",
+   "district": "Dormaa Municipal",
+   "lat": 7.2378,
+   "lon": -2.9589,
+   "ha": 0.7,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2025-11-7234n2950w"
+   ]
+  },
+  {
    "name": "Aponapon",
    "place": "village",
    "district": "Amansie West",
@@ -9607,19 +9916,6 @@
    "ids": [
     "2025-11-6386n1903w",
     "2025-11-6381n1897w"
-   ]
-  },
-  {
-   "name": "Nwiniso No.3",
-   "place": "village",
-   "district": "Atwima Kwanwoma",
-   "lat": 6.5171,
-   "lon": -1.7885,
-   "ha": 0.7,
-   "no_licence_ha": 0.7,
-   "patches": 1,
-   "ids": [
-    "2025-11-6512n1797w"
    ]
   },
   {
@@ -9646,6 +9942,32 @@
    "patches": 1,
    "ids": [
     "2026-03-7032n1235w"
+   ]
+  },
+  {
+   "name": "Ahanta Mpatase",
+   "place": "village",
+   "district": "Ahanta West Municipal",
+   "lat": 4.9129,
+   "lon": -2.0433,
+   "ha": 0.6,
+   "no_licence_ha": 0.6,
+   "patches": 1,
+   "ids": [
+    "2026-01-4902n2045w"
+   ]
+  },
+  {
+   "name": "Nwiniso No.3",
+   "place": "village",
+   "district": "Atwima Kwanwoma",
+   "lat": 6.5171,
+   "lon": -1.7885,
+   "ha": 0.6,
+   "no_licence_ha": 0.6,
+   "patches": 1,
+   "ids": [
+    "2025-11-6513n1796w"
    ]
   },
   {
@@ -9809,6 +10131,19 @@
    ]
   },
   {
+   "name": "Kwame Dwuma Sreso",
+   "place": "village",
+   "district": "Atwima Mponua",
+   "lat": 6.5679,
+   "lon": -2.3727,
+   "ha": 0.5,
+   "no_licence_ha": 0.5,
+   "patches": 1,
+   "ids": [
+    "2026-04-6565n2382w"
+   ]
+  },
+  {
    "name": "Samreboi",
    "place": "village",
    "district": "Wassa Amenfi West",
@@ -9820,6 +10155,19 @@
    "ids": [
     "2026-03-5627n2556w",
     "2026-05-5613n2552w"
+   ]
+  },
+  {
+   "name": "Anwianwia",
+   "place": "village",
+   "district": "Upper Denkyira West",
+   "lat": 6.051,
+   "lon": -2.0024,
+   "ha": 0.5,
+   "no_licence_ha": 0.5,
+   "patches": 1,
+   "ids": [
+    "2026-01-6042n1999w-2"
    ]
   },
   {
@@ -9898,32 +10246,6 @@
    "patches": 1,
    "ids": [
     "2025-12-6364n1623w"
-   ]
-  },
-  {
-   "name": "Tetrem",
-   "place": "village",
-   "district": "Ahanta West Municipal",
-   "lat": 4.9477,
-   "lon": -1.9788,
-   "ha": 0.4,
-   "no_licence_ha": 0.4,
-   "patches": 1,
-   "ids": [
-    "2025-11-4953n1969w"
-   ]
-  },
-  {
-   "name": "Mpatasie",
-   "place": "village",
-   "district": "Amansie West",
-   "lat": 6.3829,
-   "lon": -1.8433,
-   "ha": 0.4,
-   "no_licence_ha": 0.4,
-   "patches": 1,
-   "ids": [
-    "2026-03-6387n1851w"
    ]
   },
   {
@@ -10072,19 +10394,6 @@
    ]
   },
   {
-   "name": "Kwame Dwuma Sreso",
-   "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.5679,
-   "lon": -2.3727,
-   "ha": 0.3,
-   "no_licence_ha": 0.3,
-   "patches": 1,
-   "ids": [
-    "2026-04-6565n2382w"
-   ]
-  },
-  {
    "name": "Kantanso",
    "place": "village",
    "district": "Asante Akim South",
@@ -10150,16 +10459,16 @@
    ]
   },
   {
-   "name": "Fotobi",
+   "name": "Adjoum",
    "place": "village",
-   "district": "Nsawam Adoagyiri",
-   "lat": 5.812,
-   "lon": -0.2694,
+   "district": "Aowin",
+   "lat": 5.6917,
+   "lon": -2.6576,
    "ha": 0.2,
    "no_licence_ha": 0.2,
    "patches": 1,
    "ids": [
-    "2026-05-5808n0280w"
+    "2026-10-5683n2663w"
    ]
   },
   {
@@ -10174,6 +10483,32 @@
    "ids": [
     "2026-01-5897n1831w",
     "2025-11-5897n1834w"
+   ]
+  },
+  {
+   "name": "Mampong",
+   "place": "village",
+   "district": "Atiwa East",
+   "lat": 6.388,
+   "lon": -0.5291,
+   "ha": 0.2,
+   "no_licence_ha": 0.2,
+   "patches": 1,
+   "ids": [
+    "2026-01-6379n0524w"
+   ]
+  },
+  {
+   "name": "Abekakrom",
+   "place": "village",
+   "district": "Prestea/huni Valley",
+   "lat": 5.6288,
+   "lon": -1.947,
+   "ha": 0.2,
+   "no_licence_ha": 0.2,
+   "patches": 1,
+   "ids": [
+    "2026-10-5639n1948w"
    ]
   },
   {
@@ -10226,6 +10561,32 @@
    "patches": 1,
    "ids": [
     "2025-10-6358n0535w"
+   ]
+  },
+  {
+   "name": "Adausena",
+   "place": "village",
+   "district": "Birim North",
+   "lat": 6.3475,
+   "lon": -1.0523,
+   "ha": 0.2,
+   "no_licence_ha": 0.0,
+   "patches": 1,
+   "ids": [
+    "2026-10-6344n1044w"
+   ]
+  },
+  {
+   "name": "Ahunyame",
+   "place": "village",
+   "district": "Nzema East",
+   "lat": 4.9299,
+   "lon": -2.1577,
+   "ha": 0.2,
+   "no_licence_ha": 0.2,
+   "patches": 1,
+   "ids": [
+    "2026-03-4928n2167w"
    ]
   },
   {
@@ -10333,16 +10694,16 @@
    ]
   },
   {
-   "name": "Baakoniaba",
+   "name": "Mpasaso No.1",
    "place": "village",
-   "district": "Atwima Mponua",
-   "lat": 6.6377,
-   "lon": -2.087,
+   "district": "Ahafo Ano South West",
+   "lat": 6.7984,
+   "lon": -2.1402,
    "ha": 0.1,
    "no_licence_ha": 0.1,
    "patches": 1,
    "ids": [
-    "2025-11-6645n2094w"
+    "2026-02-6807n2146w"
    ]
   },
   {
@@ -10356,6 +10717,19 @@
    "patches": 1,
    "ids": [
     "2025-11-5919n1035w"
+   ]
+  },
+  {
+   "name": "Samproso",
+   "place": "village",
+   "district": "Offinso Municipal",
+   "lat": 7.0529,
+   "lon": -1.7119,
+   "ha": 0.1,
+   "no_licence_ha": 0.1,
+   "patches": 1,
+   "ids": [
+    "2026-05-7061n1708w"
    ]
   },
   {
@@ -10395,19 +10769,6 @@
    "patches": 1,
    "ids": [
     "2026-10-6638n0656w"
-   ]
-  },
-  {
-   "name": "Adausena",
-   "place": "village",
-   "district": "Birim North",
-   "lat": 6.3475,
-   "lon": -1.0523,
-   "ha": 0.1,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-10-6344n1044w"
    ]
   },
   {
@@ -10476,19 +10837,6 @@
    ]
   },
   {
-   "name": "Aseeso",
-   "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.707,
-   "lon": -0.8631,
-   "ha": 0.1,
-   "no_licence_ha": 0.1,
-   "patches": 1,
-   "ids": [
-    "2026-10-6717n0862w"
-   ]
-  },
-  {
    "name": "Anwiankwanta",
    "place": "village",
    "district": "Bekwai Municipal",
@@ -10502,26 +10850,13 @@
    ]
   },
   {
-   "name": "Mpasaso No.1",
-   "place": "village",
-   "district": "Ahafo Ano South West",
-   "lat": 6.7984,
-   "lon": -2.1402,
-   "ha": 0.1,
-   "no_licence_ha": 0.1,
-   "patches": 1,
-   "ids": [
-    "2026-02-6807n2146w"
-   ]
-  },
-  {
    "name": "Amankwadei",
    "place": "village",
    "district": "Bosomtwe",
    "lat": 6.5181,
    "lon": -1.5101,
-   "ha": 0.1,
-   "no_licence_ha": 0.1,
+   "ha": 0.0,
+   "no_licence_ha": 0.0,
    "patches": 1,
    "ids": [
     "2026-03-6509n1505w"
@@ -10606,19 +10941,6 @@
    ]
   },
   {
-   "name": "Gyenikurom",
-   "place": "village",
-   "district": "Kwahu East",
-   "lat": 6.7095,
-   "lon": -0.8679,
-   "ha": 0.0,
-   "no_licence_ha": 0.0,
-   "patches": 1,
-   "ids": [
-    "2026-10-6717n0862w"
-   ]
-  },
-  {
    "name": "Pamase No.1",
    "place": "village",
    "district": "Amansie West",
@@ -10645,16 +10967,16 @@
    ]
   },
   {
-   "name": "Mampong",
-   "place": "village",
-   "district": "Atiwa East",
-   "lat": 6.388,
-   "lon": -0.5291,
+   "name": "Abura",
+   "place": "town",
+   "district": "Ahanta West Municipal",
+   "lat": 4.9091,
+   "lon": -2.057,
    "ha": 0.0,
    "no_licence_ha": 0.0,
    "patches": 1,
    "ids": [
-    "2026-01-6379n0524w"
+    "2026-03-4911n2067w"
    ]
   },
   {
@@ -10671,16 +10993,16 @@
    ]
   },
   {
-   "name": "Ahunyame",
+   "name": "Akosonu",
    "place": "village",
    "district": "Nzema East",
-   "lat": 4.9299,
-   "lon": -2.1577,
+   "lat": 5.0699,
+   "lon": -2.225,
    "ha": 0.0,
    "no_licence_ha": 0.0,
    "patches": 1,
    "ids": [
-    "2026-03-4928n2167w"
+    "2026-01-5063n2232w"
    ]
   },
   {
