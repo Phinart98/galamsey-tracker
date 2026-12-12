@@ -204,7 +204,7 @@
    "url": "https://github.com/Phinart98/galamsey-tracker/blob/master/docs/validation/2026-10-data-spike.md",
    "used_for": "Every measured claim below",
    "status": "live-data",
-   "note": "Internal. The repository URL identifies the maintainer, so the site must not link it while the project is anonymous"
+   "note": "Internal, not cited as a source on the site. Since Dec 2026 the footer and About link the repository itself"
   },
   {
    "id": "gwcl-daboase-news",

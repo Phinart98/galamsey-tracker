@@ -5,7 +5,7 @@ import Viewer from '../components/Viewer.astro';
 import Src from '../components/Src.astro';
 import { lastSuccess, lastSuccessDate, pictureYears, summary, STALE_DAYS } from '../lib/data';
 import { longDate } from '../lib/format';
-import { CONTACT_EMAIL, WEEKLY, X_HANDLE, X_URL } from '../lib/site';
+import { AUTHOR_NAME, AUTHOR_URL, CODE_URL, CONTACT_EMAIL, WEEKLY, X_HANDLE, X_URL } from '../lib/site';
 import { rivers } from '../lib/rivers';
 
 interface Props { title?: string; description?: string; image?: string }
@@ -104,7 +104,7 @@ const staleAtBuild = WEEKLY && (lastSuccess ? Date.now() - Date.parse(lastSucces
       <nav class="foot-nav" aria-label="Footer">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
-      <p><a href="/data">Download the data</a>. Weekly pictures on X: <a href={X_URL} rel="me">@{X_HANDLE}</a>.{CONTACT_EMAIL && <> Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}</p>
+      <p><a href="/data">Download the data</a>. Weekly pictures on X: <a href={X_URL} rel="me">@{X_HANDLE}</a>.{CONTACT_EMAIL && <> Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>} Made by <a href={AUTHOR_URL}>{AUTHOR_NAME}</a>. <a href={CODE_URL}>Open source on GitHub</a>.</p>
     </div>
   </footer>
   <Viewer />
