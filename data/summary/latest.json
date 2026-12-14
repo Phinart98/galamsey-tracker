@@ -1,39 +1,39 @@
 {
- "total_ha": 22072,
- "football_pitches": 30913,
- "patches": 7803,
+ "total_ha": 24194,
+ "football_pitches": 33885,
+ "patches": 8271,
  "by_licence": {
   "no licence": {
-   "ha": 15924,
-   "share": 0.721
+   "ha": 17499,
+   "share": 0.723
   },
   "prospecting only": {
-   "ha": 2742,
+   "ha": 3003,
    "share": 0.124
   },
   "restricted lease": {
-   "ha": 7,
-   "share": 0.0
+   "ha": 16,
+   "share": 0.001
   },
   "small-scale licence": {
-   "ha": 55,
-   "share": 0.003
+   "ha": 96,
+   "share": 0.004
   },
   "large-scale lease": {
-   "ha": 3344,
-   "share": 0.152
+   "ha": 3579,
+   "share": 0.148
   }
  },
  "no_licence_to_mine": {
-  "ha": 18666,
-  "share": 0.846
+  "ha": 20502,
+  "share": 0.847
  },
  "top_places": [
   {
    "local_id": 1,
-   "ha": 96.66,
+   "ha": 97.47,
    "first_seen": "2026-05-12",
-   "last_seen": "2026-11-21",
+   "last_seen": "2026-12-04",
    "tile": "T30NYN",
    "licence": "no licence",
    "near": "Timesu Sisi",
@@ -43,21 +43,9 @@
   },
   {
    "local_id": 1,
-   "ha": 74.7,
-   "first_seen": "2025-12-06",
-   "last_seen": "2026-11-09",
-   "tile": "T30NXN",
-   "licence": "no licence",
-   "near": "Kunso",
-   "near_km": 8.6,
-   "district": "Ahafo Ano South East",
-   "id": "2025-11-6748n1916w"
-  },
-  {
-   "local_id": 1,
-   "ha": 69.57,
+   "ha": 69.48,
    "first_seen": "2026-01-01",
-   "last_seen": "2026-11-06",
+   "last_seen": "2026-11-26",
    "tile": "T30NXL",
    "licence": "no licence",
    "near": "Abuesi",
@@ -67,8 +55,32 @@
   },
   {
    "local_id": 1,
-   "ha": 49.41,
-   "first_seen": "2025-12-09",
+   "ha": 63.99,
+   "first_seen": "2025-12-16",
+   "last_seen": "2026-12-03",
+   "tile": "T30NXN",
+   "licence": "no licence",
+   "near": "Kunso",
+   "near_km": 8.8,
+   "district": "Ahafo Ano South East",
+   "id": "2025-11-6748n1916w"
+  },
+  {
+   "local_id": 1,
+   "ha": 48.51,
+   "first_seen": "2026-01-05",
+   "last_seen": "2026-12-03",
+   "tile": "T30NXM",
+   "licence": "small-scale licence",
+   "near": "Dadieso",
+   "near_km": 6.3,
+   "district": "Wassa Amenfi East",
+   "id": "2025-11-5813n2014w"
+  },
+  {
+   "local_id": 1,
+   "ha": 47.52,
+   "first_seen": "2026-01-10",
    "last_seen": "2026-11-01",
    "tile": "T30NYM",
    "licence": "no licence",
@@ -78,34 +90,58 @@
    "id": "2025-10-6206n0527w"
   },
   {
-   "local_id": 3,
-   "ha": 47.34,
-   "first_seen": "2025-12-06",
-   "last_seen": "2026-11-26",
+   "local_id": 2,
+   "ha": 46.89,
+   "first_seen": "2025-12-13",
+   "last_seen": "2026-12-01",
    "tile": "T30NXN",
    "licence": "no licence",
    "near": "Mpasatia",
-   "near_km": 12.9,
+   "near_km": 12.8,
    "district": "Atwima Mponua",
-   "id": "2025-11-6696n1954w"
+   "id": "2025-11-6692n1947w"
+  },
+  {
+   "local_id": 2,
+   "ha": 46.26,
+   "first_seen": "2026-04-02",
+   "last_seen": "2026-11-28",
+   "tile": "T30NYM",
+   "licence": "no licence",
+   "near": "Akim Oda",
+   "near_km": 5.7,
+   "district": "Birim Central Municipal",
+   "id": "2026-10-5941n0933w"
   },
   {
    "local_id": 1,
-   "ha": 42.03,
+   "ha": 45.81,
+   "first_seen": "2026-03-01",
+   "last_seen": "2026-11-26",
+   "tile": "T30NWN",
+   "licence": "no licence",
+   "near": "Yamfo",
+   "near_km": 2.9,
+   "district": "Tano North Municipal",
+   "id": "2026-03-7214n2263w"
+  },
+  {
+   "local_id": 1,
+   "ha": 43.2,
    "first_seen": "2025-12-31",
-   "last_seen": "2026-11-16",
+   "last_seen": "2026-11-18",
    "tile": "T30NWM",
    "licence": "large-scale lease",
    "near": "Samreboi",
    "near_km": 1.9,
    "district": "Wassa Amenfi West",
-   "id": "2025-12-5634n2558w"
+   "id": "2025-11-5632n2553w"
   },
   {
-   "local_id": 4,
-   "ha": 40.23,
+   "local_id": 11,
+   "ha": 42.03,
    "first_seen": "2025-12-16",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-12-03",
    "tile": "T30NYN",
    "licence": "no licence",
    "near": "Pankese",
@@ -114,117 +150,81 @@
    "id": "2025-12-6486n0851w"
   },
   {
-   "local_id": 2,
-   "ha": 38.25,
-   "first_seen": "2026-01-26",
-   "last_seen": "2026-11-18",
-   "tile": "T30NYM",
-   "licence": "prospecting only",
-   "near": "Asamankese",
-   "near_km": 13.4,
-   "district": "Ayensuano",
-   "id": "2026-01-5944n0570w"
+   "local_id": 5,
+   "ha": 41.58,
+   "first_seen": "2026-01-25",
+   "last_seen": "2026-12-01",
+   "tile": "T30NXN",
+   "licence": "no licence",
+   "near": "Mpasatia",
+   "near_km": 10.3,
+   "district": "Atwima Mponua",
+   "id": "2026-01-6692n1933w"
   },
   {
-   "local_id": 4,
-   "ha": 36.72,
+   "local_id": 6,
+   "ha": 37.44,
    "first_seen": "2026-02-19",
-   "last_seen": "2026-10-22",
+   "last_seen": "2026-12-01",
    "tile": "T30NXN",
    "licence": "large-scale lease",
    "near": "Mpasatia",
    "near_km": 8.7,
    "district": "Atwima Nwabiagya South",
    "id": "2026-02-6737n1873w"
-  },
-  {
-   "local_id": 1,
-   "ha": 34.92,
-   "first_seen": "2026-02-02",
-   "last_seen": "2026-11-21",
-   "tile": "T30NXM",
-   "licence": "large-scale lease",
-   "near": "Kyekyewere",
-   "near_km": 3.2,
-   "district": "Prestea/huni Valley",
-   "id": "2026-08-5470n1879w"
-  },
-  {
-   "local_id": 3,
-   "ha": 33.39,
-   "first_seen": "2026-01-15",
-   "last_seen": "2026-10-22",
-   "tile": "T30NYM",
-   "licence": "no licence",
-   "near": "Apam",
-   "near_km": 9.1,
-   "district": "Gomoa Central",
-   "id": "2026-01-5354n0779w"
-  },
-  {
-   "local_id": 5,
-   "ha": 33.3,
-   "first_seen": "2026-08-21",
-   "last_seen": "2026-11-21",
-   "tile": "T30NXN",
-   "licence": "no licence",
-   "near": "Sekyere Kwamang",
-   "near_km": 10.0,
-   "district": "Sekyere Central",
-   "id": "2026-10-7063n1245w"
   }
  ],
  "top_districts": [
   {
    "district": "Wassa Amenfi East",
-   "ha": 2069
+   "ha": 2218
   },
   {
    "district": "Atiwa West",
-   "ha": 1158
+   "ha": 1276
   },
   {
    "district": "Aowin",
-   "ha": 1137
+   "ha": 1170
   },
   {
    "district": "Wassa Amenfi Central",
-   "ha": 1044
+   "ha": 1150
   },
   {
    "district": "Wassa Amenfi West",
-   "ha": 930
+   "ha": 915
   },
   {
    "district": "Ahafo Ano South East",
-   "ha": 777
+   "ha": 905
   },
   {
    "district": "Atwima Mponua",
-   "ha": 773
-  },
-  {
-   "district": "Prestea/huni Valley",
-   "ha": 691
+   "ha": 875
   },
   {
    "district": "Amansie South",
-   "ha": 678
-  },
-  {
-   "district": "Upper Denkyira West",
-   "ha": 635
+   "ha": 805
   },
   {
    "district": "Amansie Central",
-   "ha": 632
+   "ha": 754
+  },
+  {
+   "district": "Prestea/huni Valley",
+   "ha": 744
+  },
+  {
+   "district": "Upper Denkyira West",
+   "ha": 742
   },
   {
    "district": "Kwaebibirem",
-   "ha": 575
+   "ha": 677
   }
  ],
- "data_date": "2026-12-04",
+ "data_date": "2026-12-12",
  "window_days": 365,
  "tiles": [
   "T30NWL",
@@ -239,33 +239,33 @@
  "method_version": "2026.10.3",
  "towns_near": {
   "radius_m": 1000,
-  "count": 846,
-  "with_5ha": 225
+  "count": 891,
+  "with_5ha": 260
  },
  "water": [
   {
    "plant": "Weija",
    "river": "Densu",
-   "ha": 341.4,
-   "no_licence_ha": 341.4
+   "ha": 316.1,
+   "no_licence_ha": 316.1
   },
   {
    "plant": "Kwanyako",
    "river": "Ayensu",
-   "ha": 218.6,
-   "no_licence_ha": 199.5
+   "ha": 204.3,
+   "no_licence_ha": 189.0
   },
   {
    "plant": "Daboase",
    "river": "Pra",
-   "ha": 11048.2,
-   "no_licence_ha": 9482.1
+   "ha": 12633.0,
+   "no_licence_ha": 10834.5
   },
   {
    "plant": "Barekese",
    "river": "Offin",
-   "ha": 224.6,
-   "no_licence_ha": 219.1
+   "ha": 291.0,
+   "no_licence_ha": 277.4
   },
   {
    "plant": "Owabi",
