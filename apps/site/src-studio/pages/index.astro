@@ -12,7 +12,7 @@ import PostCard from '../components/PostCard.astro';
 const DAY = DAY_MS;
 const now = new Date();
 const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-const stories: Story[] = news.flatMap((n) => (n.match ? [{ date: n.date, title: n.title, link: n.link, source: n.source, post: n.match.post }] : []));
+const stories: Story[] = news;
 // On a weekend "this week" is the coming one
 const weekend = today.getUTCDay() === 0 || today.getUTCDay() === 6;
 const thisMonday = weekend ? new Date(mondayOf(today).getTime() + 7 * DAY) : mondayOf(today);
@@ -93,10 +93,11 @@ const todayName = today.toLocaleDateString('en-US', { weekday: 'long', month: 'l
         <ul class="plan">
           <li><strong>Goal:</strong> the satellite evidence reaches people who can act on it: city readers, the diaspora, journalists and NGOs. Not retweets for their own sake.</li>
           <li><strong>Where:</strong> X only for now. @GalamseyTracker posts. Your own account quotes the best post of the week with one line in your words.</li>
-          <li><strong>The week:</strong> Monday a town, Wednesday a city's water, Friday the big numbers. Tuesday and Thursday a place in the news, picked that morning, because the numbers only change on Mondays.</li>
+          <li><strong>The week:</strong> Monday a stretch of a river, Wednesday a city's water, Friday the big numbers. Tuesday and Thursday a place in the news, picked that morning, or else a place from the data.</li>
           <li><strong>Growth:</strong> a new account is seen mostly through others. Quoting the newsrooms' galamsey stories with the satellite picture of that place puts it in front of their readers.</li>
-          <li><strong>Every post:</strong> one picture, one true fact, no question to readers, the link in the first reply, no blame and no names. "Likely galamsey" is our guess.</li>
-          <li><strong>Judge it after four weeks:</strong> followers, views per post, and visits from X in Cloudflare Web Analytics.</li>
+          <li><strong>News:</strong> only reports of harm, like deaths, pits, dirty water, lost farms or raids. Speeches, promises and party politics are left out.</li>
+          <li><strong>Every post:</strong> one single post with one picture, one true fact, the link and #StopGalamseyNow. No question to readers, no blame and no names. "Likely galamsey" is our guess.</li>
+          <li><strong>Judge it after four weeks:</strong> reposts and views per post, followers, and visits from X in Cloudflare Web Analytics. The link moved into the post at the end of December 2026. If posts do clearly worse than before, move it back.</li>
         </ul>
       </details>
       <p class="foot">{summary && <>Made from the satellite data up to {longDate(summary.data_date)}, and the news checked on {todayName}. </>}This page is private. Keep the address to yourself.</p>

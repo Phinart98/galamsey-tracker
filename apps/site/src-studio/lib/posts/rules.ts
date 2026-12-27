@@ -11,19 +11,19 @@ import path from 'node:path';
 import { active, hasPair, onePictureEach, placeById, summary, towns, type Chip, type Place, type Town } from '../../../src/lib/data';
 import { DAY_MS, PITCH_HA, longDate, nearText, noLicenceToMine, placeName } from '../../../src/lib/format';
 import { SITE } from '../../../src/lib/site';
+import { compose } from '../compose';
 
-// One post: the picture plus the three things Philip copies (post text, image description, first reply)
+// One post: the picture plus the two things Philip copies (post text, image description)
 export interface Post {
   slug: string; // the picture's file name and the post's key in the plan (plan.ts)
   kind: string; // what kind of post it is, in words
   title: string;
   alt: string; // image description
-  text: string; // the post itself
-  reply: string; // the first reply, which carries the link
+  text: string; // the whole post, with its link and hashtag (../compose.ts). The wordings are in ../words.ts
   render: () => Promise<Buffer>;
 }
 
-export { SITE };
+export { SITE, compose };
 export const pitches = (ha: number) => Math.round(ha / PITCH_HA);
 export const dataDate = summary ? longDate(summary.data_date) : '';
 
@@ -31,6 +31,8 @@ export const dataDate = summary ? longDate(summary.data_date) : '';
 // choosing: same data, same pick; next week, the next pick
 export const WEEK = summary ? Math.floor(Date.parse(summary.data_date) / (7 * DAY_MS)) : 0;
 export const pick = <T>(list: T[], salt = 0): T => list[(WEEK + salt) % list.length];
+// For kinds that come round every `every` weeks: a number that moves on by one each time they do
+export const round = (every: number) => Math.floor(WEEK / every);
 
 export type Pictured = Place & { chips: { before: Chip; after: Chip } };
 export const galamsey = (p: Place) => noLicenceToMine(p.licence);

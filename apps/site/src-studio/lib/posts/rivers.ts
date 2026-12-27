@@ -1,7 +1,7 @@
 // River walks: a 5 km slice of one river, the stretch with the most land labelled Likely galamsey within 1 km of the
 // water, a different one of the top three each time the river comes round. Rings only on Likely galamsey patches,
 // as on every post (rules.ts), and only those inside the 2 km picture, so the number is what the picture shows.
-// The reply links to that spot on the walk.
+// The post links to that spot on the walk.
 import sharp from 'sharp';
 import { riverTileFile } from '../../../src/lib/og';
 import { tileRel } from '../../../src/lib/pictures.mjs';
@@ -9,7 +9,8 @@ import { endText, pictureSpan, placesOn, rivers, walkHref, type River } from '..
 import { groundM, kmText, labelOnLeft, leftOf, TOWN_ORDER } from '../../../src/lib/rivers-geo';
 import { count, haNum, NEAR_KM, shortMonth } from '../../../src/lib/format';
 import { RIVER_H, RIVER_W, riverPost } from '../designs';
-import { SITE, likelyLand, pick, type Post } from './rules';
+import * as words from '../words';
+import { SITE, compose, likelyLand, round, type Post } from './rules';
 
 export const riverPosts: Post[] = [];
 const SLICE_KM = 5;
@@ -32,9 +33,12 @@ async function slice(r: River, r0: number) {
   return sharp({ create: { width: r.width, height: rows, channels: 3, background: '#3d4a37' } }).composite(parts).jpeg({ quality: 90 }).toBuffer();
 }
 
-rivers.forEach((r, ri) => {
-  const shown = placesOn(r.slug).filter((p) => likelyLand(p) && p.on.in_picture);
-  if (!shown.length || r.length_km < SLICE_KM) return;
+// The rivers with a post take turns week by week (plan.ts), so each one's stretch moves on every time it comes round
+const ready = rivers.map((r) => ({ r, shown: placesOn(r.slug).filter((p) => likelyLand(p) && p.on.in_picture) }))
+  .filter(({ r, shown }) => shown.length && r.length_km >= SLICE_KM);
+const turn = round(ready.length || 1);
+
+ready.forEach(({ r, shown }, ri) => {
   // Every 5 km window, 1 km apart, scored by Likely galamsey hectares in it; the three best that do not overlap
   const windows: { k0: number; ha: number }[] = [];
   for (let k0 = 0; k0 + SLICE_KM <= r.length_km; k0 += 1) {
@@ -46,7 +50,7 @@ rivers.forEach((r, ri) => {
     if (best.every((b) => Math.abs(b.k0 - w.k0) >= SLICE_KM)) best.push(w);
   }
   if (!best.length) return;
-  const { k0 } = pick(best, ri);
+  const { k0 } = best[turn % best.length];
   const inside = shown.filter((p) => p.on.km >= k0 && p.on.km < k0 + SLICE_KM);
   const ha = inside.reduce((a, p) => a + p.ha, 0);
   // Towns in the picture: inside its 2 km width, towns before villages, at least 0.8 km apart, three at most. A town
@@ -72,11 +76,9 @@ rivers.forEach((r, ri) => {
     kind: `River walk: the ${r.name}`,
     title: where,
     alt: `A satellite picture of ${SLICE_KM} km of the ${r.name}${past ? ` at ${past.name}` : ''}, the river running from top to bottom, 2 km wide. Rings mark ${patches} of land cleared in the last 12 months within 1 km of the water, labelled Likely galamsey, ${haText} hectares in all.`,
-    text: pick([
-      `${where}. In these ${SLICE_KM} km of river, satellites saw ${haText} hectares cleared in the last 12 months within 1 km of the water, in ${patches} with signs of mining and no licence to mine.\n\nThe river runs from top to bottom. Rings mark the patches.`,
-      `${SLICE_KM} km of the ${r.name}, ${kmText(leftTop)} to ${kmText(leftBottom)} before ${end}. ${haText} hectares cleared in 12 months within 1 km of the water, in ${patches} with signs of mining and no licence to mine.\n\nWhat runs into the river here runs on downstream.`,
-    ], ri),
-    reply: `Follow the ${r.name} all the way to ${end}, as satellites saw it: ${SITE}${walkHref(r.slug, k0 + SLICE_KM / 2)}`,
+    text: compose(words.river({
+      stretch: `${SLICE_KM} km of the ${r.name}${past ? ` at ${past.name}` : `, ${kmText(leftTop)} before ${end}`}`, ha: haText, patches,
+    }), [`${SITE}${walkHref(r.slug, k0 + SLICE_KM / 2)}`], turn + ri),
     render: async () => riverPost({
       title: where,
       big: haText,

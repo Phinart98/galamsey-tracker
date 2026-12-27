@@ -2,7 +2,8 @@
 import { summary } from '../../../src/lib/data';
 import { LICENCE_SENTENCE, hectares, longDate, num, shortDate, tidyDistrict } from '../../../src/lib/format';
 import { newsPost, townPost } from '../designs';
-import { SITE, lead, pick, pitches, second, type Pictured, type Post } from './rules';
+import * as words from '../words';
+import { SITE, WEEK, compose, lead, pitches, second, type Pictured, type Post } from './rules';
 
 export const townPosts: Post[] = [];
 
@@ -19,18 +20,10 @@ if (lead && summary) {
     kind: 'Town of the week',
     title: `Town of the week: ${town.name}`,
     alt: `Two satellite pictures of the same land near ${where}: before, ${longDate(place.chips.before.date)}, and after, ${longDate(place.chips.after.date)}.`,
-    text: pick([
-      `Within 1 km of ${where}, satellites saw ${hectares(town.ha)} of land cleared with no licence to mine in the last 12 months. That is about ${num(pitches(town.ha))} football pitches.
-
-The pictures show ${which} with signs of mining (open water, as in mining pits), before and after.`,
-      `${rank === 0 ? `No town we track has more land cleared with no licence to mine around it than ${town.name}` : `Few towns we track have more land cleared with no licence to mine around them than ${town.name}`}${district ? ` in ${district}` : ''}: ${hectares(town.ha)} within 1 km, in 12 months.
-
-Here is ${which} with signs of mining (open water, as in mining pits), before and after, seen by satellite.`,
-      `${where}, seen by satellite on ${longDate(place.chips.before.date)} and again on ${longDate(place.chips.after.date)}.
-
-Within 1 km of the town, ${hectares(town.ha)} of land was cleared with no licence to mine in the last 12 months, about ${num(pitches(town.ha))} football pitches.`,
-    ]),
-    reply: `The pictures up close, and every patch around ${town.name}: ${SITE}/places/${place.id}/`,
+    text: compose(words.town({
+      town: town.name, where, ha: hectares(town.ha), pitches: num(pitches(town.ha)), largest: lead.largest, top: rank === 0,
+      before: longDate(place.chips.before.date), after: longDate(place.chips.after.date),
+    }), [`${SITE}/places/${place.id}/`], WEEK),
     render: () => townPost({
       headline: `${hectares(town.ha)} cleared within 1 km of ${town.name}`,
       sub: `Land with no licence to mine, in 12 months: about ${num(pitches(town.ha))} football pitches${district ? `, in ${district}` : ''}. The picture is ${which} with signs of mining that reaches within 1 km, ${hectares(place.ha)} in all.`,
@@ -47,10 +40,10 @@ export function placePost(name: string, districtName: string | null, place: Pict
     kind,
     title: `One place: ${name}`,
     alt: `Two satellite pictures of the same land near ${name}: before, ${longDate(place.chips.before.date)}, and after, ${longDate(place.chips.after.date)}.`,
-    text: `Near ${name}${district ? `, ${district}` : ''}: ${hectares(place.ha)} of land cleared, first seen by satellite on ${longDate(place.first_seen)}.
-
-${LICENCE_SENTENCE[place.licence]}`,
-    reply: `Before and after up close: ${SITE}/places/${place.id}/`,
+    text: compose(words.onePlace({
+      where: `near ${name}${district ? `, ${district}` : ''}`, ha: hectares(place.ha), seen: longDate(place.first_seen),
+      before: longDate(place.chips.before.date), after: longDate(place.chips.after.date),
+    }), [`${SITE}/places/${place.id}/`], WEEK),
     render: () => townPost({
       headline: `${hectares(place.ha)} of land cleared near ${name}`,
       sub: `First seen by satellite on ${longDate(place.first_seen)}${district ? `, in ${district}` : ''}. ${LICENCE_SENTENCE[place.licence]}`,
@@ -69,14 +62,11 @@ export function newsPlacePost(story: { title: string; source: string; date: stri
   return {
     slug,
     kind: 'In the news',
-    title: `In the news: ${name}`,
+    title: `In the news: ${where}`,
     alt: `The headline "${story.title}" (${story.source}), then satellite pictures near ${name}: before, ${longDate(place.chips.before.date)}, and after, ${longDate(place.chips.after.date)}.`,
     // Reads right as a quote of the newsroom's post and on its own, because it names the story's subject itself
-    text: `${story.source} reports on ${subject}. ${subject === name ? 'This is what satellites saw there' : `In ${subject}, satellites saw this`}: ${hectares(place.ha)} of land cleared near ${where}, first seen on ${longDate(place.first_seen)}.
-
-${LICENCE_SENTENCE[place.licence]}`,
-    reply: `The story: ${story.link}
-Before and after up close: ${SITE}/places/${place.id}/`,
+    text: compose(words.inTheNews({ outlet: story.source, subject, name, where, ha: hectares(place.ha), seen: longDate(place.first_seen) }),
+      [`Story: ${story.link}`, `Pictures: ${SITE}/places/${place.id}/`]),
     render: () => newsPost({ headline: story.title, outlet: story.source, date: shortDate(story.date.slice(0, 10)), place: `near ${name}`, before: place.chips.before, after: place.chips.after, line: `${hectares(place.ha)} cleared, first seen ${shortDate(place.first_seen)}. ${LICENCE_SENTENCE[place.licence]}` }),
   };
 }

@@ -8,6 +8,7 @@
     "build:studio": "node scripts/prepare-data.mjs && astro build --config astro.studio.config.mjs",
     "preview": "astro preview",
     "check": "node scripts/prepare-data.mjs && astro check",
+    "test": "node --test \"tests/*.test.mjs\"",
     "deploy:site": "node scripts/deploy-site.mjs",
     "deploy:pictures": "node scripts/deploy-pictures.mjs"
   },

@@ -2,6 +2,8 @@
 // One ready post: the picture, a button to save it, and the words to copy, in the order they are used on X
 import type { Post } from '../lib/posts';
 import type { Story } from '../lib/plan';
+import { LIMIT, xLength } from '../lib/compose';
+import { viaGoogle } from '../lib/news-links';
 
 interface Props { post: Post; heading?: string; level?: 'h2' | 'h3' | 'h4'; textLabel?: string; idPrefix?: string; story?: Story | null }
 const { post, heading, level = 'h3', textLabel = '1. The post', idPrefix = '', story = null } = Astro.props;
@@ -9,23 +11,24 @@ const H = level;
 const fields: [string, string][] = [
   [textLabel, post.text],
   ['2. Image description (tap "Add description" on the picture)', post.alt],
-  ['3. Your first reply to it, with the link', post.reply],
 ];
 ---
 <article id={`${idPrefix}${post.slug}`} class="card">
   {heading && <H class="card-title">{heading}</H>}
   {story && (
     <div class="story">
-      <p>The story: <a href={story.link} rel="noreferrer">{story.title}</a> ({story.source}). Check it is about this place first.</p>
-      <p>Best: find the newsroom's own post of it on X (search the headline or their account), tap Repost, then Quote, and post this picture and text there. Their readers see it under their post. If you cannot find it, post it on its own: the text names the story and the first reply carries its link.</p>
+      <p>The story: <a href={story.link} rel="noreferrer">{story.title}</a> ({story.source}). Check it is about this place first, in this district: some towns share a name.</p>
+      <p>Best: find the newsroom's own post of it on X (search the headline or their account), tap Repost, then Quote, and post this picture and text there. Their readers see it under their post. If you cannot find it, post it on its own: the text names the story and carries its link.</p>
+      {viaGoogle(story.link) && <p><strong>Before you post:</strong> the story link in the text goes through Google News. Open the story and paste the newsroom's own link in its place.</p>}
     </div>
   )}
   <a href={`/${post.slug}.jpg`} class="pic"><img src={`/${post.slug}.jpg`} alt={post.alt} width="1080" height="1350" loading="lazy" decoding="async" /></a>
   <p class="save"><a class="btn" href={`/${post.slug}.jpg`} download={`galamsey-${post.slug}.jpg`}>Save the picture</a></p>
-  {fields.map(([label, value]) => (
+  {fields.map(([label, value], i) => (
     <div class="copy">
       <div class="head"><span class="label">{label}</span><button type="button" class="btn" data-copy>Copy</button></div>
       <p data-text>{value}</p>
+      {i === 0 && <p class="length">{xLength(value)} of {LIMIT} characters, as X counts them. Everything goes in this one post.</p>}
     </div>
   ))}
 </article>
@@ -43,5 +46,6 @@ const fields: [string, string][] = [
   .copy { display: grid; gap: 6px; }
   .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .label { font-weight: 700; }
+  .length { margin: 0; color: var(--muted); font-size: 0.875rem; }
   [data-text] { white-space: pre-line; overflow-wrap: anywhere; margin: 0; padding: 12px; border: 1px solid var(--line); font-size: 0.9375rem; }
 </style>

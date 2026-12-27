@@ -1,16 +1,20 @@
 // The posting calendar: one post every weekday at 13:00 GMT, worked out from the date so it needs no upkeep.
-// Monday the town of the week (after the weekly run). Tuesday and Thursday a place in the news, or else the next
-// kind from the PLACE list. Wednesday a city's water or a river walk in turn. Friday the next kind from the NUMBERS list, and on the
-// first Friday of a month the month in review. Weekends off. Each list moves on a step a week, so a kind returns
-// only after the whole list has gone round (PLACE every 3 weeks, WATER and NUMBERS every 11).
+// Monday a stretch of a river. Wednesday a city's water. Tuesday and Thursday a place in the news, or else the next
+// kind from the PLACE list. Friday the next kind from the NUMBERS list, and on the first Friday of a month the month
+// in review. Weekends off. Each list moves on a step a week (PLACE two), so a river returns every 4 to 6 weeks, a city
+// every 5 and a kind of place every 3 or 4. Rivers, water, districts and the map of dots come round most often
+// because they were shared most in December 2026.
 import { status as runs } from '../../src/lib/data';
 import { DAY_MS } from '../../src/lib/format';
+import { viaGoogle } from './news-links';
 import { sharePosts, type Post } from './posts';
 
-// The cities' water, then a slice of each river walk (a river with no Likely galamsey patch by it is skipped)
-const WATER = ['water-accra', 'river-pra', 'water-kumasi', 'river-offin', 'water-takoradi', 'river-birim', 'water-winneba', 'river-ankobra', 'plants', 'river-densu', 'river-ayensu'];
-const PLACE = ['new', 'shape', 'find', 'explore', 'sheet', 'towns'];
-const NUMBERS = ['rate', 'licence', 'districts', 'explain-pictures', 'sizes', 'map', 'district', 'water-test', 'plate', 'explain-licence', 'explain-satellites'];
+// Rivers with no Likely galamsey patch by them have no post, and the others take turns without them
+const RIVERS = ['river-pra', 'river-offin', 'river-birim', 'river-ankobra', 'river-densu', 'river-ayensu'];
+const WATER = ['water-accra', 'water-kumasi', 'water-takoradi', 'water-winneba', 'plants'];
+const PLACE = ['new', 'town', 'shape', 'find', 'explore', 'sheet', 'towns'];
+// Every other Friday a district, the map of dots or the districts compared, and the rest take turns in between
+const NUMBERS = ['district', 'rate', 'map', 'licence', 'districts', 'sizes', 'district', 'explain-pictures', 'map', 'water-test', 'districts', 'plate', 'district', 'explain-licence', 'map', 'explain-satellites'];
 const NEWS_DAYS = new Set([2, 4]);
 // What each kind is called, so a day says what it is for even when this week's data could not make its post
 const KIND: Record<string, string> = {
@@ -26,7 +30,7 @@ const KIND: Record<string, string> = {
   'explain-licence': 'How we check the licence', 'explain-satellites': 'How satellites see it',
 };
 // Kinds whose picture or numbers name a place: made from Monday's data, so not shown before it arrives
-const NAMES_A_PLACE = new Set(['town', 'district', 'month', 'explain-pictures', 'water-test', 'plate', ...WATER.filter((k) => k !== 'plants'), ...PLACE]);
+const NAMES_A_PLACE = new Set(['district', 'month', 'explain-pictures', 'water-test', 'plate', ...RIVERS, ...WATER.filter((k) => k !== 'plants'), ...PLACE]);
 const EPOCH = Date.UTC(2026, 0, 5); // a Monday: weeks are counted from here, so the lists never restart in January
 const FRESH_HOURS = 48; // a story older than this is not worth quoting
 const DAY = DAY_MS;
@@ -72,6 +76,7 @@ export function week(monday: Date, today: Date, stories: Story[]): Slot[] {
   const bySlug = new Map(sharePosts.map((p) => [p.slug, p]));
   // The weekly run on the next Monday brings new data. Posts that name a place are made from it then
   const nextRun = today.getTime() + (((8 - today.getUTCDay()) % 7) || 7) * DAY;
+  const riversNow = RIVERS.filter((k) => bySlug.has(k));
   const used = new Set<string>(); // kinds already given to a day, so a stand-in does not repeat one
   const fresh = stories.filter((s) => today.getTime() + DAY - Date.parse(s.date) <= FRESH_HOURS * 3600e3);
   return [0, 1, 2, 3, 4].map((i): Slot => {
@@ -83,7 +88,7 @@ export function week(monday: Date, today: Date, stories: Story[]): Slot[] {
     const tuesday = fromList(PLACE, 2 * w, have);
     const firstFriday = wd === 5 && d.getUTCDate() <= 7;
     const newData = d.getTime() >= nextRun;
-    const planned = wd === 1 ? 'town'
+    const planned = wd === 1 ? fromList(riversNow.length ? riversNow : RIVERS, w, have)
       : wd === 2 ? tuesday
       : wd === 3 ? fromList(WATER, w, have)
       : wd === 4 ? fromList(PLACE, 2 * w + 1, have, tuesday)
@@ -96,7 +101,7 @@ export function week(monday: Date, today: Date, stories: Story[]): Slot[] {
     used.add(slug);
     const plannedKind = KIND[planned] ?? 'The planned post';
     const known = bySlug.get(slug);
-    const kind = known?.kind ?? KIND[slug] ?? 'Another post';
+    const kind = KIND[slug] ?? known?.kind ?? 'Another post';
     const backupName = lower(kind);
     let post = newData && NAMES_A_PLACE.has(slug) ? null : known ?? null;
     let title = post?.title ?? (known || newData ? `${kind}, made from Monday's new data` : `${kind}: not ready this week`);
@@ -105,13 +110,14 @@ export function week(monday: Date, today: Date, stories: Story[]): Slot[] {
     if (NEWS_DAYS.has(wd)) {
       title = `A place in the news, or ${backupName}`;
       if (status === 'today' && fresh.length) {
-        story = fresh[0];
+        // The newsroom's own link where there is one, because a Google News link has to be swapped by hand
+        story = fresh.find((s) => !viaGoogle(s.link)) ?? fresh[0];
         post = story.post;
         title = post.title; // 'In the news: <place>'
       } else if (status === 'today') {
-        note = `No story from the last two days names a place we cover, so post ${backupName}.`;
+        note = `No story of galamsey harm from the last two days names a place we cover, so post ${backupName}.`;
       } else if (status === 'ahead') {
-        note = `Decided that morning from the news. If no story names a place we cover, post ${backupName}${post ? ', shown here' : ", made from Monday's new data"}.`;
+        note = `Decided that morning from the news. If no story of galamsey harm names a place we cover, post ${backupName}${post ? ', shown here' : ", made from Monday's new data"}.`;
       }
     } else if (standIn) {
       note = `${plannedKind} is not ready from the latest data, so this post stands in. It may change after the next weekly update.`;
@@ -120,7 +126,7 @@ export function week(monday: Date, today: Date, stories: Story[]): Slot[] {
       note = newData ? 'It is made from the data that arrives on Monday morning, so it shows here from then.'
         : "This week's data could not make this kind of post. Use any post from another day, or skip the day.";
     } else if (wd === 1 && status === 'today' && !ranToday(d)) {
-      note = "The weekly update has not finished yet, so this is last week's town. Check again after it runs, or post another day's kind.";
+      note = "The weekly update has not finished yet, so this is made from last week's data. Check again after it runs, because the number may change a little.";
     } else if (!post) {
       note = 'It is made from the data that arrives on Monday morning, so it shows here from then.';
     } else if (newData) {

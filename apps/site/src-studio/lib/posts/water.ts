@@ -5,7 +5,8 @@ import { water } from '../../../src/lib/data';
 import { num, placeName, shortDate } from '../../../src/lib/format';
 import { catchments, inside } from '../../../src/lib/plants';
 import { RIVER, barsPost, waterPost } from '../designs';
-import { SITE, photo, pick, type Post } from './rules';
+import * as words from '../words';
+import { SITE, WEEK, compose, photo, pick, type Post } from './rules';
 
 export const waterPosts: Post[] = [];
 
@@ -38,18 +39,12 @@ CITIES.forEach((c, ci) => {
   const candidates = photo.filter((p) => inside([p.lon, p.lat], polys)).slice(0, 3);
   const shown = candidates.length ? pick(candidates, ci) : undefined;
   const haText = num(Math.round(ha));
-  const it = c.plants.length > 1 ? 'them' : 'it';
   waterPosts.push({
     slug: c.slug,
     kind: 'City water',
     title: `From this to your tap in ${c.city}`,
     alt: `${haText} hectares of land cleared with no licence to mine in 12 months, on the land that drains to ${c.name}.${shown ? ` A satellite picture of one cleared patch upstream, ${placeName(shown)}, with a line following the water from it` : ' A line follows the water'} down ${c.river.replace('The ', 'the ')} to ${c.plant} and to taps in ${c.city}.`,
-    text: pick([
-      `${c.lead} In the last 12 months, satellites saw ${haText} hectares of land cleared with no licence to mine on the land that drains to ${it}.\n\nWhen it rains, mud from cleared land and mining pits washes into the river, and the water gets harder and dearer to treat.`,
-      `${haText} hectares of land cleared with no licence to mine in 12 months, all on land that drains to ${c.name}. ${c.tap}.\n\nWhen it rains, mud from that land washes into the river the plant draws from.`,
-      `Water for taps in ${c.city} is treated at ${c.name}. On the land that drains to ${it}, satellites saw ${haText} hectares of land cleared with no licence to mine in the last 12 months.\n\nMore mud in the river makes the water harder and dearer to treat.`,
-    ], ci),
-    reply: `Every water plant downstream of the clearing, with the map: ${SITE}/#mud`,
+    text: compose(words.cityWater({ lead: c.lead, ha: haText, plants: c.name, tap: c.tap, city: c.city }), [`${SITE}/#mud`], WEEK + ci),
     render: () => waterPost({
       title: `From this to your tap in ${c.city}`, big: haText,
       line: `cleared with no licence to mine in 12 months, on the land that drains to ${c.name}`,
@@ -65,8 +60,7 @@ if (plantRows.length >= 3) {
   waterPosts.push({
     slug: 'plants', kind: 'All five water plants', title: 'Cleared land upstream of each water plant',
     alt: `Bars for the land cleared with no licence to mine upstream of each water treatment plant: ${plantRows.map((w) => `${w.plant} on the ${w.river}, ${num(w.ha)} hectares`).join(', ')}.`,
-    text: `Land cleared with no licence to mine in 12 months, on the land that drains to each water treatment plant:\n\n${plantRows.map((w) => `${w.plant} (${w.river}): ${num(w.ha)} ha`).join('\n')}\n\nWhen it rains, mud from cleared land washes into the rivers the plants draw from.`,
-    reply: `The map of what drains where: ${SITE}/#mud`,
+    text: compose(words.allPlants({ plant: plantRows[0].plant, river: plantRows[0].river, ha: num(plantRows[0].ha) }), [`${SITE}/#mud`]),
     render: () => barsPost({ title: 'Upstream of the water plants', line: 'Land cleared with no licence to mine in 12 months, on the land that drains to each plant', rows: plantRows.map((w) => ({ label: `${w.plant}, on the ${w.river}`, value: w.ha, text: `${num(w.ha)} ha` })), sub: 'When it rains, mud from cleared land washes into the river each plant draws from.', color: RIVER }),
   });
 }
