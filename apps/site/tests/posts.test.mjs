@@ -19,10 +19,10 @@ const v = {
   rank: 'one of the largest patches', months: 'four', coords: '6.1234, -2.1234', perDay: '100', share: '100%', n: '12,345',
   standing: 'one of the five districts', tenths: '10', many: 'Thousands of', month: 'September 2026',
   lead: 'Winneba, Swedru and Kasoa get their water from the Kwanyako treatment plant on the Ayensu.', plants: 'the Barekese and Owabi plants',
-  tap: 'Daboase supplies Sekondi-Takoradi, with Inchaban', city: 'Takoradi', plant: 'Barekese', river: 'Ankobra', stretch: `5 km of the Ankobra at ${TOWN}`, patches: '123 patches',
+  tap: 'Daboase supplies Sekondi-Takoradi, with Inchaban', city: 'Takoradi', plant: 'Barekese', river: 'Ankobra', years: '2017, 2020, 2022 and 2026', stretch: `5 km of the Ankobra at ${TOWN}`, patches: '123 patches',
 };
 // Kinds whose place already carries its "near" or "19 km from"
-const PLACED = new Set(['onePlace', 'newClearing', 'shape', 'find', 'explore']);
+const PLACED = new Set(['onePlace', 'newClearing', 'shape', 'find', 'explore', 'spread']);
 
 for (const [kind, make] of Object.entries(words)) {
   const w = make(PLACED.has(kind) ? { ...v, where: `15 km from ${v.where}` } : v);

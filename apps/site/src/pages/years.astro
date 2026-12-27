@@ -1,0 +1,35 @@
+---
+// Every place we have over the years, one under the other: scroll for the next place, tap for the next year
+import Base from '../layouts/Base.astro';
+import YearViewer from '../components/YearViewer.astro';
+import { count, num } from '../lib/format';
+import { MIN_HA, likelyHa, spreadHeading, spreads, yearOf } from '../lib/spread';
+
+const firsts = [...new Set(spreads.map((s) => yearOf(s.pictures[0].date)))].sort().join(' or ');
+const intro = `Satellite pictures of ${count(spreads.length)} ${spreads.length === 1 ? 'place' : 'places'} in southern Ghana, each seen four times since ${firsts}.`;
+---
+<Base title="The same land over the years" description={spreads.length ? `${intro} See how clearing spread across the same 5 km of land.` : undefined}>
+  <div class="wrap">
+    <h1>The same land over the years</h1>
+    {spreads.length === 0 ? <p>The pictures over the years have not been made yet.</p> : (
+      <>
+        <p class="lead">{intro} Each picture shows the same 5 km of land. Tap a year to see it.</p>
+        <p class="measure">These are not typical places. A program picks the ones where bare ground spread the most, on land where the Minerals Commission's register shows no licence to mine. The pictures show what changed, not who did it. <a href="/method#years">How we choose these places</a></p>
+        {spreads.map((s) => {
+          const ha = likelyHa(s);
+          return (
+            <YearViewer spread={s} heading={spreadHeading(s)}>
+              {ha >= MIN_HA && <p>In the last 12 months alone, satellites saw {num(ha)} hectares of likely galamsey here.</p>}
+            </YearViewer>
+          );
+        })}
+      </>
+    )}
+  </div>
+</Base>
+
+<style>
+  h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; margin: 32px 0 12px; max-width: 24ch; }
+  .lead { font-size: 1.1875rem; line-height: 1.45; max-width: 60ch; margin: 0 0 12px; }
+  .measure { margin: 0 0 32px; }
+</style>

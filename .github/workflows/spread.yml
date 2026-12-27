@@ -1,0 +1,89 @@
+name: The same land over the years
+
+# The four pictures over the years of the places where mining spread most, made once a year after the dry season. The
+# pictures and the list that names them (pipeline/out/spread) are kept together on the `spread-state` release. The
+# weekly run, which this workflow starts when it is done (publish only), publishes them with the place pictures and
+# builds the pages from them. If fewer than four places pass, the last set stays.
+on:
+  schedule:
+    - cron: "47 4 20,27 4 *"  # 20 April, after the dry season (November to March), and a week later if that failed
+  # By hand: not on a Monday morning. A late start of the weekly run can take the place of the publishing run this one
+  # asks for, and the new pictures would then wait a week
+  workflow_dispatch:
+
+concurrency:
+  group: spread
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # the release that keeps the pictures
+  actions: write   # to start the weekly run, which publishes them
+
+env:
+  STATE_TAG: pipeline-state
+  STATE_FILE: pipeline-state.tar.gz
+  SPREAD_TAG: spread-state
+  SPREAD_FILE: spread.tar.gz
+
+jobs:
+  spread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync
+        working-directory: pipeline
+
+      # The patches choose the squares, and the names say where they are
+      - name: Get the place list and town names from the last weekly run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out '*places/index.json' '*cache/places/*'
+
+      # The last set stays published until the new site is up, so once there is an archive the run must have it
+      - name: Get the last set
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=$(gh release view "$SPREAD_TAG" --json assets --jq '.assets[].name' 2>/dev/null) || {
+            gh release create "$SPREAD_TAG" --title "Pictures over the years" --notes "Four pictures over the years of each place, kept between runs. Replaced every run."
+            assets=""
+          }
+          if grep -qx -e "$SPREAD_FILE" -e "spare-$SPREAD_FILE" <<<"$assets"; then
+            bash .github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out
+          else
+            echo "::warning::The release has no archive yet, so this is the first set"
+          fi
+
+      # The second date is only for a year whose first one failed
+      - name: Is there a new set already
+        id: due
+        run: |
+          made=$(jq -r '.made // ""' pipeline/out/spread/places.json 2>/dev/null || true)
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$made" > "$(date -u -d '14 days ago' +%F)" ]]; then
+            echo "Made on $made, so there is nothing to do"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Choose the places and make their pictures
+        if: steps.due.outputs.go == 'yes'
+        working-directory: pipeline
+        run: uv run python -m tracker.run spread
+
+      - name: Keep the set on the release
+        if: steps.due.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/save-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out spread
+
+      # Pictures and pages go live together. publish_only skips the pipeline steps
+      - name: Start the weekly run to publish them
+        if: steps.due.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run weekly.yml --ref "$GITHUB_REF_NAME" -f publish_only=true

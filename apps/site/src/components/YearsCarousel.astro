@@ -1,0 +1,145 @@
+---
+// Every place we have, each in four different years. All four years of a place are in view together, so a swipe only ever means
+// the next place. The browser does the scrolling (it works without scripts), and nothing moves by itself.
+// Each picture starts as its small file. The large one is downloaded when its place comes into view. From the third place
+// on, the small ones wait too, until the place before is in view: a browser would fetch all of them with the page.
+import { count, longDate, num } from '../lib/format';
+import { MIN_HA, likelyHa, spreadUrl, spreadHeading, spreadsInTurn as places, yearOf } from '../lib/spread';
+
+const firsts = [...new Set(places.map((s) => yearOf(s.pictures[0].date)))].sort();
+---
+<section class="band years" aria-labelledby="years" data-years>
+  <h2 id="years">The same land over the years</h2>
+  <p class="intro">The pictures above go back a year or two. These go back to {firsts.join(' or ')}, to show how clearing spread across 5 km of land in {count(places.length)} {places.length === 1 ? 'place' : 'places'}.</p>
+  <ul class="track" data-track>
+    {places.map((s, i) => {
+      const ha = likelyHa(s);
+      return (
+        <li>
+          <h3><a href={`/years/#${s.id}`}>{spreadHeading(s)}</a></h3>
+          <a class="four" href={`/years/#${s.id}`} tabindex="-1" draggable="false">
+            {s.pictures.map((p) => (
+              <span>
+                <img src={i < 2 ? spreadUrl(p.small) : undefined} data-small={i < 2 ? undefined : spreadUrl(p.small)} data-large={spreadUrl(p.file)} alt={`The land on ${longDate(p.date)}`} width="240" height="240" loading="lazy" decoding="async" draggable="false" />
+                {i >= 2 && <noscript><img src={spreadUrl(p.small)} alt={`The land on ${longDate(p.date)}`} width="240" height="240" loading="lazy" /></noscript>}
+                <strong>{yearOf(p.date)}</strong>
+              </span>
+            ))}
+          </a>
+          {ha >= MIN_HA && <p>In the last 12 months alone, satellites saw {num(ha)} hectares of likely galamsey here.</p>}
+        </li>
+      );
+    })}
+  </ul>
+  <noscript><style is:inline>.years img[data-small] { display: none; }</style></noscript>
+  <div class="controls">
+    <div class="move" data-move hidden>
+      <button type="button" class="btn" aria-label="Previous place" data-back>Previous</button>
+      <button type="button" class="btn" aria-label="Next place" data-next>Next</button>
+      <span aria-live="polite" data-at></span>
+    </div>
+    <a class="btn primary" href="/years/">See these places larger</a>
+  </div>
+  <p class="muted small measure">We picked places where bare ground spread the most, so they are not typical. The Minerals Commission's register shows no licence to mine on any of them. The pictures show what changed, not who did it.</p>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-years]');
+  if (box) {
+    const get = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+    const track = get('track'), at = get('at'), back = get<HTMLButtonElement>('back'), next = get<HTMLButtonElement>('next');
+    const slides = [...track.children] as HTMLElement[];
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let now = -1;
+    const mark = () => {
+      const to = Math.min(slides.length - 1, Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft)));
+      if (to === now) return;
+      now = to;
+      at.textContent = `Place ${now + 1} of ${slides.length}`;
+      // aria-disabled, not disabled: a disabled button would drop the keyboard's place at the last slide
+      back.setAttribute('aria-disabled', String(now === 0));
+      next.setAttribute('aria-disabled', String(now === slides.length - 1));
+    };
+    // Our own scroll for the buttons, since the browser's takes up to 0.8 s on a wide screen. Snapping is off meanwhile,
+    // or it would pull each step back
+    const MS = 400;
+    let frame = 0;
+    const stop = () => { cancelAnimationFrame(frame); track.style.scrollSnapType = ''; };
+    const go = (to: number) => {
+      if (!slides[to]) return;
+      stop();
+      const from = track.scrollLeft, began = performance.now();
+      const end = Math.min(slides[to].offsetLeft - slides[0].offsetLeft, track.scrollWidth - track.clientWidth);
+      if (still.matches) { track.scrollLeft = end; return; }
+      track.style.scrollSnapType = 'none';
+      const step = (time: number) => {
+        const part = Math.min(1, Math.max(0, (time - began) / MS));
+        track.scrollLeft = from + (end - from) * (1 - (1 - part) ** 3);
+        if (part < 1) frame = requestAnimationFrame(step);
+        else stop();
+      };
+      frame = requestAnimationFrame(step);
+    };
+    if (slides.length > 1) {
+      get('move').hidden = false;
+      back.addEventListener('click', () => go(now - 1));
+      next.addEventListener('click', () => go(now + 1));
+      track.addEventListener('scroll', mark, { passive: true });
+      // A hand on the pictures takes over from the buttons
+      for (const type of ['wheel', 'touchstart']) track.addEventListener(type, stop, { passive: true });
+      // Tabbing to a place brings all of it into view, not only its name
+      slides.forEach((s, i) => s.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) go(i); }));
+      mark();
+    }
+    const small = (place: Element) => {
+      for (const img of place.querySelectorAll<HTMLImageElement>('img[data-small]')) {
+        img.src = img.dataset.small!;
+        delete img.dataset.small;
+      }
+    };
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        seen.unobserve(e.target);
+        small(e.target);
+        if (e.target.nextElementSibling) small(e.target.nextElementSibling);
+        for (const img of e.target.querySelectorAll<HTMLImageElement>('img[data-large]')) {
+          // The small picture stays until the large one has fully arrived
+          const large = new Image();
+          large.onload = () => { img.src = large.src; };
+          large.src = img.dataset.large!;
+        }
+      }
+    }, { threshold: 0.3 });
+    slides.forEach((s) => seen.observe(s));
+  }
+</script>
+
+<style>
+  .track {
+    list-style: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); display: flex; gap: 28px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); overscroll-behavior-x: contain;
+  }
+  /* The buttons take over from the scroll bar once the script runs */
+  .track:has(~ .controls > .move:not([hidden])) { scrollbar-width: none; }
+  /* Narrower than the page, so the edge of the next place shows there is more */
+  .track li { flex: 0 0 calc(100% - 56px); scroll-snap-align: start; }
+  .track li:only-child { flex-basis: 100%; }
+  h3 { font-size: 1.125rem; line-height: 1.3; margin: 0 0 10px; }
+  .four { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 4px; text-decoration: none; }
+  .four span { display: block; min-width: 0; }
+  .four img { width: 100%; aspect-ratio: 1; background: var(--paper-2); }
+  .four strong { display: block; padding-top: 6px; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .four:hover strong { text-decoration: underline; }
+  .track p { margin: 12px 0 0; max-width: 60ch; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 20px; }
+  .move { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .move .btn { padding-inline: 14px; }
+  .move [aria-disabled='true'] { color: var(--muted); border-color: var(--line); cursor: default; text-decoration: none; }
+  .measure { margin: 20px 0 0; }
+  @media (min-width: 720px) {
+    .four { grid-template-columns: repeat(4, 1fr); }
+    .four strong { font-size: 1.5rem; }
+    .controls { justify-content: space-between; }
+  }
+</style>

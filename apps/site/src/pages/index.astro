@@ -4,10 +4,12 @@ import Pair from '../components/Pair.astro';
 import LicenceTag from '../components/LicenceTag.astro';
 import LikelyTag from '../components/LikelyTag.astro';
 import LabelKey from '../components/LabelKey.astro';
+import YearsCarousel from '../components/YearsCarousel.astro';
 import WaterMap from '../components/WaterMap.astro';
 import Src from '../components/Src.astro';
 import { PLANTS } from '../lib/plants';
 import { plantOnRiver, rivers, thumbnail, tileUrl } from '../lib/rivers';
+import { spreadsInTurn } from '../lib/spread';
 import { active, doorstep, summary, townsNear, water, where } from '../lib/data';
 import { Count, LICENCES, count, LICENCE_SENTENCE, haNum, hectares, longDate, num, pct, tidyDistrict } from '../lib/format';
 
@@ -77,9 +79,11 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
       </section>
     )}
 
+    {spreadsInTurn.length > 0 && <YearsCarousel />}
+
     <section class="band find" aria-labelledby="find" data-find hidden>
       <h2 id="find">Find a town or village</h2>
-      <p class="intro">See how much land was cleared within 1 km of it in the last 12 months.</p>
+      <p class="intro">Look for a place you know. See how much land was cleared within 1 km of it in the last 12 months.</p>
       <label class="field">
         <span class="visually-hidden">Town or village name</span>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

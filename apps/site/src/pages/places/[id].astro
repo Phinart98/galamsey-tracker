@@ -3,9 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Pair from '../../components/Pair.astro';
 import LicenceTag from '../../components/LicenceTag.astro';
 import LikelyTag from '../../components/LikelyTag.astro';
+import YearViewer from '../../components/YearViewer.astro';
 import LabelKey from '../../components/LabelKey.astro';
 import Share from '../../components/Share.astro';
 import { CONTACT_EMAIL, mailto } from '../../lib/site';
+import { spreadAround, spreadHeading, yearOf } from '../../lib/spread';
 import { onRiver } from '../../lib/rivers';
 import { hasCard, hasPair, places, redirects, type Place } from '../../lib/data';
 import { GOOGLE_NOTE, LICENCE_SENTENCE, NO_PICTURE, noLicenceToMine, noPicture, coords, district, googleEarth, googleMaps, hectares, longDate, placeName } from '../../lib/format';
@@ -23,6 +25,8 @@ const licensed = place ? !noLicenceToMine(place.licence) : false;
 const reading = place?.signs && !('missing' in place.signs) ? place.signs : null;
 // Patches within 1 km of a river we walk link to their spot on the walk (the weekly run keeps this current)
 const river = place?.active ? onRiver(place) : null;
+// The few 5 km squares pictured over the years (lib/spread.ts): a patch inside one shows its square
+const around = place ? spreadAround(place) : undefined;
 ---
 {to ? (
   <html lang="en-GH">
@@ -96,6 +100,14 @@ const river = place?.active ? onRiver(place) : null;
         </div>
       </div>
 
+      {around && (
+        <YearViewer spread={around} heading={`The land around this patch since ${yearOf(around.pictures[0].date)}`} intro="The same 5 km of land, in four different years.">
+          <p><strong>{spreadHeading(around)}</strong></p>
+          <p>The Minerals Commission's register shows no licence to mine here. The pictures show what changed, not who did it. <a href="/method#years">How we choose these places</a></p>
+          <p><a href="/years/">See other places over the years</a></p>
+        </YearViewer>
+      )}
+
       <section class="band">
         <h2>What this page does and does not say</h2>
         <div class="measure">
@@ -125,5 +137,5 @@ const river = place?.active ? onRiver(place) : null;
   .google p { margin: 10px 0 0; max-width: 52ch; }
   .note { background: var(--paper-2); padding: 12px 14px; }
   .nopair { aspect-ratio: 2 / 1; display: grid; place-items: center; padding: 24px; text-align: center; background: var(--paper-2); margin: 0; }
-  .band { margin-top: 40px; }
+  .band, .grid + :global(.how) { margin-top: 40px; }
 </style>

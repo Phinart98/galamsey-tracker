@@ -1,6 +1,6 @@
 {
  "about": "Every outside source the tracker relies on, and every claim the public site makes or plans to make, with how it is backed. Status values. Sources: live-data (our code reads it directly), checked (opened and the specific fact confirmed, with date), cited (from docs/research, not re-opened for this use), rejected (tested or considered and not used). Claims: measured (our own test, see evidence), sourced (backed by a checked source), unverified (needs a source before it is published), to-confirm (Philip must confirm). Rule: add a source here the moment research uses it. Nothing marked unverified or to-confirm goes on the public site. This file is the full reading list. The public site's reference list is derived from it: a source is listed on the site only if a claim published on the site cites it, like a paper's references.",
- "updated": "2026-10-31",
+ "updated": "2026-12-27",
  "sources": [
   {
    "id": "opera-dist-alert",
@@ -994,6 +994,28 @@
     "opera-dist-alert"
    ],
    "status": "measured"
+  },
+  {
+   "id": "spread-pictures",
+   "text": "The same land over the years: four Sentinel-2 pictures of the same 5 km square, dry season, the first from 2017 or 2018, colours evened so the forest is one green",
+   "where": "home, /years/, place pages inside a square, /method#years, studio post",
+   "evidence": [
+    "sentinel2-earth-search",
+    "sentinel2",
+    "own-spike-log s40"
+   ],
+   "status": "measured"
+  },
+  {
+   "id": "spread-choice",
+   "text": "The places are chosen by a program for the most spread: at most 5% bright bare ground at first, at least 12% now, at least 15 ha Likely galamsey, no mining lease touching the square, checked again weekly",
+   "where": "home, /years/, /method#years",
+   "evidence": [
+    "own-spike-log s40",
+    "minerals-commission-cadastre"
+   ],
+   "status": "measured",
+   "caveat": "Chosen because they changed most, so not typical, and the page says so"
   }
  ]
 }

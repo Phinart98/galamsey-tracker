@@ -1,5 +1,5 @@
 ---
-// One ready post: the picture, a button to save it, and the words to copy, in the order they are used on X
+// One ready post: the picture (or four to swipe through), a button to save it, and the words to copy, in the order they are used on X
 import type { Post } from '../lib/posts';
 import type { Story } from '../lib/plan';
 import { LIMIT, xLength } from '../lib/compose';
@@ -8,9 +8,11 @@ import { viaGoogle } from '../lib/news-links';
 interface Props { post: Post; heading?: string; level?: 'h2' | 'h3' | 'h4'; textLabel?: string; idPrefix?: string; story?: Story | null }
 const { post, heading, level = 'h3', textLabel = '1. The post', idPrefix = '', story = null } = Astro.props;
 const H = level;
+const pics = [post, ...(post.more ?? [])];
+const many = pics.length > 1;
 const fields: [string, string][] = [
   [textLabel, post.text],
-  ['2. Image description (tap "Add description" on the picture)', post.alt],
+  ...pics.map((p, i): [string, string] => [many ? `${i + 2}. Description of picture ${i + 1}` : '2. Image description (tap "Add description" on the picture)', p.alt]),
 ];
 ---
 <article id={`${idPrefix}${post.slug}`} class="card">
@@ -22,8 +24,15 @@ const fields: [string, string][] = [
       {viaGoogle(story.link) && <p><strong>Before you post:</strong> the story link in the text goes through Google News. Open the story and paste the newsroom's own link in its place.</p>}
     </div>
   )}
-  <a href={`/${post.slug}.jpg`} class="pic"><img src={`/${post.slug}.jpg`} alt={post.alt} width="1080" height="1350" loading="lazy" decoding="async" /></a>
-  <p class="save"><a class="btn" href={`/${post.slug}.jpg`} download={`galamsey-${post.slug}.jpg`}>Save the picture</a></p>
+  {many && <p class="save">Save all {pics.length} pictures and add them to the one post in this order. Readers swipe through them.</p>}
+  <div class:list={['pics', { many }]}>
+    {pics.map((p, i) => (
+      <div>
+        <a href={`/${p.slug}.jpg`} class="pic"><img src={`/${p.slug}.jpg`} alt={p.alt} width="1080" height="1350" loading="lazy" decoding="async" /></a>
+        <p class="save"><a class="btn" href={`/${p.slug}.jpg`} download={`galamsey-${p.slug}.jpg`}>{many ? `Save picture ${i + 1}` : 'Save the picture'}</a></p>
+      </div>
+    ))}
+  </div>
   {fields.map(([label, value], i) => (
     <div class="copy">
       <div class="head"><span class="label">{label}</span><button type="button" class="btn" data-copy>Copy</button></div>
@@ -41,6 +50,9 @@ const fields: [string, string][] = [
   .card-title { margin: 0; }
   .pic img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
   .save { margin: 0; }
+  .pics, .pics > div { display: grid; gap: 12px; }
+  .pics.many { grid-template-columns: 1fr 1fr; }
+  .pics > div { min-width: 0; justify-items: start; }
   .story { margin: 0; padding: 12px; border: 2px solid var(--ink); display: grid; gap: 8px; overflow-wrap: anywhere; }
   .story p { margin: 0; }
   .copy { display: grid; gap: 6px; }

@@ -1,0 +1,137 @@
+---
+// Four pictures of one 5 km square over the years. The four small pictures are the controls, so the change shows before
+// anything is tapped. It never plays by itself, and a large picture is only downloaded when it is asked for (the small
+// one, already there, stands in until it arrives).
+import { longDate } from '../lib/format';
+import { mainPatch, spreadUrl, yearOf, type Spread } from '../lib/spread';
+
+// The words under the year button go in the slot
+interface Props { spread: Spread; heading: string; intro?: string }
+const { spread: s, heading, intro } = Astro.props;
+const shots = s.pictures.map((p) => ({
+  year: yearOf(p.date), taken: `Taken ${longDate(p.date)}`, src: spreadUrl(p.file), small: spreadUrl(p.small),
+  alt: `Satellite picture of the 5 km of land on ${longDate(p.date)}`,
+}));
+---
+<section class="band how" id={s.id} aria-labelledby={`how-${s.id}`} data-how>
+  <h2 id={`how-${s.id}`}>{heading}</h2>
+  {intro && <p class="intro">{intro}</p>}
+  <div class="got">
+    <div class="dates" aria-live="polite">
+      <p class="year" data-year>{shots[0].year}</p>
+      <p class="took" data-took>{shots[0].taken}</p>
+    </div>
+    <div class="pics">
+      <div class="stage" data-stage>
+        {shots.map((p, i) => (
+          <div class:list={['shot', { on: i === 0 }]} style={`background-image:url("${p.small}")`} aria-hidden={i ? 'true' : undefined} data-year={p.year} data-took={p.taken}>
+            <img src={i ? undefined : p.src} data-src={i ? p.src : undefined} alt={p.alt} width="810" height="810" loading="lazy" decoding="async" draggable="false" />
+          </div>
+        ))}
+      </div>
+      <div class="strip" role="group" aria-label="Pick a year" data-strip>
+        {shots.map((p, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+            <img src={p.small} alt="" width="240" height="240" loading="lazy" decoding="async" /><span>{p.year}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <button type="button" class="btn primary next" data-next>Show {shots[1].year}</button>
+    <div class="words">
+      <slot />
+      <p><a href={`/map#${mainPatch(s)!.id}`}>See the cleared patches here on the map</a></p>
+    </div>
+  </div>
+  <noscript>
+    <style is:inline>.how .dates, .how .pics, .how .next { display: none !important; }</style>
+    <div class="all">
+      {shots.map((p) => <figure><img src={p.src} alt={p.alt} width="810" height="810" loading="lazy" /><figcaption><strong>{p.year}</strong> {p.taken}</figcaption></figure>)}
+    </div>
+  </noscript>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-how]')) {
+    const get = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+    const stage = get('stage'), strip = get('strip'), next = get<HTMLButtonElement>('next');
+    const [year, took] = box.querySelectorAll<HTMLElement>('.dates > p');
+    const shots = [...stage.children] as HTMLElement[];
+    const buttons = [...strip.children] as HTMLButtonElement[];
+    const last = shots.length - 1;
+    let now = 0;
+    const load = (i: number) => {
+      const img = shots[i]?.querySelector('img');
+      if (img?.dataset.src) { img.loading = 'eager'; img.src = img.dataset.src; delete img.dataset.src; }
+    };
+    const show = (to: number) => {
+      if (to === now || to < 0 || to > last) return;
+      load(to);
+      shots.forEach((e, i) => {
+        // The old picture stays whole underneath while the new one fades in over it
+        e.classList.toggle('was', i === now);
+        e.classList.toggle('on', i === to);
+        e.ariaHidden = i === to ? null : 'true';
+      });
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === to)));
+      year.textContent = shots[to].dataset.year!;
+      took.textContent = shots[to].dataset.took!;
+      now = to;
+      next.textContent = to < last ? `Show ${shots[to + 1].dataset.year}` : `Back to ${shots[0].dataset.year}`;
+      load(to + 1);
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    next.addEventListener('click', () => show(now < last ? now + 1 : 0));
+    strip.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      show(now + step);
+      buttons[now].focus();
+    });
+    // Swipe or drag: 40 px sideways moves one picture. Up and down still scrolls the page (touch-action)
+    let from: number | null = null;
+    stage.addEventListener('pointerdown', (e) => { from = e.clientX; load(now + 1); });
+    addEventListener('pointerup', (e) => {
+      if (from !== null && Math.abs(e.clientX - from) > 40) show(now + (e.clientX < from ? 1 : -1));
+      from = null;
+    });
+    stage.addEventListener('pointercancel', () => { from = null; });
+  }
+</script>
+
+<style>
+  .got { display: grid; gap: 20px 48px; }
+  .stage { position: relative; aspect-ratio: 1; background: var(--paper-2); touch-action: pan-y; overflow: hidden; user-select: none; }
+  .shot { position: absolute; inset: 0; background-size: cover; opacity: 0; }
+  .shot img { width: 100%; height: 100%; }
+  .shot.was { opacity: 1; z-index: 1; }
+  .shot.on { opacity: 1; z-index: 2; }
+  /* An animation, not a transition: the picture just left is still whole underneath, so going back to it would not fade */
+  .shot.was ~ .shot.on, .shot.on:has(~ .shot.was) { animation: arrive .3s cubic-bezier(.2, 0, 0, 1); }
+  @keyframes arrive { from { opacity: 0; } }
+  .year { font-size: clamp(4rem, 9vw, 7rem); font-weight: 800; line-height: .9; letter-spacing: -.03em; margin: 0; }
+  .took { margin: 8px 0 0; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+  .strip button { appearance: none; border: 0; padding: 0 0 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+  .strip img { width: 100%; aspect-ratio: 1; }
+  .strip span { display: block; padding-top: 6px; }
+  .strip [aria-pressed='true'] img { outline: 4px solid var(--ink); outline-offset: -4px; border: 6px solid var(--paper); }
+  .strip [aria-pressed='true'] span { font-weight: 800; }
+  .strip button:hover span { text-decoration: underline; }
+  .words p, .words :global(p) { max-width: 42ch; margin: 0 0 14px; }
+  .next { min-width: 15ch; justify-self: start; }
+  .all { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 4px; margin-top: 20px; }
+  .all figure { margin: 0; }
+  @media (min-width: 900px) {
+    .got { grid-template-columns: minmax(0, 640px) 1fr; grid-template-rows: auto auto 1fr; }
+    .pics { grid-column: 1; grid-row: 1 / 4; }
+    .words { margin-top: 12px; }
+  }
+  @media (max-width: 899px) {
+    .pics { margin: 0 calc(-1 * var(--gutter)); }
+    .strip button { text-align: center; }
+    .dates { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .took { margin: 0; text-align: right; }
+  }
+</style>

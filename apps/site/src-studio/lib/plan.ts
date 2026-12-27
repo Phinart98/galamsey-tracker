@@ -2,7 +2,7 @@
 // Monday a stretch of a river. Wednesday a city's water. Tuesday and Thursday a place in the news, or else the next
 // kind from the PLACE list. Friday the next kind from the NUMBERS list, and on the first Friday of a month the month
 // in review. Weekends off. Each list moves on a step a week (PLACE two), so a river returns every 4 to 6 weeks, a city
-// every 5 and a kind of place every 3 or 4. Rivers, water, districts and the map of dots come round most often
+// every 5 and a kind of place every 4 or 5 (the four pictures over the years every 2 or 3). Rivers, water, districts and the map of dots come round most often
 // because they were shared most in December 2026.
 import { status as runs } from '../../src/lib/data';
 import { DAY_MS } from '../../src/lib/format';
@@ -12,7 +12,8 @@ import { sharePosts, type Post } from './posts';
 // Rivers with no Likely galamsey patch by them have no post, and the others take turns without them
 const RIVERS = ['river-pra', 'river-offin', 'river-birim', 'river-ankobra', 'river-densu', 'river-ayensu'];
 const WATER = ['water-accra', 'water-kumasi', 'water-takoradi', 'water-winneba', 'plants'];
-const PLACE = ['new', 'town', 'shape', 'find', 'explore', 'sheet', 'towns'];
+// Keep this an odd number: with 8 kinds, two a week, each returns every 4 weeks and only 2 of the 8 towns would ever show
+const PLACE = ['spread', 'new', 'town', 'shape', 'spread', 'find', 'explore', 'sheet', 'towns'];
 // Every other Friday a district, the map of dots or the districts compared, and the rest take turns in between
 const NUMBERS = ['district', 'rate', 'map', 'licence', 'districts', 'sizes', 'district', 'explain-pictures', 'map', 'water-test', 'districts', 'plate', 'district', 'explain-licence', 'map', 'explain-satellites'];
 const NEWS_DAYS = new Set([2, 4]);
@@ -23,7 +24,7 @@ const KIND: Record<string, string> = {
   'water-winneba': 'City water: Winneba', plants: 'All five water plants',
   'river-pra': 'River walk: the Pra', 'river-offin': 'River walk: the Offin', 'river-birim': 'River walk: the Birim',
   'river-ankobra': 'River walk: the Ankobra', 'river-densu': 'River walk: the Densu', 'river-ayensu': 'River walk: the Ayensu',
-  new: 'New clearing', shape: 'The shape of it', find: 'Check it yourself', explore: 'Licensed to explore, not to mine',
+  spread: 'Over the years', new: 'New clearing', shape: 'The shape of it', find: 'Check it yourself', explore: 'Licensed to explore, not to mine',
   sheet: 'Newest patches', towns: 'Ten towns', rate: 'Football pitches a day', licence: 'Licence split',
   districts: 'Districts compared', 'explain-pictures': 'How to read the pictures', sizes: 'Patch sizes', map: 'Where it is',
   district: 'District spotlight', 'water-test': 'The water test', plate: 'Twelve shapes',

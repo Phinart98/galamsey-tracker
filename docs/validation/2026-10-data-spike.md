@@ -925,3 +925,26 @@ what NASA later confirms. One window went down (1.21): pixels also leave the pro
 is not even one-way. Today's window (June to August 2026) gives only 9 places with 2 ha or more. The eye sheet was
 made but not judged, since the lag test already fails. Not built. A season-aware wording ("may rise as NASA
 confirms more") would be honest but says little for half the year.
+
+## 40. Change over years: one picture a year, then four pictures (2026-12-27)
+
+**One picture a year (spike/years*.py).** Sentinel-2, dry season, 8 squares of 5 km, 2016 to 2026. Bar set before
+looking: at least 6 of 8 squares show mining growing over three or more pictures, with no more than 2 years missing.
+Met: 8 of 8, 85 of 88 pictures. NOT SHIPPED all the same: Philip saw no clear change from one year to the next. The
+steps are too small, and the choice favoured places already mined before 2018.
+
+**Four pictures about three years apart (spike/thennow_*.py, now pipeline/tracker/spread.py).** The rule was fixed on
+8 squares and then run unchanged on 12 new ones. Bright ground = red over 120 once the forest is evened to one green.
+A place passes with at most 5% bright at first, at least 12% now, no step down of more than 3 points, at least 15 ha
+Likely galamsey, at most 25% of our patches there not Likely galamsey, and no mining lease touching the square.
+- 4 of the first 8 passed and 2 of the 12 new ones. It turned down the weak ones the eye had, and some fair ones.
+- The Sentinel-2 class map cannot be trusted for 2017 to 2020: some 2020 maps call a whole square bare, and 2017 and
+  2018 maps miss white cloud. So each photo is judged from the photo: haze over 55 is refused, and white over 1% is
+  refused in the first three pictures unless the latest has as much (mine sand stays, cloud goes).
+- The latest picture must be of the latest season if it has a usable one (haze to 55, white to 1%). At first a clearer
+  one a year old could win, which happened to 13 of the 48 squares. Taking any haze-free one instead let cloud in,
+  and cloud counts as bright ground, so the white limit holds here too.
+- Full run: 2,229 squares possible, 48 tried, 10 passed. All sets were looked at, and all show bare ground spreading.
+  Weakest: Adansi Akrofuom, which had some mining in 2017.
+- The places are picked for the most change, so they are not typical, and the site says so. No reason is given
+  for any change, and no hectare figures are given for past years, because those were not measured.

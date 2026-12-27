@@ -23,6 +23,8 @@ env:
   STATE_FILE: pipeline-state.tar.gz
   RIVERS_TAG: rivers-state
   RIVERS_FILE: rivers.tar.gz
+  SPREAD_TAG: spread-state
+  SPREAD_FILE: spread.tar.gz
   PICTURES_PROJECT: galamsey-tracker-pictures
 
 jobs:
@@ -55,6 +57,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/restore-release.sh "$RIVERS_TAG" "$RIVERS_FILE" pipeline/out || echo "No river pictures, so no river posts today"
+
+      - name: Get the pictures over the years
+        if: steps.check.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out || echo "No pictures over the years, so no such post today"
 
       - uses: actions/setup-node@v5
         if: steps.check.outputs.go == 'true'

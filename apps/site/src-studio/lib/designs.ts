@@ -4,6 +4,7 @@
 // a big number in signal red, and the same brand footer on every post so the feed reads as one voice.
 import type { Chip } from '../../src/lib/data';
 import { shortDate } from '../../src/lib/format';
+import { spreadFile } from '../../src/lib/spread';
 import { card, h, img, jpeg as encode, jpegUri, type Node } from '../../src/lib/og';
 import sharp from 'sharp';
 
@@ -451,4 +452,19 @@ export async function riverPost(o: {
       h('div', { fontSize: 28, lineHeight: 1.35, marginTop: 28, color: '#333' }, o.sub)),
     footer()),
     PW, PH, 85);
+}
+
+// One year of the same 5 km (posts/spread.ts makes four): the picture edge to edge, and the year very large in the same
+// spot each time, so swiping changes only the land and the year
+export async function spreadPicture(o: { file: string; year: string; taken: string; where: string }) {
+  const pic = await jpegUri(sharp(spreadFile(o.file)).resize(PW, PW), 86);
+  return card(h('div', { display: 'flex', flexDirection: 'column', width: PW, height: PH, background: INK, fontFamily: 'Atkinson', color: '#fff' },
+    img(pic, { width: PW, height: PW }),
+    h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: PW - 96, height: PH - PW, marginLeft: 48 },
+      h('div', { fontSize: 220, fontWeight: 700, lineHeight: 1, letterSpacing: -8 }, o.year),
+      h('div', { display: 'flex', flexDirection: 'column', width: 410 },
+        h('div', { fontSize: 30, fontWeight: 700, lineHeight: 1.25 }, o.where),
+        h('div', { fontSize: 28, lineHeight: 1.3, marginTop: 8 }, `Taken ${o.taken}`),
+        h('div', { fontSize: 28, lineHeight: 1.3, marginTop: 8, color: '#BBB' }, 'galamseytracker.org')))),
+    PW, PH, 88);
 }

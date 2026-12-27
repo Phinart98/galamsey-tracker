@@ -9,6 +9,7 @@ import { WEEKLY } from '../lib/site';
 import { count, longDate } from '../lib/format';
 import { CONTACT_EMAIL } from '../lib/site';
 import { rivers } from '../lib/rivers';
+import { spreads } from '../lib/spread';
 const riverCount = count(rivers.length);
 ---
 <Base title="How it works" description="How the Galamsey Tracker finds cleared land from satellite data, what the licence labels mean, what it can and cannot tell you, and what we tried that did not work.">
@@ -96,6 +97,13 @@ const riverCount = count(rivers.length);
     <p>A smooth line follows each river's valley. Every 10 metres along it, a line 2 km across is cut from a <Src id="sentinel2">Sentinel-2</Src> picture, and the cuts are laid one under the other. So the river is drawn straight down the page, winding inside its valley as it does from above. The picture is shorter than the river, because the bends are not pulled out, so every distance on the walk is measured along the river itself.</p>
     <p>For every 2.5 km of river we use the newest day in the last 12 months that was clear over that stretch. In the rainy season few days are clear, so most stretches keep the picture they had. We look for newer pictures every three months. Where a picture still had cloud, it is filled from clear pictures of other days.</p>
     <p>The rings on the walk are the same patches as on the map, updated every week: every patch first seen cleared in the last 12 months whose edge is within 1 km of the water.</p>
+    </>}
+
+    {spreads.length > 0 && <>
+    <h2 id="years">How the pictures over the years are chosen</h2>
+    <p><a href="/years/">The same land over the years</a> shows 5 km of land at a time, in four different years. These are not typical places. A program looks for the ones where bare ground spread the most, and picks them again once a year, after the dry season.</p>
+    <p>To be picked, a place has to have been almost all green in 2017 or 2018 and have a lot of bare ground now, with patches we label likely galamsey and no mining licence touching it. We check the licences again every week, and take a place down if a mining licence now covers part of it.</p>
+    <p>All four pictures are from <Src id="sentinel2">Sentinel-2</Src>, taken in the dry season on days with little cloud. Haze and light change the colours from one day to the next, so we adjust each picture until the forest is the same green in all four. Nothing is drawn on or removed.</p>
     </>}
 
     <h2>What we tried that did not work</h2>

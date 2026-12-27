@@ -100,6 +100,15 @@ export const bulletins = fs.existsSync(path.join(DATA, 'summary'))
       .sort((a, b) => b.month.localeCompare(a.month))
   : [];
 
+// The squares pictured over the years, made once a year (lib/spread.ts picks which are shown), and those a mining lease has
+// touched since, which the weekly run looks for
+export interface SpreadPlace {
+  id: string; lon: number; lat: number; district: string; near: string | null; near_km: number | null; likely_ha: number;
+  pictures: { date: string; file: string; small: string }[];
+}
+export const spreadPlaces = read<{ places: SpreadPlace[] }>(path.join(REPO, 'pipeline/out/spread/places.json'), { places: [] }).places;
+export const spreadLicensed = read<string[]>(path.join(DATA, 'spread-licensed.json'), []);
+
 export function hasPair(p: Place): p is Place & { chips: { before: Chip; after: Chip } } {
   return !!p.chips && 'before' in p.chips;
 }
@@ -108,7 +117,8 @@ export const active = places.filter((p) => p.active).sort((a, b) => b.ha - a.ha)
 export const withPairs = active.filter(hasPair);
 // Copernicus asks for "Contains modified Copernicus Sentinel data [Year]": the years of every picture on the site,
 // inactive places' pages included. Empty when there are no pictures.
-const pictureYearList = places.filter(hasPair).flatMap((p) => [p.chips.before.date, p.chips.after.date]).map((d) => d.slice(0, 4)).sort();
+const pictureYearList = places.filter(hasPair).flatMap((p) => [p.chips.before.date, p.chips.after.date])
+  .concat(spreadPlaces.flatMap((s) => s.pictures.map((p) => p.date))).map((d) => d.slice(0, 4)).sort();
 export const pictureYears = pictureYearList.length
   ? pictureYearList[0] === pictureYearList.at(-1) ? pictureYearList[0] : `${pictureYearList[0]}-${pictureYearList.at(-1)}`
   : '';

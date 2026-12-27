@@ -25,7 +25,7 @@ on:
         description: "Time limit in minutes for the trend step (switching on a new area recounts every month: give it 150, with chips_limit 300 so the run fits in 6 hours)"
         default: "45"
       publish_only:
-        description: "Only publish the pictures, site and studio from the saved data (rivers.yml uses this after new river pictures)"
+        description: "Only publish the pictures, site and studio from the saved data (rivers.yml and spread.yml use this after new pictures)"
         type: boolean
         default: false
 
@@ -43,6 +43,8 @@ env:
   STATE_FILE: pipeline-state.tar.gz
   RIVERS_TAG: rivers-state
   RIVERS_FILE: rivers.tar.gz
+  SPREAD_TAG: spread-state
+  SPREAD_FILE: spread.tar.gz
   SITE_PROJECT: galamsey-tracker
   # The pictures have their own Pages project, so neither site passes Pages' 20,000-file limit
   PICTURES_PROJECT: galamsey-tracker-pictures
@@ -136,6 +138,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/restore-release.sh "$RIVERS_TAG" "$RIVERS_FILE" out || echo "::warning::No river pictures restored, so this week's site has no river pages"
+
+      # Made once a year by spread.yml, and published with the rest because each publish replaces every picture. Without
+      # them the site is built without its pictures over the years this week
+      - name: Restore the pictures over the years
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" out || echo "::warning::No pictures over the years restored, so this week's site leaves them out"
 
       # The pipeline steps and the data commit are skipped on a publish_only run (new river pictures): the site is
       # rebuilt from last week's saved data

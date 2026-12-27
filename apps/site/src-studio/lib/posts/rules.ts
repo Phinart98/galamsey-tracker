@@ -6,11 +6,10 @@
 //    to explore), the same figures as the main site. Licensed mining is never shown or counted.
 // 2. Every picture, outline and named place in a post is Likely galamsey: no licence to mine AND open water in or
 //    right beside the patch, as in mining pits. Posts call this "signs of mining", in plain words.
-import fs from 'node:fs';
-import path from 'node:path';
 import { active, hasPair, onePictureEach, placeById, summary, towns, type Chip, type Place, type Town } from '../../../src/lib/data';
 import { DAY_MS, PITCH_HA, longDate, nearText, noLicenceToMine, placeName } from '../../../src/lib/format';
 import { SITE } from '../../../src/lib/site';
+import { outlines } from '../../../src/lib/outlines';
 import { compose } from '../compose';
 
 // One post: the picture plus the two things Philip copies (post text, image description)
@@ -21,9 +20,11 @@ export interface Post {
   alt: string; // image description
   text: string; // the whole post, with its link and hashtag (../compose.ts). The wordings are in ../words.ts
   render: () => Promise<Buffer>;
+  more?: Picture[]; // the pictures after the first, for a post people swipe through (up to 3: X takes four)
 }
+export interface Picture { slug: string; alt: string; render: () => Promise<Buffer> }
 
-export { SITE, compose };
+export { SITE, compose, outlines };
 export const pitches = (ha: number) => Math.round(ha / PITCH_HA);
 export const dataDate = summary ? longDate(summary.data_date) : '';
 
@@ -48,19 +49,6 @@ export const likely = active.filter(likelyLand); // what may be named
 export const photo = active.filter(showable); // what may be pictured
 // The six newest pictured patches of 2 ha or more
 export const newest = photo.filter((p) => p.ha >= 2).sort((a, b) => b.first_seen.localeCompare(a.first_seen)).slice(0, 6);
-
-// Real patch outlines, from the weekly run's working files (the weekly and daily studio jobs restore them)
-export const outlines = (() => {
-  const file = path.join(process.cwd(), '../../pipeline/out/places/latest.geojson');
-  const map = new Map<string, number[][][]>();
-  if (!fs.existsSync(file)) return map;
-  for (const f of JSON.parse(fs.readFileSync(file, 'utf8')).features) {
-    const g = f.geometry;
-    if (g?.type === 'Polygon') map.set(f.properties.id, g.coordinates);
-    else if (g?.type === 'MultiPolygon') map.set(f.properties.id, g.coordinates.flat());
-  }
-  return map;
-})();
 
 // Districts by land cleared with no licence to mine, most first
 export const districtTotals = [...unlicensed.reduce((m, p) => (p.district ? m.set(p.district, (m.get(p.district) ?? 0) + p.ha) : m), new Map<string, number>())]

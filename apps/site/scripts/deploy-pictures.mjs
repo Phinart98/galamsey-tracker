@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { writePairs } from './pairs.mjs';
 import { copyRiverTiles } from './rivers.mjs';
+import { copySpread } from './spread.mjs';
 
 const project = process.argv[2] ?? 'galamsey-tracker-pictures';
 const LIMIT = 19000; // Pages refuses more than 20,000: stop with a clear message before that happens
@@ -24,8 +25,9 @@ const dataDate = JSON.parse(fs.readFileSync(path.resolve(site, '../../data/summa
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pictures-'));
 const { written, missing } = await writePairs(out, index, dir, dataDate);
 const tiles = copyRiverTiles(out, dir);
-const files = written + tiles;
-console.log(`pictures: ${written} pairs, ${tiles} river tiles, ${files} files to publish, ${missing} places listed with pictures not on disk`);
+const spread = copySpread(out, dir);
+const files = written + tiles + spread;
+console.log(`pictures: ${written} pairs, ${tiles} river tiles, ${spread} pictures over the years, ${files} files to publish, ${missing} places listed with pictures not on disk`);
 // A warning on the run page long before the hard stop
 if (files > 16000) console.log(`::warning::${files} picture files, close to Cloudflare Pages' 20,000. Retire places sooner (src/lib/pictures.mjs RETIRE_YEARS).`);
 if (files > LIMIT) throw new Error(`${files} picture files is over ${LIMIT}: Cloudflare Pages takes at most 20,000 per site`);

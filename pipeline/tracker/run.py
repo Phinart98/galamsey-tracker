@@ -6,6 +6,7 @@
     uv run python -m tracker.run trend      # same-date rolling 12-month totals, one point per month
     uv run python -m tracker.run rivers --river pra   # river walk pictures (every three months, rivers.yml)
     uv run python -m tracker.run rivers --river pra --course   # remake a river's course (by hand, rarely)
+    uv run python -m tracker.run spread     # four pictures over the years of the places that changed most (yearly, spread.yml)
 
 Small JSON the site needs at build time goes to <repo>/data (committed). Larger files go to
 pipeline/out, which the workflow saves as an archive on the `pipeline-state` GitHub release.
@@ -23,7 +24,7 @@ import pandas as pd
 from pyproj import Transformer
 from pystac_client.exceptions import APIError
 
-from tracker import chips, licences, nasa, places, refresh, rivers, signs, summary, water, zone
+from tracker import chips, licences, nasa, places, refresh, rivers, signs, spread, summary, water, zone
 from tracker.config import BELT_BBOX, CACHE, CHIP_HALF_KM, DATA, OUT, PIPELINE_DIR, WORK_CRS
 from tracker.dist import SETTLE_OFFSETS_MONTHS, cluster_polygons, loss_mask, reading_days, window_mask
 from tracker.identity import dedupe_tiles, match_ids, resolve_aliases
@@ -85,7 +86,10 @@ def weekly(today: dt.date):
         print(f"{tile}: {len(gdf)} patches, data up to {data_date}")
 
     clusters = zone.inside(dedupe_tiles(per_tile), zone.load()).reset_index(drop=True)
-    clusters["licence"] = licences.classify(clusters, licence_layer(today))
+    register = licence_layer(today)
+    clusters["licence"] = licences.classify(clusters, register)
+    if (held := spread.licensed(register)) is not None:
+        _write_json(os.path.join(DATA, "spread-licensed.json"), held)
     settlements = places.settlements(os.path.join(CACHE, "places"))
     district_polys = places.districts(os.path.join(CACHE, "places"))
     near, near_km, district = places.name(clusters, settlements, district_polys)
@@ -341,7 +345,7 @@ def trend(today: dt.date, start: str = "2024-01"):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["weekly", "chips", "signs", "trend", "rivers"])
+    p.add_argument("command", choices=["weekly", "chips", "signs", "trend", "rivers", "spread"])
     p.add_argument("--today", default=str(dt.date.today()))
     p.add_argument("--limit", type=int, default=60)
     p.add_argument("--workers", type=int, default=4)
@@ -381,6 +385,9 @@ def main():
                     rivers.make_course(slug)
                 else:
                     rivers.build(slug, today, os.path.join(a.cache, slug) if a.cache else None)
+            mine.update({"last_success": mine["last_attempt"], "outcome": "ok"})
+        elif a.command == "spread":
+            mine["places"] = spread.build(today, sorted(enabled_tiles()), licence_layer(today), a.workers)
             mine.update({"last_success": mine["last_attempt"], "outcome": "ok"})
         else:
             trend(today)

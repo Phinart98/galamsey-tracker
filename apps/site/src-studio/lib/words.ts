@@ -68,6 +68,15 @@ export const explore = (v: { where: string; ha: string }): Words => ({
   short: `The register shows only a licence to explore here. Satellites saw ${v.ha} of land cleared.`,
 });
 
+// Four pictures of the same land. `where` is "6 km from Wassa Dunkwa, in Aowin"
+export const spread = (v: { where: string; years: string; first: string; ha: string }): Words => ({
+  full: [
+    `This is the same 5 km of land, ${v.where}, as seen by satellites in ${v.years}.\n\n${v.ha} hectares were cleared here in the last 12 months alone, with signs of mining and no licence to mine.`,
+    `Start with ${v.first} and swipe. It is the same 5 km of land each time, ${v.where}.\n\nSatellites saw ${v.ha} hectares cleared here in the last 12 months, with signs of mining and no licence to mine.`,
+  ],
+  short: `The same 5 km of land, ${v.where}, in ${v.years}. There is no licence to mine here.`,
+});
+
 // ---- Several places ----
 export const twelveShapes = (): Words => ({
   full: ['These are twelve of the largest patches this tracker follows with signs of mining and no licence to mine.\n\nEvery outline is real, traced from satellite data, and all are drawn at the same scale.'],

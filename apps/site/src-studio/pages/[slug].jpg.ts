@@ -1,9 +1,9 @@
 import { sharePosts } from '../lib/posts';
 import { newsPosts } from '../lib/news';
 
-const all = [...sharePosts, ...newsPosts];
+const all = [...sharePosts, ...newsPosts].flatMap((p) => [p, ...(p.more ?? [])]);
 
-// One portrait image per post
+// One portrait image per picture
 export function getStaticPaths() {
   return all.map((p) => ({ params: { slug: p.slug } }));
 }
