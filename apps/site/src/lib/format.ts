@@ -1,5 +1,5 @@
 import type { Chip, Licence, Place } from './data';
-import { pairRel } from './pictures.mjs';
+import { pairRel, pictureBase } from './pictures.mjs';
 
 const nf = new Intl.NumberFormat('en-GB');
 export const num = (n: number) => nf.format(Math.round(n));
@@ -97,7 +97,7 @@ export const haNum = (ha: number) => (ha < 10 ? ha.toFixed(1) : num(ha));
 export const hectares = (ha: number) => `${haNum(ha)} hectares`;
 
 const CHIPS = (import.meta.env.CHIPS_BASE_URL ?? '').replace(/\/$/, '');
-export const chipUrl = (rel: string) => `${CHIPS}/${rel}`;
+export const chipUrl = (rel: string) => `${pictureBase(CHIPS, rel)}/${rel}`;
 
 // A place's two pictures are published as one file, before on the left and after on the right (scripts/pairs.mjs,
 // the same path rule), so the pictures site holds half as many files. Each square picture box shows its half:

@@ -48,7 +48,8 @@ env:
   NEWS_TAG: news-state
   NEWS_FILE: news.tar.gz
   SITE_PROJECT: galamsey-tracker
-  # The pictures have their own Pages project, so neither site passes Pages' 20,000-file limit
+  # River walks and the pictures over the years. The place pictures are on this name with -1 to -4 after it, because
+  # a Pages project takes at most 20,000 files (apps/site/scripts/deploy-pictures.mjs)
   PICTURES_PROJECT: galamsey-tracker-pictures
 
 jobs:

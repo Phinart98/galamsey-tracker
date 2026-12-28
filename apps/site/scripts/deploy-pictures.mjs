@@ -1,16 +1,17 @@
-// Publishes the before/after pictures to their own Cloudflare Pages project. The site links to them through
-// CHIPS_BASE_URL, so neither deployment comes near Pages' limit of 20,000 files per site.
+// Publishes the before/after pictures to Cloudflare Pages. The site links to them through CHIPS_BASE_URL. A project
+// takes at most 20,000 files, so the place pictures are shared out over four projects, <project-name>-1 to -4
+// (src/lib/pictures.mjs shardOf). River walks and the pictures over the years are on <project-name> itself.
 // Each place with both pictures is published as one pair file (scripts/pairs.mjs), except places retired from
 // the site two years after their last change. Older runs also made single, 360 px and AVIF copies: never published.
 // Usage: node scripts/deploy-pictures.mjs <project-name>   (after `npx wrangler@4 login` once, or with
 // CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID set, as in the weekly workflow).
-// The project was made once (2026-10-29) with `wrangler pages project create <name> --production-branch main --force`:
+// The projects were made once (the first on 2026-10-29) with `wrangler pages project create <name> --production-branch main --force`:
 // newer wrangler versions otherwise try to make a Workers project instead of a classic Pages one.
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { writePairs } from './pairs.mjs';
+import { splitPairs, writePairs } from './pairs.mjs';
 import { copyRiverTiles } from './rivers.mjs';
 import { copySpread } from './spread.mjs';
 
@@ -26,15 +27,26 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pictures-'));
 const { written, missing } = await writePairs(out, index, dir, dataDate);
 const tiles = copyRiverTiles(out, dir);
 const spread = copySpread(out, dir);
-const files = written + tiles + spread;
-console.log(`pictures: ${written} pairs, ${tiles} river tiles, ${spread} pictures over the years, ${files} files to publish, ${missing} places listed with pictures not on disk`);
-// A warning on the run page long before the hard stop
-if (files > 16000) console.log(`::warning::${files} picture files, close to Cloudflare Pages' 20,000. Retire places sooner (src/lib/pictures.mjs RETIRE_YEARS).`);
-if (files > LIMIT) throw new Error(`${files} picture files is over ${LIMIT}: Cloudflare Pages takes at most 20,000 per site`);
+console.log(`pictures: ${written} pairs, ${tiles} river tiles, ${spread} pictures over the years, ${missing} places listed with pictures not on disk`);
 
-// Pictures are never meant for search results. A retake overwrites the same file name, so no long cache, except
-// river tiles: a new set gets a new folder, so a tile never changes once published.
-fs.writeFileSync(path.join(dir, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n/rivers/*\n  Cache-Control: public, max-age=31536000, immutable\n');
-fs.writeFileSync(path.join(dir, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+// Until every page people have open points at the four projects, the main one keeps a copy of every pair as well.
+const shards = splitPairs(dir, fs.mkdtempSync(path.join(os.tmpdir(), 'picture-shards-')));
+const sites = [...shards.map((folder, i) => ({ name: `${project}-${i + 1}`, folder })), { name: project, folder: dir }];
 
-execSync(`${wrangler} pages deploy "${dir}" --project-name ${project} --branch main --commit-dirty=true`, { stdio: 'inherit' });
+const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0);
+// All of them are counted before any is published
+for (const { name, folder } of sites) {
+  const files = count(folder);
+  console.log(`pictures: ${files} files for ${name}`);
+  // A warning on the run page long before the hard stop
+  if (files > 16000) console.log(`::warning::${files} picture files in ${name}, close to Cloudflare Pages' 20,000. The place pictures need more room: R2 storage, or retiring places sooner (src/lib/pictures.mjs).`);
+  if (files > LIMIT) throw new Error(`${files} picture files in ${name} is over ${LIMIT}: Cloudflare Pages takes at most 20,000 per site`);
+}
+
+for (const { name, folder } of sites) {
+  // Pictures are never meant for search results. A retake overwrites the same file name, so no long cache, except
+  // river tiles: a new set gets a new folder, so a tile never changes once published.
+  fs.writeFileSync(path.join(folder, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n/rivers/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+  fs.writeFileSync(path.join(folder, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  execSync(`${wrangler} pages deploy "${folder}" --project-name ${name} --branch main --commit-dirty=true`, { stdio: 'inherit' });
+}

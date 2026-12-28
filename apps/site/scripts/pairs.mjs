@@ -1,11 +1,11 @@
 // Both pictures of a place are published as one file, before on the left and after on the right. Half as many
-// files as two separate pictures, so the pictures site stays under Cloudflare Pages' 20,000-file limit. The site
+// files as two separate pictures, because each Cloudflare Pages project takes at most 20,000. The site
 // shows each half in its own square box (lib/format.ts chipSrc, global.css img[data-half]).
 // Used by prepare-data.mjs (local builds) and deploy-pictures.mjs (the weekly run).
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { pairRel, retiredBefore } from '../src/lib/pictures.mjs';
+import { PICTURE_SHARDS, pairRel, retiredBefore, shardOf } from '../src/lib/pictures.mjs';
 
 const SIDE = 720;
 
@@ -36,4 +36,16 @@ export async function writePairs(from, index, root, dataDate) {
     for (const rel of done) rel ? written++ : missing++;
   }
   return { written, missing };
+}
+
+// Shares the pairs in `dir` (chips/<id>/) out over one folder per picture project, by the same rule as the pages
+// (lib/pictures.mjs shardOf). Copies, so `dir` keeps every pair. Returns the folders, project 1 first.
+export function splitPairs(dir, root) {
+  const folders = Array.from({ length: PICTURE_SHARDS }, (_, i) => path.join(root, String(i + 1)));
+  for (const f of folders) fs.mkdirSync(path.join(f, 'chips'), { recursive: true });
+  const chips = path.join(dir, 'chips');
+  for (const id of fs.existsSync(chips) ? fs.readdirSync(chips) : []) {
+    fs.cpSync(path.join(chips, id), path.join(folders[shardOf(id) - 1], 'chips', id), { recursive: true });
+  }
+  return folders;
 }
