@@ -13,7 +13,7 @@ const { place } = Astro.props;
     ? <Pair place={place} variant="row" />
     : <p class="nopair muted small">{NO_PICTURE[noPicture(place)]}</p>}
   <div class="text">
-    <h3><a href={`/places/${place.id}`}>{hectares(place.ha)} cleared {placeName(place)}</a></h3>
+    <h3><a href={`/places/${place.id}/`}>{hectares(place.ha)} cleared {placeName(place)}</a></h3>
     <p class="muted small">First seen {longDate(place.first_seen)}.</p>
   </div>
   <div class="lic"><LicenceTag licence={place.licence} /><LikelyTag hidden={!place.likely_galamsey} /></div>

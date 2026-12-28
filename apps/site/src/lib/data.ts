@@ -123,7 +123,7 @@ export const pictureYears = pictureYearList.length
   ? pictureYearList[0] === pictureYearList.at(-1) ? pictureYearList[0] : `${pictureYearList[0]}-${pictureYearList.at(-1)}`
   : '';
 // Share cards for places of 3 ha or more (inactive ones keep their page, so they keep their card too).
-// A card per small place would push the site past Cloudflare Pages' 20,000-file limit; they share the home card.
+// Drawing a card for every small place would make each build much longer; they share the home card.
 export const CARD_MIN_HA = 3;
 export const hasCard = (p: Place): p is Place & { chips: { before: Chip; after: Chip } } => hasPair(p) && p.ha >= CARD_MIN_HA;
 // (not for merged places: their page only redirects)

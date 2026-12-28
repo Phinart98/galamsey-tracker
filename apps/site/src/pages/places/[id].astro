@@ -32,11 +32,11 @@ const around = place ? spreadAround(place) : undefined;
   <html lang="en-GH">
     <head>
       <meta charset="utf-8">
-      <meta http-equiv="refresh" content={`0; url=/places/${to}`}>
-      <link rel="canonical" href={new URL(`/places/${to}`, Astro.site)}>
+      <meta http-equiv="refresh" content={`0; url=/places/${to}/`}>
+      <link rel="canonical" href={new URL(`/places/${to}/`, Astro.site)}>
       <title>{title}</title>
     </head>
-    <body><p>This patch grew into another one. <a href={`/places/${to}`}>Go to its page</a>.</p></body>
+    <body><p>This patch grew into another one. <a href={`/places/${to}/`}>Go to its page</a>.</p></body>
   </html>
 ) : place && (
   <Base title={title} image={hasCard(place) ? `/og/places/${place.id}.jpg` : undefined}

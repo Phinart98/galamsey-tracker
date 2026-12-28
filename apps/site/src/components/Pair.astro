@@ -18,7 +18,7 @@ const shots = (['before', 'after'] as const).map((side) => {
   class:list={['pair', variant]}
   data-pair
   data-title={`${hectares(place.ha)} cleared ${placeName(place)}`}
-  data-href={`/places/${place.id}`}
+  data-href={`/places/${place.id}/`}
   data-lat={place.lat}
   data-lon={place.lon}
   data-before={shots[0].src}

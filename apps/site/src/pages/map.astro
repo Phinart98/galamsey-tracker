@@ -239,7 +239,7 @@ const withoutPic = active.find((p) => !hasPair(p));
       const pair = document.createElement('figure');
       pair.className = 'mini';
       const [plon, plat] = f.geometry.coordinates;
-      Object.assign(pair.dataset, { pair: '', title, href: `/places/${p.id}`, lat: String(plat), lon: String(plon) });
+      Object.assign(pair.dataset, { pair: '', title, href: `/places/${p.id}/`, lat: String(plat), lon: String(plon) });
       for (const side of ['before', 'after'] as const) {
         const large = local(p.image);
         pair.dataset[side] = large;
@@ -269,7 +269,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     const lic = document.createElement('p');
     lic.textContent = `${LICENCE_SHORT[p.licence as keyof typeof LICENCE_SHORT]}. First seen ${longDate(p.first_seen)}.`;
     const link = document.createElement('a');
-    link.href = `/places/${p.id}`; link.textContent = 'Open this place';
+    link.href = `/places/${p.id}/`; link.textContent = 'Open this place';
     link.className = 'btn';
     const [lon, lat] = f.geometry.coordinates as [number, number];
     const google = document.createElement('a');
@@ -456,7 +456,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const title = `${hectares(p.ha)} cleared ${p.name}`;
     const a = li.querySelector<HTMLAnchorElement>('h3 a')!;
-    a.href = `/places/${p.id}`; a.textContent = title;
+    a.href = `/places/${p.id}/`; a.textContent = title;
     li.querySelector('.text p')!.textContent = `First seen ${longDate(p.first_seen)}.`;
     const tag = li.querySelector<HTMLElement>('.tag')!;
     tag.classList.toggle('alarm', NO_LICENCE_TO_MINE.includes(p.licence));
@@ -467,7 +467,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     if (none) none.textContent = NO_PICTURE[p.no_picture as NoPicture] ?? NO_PICTURE.pending;
     const fig = li.querySelector<HTMLElement>('[data-pair]');
     if (fig) {
-      Object.assign(fig.dataset, { title, href: `/places/${p.id}`, lat: String(p.lat), lon: String(p.lon) });
+      Object.assign(fig.dataset, { title, href: `/places/${p.id}/`, lat: String(p.lat), lon: String(p.lon) });
       li.querySelectorAll<HTMLAnchorElement>('[data-open]').forEach((shot) => {
         const side = shot.dataset.open as 'before' | 'after';
         const src = local(p.image);

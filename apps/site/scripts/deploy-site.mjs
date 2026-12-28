@@ -6,6 +6,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { bundleSite } from './bundle.mjs';
 
 const LIVE = 'galamsey-tracker';
 const project = process.argv[2];
@@ -27,11 +28,30 @@ if (preview) {
   fs.writeFileSync(path.join(dist, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
   fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }
+// Place pages and their share cards go in bundles, or there would be more files than Pages takes
+const packed = await bundleSite(dist, { noindex: preview });
+console.log(`site: ${packed.pages} place pages and ${packed.cards} share cards in ${packed.bundles} bundles`);
 // Pages refuses more than 20,000 files per site: stop with a clear message before that happens
 const count = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0);
 const files = count(dist);
 console.log(`site: ${files} files${preview ? ' (hidden preview)' : ''}`);
 // A warning on the run page long before the hard stop
-if (files > 16000) console.log(`::warning::${files} site files, close to Cloudflare Pages' 20,000. Retire places sooner (src/lib/pictures.mjs RETIRE_YEARS).`);
+if (files > 16000) console.log(`::warning::${files} site files, close to Cloudflare Pages' 20,000. Put more pages in each bundle (scripts/bundle.mjs PER_BUNDLE).`);
 if (files > 19000) throw new Error(`${files} files is over 19,000: Cloudflare Pages takes at most 20,000 per site`);
 run(`${process.env.WRANGLER ?? 'npx --yes wrangler@4'} pages deploy dist --project-name ${project} --branch main --commit-dirty=true`);
+
+// Place pages and cards come through a script, so ask the published site for one of each and for a place it does not
+// have. A new version can take a minute to reach every Cloudflare city, so each gets a few tries.
+const live = project === LIVE ? siteUrl : `https://${project}.pages.dev`;
+async function expect(address, status) {
+  let got;
+  for (let i = 0; i < 12; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 10_000));
+    got = await fetch(new URL(address, live), { signal: AbortSignal.timeout(20_000) }).then((r) => r.status, (e) => e.message);
+    if (got === status) return console.log(`live check: ${address} answers ${status}`);
+  }
+  throw new Error(`Live check failed: ${live}${address} answers ${got}, not ${status}. Roll back in the Cloudflare dashboard if place pages are down`);
+}
+if (packed.samplePage) await expect(`/places/${packed.samplePage}/`, 200);
+if (packed.sampleCard) await expect(`/og/places/${packed.sampleCard}.jpg`, 200);
+await expect('/places/no-such-place/', 404);

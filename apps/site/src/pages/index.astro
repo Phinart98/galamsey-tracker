@@ -43,7 +43,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
           <div class="lead">
             <h2 class="who">
               <span>{lead.rank === 0 ? 'The town with the most cleared land around it:' : 'One of the towns with the most cleared land around it:'}</span>
-              <a href={`/places/${lead.place.id}`}>{lead.town.name}</a>{lead.town.district && `, ${tidy(lead.town.district)}`}
+              <a href={`/places/${lead.place.id}/`}>{lead.town.name}</a>{lead.town.district && `, ${tidy(lead.town.district)}`}
             </h2>
             <Pair place={lead.place} variant="lead" eager>
               <figcaption class="caption">
@@ -67,7 +67,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
         <ul class="villages">
           {villages.map(({ town, place: p }) => (
             <li>
-              <h3 class="town"><a href={`/places/${p.id}`}>{town.name}</a><span>, {tidy(town.district)}</span></h3>
+              <h3 class="town"><a href={`/places/${p.id}/`}>{town.name}</a><span>, {tidy(town.district)}</span></h3>
               <Pair place={p} variant="row">
                 <figcaption class="card">
                   <span>{haNum(town.ha)} ha cleared within 1 km</span>
@@ -139,7 +139,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
             <div class="reported">
               <h3>What newsrooms report from these rivers</h3>
               {onRivers.map((s) => <Story story={s} variant="row" />)}
-              <p><a href="/news">See all galamsey news</a></p>
+              <p><a href="/news">See more galamsey news</a></p>
             </div>
           )}
         </div>

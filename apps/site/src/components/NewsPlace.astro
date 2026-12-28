@@ -14,7 +14,7 @@ const near = nearText(place.picture);
   <Pair place={place.picture} variant={lead ? 'lead' : 'row'} eager={lead}>
     <figcaption>
       <p class="ha"><strong>{hectares(place.ha)}</strong> cleared {place.where} with no licence to mine. <a href={place.href}>{place.href!.startsWith('/rivers') ? 'Follow the river' : 'See the map'}</a></p>
-      <p class="pic">Pictured: <a href={`/places/${place.picture.id}`}>{hectares(place.picture.ha)}{near && `, ${near}`}</a></p>
+      <p class="pic">Pictured: <a href={`/places/${place.picture.id}/`}>{hectares(place.picture.ha)}{near && `, ${near}`}</a></p>
       <p class="by">{place.reports.length > 1 ? 'Reports' : 'Report'} of illegal mining here:</p>
       <ul>
         {place.reports.map((r) => <li><a href={r.link} rel="noopener">{r.outlet}</a>, {shortDate(r.date)}</li>)}
