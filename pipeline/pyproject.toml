@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
   "geopandas>=1.0",
   "numpy>=2.0",
+  "opencv-python-headless>=4.10,<5",
   "pillow>=11.3",
   "pyproj>=3.6",
   "pystac-client>=0.8",

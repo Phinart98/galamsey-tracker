@@ -1,0 +1,38 @@
+---
+// One place in the news: our before and after pictures of it, how much was cleared there, and the reports about it
+import Pair from './Pair.astro';
+import { hectares, nearText, shortDate } from '../lib/format';
+import type { pictured } from '../lib/news';
+
+interface Props { place: (typeof pictured)[number]; lead?: boolean }
+const { place, lead = false } = Astro.props;
+const Name = lead ? 'h2' : 'h3';
+const near = nearText(place.picture);
+---
+<article class:list={{ lead }}>
+  <Name class="name">{place.name}</Name>
+  <Pair place={place.picture} variant={lead ? 'lead' : 'row'} eager={lead}>
+    <figcaption>
+      <p class="ha"><strong>{hectares(place.ha)}</strong> cleared {place.where} with no licence to mine. <a href={place.href}>{place.href!.startsWith('/rivers') ? 'Follow the river' : 'See the map'}</a></p>
+      <p class="pic">Pictured: <a href={`/places/${place.picture.id}`}>{hectares(place.picture.ha)}{near && `, ${near}`}</a></p>
+      <p class="by">{place.reports.length > 1 ? 'Reports' : 'Report'} of illegal mining here:</p>
+      <ul>
+        {place.reports.map((r) => <li><a href={r.link} rel="noopener">{r.outlet}</a>, {shortDate(r.date)}</li>)}
+      </ul>
+    </figcaption>
+  </Pair>
+</article>
+
+<style>
+  .name { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px; }
+  .lead .name { font-size: clamp(1.5rem, 3vw, 2rem); }
+  figcaption { display: grid; gap: 4px; margin-top: 10px; font-size: 0.9375rem; line-height: 1.45; }
+  .lead figcaption { font-size: 1.0625rem; }
+  p { margin: 0; }
+  .ha strong { color: var(--signal); }
+  .ha a { white-space: nowrap; }
+  .pic { color: var(--muted); }
+  .by { margin-top: 6px; font-weight: 700; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 2px 0; }
+</style>

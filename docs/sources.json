@@ -1,6 +1,6 @@
 {
  "about": "Every outside source the tracker relies on, and every claim the public site makes or plans to make, with how it is backed. Status values. Sources: live-data (our code reads it directly), checked (opened and the specific fact confirmed, with date), cited (from docs/research, not re-opened for this use), rejected (tested or considered and not used). Claims: measured (our own test, see evidence), sourced (backed by a checked source), unverified (needs a source before it is published), to-confirm (Philip must confirm). Rule: add a source here the moment research uses it. Nothing marked unverified or to-confirm goes on the public site. This file is the full reading list. The public site's reference list is derived from it: a source is listed on the site only if a claim published on the site cites it, like a paper's references.",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "sources": [
   {
    "id": "opera-dist-alert",
@@ -492,7 +492,7 @@
    "title": "NAIMOS task force destroys chanfang machines in Ankobra River crackdown: chanfang dredging machines used for river mining",
    "publisher": "Citi Newsroom, 8 Oct 2025",
    "url": "https://www.citinewsroom.com/2025/10/naimos-task-force-destroys-chanfang-machines-in-ankobra-river-crackdown/",
-   "used_for": "River dredging is a form of galamsey",
+   "used_for": "River dredging is a form of galamsey. The News page: what NAIMOS stands for, and what a chanfang is",
    "status": "verified",
    "checked": "2026-10-31"
   },
@@ -505,6 +505,186 @@
    "used_for": "How the site counts visits: no cookies or localStorage, no fingerprinting, no visitor personal data",
    "status": "verified",
    "checked": "2026-10-31"
+  },
+  {
+   "id": "news-3news",
+   "title": "3News galamsey stories (feed)",
+   "publisher": "Media General",
+   "url": "https://3news.com/tag/galamsey/feed/",
+   "link": "https://3news.com/tag/galamsey/feed/",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "news-myjoyonline",
+   "title": "MyJoyOnline galamsey stories (feed)",
+   "publisher": "Multimedia Group",
+   "url": "https://www.myjoyonline.com/tag/galamsey/feed/",
+   "link": "https://www.myjoyonline.com/tag/galamsey/feed/",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "news-citi",
+   "title": "Citi Newsroom stories that mention galamsey (search)",
+   "publisher": "Citi Newsroom",
+   "url": "https://citinewsroom.com/wp-json/wp/v2/posts?search=galamsey",
+   "link": "https://citinewsroom.com/wp-json/wp/v2/posts?search=galamsey",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "news-mongabay",
+   "title": "Mongabay stories from Ghana (feed)",
+   "publisher": "Mongabay",
+   "url": "https://news.mongabay.com/feed/?post_type=post&location=ghana",
+   "link": "https://news.mongabay.com/feed/?post_type=post&location=ghana",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining. No pictures: many are other people's and need their permission",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-sky-2026-miners",
+   "title": "What gold has done to the land (our words, not their title)",
+   "publisher": "Sky News",
+   "url": "https://www.youtube.com/watch?v=GH7cek-rttU",
+   "link": "https://www.youtube.com/watch?v=GH7cek-rttU",
+   "used_for": "The News page, The story behind galamsey. Read from the page and its description, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-mongabay-2026-atewa",
+   "title": "Atewa Forest and the water that starts there (our words, not their title)",
+   "publisher": "Mongabay",
+   "url": "https://news.mongabay.com/2026/09/illegal-mines-threaten-biodiversity-and-drinking-water-in-ghanas-atewa-forest/",
+   "link": "https://news.mongabay.com/2026/09/illegal-mines-threaten-biodiversity-and-drinking-water-in-ghanas-atewa-forest/",
+   "used_for": "The News page, The story behind galamsey",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-fourth-estate-2026-reporters",
+   "title": "What happens to reporters who go to look (our words, not their title)",
+   "publisher": "The Fourth Estate",
+   "url": "https://thefourthestategh.com/2026/02/its-deadly-violence-and-intimidation-deter-reporting-on-illegal-mining",
+   "link": "https://thefourthestategh.com/2026/02/its-deadly-violence-and-intimidation-deter-reporting-on-illegal-mining",
+   "used_for": "The News page, The story behind galamsey, with a small copy of its preview picture",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-forbidden-stories-2025-india",
+   "title": "Where the gold goes (our words, not their title)",
+   "publisher": "Forbidden Stories",
+   "url": "https://forbiddenstories.org/ghana-the-trail-of-illegal-gold-leads-to-india/",
+   "link": "https://forbiddenstories.org/ghana-the-trail-of-illegal-gold-leads-to-india/",
+   "used_for": "The News page, The story behind galamsey",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-global-initiative-2025-gold",
+   "title": "How it grew so big (our words, not their title)",
+   "publisher": "Global Initiative",
+   "url": "https://globalinitiative.net/analysis/mapping-ghanas-expanding-gold-sector/",
+   "link": "https://globalinitiative.net/analysis/mapping-ghanas-expanding-gold-sector/",
+   "used_for": "The News page, The story behind galamsey, with a small copy of its preview picture",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-nbc-2024-water",
+   "title": "Sickness, dirty water and public anger (our words, not their title)",
+   "publisher": "NBC News",
+   "url": "https://www.nbcnews.com/news/world/sickness-pollution-money-anger-mounts-ghanas-illegal-gold-mines-rcna174636",
+   "link": "https://www.nbcnews.com/news/world/sickness-pollution-money-anger-mounts-ghanas-illegal-gold-mines-rcna174636",
+   "used_for": "The News page, The story behind galamsey",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "reading-mongabay-2023-excavators",
+   "title": "How excavators changed galamsey (our words, not their title)",
+   "publisher": "Mongabay",
+   "url": "https://news.mongabay.com/2023/02/mechanization-of-illegal-gold-mining-threatens-ghanas-forests/",
+   "link": "https://news.mongabay.com/2023/02/mechanization-of-illegal-gold-mining-threatens-ghanas-forests/",
+   "used_for": "The News page, The story behind galamsey",
+   "status": "verified",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "film-dw-2025-cocoa",
+   "title": "Cocoa farms dug up for gold (our words, not their title)",
+   "publisher": "DW",
+   "url": "https://www.youtube.com/watch?v=VYq48kAG-EI",
+   "link": "https://www.youtube.com/watch?v=VYq48kAG-EI",
+   "used_for": "The News page, The story behind galamsey. Read from the film's captions, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "film-bbc-2024-mercury",
+   "title": "Mercury in the water (our words, not their title)",
+   "publisher": "BBC News Africa",
+   "url": "https://www.youtube.com/watch?v=R_C9PyH6pCA",
+   "link": "https://www.youtube.com/watch?v=R_C9PyH6pCA",
+   "used_for": "The News page, The story behind galamsey. Read from its description only, it has no captions, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "film-reuters-2024-growth",
+   "title": "Why it keeps growing (our words, not their title)",
+   "publisher": "Reuters",
+   "url": "https://www.youtube.com/watch?v=Bo7kgzSAVGI",
+   "link": "https://www.youtube.com/watch?v=Bo7kgzSAVGI",
+   "used_for": "The News page, The story behind galamsey. Read from the film's captions, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "film-aljazeera-2023-downstream",
+   "title": "The people downstream (our words, not their title)",
+   "publisher": "Al Jazeera",
+   "url": "https://www.youtube.com/watch?v=s6Xv0MoRxPM",
+   "link": "https://www.youtube.com/watch?v=s6Xv0MoRxPM",
+   "used_for": "The News page, The story behind galamsey. Read from the film's captions, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "film-dw-news-2025-costs",
+   "title": "What the gold earns and what it costs (our words, not their title)",
+   "publisher": "DW News",
+   "url": "https://www.youtube.com/watch?v=SgWe1pl30F8",
+   "link": "https://www.youtube.com/watch?v=SgWe1pl30F8",
+   "used_for": "The News page, The story behind galamsey. Read from the film's captions, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "film-fourth-estate-2024-volta",
+   "title": "The Black Volta turns milky (our words, not their title)",
+   "publisher": "The Fourth Estate",
+   "url": "https://www.youtube.com/watch?v=UryTIfGENj0",
+   "link": "https://www.youtube.com/watch?v=UryTIfGENj0",
+   "used_for": "The News page, The story behind galamsey. Read from the film's captions, the film itself was not watched. A small copy of its YouTube picture is shown",
+   "status": "verified",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "citi-changfan-ban-2025",
+   "title": "EPA bans fabrication, importation, and use of Changfan machines: their use in river mining has polluted water and silted riverbeds",
+   "publisher": "Citi Newsroom, 29 Oct 2025",
+   "url": "https://www.citinewsroom.com/2025/10/epa-bans-fabrication-importation-and-use-of-changfan-machines/",
+   "link": "https://www.citinewsroom.com/2025/10/epa-bans-fabrication-importation-and-use-of-changfan-machines/",
+   "used_for": "The News page: what a changfan is",
+   "status": "verified",
+   "checked": "2026-12-28"
   }
  ],
  "claims": [
@@ -1016,6 +1196,43 @@
    ],
    "status": "measured",
    "caveat": "Chosen because they changed most, so not typical, and the page says so"
+  },
+  {
+   "id": "news-choice",
+   "text": "Reports are kept when the headline reports harm from illegal mining or a raid on it and one river, forest, district or region is named. Shown with the newsroom's own headline (the place alone when the headline names a company or person), outlet, date and link, and our own pictures and hectares for the same places",
+   "where": "/news, /method#news",
+   "evidence": [
+    "news-3news",
+    "news-myjoyonline",
+    "news-citi",
+    "news-mongabay",
+    "own-spike-log s41"
+   ],
+   "status": "measured",
+   "caveat": "39 of 40 unread stories right by our own reading (38 when strict), so an odd wrong one can appear"
+  },
+  {
+   "id": "news-pictures",
+   "text": "A small copy of a newsroom's picture is shown beside its report, never when the headline says someone was hurt or killed, and never when a program finds a face in it",
+   "where": "/news, /method#news",
+   "evidence": [
+    "news-3news",
+    "news-myjoyonline",
+    "news-citi",
+    "own-spike-log s41"
+   ],
+   "status": "measured",
+   "caveat": "Tried on 60 unread stories: the 12 pictures let through showed no victim and no recognizable arrested person, by our own reading. The rule is strict, so harmless pictures are left out too"
+  },
+  {
+   "id": "news-words",
+   "text": "NAIMOS is the National Anti-Illegal Mining Operations Secretariat, whose task force raids illegal mines. A changfan, also spelled chanfang, is a dredging machine used to mine gold in rivers",
+   "where": "/news",
+   "evidence": [
+    "citi-chanfang-2025",
+    "citi-changfan-ban-2025"
+   ],
+   "status": "verified"
   }
  ]
 }

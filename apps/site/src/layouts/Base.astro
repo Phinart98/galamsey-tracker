@@ -23,6 +23,7 @@ const nav = [
   { href: '/map', label: 'Map' },
   // only once the first river pictures are made (rivers.yml)
   ...(rivers.length ? [{ href: '/rivers', label: 'Rivers' }] : []),
+  { href: '/news', label: 'News' },
   { href: '/method', label: 'How it works' },
   { href: '/data', label: 'Data' },
   { href: '/about', label: 'About' },
@@ -127,7 +128,7 @@ const staleAtBuild = WEEKLY && (lastSuccess ? Date.now() - Date.parse(lastSucces
       menuOpen.addEventListener('click', () => menu.showModal());
       menu.querySelector('[data-menu-close]').addEventListener('click', () => menu.close());
       menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.close(); });
-      matchMedia('(min-width: 721px)').addEventListener('change', (e) => { if (e.matches) menu.close(); });
+      matchMedia('(min-width: 800px)').addEventListener('change', (e) => { if (e.matches) menu.close(); });
     }
     const stale = document.querySelector('[data-stale]');
     const last = Date.parse(stale.dataset.last);
@@ -162,8 +163,8 @@ const staleAtBuild = WEEKLY && (lastSuccess ? Date.now() - Date.parse(lastSucces
     :global(:root:not([data-theme='light'])) .theme .sun { display: block; }
     :global(:root:not([data-theme='light'])) .theme .moon { display: none; }
   }
-  @media (min-width: 721px) { .menu-open { display: none !important; } }
-  @media (max-width: 720px) { .wide { display: none; } }
+  @media (min-width: 800px) { .menu-open { display: none !important; } }
+  @media (max-width: 799px) { .wide { display: none; } }
 
   /* The phone menu covers the whole page, so it reads as a place to go rather than a dropdown */
   .sheet-nav {

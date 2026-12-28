@@ -7,7 +7,7 @@ import { spreads } from '../lib/spread';
 // Merged places only redirect, so they are left out. One file holds up to 50,000 links.
 export function GET() {
   const paths = [
-    '/', '/map/', '/method/', '/data/', '/about/',
+    '/', '/map/', '/news/', '/method/', '/data/', '/about/',
     ...(rivers.length ? ['/rivers/', ...rivers.map((r) => `/rivers/${r.slug}/`)] : []),
     ...(spreads.length ? ['/years/'] : []),
     ...bulletins.map((b) => `/bulletins/${b.month}/`),

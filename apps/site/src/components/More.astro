@@ -1,0 +1,37 @@
+---
+// A long list folded behind a button. The words and the arrow say which way it will go, and an open list can also be closed from its end
+interface Props { show: string; hide: string }
+const { show, hide } = Astro.props;
+---
+<details class="more" data-more>
+  <summary class="btn"><span class="show">{show}</span><span class="hide">{hide}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+  <div class="inside"><slot /></div>
+  <button class="btn end" type="button" data-more-end hidden>{hide}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+</details>
+
+<script>
+  for (const more of document.querySelectorAll<HTMLDetailsElement>('[data-more]')) {
+    const end = more.querySelector<HTMLButtonElement>('[data-more-end]')!, top = more.querySelector('summary')!;
+    end.hidden = false;
+    // Everything above the reader folds away, so take them back to the button they opened it with
+    end.addEventListener('click', () => {
+      more.open = false;
+      top.scrollIntoView({ block: 'center' });
+      top.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .more { margin: 28px 0; }
+  summary { list-style: none; gap: 10px; text-align: center; padding: 8px 18px; }
+  summary::-webkit-details-marker { display: none; }
+  svg { flex: none; }
+  summary svg { transition: transform 200ms cubic-bezier(0.2, 0, 0, 1); }
+  .more[open] summary svg { transform: rotate(180deg); }
+  .hide, .more[open] .show { display: none; }
+  .more[open] .hide { display: inline; }
+  .inside { padding-top: 28px; }
+  .end { margin-top: 28px; gap: 10px; }
+  @media (max-width: 639px) { summary, .end { width: 100%; } }
+</style>

@@ -45,6 +45,8 @@ env:
   RIVERS_FILE: rivers.tar.gz
   SPREAD_TAG: spread-state
   SPREAD_FILE: spread.tar.gz
+  NEWS_TAG: news-state
+  NEWS_FILE: news.tar.gz
   SITE_PROJECT: galamsey-tracker
   # The pictures have their own Pages project, so neither site passes Pages' 20,000-file limit
   PICTURES_PROJECT: galamsey-tracker-pictures
@@ -191,9 +193,31 @@ jobs:
         if: ${{ inputs.publish_only }}
         run: uv run python -m tracker.run rivers --places
 
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/site/package-lock.json
+
+      # New reports of illegal mining for the News page, into data/news.json. A newsroom that cannot be read waits a week
+      - name: New reports from the newsrooms
+        id: news
+        if: ${{ !inputs.publish_only }}
+        timeout-minutes: 10
+        continue-on-error: true
+        working-directory: apps/site
+        # The newest file first: this run may have checked out its code hours ago, and someone may have corrected the list since
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          git checkout "origin/$GITHUB_REF_NAME" -- ../../data/news.json
+          git rev-parse "origin/$GITHUB_REF_NAME:data/news.json" > "$RUNNER_TEMP/news-before"
+          node scripts/collect-news.mjs
+
       - name: Commit data
         if: always() && !inputs.publish_only
         working-directory: .
+        env:
+          NEWS: ${{ steps.news.outcome }}
         run: |
           git config user.name "galamsey-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -205,6 +229,12 @@ jobs:
             git fetch origin "$GITHUB_REF_NAME"
             git reset --hard "origin/$GITHUB_REF_NAME"
             cp -r "$RUNNER_TEMP/data/." data/
+            # The news list is also corrected by hand. If the branch's copy changed since the news step read it, or that step failed,
+            # the branch's copy stays. This week's reports are then found again next Monday (it looks back 45 days)
+            if [ "$NEWS" != "success" ] || [ "$(git rev-parse HEAD:data/news.json)" != "$(cat "$RUNNER_TEMP/news-before")" ]; then
+              git checkout HEAD -- data/news.json
+              echo "::warning::This week's news reports were not saved"
+            fi
             git add data
             git diff --cached --quiet && { echo "No data changes"; exit 0; }
             git commit -m "data: weekly update $(date -u +%Y-%m-%d)"
@@ -213,11 +243,19 @@ jobs:
           done
           echo "::error::Could not push the data commit"; exit 1
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: apps/site/package-lock.json
+      # Small copies of the newsrooms' own pictures for the News page, kept between runs so each is fetched and judged once. Also on a
+      # publish_only run, so a picture taken down in data/news.json is gone the same day. Without them the page shows its stories as text
+      - name: Pictures of the newsrooms' reports
+        timeout-minutes: 12
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$NEWS_TAG" > /dev/null 2>&1 \
+            || gh release create "$NEWS_TAG" --title "News pictures" --notes "Small copies of the pictures newsrooms give their stories, shown beside the links on the News page. Replaced every run."
+          bash ../.github/scripts/restore-release.sh "$NEWS_TAG" "$NEWS_FILE" out || echo "::warning::No news pictures restored, so all of them are fetched again"
+          uv run python -m tracker.newspics
+          bash ../.github/scripts/save-release.sh "$NEWS_TAG" "$NEWS_FILE" out news
 
       # Before the site, so every picture the new site links to is already there. If this fails, the site is not
       # rebuilt and last week's site stays up with last week's pictures.

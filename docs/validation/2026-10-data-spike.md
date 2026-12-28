@@ -948,3 +948,32 @@ Likely galamsey, at most 25% of our patches there not Likely galamsey, and no mi
   Weakest: Adansi Akrofuom, which had some mining in 2017.
 - The places are picked for the most change, so they are not typical, and the site says so. No reason is given
   for any change, and no hectare figures are given for past years, because those were not measured.
+
+## 41. News reports: can a program say what happened, and where? (2026-12-28)
+
+Rule: apps/site/src/lib/reports.mjs, on the headline and summary of galamsey stories from Citi Newsroom and MyJoyOnline.
+Judged by one reader (Claude), on stories not read before, with the mark set before looking.
+- **Naming the town: failed.** 16 of 20 clearly right, 19 needed. Many towns share a name. The site names no towns. The posting
+  studio does, with a stricter rule: the story must also name the town's district, or its region if no other place has the name.
+- **What happened and where: failed.** 19 of 20, then 17 or 18 of 20, then at best 37 of 40 with 38 needed. The place was nearly
+  always right, what happened was not ("river bodies" read as deaths). NOT SHIPPED.
+- **Only the place: passed.** 39 of 40, or 38 when strict, with 38 needed. The wrong one was a killing near a mine that was not about
+  mining. Since then a death or an attack counts only when the headline mentions mining. The line gave the place, outlet, date and link. (The page now shows the newsroom's own headline too, see below.)
+- Limits: the 40 came from 44 unread stories, so this is nearly all there were, October 2022 to October 2026. Nearly all
+  are Citi's. No story from 3News passed the rule in the stories tried.
+- About four or five reports a month from the four newsrooms, 54 in the 12 months to 28 December 2026.
+- After the test a code review tightened the rule: only known forest reserves are named, several rivers or forests give no place, a raid
+  or arrest must be about mining in the headline. One change lets stories in: "police arrested 12 miners" was wrongly read as police
+  being arrested. Collected again over the same 12 months, that added one report, read against its story and right (Cape Coast,
+  June 10, 2026), and the list was otherwise the same 53, less one story that is among the investigations.
+- **The newsroom's own headline.** A place name alone does not say why to read a story, so each line now shows the headline word for word.
+  It cannot misreport the story, because it is the newsroom's. All 54 were read: none names a person or a company. A headline
+  with a title or company word in it falls back to the place. A bare name is not caught, so such a story is taken out by hand.
+- **The newsrooms' pictures: passed.** Rule (pipeline/tracker/newspics.py): none when the headline says someone was hurt or killed, and none
+  when an offline face finder (OpenCV, front and both profiles) finds a face, looking harder when the headline is about an arrest.
+  Mark set before looking: no victim and no recognizable arrested person among those let through. On 60 unread stories 12 were let
+  through, all safe. 38 were dropped for a face, about ten of them harmless, and 10 for death or injury.
+- On the 54 reports 14 keep a picture, and all 14 were looked at. The finder is used by one thread at a time: shared between
+  threads, it failed on five pictures.
+
+After a code review on 28 December the list of words for a death, a cave-in or an attack was made as wide as the one that lets a story in (perish, lynched, gunmen, caves in and more). None of the 54 headlines changed side. A story or picture in `removed` is now hidden by the site itself, so it stays down when the weekly picture step fails.

@@ -66,8 +66,8 @@ export const LICENCE_SENTENCE: Record<Licence, string> = {
   'large-scale lease': 'The register shows this land inside a large-scale mining lease.',
 };
 
-// geoBoundaries writes some district names with a lower-case word after a slash
-export const tidyDistrict = (d: string) => d.replace(/\/(\w)/g, (_, c: string) => `/${c.toUpperCase()}`);
+// geoBoundaries writes some district names with a lower-case word after a slash or a hyphen
+export const tidyDistrict = (d: string) => d.replace(/([-/])(\w)/g, (_, mark: string, c: string) => mark + c.toUpperCase());
 
 // "near X" only when the patch is close to X: its nearest town within 2 km, or else a town or village within 1 km
 // of the patch. Otherwise the distance to the nearest town (up to 15 km), so nobody looks for the patch in the town

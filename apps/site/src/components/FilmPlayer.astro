@@ -1,0 +1,111 @@
+---
+// Plays a film over the page, as large as the screen allows, in YouTube's own player. Nothing is asked of the player before a film is chosen.
+// The still and a loading sign stay in front until the film really moves, because YouTube shows a black box for some seconds
+---
+<dialog class="cinema" aria-labelledby="cinema-title" data-cinema>
+  <div class="bar">
+    <h2 id="cinema-title"><span data-c-title></span> <span class="by" data-c-by></span></h2>
+    <a data-c-link href="/news" rel="noopener">Open on YouTube</a>
+    <button class="btn" type="button" data-c-close autofocus>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      Close
+    </button>
+  </div>
+  <div class="room">
+    <div class="screen" data-c-screen>
+      <div class="wait" data-c-wait>
+        <img alt="" data-c-still />
+        <p role="status"><i aria-hidden="true"></i><span data-c-say></span></p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const cinema = document.querySelector<HTMLDialogElement>('[data-cinema]')!;
+  const part = <T extends HTMLElement>(name: string) => cinema.querySelector<T>(`[data-c-${name}]`)!;
+  const screen = part('screen'), wait = part('wait'), say = part('say'), still = part<HTMLImageElement>('still');
+  const YOUTUBE = 'https://www.youtube-nocookie.com';
+  still.addEventListener('load', () => { still.hidden = false; });
+  let stop = () => {};
+
+  function play(from: HTMLAnchorElement) {
+    const { film, title, by } = from.dataset;
+    part('title').textContent = title!;
+    part('by').textContent = by!;
+    part<HTMLAnchorElement>('link').href = from.href;
+    // Hidden until it has loaded, or a slow connection shows a broken picture
+    still.hidden = true;
+    still.src = from.querySelector('img')!.src;
+    say.textContent = 'Loading the film from YouTube';
+    wait.hidden = false;
+
+    const player = document.createElement('iframe');
+    player.title = `Film: ${title}`;
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = `${YOUTUBE}/embed/${film}?${new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin })}`;
+
+    // The player says how it is doing once it has been greeted: 1 is playing, 3 is still fetching
+    const timers: number[] = [];
+    let heard = false, state = -1;
+    const show = () => { wait.hidden = true; };
+    const greet = window.setInterval(() => { if (!heard) player.contentWindow?.postMessage('{"event":"listening"}', YOUTUBE); }, 300);
+    const listen = (e: MessageEvent) => {
+      if (e.source !== player.contentWindow || e.origin !== YOUTUBE) return;
+      let info;
+      try { ({ info } = JSON.parse(e.data)); } catch { return; }
+      // A phone may refuse to start by itself. Then YouTube's own play button has to be seen
+      if (!heard) { heard = true; timers.push(window.setTimeout(() => { if (state !== 3) show(); }, 4000)); }
+      if (typeof info?.playerState === 'number') state = info.playerState;
+      if (state === 1) show();
+    };
+    addEventListener('message', listen);
+    timers.push(window.setTimeout(() => { say.textContent = 'Still loading. This can take a while on a slow connection'; }, 8000), window.setTimeout(show, 25000));
+    stop = () => { removeEventListener('message', listen); clearInterval(greet); timers.forEach(clearTimeout); player.remove(); stop = () => {}; };
+
+    screen.prepend(player);
+    cinema.showModal();
+    history.pushState({ film: true }, '');
+  }
+
+  document.addEventListener('click', (e) => {
+    const from = (e.target as Element).closest<HTMLAnchorElement>('[data-film]');
+    if (!from || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    play(from);
+  });
+  // The phone's back button closes the film instead of leaving the page
+  // Going back takes a moment, and a second press before it is done would leave the page
+  let leaving = false;
+  const close = () => {
+    if (leaving) return;
+    if (history.state?.film) { leaving = true; history.back(); } else cinema.close();
+  };
+  addEventListener('popstate', () => { leaving = false; if (cinema.open) cinema.close(); });
+  part('close').addEventListener('click', close);
+  cinema.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  cinema.addEventListener('close', () => stop());
+</script>
+
+<style>
+  .cinema { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow: hidden; }
+  .cinema[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .bar { display: flex; align-items: center; gap: 8px 20px; padding: 8px var(--gutter); border-bottom: 1px solid var(--line); }
+  h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.0625rem; line-height: 1.3; }
+  .by { font-weight: 400; color: var(--muted); }
+  .bar a { font-weight: 700; padding: 10px 0; white-space: nowrap; }
+  .bar .btn { flex: none; gap: 8px; padding: 0 14px; }
+  .room { container-type: size; min-height: 0; display: grid; place-items: center; }
+  /* The whole frame, whatever size the player would choose for itself */
+  .screen { position: relative; width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .screen :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .wait { position: absolute; inset: 0; pointer-events: none; background: #000; }
+  .wait img { width: 100%; height: 100%; object-fit: cover; }
+  .wait p { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; width: max-content; max-width: 88%; display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: #000; color: #fff; font-weight: 700; line-height: 1.3; }
+  .wait i { flex: none; width: 22px; height: 22px; border: 3px solid #6b6b6b; border-top-color: #fff; border-radius: 50%; animation: turn 900ms linear infinite; }
+  @keyframes turn { to { rotate: 1turn; } }
+  @media (prefers-reduced-motion: reduce) { .wait i { animation: none; } }
+  @media (max-width: 559px) { .bar { flex-wrap: wrap; } h2 { flex-basis: 100%; order: 3; padding-bottom: 4px; } .bar a { margin-right: auto; } }
+</style>

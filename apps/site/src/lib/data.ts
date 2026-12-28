@@ -6,9 +6,9 @@ import { retiredBefore } from './pictures.mjs';
 
 const SITE = process.cwd();
 const REPO = path.resolve(SITE, '../..');
-const DATA = path.join(REPO, 'data');
+export const DATA = path.join(REPO, 'data');
 
-function read<T>(file: string, fallback: T): T {
+export function read<T>(file: string, fallback: T): T {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8')) as T;
   } catch {

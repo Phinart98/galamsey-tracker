@@ -1,0 +1,213 @@
+---
+// Newsrooms' reports of illegal mining from the last 12 months, newest first, then what satellites measured in the same places, then the investigations
+import Base from '../layouts/Base.astro';
+import FilmPlayer from '../components/FilmPlayer.astro';
+import FilmStill from '../components/FilmStill.astro';
+import More from '../components/More.astro';
+import NewsPlace from '../components/NewsPlace.astro';
+import Story from '../components/Story.astro';
+import { Count, count, hectares, longDate } from '../lib/format';
+import { films, investigations, measured, photoOf, pictured, placeOf, stories } from '../lib/news';
+
+const lead = stories.find((s) => s.photo) ?? stories[0];
+const others = stories.filter((s) => s !== lead);
+const beside = others.slice(0, 5);
+const seen = lead && placeOf(lead);
+
+// The rest, newest first: those with a picture, then the others as a plain list
+const later = others.slice(5);
+const shown = later.filter((s) => s.photo), told = later.filter((s) => !s.photo);
+const parts = [{ shown: shown.slice(0, 6), told: told.slice(0, 6) }, { shown: shown.slice(6), told: told.slice(6) }]
+  .filter((p) => p.shown.length + p.told.length > 0);
+
+const pairs = [...pictured].sort((a, b) => b.ha - a.ha).slice(0, 3);
+const rest = measured.filter((p) => !pairs.some((q) => q.name === p.name));
+const [film, ...moreFilms] = films;
+// Those with a picture first, so the rows stay even
+const reading = investigations.filter((i) => !i.minutes).map((i) => ({ ...i, photo: photoOf(i.link) })).sort((a, b) => Number(!a.photo) - Number(!b.photo));
+// Two words the headlines use and a new reader does not know
+const used = stories.map((s) => s.headline).join(' ');
+const words = [
+  /NAIMOS/.test(used) && 'NAIMOS is the National Anti-Illegal Mining Operations Secretariat, whose task force raids illegal mines.',
+  /chan[gf]?fan/i.test(used) && 'A changfan, also spelled chanfang, is a dredging machine used to mine gold in rivers.',
+].filter(Boolean).join(' ');
+---
+<Base title="News" description="Newsrooms' reports of illegal mining in Ghana from the last 12 months, what satellites measured in the same places, and the investigations that explain galamsey.">
+  <div class="wrap">
+    <header>
+      <h1>Galamsey in the news</h1>
+      <p class="intro">Reporters go where a satellite cannot. These are their stories from the last 12 months, and below them, what satellites see in the same places.</p>
+      <p class="jump">First time hearing about galamsey? <a href="#story">Watch or read the stories that explain it</a></p>
+    </header>
+
+    {!lead && <p>There are no reports to show yet. We look for new ones every Monday.</p>}
+    {lead && (
+      <div class="front">
+        <div>
+          <Story story={lead} variant="lead" />
+          {seen.ha > 0 && <p class="seen">Satellites saw <a href={seen.href}>{hectares(seen.ha)}</a> cleared {seen.where} with no licence to mine in the last 12 months.</p>}
+        </div>
+        <section aria-labelledby="newest">
+          <h2 id="newest">Newest reports</h2>
+          <ul class="rows">{beside.map((s) => <li><Story story={s} variant="row" /></li>)}</ul>
+          {words && <p class="muted small words">{words}</p>}
+        </section>
+      </div>
+    )}
+
+    {parts.length > 0 && (
+      <section class="band" aria-labelledby="earlier">
+        <h2 id="earlier">Earlier reports</h2>
+        {parts.map((part, i) => {
+          const body = (
+            <>
+              {part.shown.length > 0 && <div class="cards">{part.shown.map((s) => <Story story={s} />)}</div>}
+              {part.told.length > 0 && <div class="told">{part.told.map((s) => <Story story={s} variant="row" />)}</div>}
+            </>
+          );
+          return i === 0 ? body : <More show={`Show ${part.shown.length + part.told.length} more reports`} hide="Show fewer reports">{body}</More>;
+        })}
+        <p class="muted small measure">The headlines and pictures belong to the newsrooms, and each one links to the story. From these reports we leave out pictures that show faces, and all pictures when someone was hurt or killed. A program looks for new reports every Monday, so it misses some. <a href="/method#news">How we choose reports</a></p>
+      </section>
+    )}
+
+    {pairs.length > 0 && (
+      <section class="band" aria-labelledby="space">
+        <h2 id="space">The same places from space</h2>
+        <p class="intro">Satellites cannot say what a reporter saw, but they show how much land was cleared nearby. These pictures are of likely galamsey in the same district or along the same river, not always the spot in the report.</p>
+        <div class="places">{pairs.map((p) => <NewsPlace place={p} />)}</div>
+        {rest.length > 0 && (
+          <More show={`Show ${rest.length} more places`} hide="Show fewer places">
+            <p class="measure">Cleared with no licence to mine in the last 12 months. A district or river can lie inside a region on this list, so the figures do not add up to a total.</p>
+            <ul class="measured">{rest.map((p) => <li><a href={p.href}>{p.name}</a><span>{hectares(p.ha)}</span></li>)}</ul>
+          </More>
+        )}
+      </section>
+    )}
+
+    <section class="band start" aria-labelledby="story">
+      <h2 id="story">The story behind galamsey</h2>
+      <p class="intro">{Count(films.length)} films and {count(reading.length)} written stories about how it grew, who it hurts and where the gold goes. All are free.</p>
+      {film && (
+        <div class="film">
+          <div class="bleed"><FilmStill film={film} large /></div>
+          <div>
+            <h3>{film.about}</h3>
+            <p>{film.text}</p>
+            <p class="muted">{film.outlet}, <span class="day">{longDate(film.date)}</span></p>
+          </div>
+        </div>
+      )}
+      {moreFilms.length > 0 && (
+        <ul class="films">
+          {moreFilms.map((f) => (
+            <li>
+              <FilmStill film={f} />
+              <div>
+                <h3>{f.about}</h3>
+                <p>{f.text}</p>
+                <p class="muted">{f.outlet}, <span class="day">{longDate(f.date)}</span></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="muted small measure">The films open on this page and play from each newsroom's YouTube channel.</p>
+      <h3 class="read">Read more</h3>
+      <ul class="reading">
+        {reading.map(({ photo, ...i }) => (
+          <li>
+            {photo && <img src={photo.src} width={photo.w} height={photo.h} alt="" loading="lazy" decoding="async" />}
+            <div>
+              <h3><a href={i.link} rel="noopener">{i.about}</a></h3>
+              <p>{i.text}</p>
+              <p class="muted">{i.outlet}, <span class="day">{longDate(i.date)}</span></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  {films.length > 0 && <FilmPlayer />}
+</Base>
+
+<style>
+  header { padding: 32px 0 24px; }
+  h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 14px; }
+  header .intro { font-size: 1.1875rem; line-height: 1.45; max-width: 58ch; margin: 0; }
+  .jump { margin: 12px 0 0; }
+  .jump a { display: inline-block; padding: 4px 0; }
+  .words { margin: 14px 0 0; }
+  .day { white-space: nowrap; }
+
+  .front { display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); padding-bottom: 44px; }
+  .front h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 8px; }
+  .seen { margin: 14px 0 0; font-size: 1.0625rem; max-width: 52ch; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { border-top: 1px solid var(--line); }
+  @media (min-width: 1000px) { .front { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 48px; } }
+
+  .cards { display: grid; gap: 0 24px; grid-template-columns: minmax(0, 1fr); }
+  .told { display: grid; gap: 0 32px; grid-template-columns: minmax(0, 1fr); }
+  .told :global(.story) { border-top: 1px solid var(--line); }
+  @media (min-width: 640px) { .cards { gap: 32px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards + .told { margin-top: 32px; } .told { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .cards, .told { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .places { display: grid; gap: 40px 28px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 720px) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* On a tablet the third place would leave a hole beside it, so it takes the row with its words at the side */
+  @media (min-width: 720px) and (max-width: 1099px) {
+    .places > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+    .places > :global(:last-child:nth-child(odd) figure) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+    .places > :global(:last-child:nth-child(odd) figcaption) { margin-top: 0; align-content: start; }
+  }
+  @media (min-width: 1100px) { .places { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .measured { list-style: none; margin: 0; padding: 0; columns: 300px; column-gap: 32px; }
+  .measured li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 9px 0; break-inside: avoid; }
+  .measured span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .film { display: grid; gap: 16px 32px; margin-bottom: 40px; align-items: center; }
+  .film h3 { font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .film p { margin: 0 0 6px; max-width: 46ch; }
+  /* Rows, because only some of these stories have a picture we may show */
+  .reading { list-style: none; margin: 0; padding: 0; display: grid; }
+  .reading li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .reading img { order: 2; display: block; width: 132px; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-2); }
+  .reading h3 { font-size: 1.1875rem; line-height: 1.25; margin: 0 0 4px; }
+  .reading p { margin: 0 0 4px; max-width: 52ch; }
+  .reading .muted { font-size: 0.9375rem; }
+  /* Beside a picture there is little room, so the words run the full width under both, as with the films */
+  @media (max-width: 1099px) {
+    .reading li { row-gap: 6px; grid-template-rows: auto 1fr; }
+    .reading li > div { display: contents; }
+    .reading img { grid-area: 1 / 2 / 3 / 3; }
+    .reading h3 { grid-area: 1 / 1; margin: 0; }
+    .reading .muted { grid-area: 2 / 1; align-self: start; }
+    .reading p:not(.muted) { grid-area: 3 / 1 / 4 / 3; }
+    .reading li:not(:has(img)) { grid-template-rows: auto auto 1fr; }
+  }
+  @media (max-width: 719px) { .bleed { margin: 0 calc(-1 * var(--gutter)); } }
+  .films { list-style: none; margin: 0 0 20px; padding: 0; display: grid; }
+  .films li { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+  /* On a phone the title sits beside the still and the words run the full width under both */
+  @media (max-width: 639px) {
+    .films li { row-gap: 6px; grid-template-rows: auto 1fr; }
+    .films li > div { display: contents; }
+    .films li > :global(.still) { grid-area: 1 / 2 / 3 / 3; }
+    .films h3 { grid-area: 1 / 1; }
+    .films .muted { grid-area: 2 / 1; align-self: start; }
+    .films p:not(.muted) { grid-area: 3 / 1 / 4 / 3; }
+  }
+  .films h3 { font-size: 1.1875rem; line-height: 1.25; margin: 0 0 4px; }
+  .films p { margin: 0 0 4px; }
+  .films .muted { font-size: 0.9375rem; }
+  @media (min-width: 640px) {
+    .films { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+    .films li { display: block; padding: 0; border: 0; }
+    .films li > div { padding-top: 12px; }
+  }
+  @media (min-width: 1000px) { .films { grid-template-columns: repeat(3, 1fr); } }
+  .read { font-size: 1.25rem; line-height: 1.2; margin: 40px 0 12px; }
+  @media (min-width: 720px) { .reading { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } .film { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  @media (min-width: 1100px) { .reading { column-gap: 48px; } .reading img { width: 168px; } }
+</style>

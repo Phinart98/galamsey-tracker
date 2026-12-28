@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writePairs } from './pairs.mjs';
+import { copyNewsPictures } from './news-pictures.mjs';
 import { copyRiverTiles } from './rivers.mjs';
 import { copySpread } from './spread.mjs';
 
@@ -36,6 +37,10 @@ if (process.env.PLACES_INDEX_URL) {
 } else {
   console.warn('prepare-data: no place index found, building without places');
 }
+// With the site itself, never with the place pictures: there are only a few dozen, all under 100 KB
+const newsFile = path.resolve(site, '../../data/news.json');
+const news = fs.existsSync(newsFile) ? JSON.parse(fs.readFileSync(newsFile, 'utf8')) : {}; // a typing mistake in it stops the build here
+console.log(`prepare-data: ${copyNewsPictures(local, site, news)} news pictures in public/news`);
 fs.writeFileSync(path.join(out, 'places.json'), JSON.stringify(index));
 
 // MapLibre loads its worker from next to its own file, which a bundler breaks. Serve its ES files as is.

@@ -1,0 +1,696 @@
+{
+ "reports": [
+  {
+   "date": "2026-12-16",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS raids six galamsey sites along River Tano, arrests foreign nationals",
+   "link": "https://www.myjoyonline.com/naimos-raids-six-galamsey-sites-along-river-tano-arrests-foreign-nationals/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/12/image-2043-1200x630.png",
+   "where": {
+    "kind": "river",
+    "name": "Tano",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "outlet": "Citi Newsroom",
+   "title": "Galamsey: Two reportedly killed, two NAIMOS officers injured in violent clash at Dome Keniago",
+   "link": "https://www.citinewsroom.com/2026/11/two-naimos-officers-sustain-gunshot-wounds-in-clash-with-armed-mob-at-manso-keniago/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/10/naimos-arrest-1.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Amansie South",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "outlet": "Citi Newsroom",
+   "title": "One killed, four arrested in anti-galamsey operation at Atiwa Forest",
+   "link": "https://www.citinewsroom.com/2026/11/one-killed-four-arrested-in-anti-galamsey-operation-at-atiwa-forest/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/11/7c94d083-db50-4403-bf81-76fd2ceef42f.jpg",
+   "where": {
+    "kind": "forest",
+    "name": "Atewa",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "outlet": "Citi Newsroom",
+   "title": "River Offin: NAIMOS raids 6 galamsey sites, destroys 4 chanfang platforms",
+   "link": "https://www.citinewsroom.com/2026/10/river-offin-naimos-raids-6-galamsey-sites-destroys-4-chanfang-platforms/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/10/rgegferf.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Offin",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "outlet": "MyJoyOnline",
+   "title": "Two Unit Committee members among 4 arrested for leasing land to galamsey operators after Abesua bridge collapse",
+   "link": "https://www.myjoyonline.com/two-unit-committee-members-among-4-arrested-for-leasing-land-to-galamsey-operators-after-abesua-bridge-collapse/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-30-at-20.57.50.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Atwima Mponua",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "outlet": "Citi Newsroom",
+   "title": "Galamsey: NAIMOS arrests six illegal miners in follow-up operation at Bole",
+   "link": "https://www.citinewsroom.com/2026/10/galamsey-naimos-arrests-six-illegal-miners-in-follow-up-operation-at-bole/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/10/Screenshot-2026-10-29-085053.png",
+   "where": {
+    "kind": "district",
+    "name": "Bole",
+    "region": "Savannah"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS destroys 92 chanfang machines in four days on Tano River",
+   "link": "https://www.myjoyonline.com/naimos-destroys-92-chanfang-machines-in-four-days-on-tano-river/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/10/image-2110-1200x630.png",
+   "where": {
+    "kind": "river",
+    "name": "Tano",
+    "region": "Western North"
+   },
+   "counts": [
+    92
+   ]
+  },
+  {
+   "date": "2026-10-18",
+   "outlet": "MyJoyOnline",
+   "title": "Two dead after galamsey pit collapses at Sefwi Datano",
+   "link": "https://www.myjoyonline.com/two-dead-after-galamsey-pit-collapses-at-sefwi-datano/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/10/image-1756.png",
+   "where": {
+    "kind": "district",
+    "name": "Bodi",
+    "region": "Western North"
+   }
+  },
+  {
+   "date": "2026-10-06",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS finds illegal miners replacing destroyed Changfan machines along Pra River",
+   "link": "https://www.myjoyonline.com/naimos-finds-illegal-miners-replacing-destroyed-changfan-machines-along-pra-river/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/10/Screenshot-2026-10-06-at-10.28.18-1200x630.png",
+   "where": {
+    "kind": "river",
+    "name": "Pra",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-09-06",
+   "outlet": "Citi Newsroom",
+   "title": "Galamsey: Forestry Commission arrests 12 illegal miners in Atewa Forest",
+   "link": "https://www.citinewsroom.com/2026/09/galamsey-forestry-commission-arrests-12-illegal-miners-in-atewa-forest/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/09/forest-2-e1788705245815.jpeg",
+   "where": {
+    "kind": "forest",
+    "name": "Atewa",
+    "region": "Eastern"
+   },
+   "counts": [
+    12
+   ]
+  },
+  {
+   "date": "2026-09-04",
+   "outlet": "Citi Newsroom",
+   "title": "Weija: Military destroys Changfan machine on Densu River",
+   "link": "https://www.citinewsroom.com/2026/09/weija-military-destroys-changfan-machine-on-densu-river/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/09/Weija-Changfan-.png",
+   "where": {
+    "kind": "river",
+    "name": "Densu",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-08-24",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS arrests 3, destroys 86 Chanfang machines in Ablebo galamsey sweep",
+   "link": "https://www.myjoyonline.com/naimos-arrests-3-destroys-86-chanfang-machines-in-ablebo-galamsey-sweep/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-24-at-21.04.45-2-900x630.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Nzema East",
+    "region": "Western"
+   },
+   "counts": [
+    86
+   ]
+  },
+  {
+   "date": "2026-08-23",
+   "outlet": "MyJoyOnline",
+   "title": "Galamsey destroys over 100 acres of farmland at Akyem Atobriso",
+   "link": "https://www.myjoyonline.com/galamsey-destroys-over-100-acres-of-farmland-at-akyem-atobriso/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/08/galamsey-754x424-Copy-696x392-1.jpg",
+   "where": {
+    "kind": "region",
+    "name": "Eastern",
+    "region": "Eastern"
+   },
+   "counts": [
+    100
+   ]
+  },
+  {
+   "date": "2026-08-13",
+   "outlet": "Citi Newsroom",
+   "title": "26 illegal miners arrested in Mpohor-Fiase anti-galamsey operation",
+   "link": "https://www.citinewsroom.com/2026/08/26-illegal-miners-arrested-in-mpohor-fiase-anti-galamsey-operation/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/08/Screenshot-2026-08-13-071722.png",
+   "where": {
+    "kind": "region",
+    "name": "Western",
+    "region": "Western"
+   },
+   "counts": [
+    26
+   ]
+  },
+  {
+   "date": "2026-08-02",
+   "outlet": "Citi Newsroom",
+   "title": "15 illegal miners arrested after viral Obuasi school galamsey video",
+   "link": "https://www.citinewsroom.com/2026/08/15-illegal-miners-arrested-after-viral-obuasi-school-galamsey-video/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/08/Screenshot-2026-08-02-204303.png",
+   "where": {
+    "kind": "region",
+    "name": "Ashanti",
+    "region": "Ashanti"
+   },
+   "counts": [
+    15
+   ]
+  },
+  {
+   "date": "2026-07-30",
+   "outlet": "Citi Newsroom",
+   "title": "NAIMOS arrests 19 suspected galamseyers in Mpohor Fiase operation",
+   "link": "https://www.citinewsroom.com/2026/07/naimos-arrests-19-suspected-galamseyers-in-mpohor-fiase-operation/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/07/758564063_122139584163045186_7630518320757163685_n.jpg",
+   "where": {
+    "kind": "region",
+    "name": "Western",
+    "region": "Western"
+   },
+   "counts": [
+    19
+   ]
+  },
+  {
+   "date": "2026-07-22",
+   "outlet": "Citi Newsroom",
+   "title": "Suspected illegal miner arrested at Adansi Asokwa Agenda 111 project site",
+   "link": "https://www.citinewsroom.com/2026/07/suspected-illegal-miner-arrested-at-adansi-asokwa-agenda-111-project-site/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/07/Screenshot-2026-07-22-102508.png",
+   "where": {
+    "kind": "district",
+    "name": "Adansi Asokwa",
+    "region": "Ashanti"
+   },
+   "counts": [
+    111
+   ]
+  },
+  {
+   "date": "2026-07-18",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS disables six excavators and seizes firearms in anti-galamsey raid at Ahwiren",
+   "link": "https://www.myjoyonline.com/naimos-disables-six-excavators-and-seizes-firearms-in-anti-galamsey-raid-at-ahwiren/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-18-at-05.19.53-1.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Bekwai Municipal",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-07-11",
+   "outlet": "Citi Newsroom",
+   "title": "Kyebi: One shot as miners clash with security during anti-galamsey operation",
+   "link": "https://www.citinewsroom.com/2026/07/kyebi-one-shot-as-miners-clash-with-security-during-anti-galamsey-operation/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/07/Screenshot-2026-07-11-182213.png",
+   "where": {
+    "kind": "district",
+    "name": "Abuakwa South",
+    "region": "Eastern"
+   }
+  },
+  {
+   "date": "2026-06-22",
+   "outlet": "Citi Newsroom",
+   "title": "Small-Scale Miners destroy 80 Changfan machines on River Offin",
+   "link": "https://www.citinewsroom.com/2026/06/small-scale-miners-destroy-80-changfan-machines-on-river-offin/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/06/galamsey-3.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Offin",
+    "region": "Ashanti"
+   },
+   "counts": [
+    80
+   ]
+  },
+  {
+   "date": "2026-06-15",
+   "outlet": "Citi Newsroom",
+   "title": "A/R: Mother, 6-month-old baby drown in abandoned galamsey pit at Bosome Freho",
+   "link": "https://www.citinewsroom.com/2026/06/a-r-mother-6-month-old-baby-drown-in-abandoned-galamsey-pit-at-bosome-freho/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2023/12/dead-body-750x375-1.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Bosome Freho",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "outlet": "MyJoyOnline",
+   "title": "3 arrested as police storm galamsey site on Ghana Water pipeline at Efutu",
+   "link": "https://www.myjoyonline.com/3-arrested-as-police-storm-galamsey-site-on-ghana-water-pipeline-at-efutu/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/06/image-1395.png",
+   "where": {
+    "kind": "district",
+    "name": "Cape Coast Metropolitan",
+    "region": "Central"
+   }
+  },
+  {
+   "date": "2026-05-28",
+   "outlet": "Citi Newsroom",
+   "title": "Four miners killed after galamsey pit collapses near Gyaman-Nkwanta",
+   "link": "https://www.citinewsroom.com/2026/05/four-miners-killed-after-galamsey-pit-collapses-near-gyaman-nkwanta/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-28-at-08.04.59-e1779956564102.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Amansie Central",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-05-26",
+   "outlet": "MyJoyOnline",
+   "title": "Six arrested for murder at galamsey site at Gwira Ampansie",
+   "link": "https://www.myjoyonline.com/six-arrested-for-murder-at-galamsey-site-at-gwira-ampansie/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/05/image-3064.png",
+   "where": {
+    "kind": "district",
+    "name": "Nzema East",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-05-22",
+   "outlet": "Citi Newsroom",
+   "title": "NAIMOS arrests four armed men in Dominase anti-galamsey operation",
+   "link": "https://www.citinewsroom.com/2026/05/naimos-arrests-four-armed-men-in-dominase-anti-galamsey-operation/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/05/okhuklkil.jpg",
+   "where": {
+    "kind": "river",
+    "name": "Ankobra",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-05-22",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS arrests foreign national, 7 Ghanaians in Ashanti illegal mining crackdown",
+   "link": "https://www.myjoyonline.com/naimos-arrests-foreign-national-7-ghanaians-in-ashanti-illegal-mining-crackdown/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-22-at-5.26.34-AM.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Amansie West",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-05-21",
+   "outlet": "MyJoyOnline",
+   "title": "Galamsey: Ahafo Security Council disbands illegal mining site, seizes five excavators",
+   "link": "https://www.myjoyonline.com/galamsey-ahafo-security-council-disbands-illegal-mining-site-seizes-five-excavators/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/05/Screenshot-2026-05-21-at-4.05.50-AM.png",
+   "where": {
+    "kind": "district",
+    "name": "Tano North Municipal",
+    "region": "Ahafo"
+   }
+  },
+  {
+   "date": "2026-05-19",
+   "outlet": "MyJoyOnline",
+   "title": "Man killed in Bibiani-Asawinso galamsey clash, site owner arrested",
+   "link": "https://www.myjoyonline.com/man-killed-in-bibiani-asawinso-galamsey-clash-site-owner-arrested/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/05/image-2181.png",
+   "where": {
+    "kind": "region",
+    "name": "Western North",
+    "region": "Western North"
+   }
+  },
+  {
+   "date": "2026-05-18",
+   "outlet": "Citi Newsroom",
+   "title": "Galamsey: Residents resort to sachet water as Tano River pollution worsens",
+   "link": "https://www.citinewsroom.com/2026/05/galamsey-residents-resort-to-sachet-water-as-tano-river-pollution-worsens/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/05/Screenshot-2026-05-18-140029.png",
+   "where": {
+    "kind": "river",
+    "name": "Tano",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-05-15",
+   "outlet": "Citi Newsroom",
+   "title": "Konongo: Nine illegal miners trapped in galamsey pit",
+   "link": "https://www.citinewsroom.com/2026/05/konongo-nine-illegal-miners-trapped-in-galamsey-pit/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2025/12/ghana-galamsey-750x375-1.jpg",
+   "where": {
+    "kind": "region",
+    "name": "Ashanti",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-04-28",
+   "outlet": "MyJoyOnline",
+   "title": "24 suspects arrested in dawn anti-galamsey swoop at Atewa Range Forest",
+   "link": "https://www.myjoyonline.com/24-suspects-arrested-in-dawn-anti-galamsey-swoop-at-atewa-range-forest/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-28-at-09.34.27.jpeg",
+   "where": {
+    "kind": "forest",
+    "name": "Atewa",
+    "region": "Eastern"
+   },
+   "counts": [
+    24
+   ]
+  },
+  {
+   "date": "2026-04-24",
+   "outlet": "MyJoyOnline",
+   "title": "Two dead, one in critical condition after galamsey pit collapse at Assin North",
+   "link": "https://www.myjoyonline.com/two-dead-one-in-critical-condition-after-galamsey-pit-collapse-at-assin-north/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/1-15.png",
+   "where": {
+    "kind": "district",
+    "name": "Assin North",
+    "region": "Central"
+   }
+  },
+  {
+   "date": "2026-04-22",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS cracks down on galamsey surge at Gwira Banso, destroys heavy equipment in Nzema East operations",
+   "link": "https://www.myjoyonline.com/naimos-cracks-down-on-galamsey-surge-at-gwira-banso-destroys-heavy-equipment-in-nzema-east-operations/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/image-2113.png",
+   "where": {
+    "kind": "district",
+    "name": "Nzema East",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS arrests 6 Chinese nationals in armed galamsey operation on Nyaase River",
+   "link": "https://www.myjoyonline.com/naimos-arrests-6-chinese-nationals-in-armed-galamsey-operation-on-nyaase-river/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-19-at-9.33.57-PM.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Ahafo Ano South West",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-04-17",
+   "outlet": "MyJoyOnline",
+   "title": "19 arrested at Droso in NAIMOS crackdown on galamsey",
+   "link": "https://www.myjoyonline.com/19-arrested-at-droso-in-naimos-crackdown-on-galamsey/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-17-at-1.15.31-AM.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Offin",
+    "region": null
+   },
+   "counts": [
+    19
+   ]
+  },
+  {
+   "date": "2026-04-17",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS dismantles illegal mining camp along Ankobra River",
+   "link": "https://www.myjoyonline.com/naimos-dismantles-illegal-mining-camp-along-ankobra-river/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/Screenshot-2026-04-17-at-4.55.03-AM.png",
+   "where": {
+    "kind": "river",
+    "name": "Ankobra",
+    "region": null
+   }
+  },
+  {
+   "date": "2026-04-14",
+   "outlet": "Citi Newsroom",
+   "title": "Dormaa East: Galamseyer, 23, killed at Akontanim",
+   "link": "https://www.citinewsroom.com/2026/04/dormaa-east-galamseyer-23-killed-at-akontanim/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/04/ako-3.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Dormaa East",
+    "region": "Bono"
+   },
+   "counts": [
+    23
+   ]
+  },
+  {
+   "date": "2026-04-13",
+   "outlet": "MyJoyOnline",
+   "title": "Four foreigners, three Ghanaians arrested in illegal mining raid along Boin River",
+   "link": "https://www.myjoyonline.com/four-foreigners-three-ghanaians-arrested-in-illegal-mining-raid-along-boin-river/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/04/1-10.png",
+   "where": {
+    "kind": "district",
+    "name": "Aowin",
+    "region": "Western North"
+   }
+  },
+  {
+   "date": "2026-04-01",
+   "outlet": "Citi Newsroom",
+   "title": "Atewa Forest Raid: Forestry commission destroys equipment, arrests suspect",
+   "link": "https://www.citinewsroom.com/2026/04/atewa-forest-raid-forestry-commission-destroys-equipment-arrests-suspect/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/04/gala-1.jpg",
+   "where": {
+    "kind": "forest",
+    "name": "Atewa",
+    "region": "Eastern"
+   }
+  },
+  {
+   "date": "2026-03-09",
+   "outlet": "Citi Newsroom",
+   "title": "Assin North: One dead, three injured in galamsey pit collapse",
+   "link": "https://www.citinewsroom.com/2026/03/__trashed-36/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/03/60e4d195-02a9-4a1e-a1b5-de3b42a9c640.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Assin North",
+    "region": "Central"
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "outlet": "Citi Newsroom",
+   "title": "Nine dead, four injured in galamsey pit collapse at Tontokrom",
+   "link": "https://www.citinewsroom.com/2026/03/nine-dead-four-injured-in-galamsey-pit-collapse-at-tontokrom/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/03/645822235_1367855508694114_2184462340263951446_n.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Asutifi South",
+    "region": "Ahafo"
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "outlet": "MyJoyOnline",
+   "title": "Mother, three children drown in abandoned galamsey pit at Wassa Dankwa",
+   "link": "https://www.myjoyonline.com/mother-three-children-drown-in-abandoned-galamsey-pit-at-wassa-dankwa/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/03/image-81-e1772447210452.png",
+   "where": {
+    "kind": "district",
+    "name": "Wassa Amenfi West",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-02-27",
+   "outlet": "Citi Newsroom",
+   "title": "Eastern Region: 17 Burkinabes, 21 Ghanaians arrested in galamsey raid",
+   "link": "https://www.citinewsroom.com/2026/02/eastern-region-17-burkinabes-21-ghanaians-arrested-in-galamsey-raid/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/02/40734576-4853-4d37-aad8-e6604dc4a740.jpg",
+   "where": {
+    "kind": "region",
+    "name": "Eastern",
+    "region": "Eastern"
+   },
+   "counts": [
+    17,
+    21
+   ]
+  },
+  {
+   "date": "2026-02-18",
+   "outlet": "MyJoyOnline",
+   "title": "Man dies in galamsey pit collapse at Chirano",
+   "link": "https://www.myjoyonline.com/man-dies-in-galamsey-pit-collapse-at-chirano/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/02/image-1724.png",
+   "where": {
+    "kind": "district",
+    "name": "Bibiani-anhwiaso-bekwai Municipal",
+    "region": "Western North"
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "outlet": "Citi Newsroom",
+   "title": "Guns, excavators seized as NAIMOS raids galamsey sites in Ashanti Region",
+   "link": "https://www.citinewsroom.com/2026/02/guns-excavators-seized-as-naimos-raids-galamsey-sites-in-ashanti-region/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/02/637666853_122160985934910372_5723128132728472241_n.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Bekwai Municipal",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "outlet": "MyJoyOnline",
+   "title": "NAIMOS dismantles galamsey base at Chavene in Ahanta West, seizes equipment",
+   "link": "https://www.myjoyonline.com/naimos-dismantles-galamsey-base-at-chavene-in-ahanta-west-seizes-equipment/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/02/1-17.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Ahanta West Municipal",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-02-11",
+   "outlet": "Citi Newsroom",
+   "title": "Four arrested in NAIMOS raid on Anbanzie galamsey site",
+   "link": "https://www.citinewsroom.com/2026/02/four-arrested-in-naimos-raid-on-anbanzie-galamsey-site/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2025/09/Aerial-view-of-galamsey-site-4161161221.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Nzema East",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-02-10",
+   "outlet": "Citi Newsroom",
+   "title": "Three Chinese nationals, Ghanaian arrested at Mpohor galamsey site",
+   "link": "https://www.citinewsroom.com/2026/02/three-chinese-nationals-ghanaian-arrested-at-mpohor-galamsey-site/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/02/630196456_4422941154654029_1394501138179432860_n.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Mpohor",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-01-30",
+   "outlet": "MyJoyOnline",
+   "title": "Weapons seized in massive galamsey sites raid at Ahanta West",
+   "link": "https://www.myjoyonline.com/weapons-seized-in-massive-galamsey-sites-raid-at-ahanta-west/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-30-at-3.18.30-PM.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Ahanta West Municipal",
+    "region": "Western"
+   }
+  },
+  {
+   "date": "2026-01-20",
+   "outlet": "Citi Newsroom",
+   "title": "NAIMOS officer shot during anti-galamsey operation; one assailant killed",
+   "link": "https://www.citinewsroom.com/2026/01/naimos-officer-shot-during-anti-galamsey-operation-one-assailant-killed/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-30-at-7.01.27-PM.jpeg",
+   "where": {
+    "kind": "region",
+    "name": "Bono",
+    "region": "Bono"
+   }
+  },
+  {
+   "date": "2026-01-17",
+   "outlet": "Citi Newsroom",
+   "title": "Eastern Region: Five Chinese nationals arrested for galamsey",
+   "link": "https://www.citinewsroom.com/2026/01/eastern-region-five-chinese-nationals-arrested-for-galamsey/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2026/01/nation.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Birim",
+    "region": "Eastern"
+   }
+  },
+  {
+   "date": "2026-01-08",
+   "outlet": "MyJoyOnline",
+   "title": "25-year-old man drowns in abandoned galamsey pit at Bogyawe",
+   "link": "https://www.myjoyonline.com/25-year-old-man-drowns-in-abandoned-galamsey-pit-at-bogyawe/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2026/01/One-2.png",
+   "where": {
+    "kind": "district",
+    "name": "Bekwai Municipal",
+    "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2025-12-30",
+   "outlet": "MyJoyOnline",
+   "title": "Forestry Commission nabs 31 illegal miners in Apamprama Forest",
+   "link": "https://www.myjoyonline.com/forestry-commission-nabs-31-illegal-miners-in-apamprama-forest/",
+   "image": "https://www.myjoyonline.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-30-at-12.19.03-PM.jpeg",
+   "where": {
+    "kind": "forest",
+    "name": "Apamprama",
+    "region": "Ashanti"
+   },
+   "counts": [
+    31
+   ]
+  },
+  {
+   "date": "2025-12-29",
+   "outlet": "Citi Newsroom",
+   "title": "NAIMOS raids galamsey sites along Birim river, arrests 5 Chinese miners",
+   "link": "https://www.citinewsroom.com/2025/12/naimos-raids-galamsey-sites-along-birim-river-arrests-5-chinese-miners/",
+   "image": "https://www.citinewsroom.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-29-at-7.18.55-PM-1.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Birim",
+    "region": null
+   }
+  }
+ ],
+ "removed": []
+}

@@ -6,9 +6,11 @@ import LikelyTag from '../components/LikelyTag.astro';
 import LabelKey from '../components/LabelKey.astro';
 import YearsCarousel from '../components/YearsCarousel.astro';
 import WaterMap from '../components/WaterMap.astro';
+import Story from '../components/Story.astro';
 import Src from '../components/Src.astro';
 import { PLANTS } from '../lib/plants';
 import { plantOnRiver, rivers, thumbnail, tileUrl } from '../lib/rivers';
+import { stories } from '../lib/news';
 import { spreadsInTurn } from '../lib/spread';
 import { active, doorstep, summary, townsNear, water, where } from '../lib/data';
 import { Count, LICENCES, count, LICENCE_SENTENCE, haNum, hectares, longDate, num, pct, tidyDistrict } from '../lib/format';
@@ -21,6 +23,8 @@ const pra = water.find((w) => w.plant === 'Daboase');
 const total = summary?.total_ha ?? 0;
 // The Pra walk's picture on the way in to the river walks
 const praWalk = rivers.find((r) => r.slug === 'pra');
+// The newest reports from the rivers this part is about
+const onRivers = stories.filter((s) => s.where.kind === 'river' && water.some((w) => w.river.includes(s.where.name))).slice(0, 2);
 const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
 ---
 <Base description={summary ? `${num(summary.total_ha)} hectares of land cleared in 12 months ${where}. ${pct(summary.no_licence_to_mine.share)} of it has no licence to mine.` : undefined}>
@@ -130,6 +134,13 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
               <img src={tileUrl(praWalk, thumbnail(praWalk))} alt="" width="48" height="96" loading="lazy" />
               <span><strong>Follow {rivers.length === 1 ? 'the Pra' : `${count(rivers.length)} rivers`} to the sea</strong> Walk down each river as satellites saw it, with the land cleared along it.</span>
             </a>
+          )}
+          {onRivers.length > 0 && (
+            <div class="reported">
+              <h3>What newsrooms report from these rivers</h3>
+              {onRivers.map((s) => <Story story={s} variant="row" />)}
+              <p><a href="/news">See all galamsey news</a></p>
+            </div>
           )}
         </div>
         <div class="look"><WaterMap praHa={pra.ha} /></div>
@@ -285,6 +296,11 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
   .walks { display: flex; gap: 14px; align-items: center; margin: 20px 0 0; padding: 12px; border: 1px solid var(--ink); border-radius: 6px; text-decoration: none; max-width: 560px; }
   .walks:hover strong { text-decoration: underline; }
   .walks img { width: 48px; height: 96px; object-fit: cover; object-position: top; border-radius: 3px; flex: none; background: #3d4a37; }
+  .reported { max-width: 560px; margin-top: 32px; }
+  .reported h3 { margin: 0 0 8px; }
+  .reported :global(.story) { border-top: 1px solid var(--line); }
+  .reported p { margin: 0; border-top: 1px solid var(--line); }
+  .reported p a { display: inline-block; padding: 12px 0; font-weight: 700; }
   .walks strong { display: block; font-size: 1.0625rem; }
   @media (min-width: 1000px) { .water { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 48px; align-items: start; } .water .look { position: sticky; top: 16px; } }
 

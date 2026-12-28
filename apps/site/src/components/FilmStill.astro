@@ -1,0 +1,28 @@
+---
+// A film's own still with a play button. Pressing it opens the player over the page (FilmPlayer.astro). Without scripts it is a link to YouTube
+import { photoOf, type Film } from '../lib/news';
+
+interface Props { film: Film; large?: boolean }
+const { film, large = false } = Astro.props;
+const size = large ? 72 : 52;
+// Our small copy, because YouTube's own can take seconds to come. YouTube's stands in when there is no copy yet
+const src = photoOf(film.link)?.src ?? `https://i.ytimg.com/vi_webp/${film.video}/${large ? 'maxresdefault' : 'sddefault'}.webp`;
+---
+<a class:list={['still', { large }]} href={film.link} rel="noopener" data-film={film.video} data-title={film.about} data-by={film.outlet}
+   aria-label={`Play the film: ${film.about}, ${film.outlet}, ${film.minutes} minutes`}>
+  <img src={src} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+  <span class="play"><svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#000" /><path d="M26 20v24l19-12z" fill="#fff" /></svg></span>
+  <span class="time" aria-hidden="true">{film.minutes} min</span>
+</a>
+
+<style>
+  .still { display: block; position: relative; background: var(--paper-2); }
+  /* YouTube's small stills are 4:3 with black bars above and below. The crop takes the bars off */
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; }
+  svg { transition: transform 200ms cubic-bezier(0.2, 0, 0, 1); }
+  .still:hover svg { transform: scale(1.1); }
+  .time { position: absolute; right: 8px; bottom: 8px; background: #000; color: #fff; padding: 1px 8px; font-size: 0.875rem; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .still:hover svg { transform: none; } }
+  @media (max-width: 639px) { .still:not(.large) svg { width: 40px; height: 40px; } .still:not(.large) .time { right: 0; bottom: 0; padding: 0 6px; } }
+</style>
