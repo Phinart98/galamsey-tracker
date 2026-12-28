@@ -82,11 +82,15 @@ check "the single archives and the unfinished set are gone, other files stay" \
 sleep 1; echo four > "$t/out/places/index.json"; save; check "a third save keeps two sets" '[ "$code" = 0 ] && [ "$(sets)" = 2 ]'
 restore; check "the newest set is restored" '[ "$code" = 0 ] && same'
 
+sleep 1; good=$(ls "$RELEASE" | grep '\.done$' | sort | tail -1); sleep 1
+empty="state.$(date -u +%Y%m%dT%H%M%SZ).done"; : > "$RELEASE/$empty"; sleep 1
+save; check "an empty .done does not pass for the set before" '[ "$code" = 0 ] && [ -e "$RELEASE/$good" ] && [ ! -e "$RELEASE/$empty" ] && [ "$(sets)" = 2 ]'
+
 newest=$(ls "$RELEASE" | grep 'chips.part-002' | sort | tail -1)
 printf 'broken' | dd of="$RELEASE/$newest" bs=1 seek=50 conv=notrunc 2> /dev/null
 restore; check "a damaged part: stops, and unpacks nothing" '[ "$code" = 1 ] && [ ! -e "$t/got" ] && grep -q "::error::" "$t/log"'
 ALLOW_OLDER=1 restore; check "ALLOW_OLDER=1: the set before it, with a warning" \
-  '[ "$code" = 0 ] && [ "$(cat "$t/got/places/index.json")" = three ] && grep -q "::warning::" "$t/log"'
+  '[ "$code" = 0 ] && [ "$(cat "$t/got/places/index.json")" = four ] && grep -q "::warning::" "$t/log"'
 rm "$RELEASE"/state.*chips.part-000
 ALLOW_OLDER=1 restore; check "both sets broken: exits 1 and unpacks nothing" '[ "$code" = 1 ] && [ ! -e "$t/got" ]'
 sleep 1; FAIL_DELETE=1 save; check "older files that cannot be deleted are only a warning" '[ "$code" = 0 ] && grep -q "::warning::" "$t/log"'

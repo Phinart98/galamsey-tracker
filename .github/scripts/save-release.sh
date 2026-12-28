@@ -61,9 +61,13 @@ left() {
   if [ "${KEEP:-2}" = 1 ]; then echo "::error::$1"; exit 1; fi
   echo "::warning::$1"
 }
-list() { assets=$(gh release view "$tag" --json assets --jq '.assets[].name' < /dev/null | tr -d '\r'); }
+# Every file, to delete from, and the finished ones: an empty .done from a broken upload must not pass for the set before
+list() {
+  assets=$(gh release view "$tag" --json assets --jq '.assets[].name' < /dev/null | tr -d '\r') \
+    && finished=$(gh release view "$tag" --json assets --jq '.assets[] | select(.state == "uploaded" and .size > 0) | .name' < /dev/null | tr -d '\r')
+}
 list || { sleep "${RETRY_WAIT:-20}"; list; } || { left "Could not list $tag, so its older files are still there"; exit 0; }
-previous=$(grep -E "^$name\.[0-9]{8}T[0-9]{6}Z\.done$" <<<"$assets" | sort -r | sed -n 2p) || true
+previous=$(grep -E "^$name\.[0-9]{8}T[0-9]{6}Z\.done$" <<<"$finished" | sort -r | sed -n 2p) || true
 [ "${KEEP:-2}" != 1 ] || previous=none
 kept=""
 while read -r asset; do

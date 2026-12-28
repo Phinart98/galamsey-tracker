@@ -64,6 +64,8 @@ jobs:
         if: steps.check.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          # Only the newest set: data/spread-licensed.json says which of ITS squares now have a lease, not an older set's
+          ALLOW_OLDER: ""
         run: bash .github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out || echo "No pictures over the years, so no such post today"
 
       - uses: actions/setup-node@v5
