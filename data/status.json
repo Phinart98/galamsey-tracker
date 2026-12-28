@@ -1,63 +1,63 @@
 {
  "weekly": {
-  "last_attempt": "2026-12-21T10:42:35+00:00",
+  "last_attempt": "2026-12-28T11:39:37+00:00",
   "outcome": "ok",
-  "last_success": "2026-12-21T10:42:35+00:00",
-  "data_date": "2026-12-19",
+  "last_success": "2026-12-28T11:39:37+00:00",
+  "data_date": "2026-12-26",
   "tiles": {
    "T30NXM": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NXM_20261219T102205Z_20261221T015925Z_L9_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 1917
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NXM_20261226T102441Z_20261228T053941Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 1889
    },
    "T30NWM": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NWM_20261219T103441Z_20261221T020834Z_S2C_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 2400
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NWM_20261226T102441Z_20261228T014820Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 2347
    },
    "T30NXN": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NXN_20261219T102141Z_20261221T020754Z_L9_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 1809
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NXN_20261226T102441Z_20261228T053737Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 1799
    },
    "T30NYM": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NYM_20261219T102205Z_20261221T015903Z_L9_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 1229
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NYM_20261226T102441Z_20261228T054227Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 1193
    },
    "T30NYN": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NYN_20261219T102141Z_20261221T020353Z_L9_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 1632
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NYN_20261226T102441Z_20261228T053723Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 1609
    },
    "T30NWN": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NWN_20261219T103441Z_20261221T053913Z_S2C_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 552
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NWN_20261226T102441Z_20261228T014453Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 555
    },
    "T30NXL": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NXL_20261219T102205Z_20261221T015720Z_L9_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 562
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NXL_20261226T102441Z_20261228T053449Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 578
    },
    "T30NWL": {
-    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NWL_20261219T103441Z_20261221T053358Z_S2C_30_v1",
-    "data_date": "2026-12-19",
-    "patches": 320
+    "granule": "OPERA_L3_DIST-ALERT-HLS_T30NWL_20261226T102441Z_20261228T014451Z_S2C_30_v1",
+    "data_date": "2026-12-26",
+    "patches": 321
    }
   }
  },
  "method_version": "2026.10.3",
  "chips": {
-  "last_attempt": "2026-12-21T10:43:50+00:00",
+  "last_attempt": "2026-12-28T11:40:32+00:00",
   "outcome": "ok"
  },
  "trend": {
-  "last_attempt": "2026-12-21T12:06:45+00:00",
+  "last_attempt": "2026-12-28T11:58:58+00:00",
   "outcome": "ok"
  },
  "signs": {
-  "last_attempt": "2026-12-21T11:58:25+00:00",
+  "last_attempt": "2026-12-28T11:56:49+00:00",
   "outcome": "ok"
  }
 }
