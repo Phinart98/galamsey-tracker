@@ -46,14 +46,14 @@ run(`${process.env.WRANGLER ?? 'npx --yes wrangler@4'} pages deploy dist --proje
 
 // Place pages and cards come through a script, so ask the published site for one of each and for a place it does not
 // have. A new version can take a minute to reach every Cloudflare city, so each gets a few tries. The old version
-// answers these too, so pages and cards must also carry this publish's own stamp.
+// answers these too, so pages and cards must also carry this publish's own stamp, asked for under an address no cache has seen.
 const live = project === LIVE ? siteUrl : `https://${project}.pages.dev`;
 async function expect(address, status, stamp) {
   const want = stamp ? `${status} from this publish` : `${status}`;
   let got;
   for (let i = 0; i < 12; i++) {
     if (i) await new Promise((r) => setTimeout(r, 10_000));
-    got = await fetch(new URL(address, live), { signal: AbortSignal.timeout(20_000) }).then((r) => `${r.status}${stamp ? (r.headers.get('x-site-build') === stamp ? ' from this publish' : ' from another version') : ''}`, (e) => e.message);
+    got = await fetch(new URL(stamp ? `${address}?check=${stamp}-${i}` : address, live), { signal: AbortSignal.timeout(20_000) }).then((r) => `${r.status}${stamp ? (r.headers.get('x-site-build') === stamp ? ' from this publish' : ' from another version') : ''}`, (e) => e.message);
     if (got === want) return console.log(`live check: ${address} answers ${want}`);
   }
   throw new Error(`Live check failed: ${live}${address} answers ${got}, not ${want}. Roll back in the Cloudflare dashboard if place pages are down`);
@@ -61,9 +61,12 @@ async function expect(address, status, stamp) {
 if (packed.samplePage) await expect(`/places/${packed.samplePage}/`, 200, build);
 if (packed.sampleCard) await expect(`/og/places/${packed.sampleCard}.jpg`, 200, build);
 await expect('/places/no-such-place/', 404);
-// The counter must be on a place page exactly once, and be the one Cloudflare puts on the home page
-if (project === LIVE && packed.samplePage) {
+// The counter must be on a place page exactly once, and be the one Cloudflare puts on the home page. The site is up by
+// now, so this only ever warns.
+if (project === LIVE && packed.samplePage) try {
   const tags = async (address) => (await (await fetch(new URL(address, live), { signal: AbortSignal.timeout(20_000) })).text()).match(/data-cf-beacon='[^']*'/g) ?? [];
   const [home, place] = [await tags('/'), await tags(`/places/${packed.samplePage}/`)];
   if (place.length !== 1 || place[0] !== home[0]) console.log(`::warning::Visits to place pages may be counted wrongly: the home page has ${home.length} counter(s) and a place page ${place.length}, or they differ (scripts/deploy-site.mjs COUNTER)`);
+} catch (e) {
+  console.log(`::warning::Could not check the visit counter on place pages: ${e.message}`);
 }

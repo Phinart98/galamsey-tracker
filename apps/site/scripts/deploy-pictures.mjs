@@ -35,7 +35,12 @@ const shards = splitPairs(dir, fs.mkdtempSync(path.join(os.tmpdir(), 'picture-sh
 const sites = [...shards.map((folder, i) => ({ name: `${project}-${i + 1}`, folder })), { name: project, folder: dir }];
 
 const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0);
-if (count(dir) > LIMIT) {
+// Only once the published site takes its pictures from the four projects. If it does not, or cannot be asked, the
+// count below stops the run as usual.
+const siteUrl = process.env.SITE_URL ?? 'https://galamseytracker.org';
+const usesShards = () => fetch(new URL('/places.geojson', siteUrl), { signal: AbortSignal.timeout(60_000) })
+  .then(async (r) => r.ok && (await r.text()).includes(`https://${project}-1.pages.dev/`)).catch(() => false);
+if (count(dir) > LIMIT && await usesShards()) {
   console.log(`::warning::The copies of the place pictures no longer fit on ${project}, so they are left out. The site does not use them.`);
   fs.rmSync(path.join(dir, 'chips'), { recursive: true });
 }
