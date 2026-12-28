@@ -141,14 +141,14 @@ jobs:
       - name: Restore the river walk pictures
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/restore-release.sh "$RIVERS_TAG" "$RIVERS_FILE" out || echo "::warning::No river pictures restored, so this week's site has no river pages"
+        run: ALLOW_OLDER=1 bash ../.github/scripts/restore-release.sh "$RIVERS_TAG" "$RIVERS_FILE" out || echo "::warning::No river pictures restored, so this week's site has no river pages"
 
       # Made once a year by spread.yml, and published with the rest because each publish replaces every picture. Without
       # them the site is built without its pictures over the years this week
       - name: Restore the pictures over the years
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" out || echo "::warning::No pictures over the years restored, so this week's site leaves them out"
+        run: ALLOW_OLDER=1 bash ../.github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" out || echo "::warning::No pictures over the years restored, so this week's site leaves them out"
 
       # The pipeline steps and the data commit are skipped on a publish_only run (new river pictures): the site is
       # rebuilt from last week's saved data

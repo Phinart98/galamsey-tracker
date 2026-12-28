@@ -12,13 +12,16 @@ cat > "$t/bin/gh" <<'GH'
 #!/usr/bin/env bash
 what=$2; shift 3
 case "$what" in
-  view) [ -z "${FAIL_VIEW:-}" ] && ls "$RELEASE" ;;
+  view)
+    [ -z "${FAIL_VIEW:-}" ] || exit 1
+    # restore-release.sh asks for finished files only
+    if [[ "$*" == *uploaded* ]]; then find "$RELEASE" -type f -size +0 -printf '%f\n'; else ls "$RELEASE"; fi ;;
   upload)
     [[ -n "${FAIL_UPLOAD:-}" && "$1" == *$FAIL_UPLOAD* ]] && exit 1
     cp "$1" "$RELEASE/"
     [[ -n "${SPOIL_UPLOAD:-}" && "$1" == *$SPOIL_UPLOAD* ]] && echo x >> "$RELEASE/$(basename "$1")"
     exit 0 ;;
-  delete-asset) rm "$RELEASE/$1" ;;
+  delete-asset) [ -z "${FAIL_DELETE:-}" ] && rm "$RELEASE/$1" ;;
   download)
     files=(); while [ $# -gt 0 ]; do
       case "$1" in --pattern) files+=("$2"); shift 2 ;; --dir) dir=$2; shift 2 ;; *) shift ;; esac
@@ -67,6 +70,10 @@ FAIL_UPLOAD=chips.part-001 save; check "a save that stops halfway fails" '[ "$co
 restore; check "and the last good set is still the one restored" '[ "$code" = 0 ] && diff -r "$t/two" "$t/got"'
 
 sleep 1; SPOIL_UPLOAD=chips.part-001 save; check "a part that arrives damaged fails the save" '[ "$code" != 0 ] && [ "$(sets)" = 1 ]'
+sleep 1; SPOIL_UPLOAD=.done save; check "a damaged .done fails the save and is removed" '[ "$code" != 0 ] && [ "$(sets)" = 1 ]'
+: > "$RELEASE/state.20990101T000000Z.done"
+restore; check "an empty .done left by a broken upload is passed over" '[ "$code" = 0 ] && diff -r "$t/two" "$t/got"'
+rm "$RELEASE/state.20990101T000000Z.done"
 FAIL_DOWNLOAD=.places.part restore; check "the older single archive is not used unasked" '[ "$code" = 1 ] && [ ! -e "$t/got" ]'
 
 sleep 1; save; check "second dated save" '[ "$code" = 0 ] && [ "$(sets)" = 2 ]'
@@ -82,6 +89,8 @@ ALLOW_OLDER=1 restore; check "ALLOW_OLDER=1: the set before it, with a warning" 
   '[ "$code" = 0 ] && [ "$(cat "$t/got/places/index.json")" = three ] && grep -q "::warning::" "$t/log"'
 rm "$RELEASE"/state.*chips.part-000
 ALLOW_OLDER=1 restore; check "both sets broken: exits 1 and unpacks nothing" '[ "$code" = 1 ] && [ ! -e "$t/got" ]'
+sleep 1; FAIL_DELETE=1 save; check "older files that cannot be deleted are only a warning" '[ "$code" = 0 ] && grep -q "::warning::" "$t/log"'
+sleep 1; FAIL_DELETE=1 KEEP=1 save; check "but an error with KEEP=1" '[ "$code" != 0 ] && grep -q "::error::" "$t/log"'
 sleep 1; cp "$t/log" "$RELEASE/state.tar.gz"; KEEP=1 save; check "KEEP=1 leaves only the new set" \
   '[ "$code" = 0 ] && [ "$(sets)" = 1 ] && [ ! -e "$RELEASE/state.tar.gz" ] && [ "$(ls "$RELEASE" | grep "part-" | cut -d. -f2 | sort -u | wc -l)" = 1 ]'
 restore; check "and it restores" '[ "$code" = 0 ] && same'

@@ -42,7 +42,7 @@ jobs:
       - name: Get the place list and town names from the last weekly run
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out places cache/places
+        run: ALLOW_OLDER=1 bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out places cache/places
 
       # The last set stays published until the new site is up, so once there is an archive the run must have it
       - name: Get the last set

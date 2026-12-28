@@ -20,7 +20,8 @@ retry() {
   done
   return 1
 }
-list() { assets=$(gh release view "$tag" --json assets --jq '.assets[].name'); }
+# An upload that broke can leave an empty or unfinished file under its name: those do not count
+list() { assets=$(gh release view "$tag" --json assets --jq '.assets[] | select(.state == "uploaded" and .size > 0) | .name'); }
 # download NAME...: these files into $work
 download() {
   local patterns=() file

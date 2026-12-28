@@ -28,26 +28,44 @@ upload() {
   done
   return 1
 }
-for part in "$work"/*.part-*; do upload "$part"; done
-# One part at a time, so the machine never holds a second copy of the whole set
 mkdir "$work/back"
 whole() {
   gh release download "$tag" --pattern "$1" --dir "$work/back" --clobber < /dev/null && cmp "$work/$1" "$work/back/$1"
 }
-for part in "$work"/*.part-*; do
-  part=$(basename "$part")
-  whole "$part" || { sleep "${RETRY_WAIT:-20}"; upload "$work/$part" && whole "$part"; } \
-    || { echo "::error::$part did not arrive whole, so this set is not used"; exit 1; }
-  rm "$work/back/$part"
-done
-upload "$work/$set_name.done"
+# send FILE: upload it and read it back, twice at most. One file at a time, so no second copy of the whole set on disk
+send() {
+  local try
+  for try in 1 2; do
+    if upload "$work/$1" && whole "$1"; then rm "$work/back/$1"; return 0; fi
+    [ "$try" = 2 ] || sleep "${RETRY_WAIT:-20}"
+  done
+  echo "::error::$1 did not arrive whole on $tag, so this set is not used"
+  return 1
+}
+remove() {
+  local try
+  for try in 1 2 3; do
+    gh release delete-asset "$tag" "$1" --yes < /dev/null && return 0
+    [ "$try" = 3 ] || sleep "${RETRY_WAIT:-20}"
+  done
+  return 1
+}
+for part in "$work"/*.part-*; do send "$(basename "$part")"; done
+# A broken .done must not stay: it would make this set look finished
+send "$set_name.done" || { remove "$set_name.done" || true; exit 1; }
 echo "Saved $set_name: $(du -ch "$work"/*.part-* | tail -1 | cut -f1) in $(ls "$work"/*.part-* | wc -l) files"
 
-# Tidy up. The new set is safe by now, so a problem here is only a warning
-assets=$(gh release view "$tag" --json assets --jq '.assets[].name' | tr -d '\r') \
-  || { echo "::warning::Could not list $tag, so its older files stay until the next save"; exit 0; }
+# Tidy up. The new set is safe by now, so a problem here is only a warning, except with KEEP=1: there the older files
+# must be gone
+left() {
+  if [ "${KEEP:-2}" = 1 ]; then echo "::error::$1"; exit 1; fi
+  echo "::warning::$1"
+}
+list() { assets=$(gh release view "$tag" --json assets --jq '.assets[].name' < /dev/null | tr -d '\r'); }
+list || { sleep "${RETRY_WAIT:-20}"; list; } || { left "Could not list $tag, so its older files are still there"; exit 0; }
 previous=$(grep -E "^$name\.[0-9]{8}T[0-9]{6}Z\.done$" <<<"$assets" | sort -r | sed -n 2p) || true
 [ "${KEEP:-2}" != 1 ] || previous=none
+kept=""
 while read -r asset; do
   case "$asset" in
     "$set_name".*) continue ;;
@@ -56,5 +74,6 @@ while read -r asset; do
     "$name".*) [ -z "$previous" ] || [[ "$asset" != "${previous%.done}".* ]] || continue ;;
     *) continue ;;
   esac
-  gh release delete-asset "$tag" "$asset" --yes < /dev/null || echo "::warning::Could not delete the old $asset"
+  remove "$asset" || kept="$kept $asset"
 done <<<"$assets"
+[ -z "$kept" ] || left "Could not delete the older files$kept"
