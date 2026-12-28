@@ -42,22 +42,20 @@ jobs:
       - name: Get the place list and town names from the last weekly run
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out '*places/index.json' '*cache/places/*'
+        run: bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out places cache/places
 
       # The last set stays published until the new site is up, so once there is an archive the run must have it
       - name: Get the last set
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          assets=$(gh release view "$SPREAD_TAG" --json assets --jq '.assets[].name' 2>/dev/null) || {
-            gh release create "$SPREAD_TAG" --title "Pictures over the years" --notes "Four pictures over the years of each place, kept between runs. Replaced every run."
-            assets=""
-          }
-          if grep -qx -e "$SPREAD_FILE" -e "spare-$SPREAD_FILE" <<<"$assets"; then
-            bash .github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out
-          else
-            echo "::warning::The release has no archive yet, so this is the first set"
-          fi
+          gh release view "$SPREAD_TAG" > /dev/null 2>&1 \
+            || gh release create "$SPREAD_TAG" --title "Pictures over the years" --notes "Four pictures over the years of each place, kept between runs. Replaced every run."
+          status=0
+          bash .github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out || status=$?
+          # 2: the release holds nothing yet
+          [ "$status" != 2 ] || { echo "::warning::The release has no archive yet, so this is the first set"; status=0; }
+          exit "$status"
 
       # The second date is only for a year whose first one failed
       - name: Is there a new set already

@@ -6,6 +6,13 @@ on:
   pull_request:
 
 jobs:
+  # Saving and restoring the pipeline's working files, against a folder that stands in for the GitHub release
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash .github/scripts/test-release.sh
+
   pipeline:
     runs-on: ubuntu-latest
     defaults:

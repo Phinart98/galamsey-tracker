@@ -36,8 +36,9 @@ concurrency:
 permissions:
   contents: write
 
-# The pipeline's working files (place list with ids and readings, seeds, outlines, pictures) are kept between runs
-# as one archive on a GitHub release. It is replaced each run, so it never grows the code history.
+# The pipeline's working files (place list with ids and readings, seeds, outlines, pictures) are kept between runs on a
+# GitHub release, the newest set and the one before it, so they never grow the code history. FILE names the set:
+# save-release.sh stores it in parts, so it has no size limit.
 env:
   STATE_TAG: pipeline-state
   STATE_FILE: pipeline-state.tar.gz
@@ -256,7 +257,8 @@ jobs:
             || gh release create "$NEWS_TAG" --title "News pictures" --notes "Small copies of the pictures newsrooms give their stories, shown beside the links on the News page. Replaced every run."
           bash ../.github/scripts/restore-release.sh "$NEWS_TAG" "$NEWS_FILE" out || echo "::warning::No news pictures restored, so all of them are fetched again"
           uv run python -m tracker.newspics
-          bash ../.github/scripts/save-release.sh "$NEWS_TAG" "$NEWS_FILE" out news
+          # KEEP=1: a picture taken down must not stay in an older set
+          KEEP=1 bash ../.github/scripts/save-release.sh "$NEWS_TAG" "$NEWS_FILE" out news
 
       # Before the site, so every picture the new site links to is already there. If this fails, the site is not
       # rebuilt and last week's site stays up with last week's pictures.

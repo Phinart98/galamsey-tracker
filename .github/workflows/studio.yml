@@ -19,6 +19,8 @@ permissions:
   contents: read
 
 env:
+  # The studio only reads: when the newest saved files cannot be had, the ones before will do (restore-release.sh)
+  ALLOW_OLDER: 1
   STATE_TAG: pipeline-state
   STATE_FILE: pipeline-state.tar.gz
   RIVERS_TAG: rivers-state
@@ -47,7 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out '*places/index.json' '*places/latest.geojson'
+          bash .github/scripts/restore-release.sh "$STATE_TAG" "$STATE_FILE" pipeline/out places
           ls -la pipeline/out/places
 
       # The river posts cut their slice from the walk's tiles. A new set is on the release hours before the weekly run
