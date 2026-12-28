@@ -7,6 +7,9 @@ set -euo pipefail
 tag=$1 file=$2 dir=$3
 shift 3
 tar -czf "$RUNNER_TEMP/$file" -C "$dir" "$@"
+# GitHub refuses a release file of 2 GB or more: say so on the run page well before that
+size=$(stat -c %s "$RUNNER_TEMP/$file")
+if [ "$size" -gt 1500000000 ]; then echo "::warning::$file is $((size / 1000000)) MB. GitHub takes files up to 2 GB: split this archive soon"; fi
 cp "$RUNNER_TEMP/$file" "$RUNNER_TEMP/spare-$file"
 gh release upload "$tag" "$RUNNER_TEMP/spare-$file" --clobber
 gh release upload "$tag" "$RUNNER_TEMP/$file" --clobber
