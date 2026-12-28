@@ -11,6 +11,8 @@ export function makeWorker(config, hashId) {
     'Access-Control-Allow-Origin': '*',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
+    // Says which publish answered, for the check in deploy-site.mjs
+    ...(config.build && { 'X-Site-Build': config.build }),
     ...(config.noindex && { 'X-Robots-Tag': 'noindex, nofollow' }),
     ...more,
   });

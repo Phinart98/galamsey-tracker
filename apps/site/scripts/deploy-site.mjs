@@ -4,11 +4,14 @@
 // The noindex files are written into dist only, never into the source.
 // On a slow upload link wrangler's 40 MB batches get cut off: set WRANGLER to a copy patched for smaller batches.
 import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { bundleSite } from './bundle.mjs';
 
 const LIVE = 'galamsey-tracker';
+// The tag Cloudflare Web Analytics adds to the live site's plain pages. The token is public, it is in every page.
+const COUNTER = `<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0bfe0533690c4541ae09c4e71c6b536c"}'></script>`;
 const project = process.argv[2];
 // The build treats any non-empty PREVIEW as a preview, so this script does too
 const preview = !!process.env.PREVIEW;
@@ -29,7 +32,8 @@ if (preview) {
   fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }
 // Place pages and their share cards go in bundles, or there would be more files than Pages takes
-const packed = await bundleSite(dist, { noindex: preview });
+const build = crypto.randomUUID();
+const packed = await bundleSite(dist, { noindex: preview, build, counter: project === LIVE ? COUNTER : '' });
 console.log(`site: ${packed.pages} place pages and ${packed.cards} share cards in ${packed.bundles} bundles`);
 // Pages refuses more than 20,000 files per site: stop with a clear message before that happens
 const count = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0);
@@ -41,17 +45,25 @@ if (files > 19000) throw new Error(`${files} files is over 19,000: Cloudflare Pa
 run(`${process.env.WRANGLER ?? 'npx --yes wrangler@4'} pages deploy dist --project-name ${project} --branch main --commit-dirty=true`);
 
 // Place pages and cards come through a script, so ask the published site for one of each and for a place it does not
-// have. A new version can take a minute to reach every Cloudflare city, so each gets a few tries.
+// have. A new version can take a minute to reach every Cloudflare city, so each gets a few tries. The old version
+// answers these too, so pages and cards must also carry this publish's own stamp.
 const live = project === LIVE ? siteUrl : `https://${project}.pages.dev`;
-async function expect(address, status) {
+async function expect(address, status, stamp) {
+  const want = stamp ? `${status} from this publish` : `${status}`;
   let got;
   for (let i = 0; i < 12; i++) {
     if (i) await new Promise((r) => setTimeout(r, 10_000));
-    got = await fetch(new URL(address, live), { signal: AbortSignal.timeout(20_000) }).then((r) => r.status, (e) => e.message);
-    if (got === status) return console.log(`live check: ${address} answers ${status}`);
+    got = await fetch(new URL(address, live), { signal: AbortSignal.timeout(20_000) }).then((r) => `${r.status}${stamp ? (r.headers.get('x-site-build') === stamp ? ' from this publish' : ' from another version') : ''}`, (e) => e.message);
+    if (got === want) return console.log(`live check: ${address} answers ${want}`);
   }
-  throw new Error(`Live check failed: ${live}${address} answers ${got}, not ${status}. Roll back in the Cloudflare dashboard if place pages are down`);
+  throw new Error(`Live check failed: ${live}${address} answers ${got}, not ${want}. Roll back in the Cloudflare dashboard if place pages are down`);
 }
-if (packed.samplePage) await expect(`/places/${packed.samplePage}/`, 200);
-if (packed.sampleCard) await expect(`/og/places/${packed.sampleCard}.jpg`, 200);
+if (packed.samplePage) await expect(`/places/${packed.samplePage}/`, 200, build);
+if (packed.sampleCard) await expect(`/og/places/${packed.sampleCard}.jpg`, 200, build);
 await expect('/places/no-such-place/', 404);
+// The counter must be on a place page exactly once, and be the one Cloudflare puts on the home page
+if (project === LIVE && packed.samplePage) {
+  const tags = async (address) => (await (await fetch(new URL(address, live), { signal: AbortSignal.timeout(20_000) })).text()).match(/data-cf-beacon='[^']*'/g) ?? [];
+  const [home, place] = [await tags('/'), await tags(`/places/${packed.samplePage}/`)];
+  if (place.length !== 1 || place[0] !== home[0]) console.log(`::warning::Visits to place pages may be counted wrongly: the home page has ${home.length} counter(s) and a place page ${place.length}, or they differ (scripts/deploy-site.mjs COUNTER)`);
+}

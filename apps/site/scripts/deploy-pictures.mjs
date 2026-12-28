@@ -29,17 +29,22 @@ const tiles = copyRiverTiles(out, dir);
 const spread = copySpread(out, dir);
 console.log(`pictures: ${written} pairs, ${tiles} river tiles, ${spread} pictures over the years, ${missing} places listed with pictures not on disk`);
 
-// Until every page people have open points at the four projects, the main one keeps a copy of every pair as well.
+// Until every page people have open points at the four projects, the main one keeps a copy of every pair as well, for
+// as long as there is room.
 const shards = splitPairs(dir, fs.mkdtempSync(path.join(os.tmpdir(), 'picture-shards-')));
 const sites = [...shards.map((folder, i) => ({ name: `${project}-${i + 1}`, folder })), { name: project, folder: dir }];
 
 const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0);
+if (count(dir) > LIMIT) {
+  console.log(`::warning::The copies of the place pictures no longer fit on ${project}, so they are left out. The site does not use them.`);
+  fs.rmSync(path.join(dir, 'chips'), { recursive: true });
+}
 // All of them are counted before any is published
 for (const { name, folder } of sites) {
   const files = count(folder);
   console.log(`pictures: ${files} files for ${name}`);
   // A warning on the run page long before the hard stop
-  if (files > 16000) console.log(`::warning::${files} picture files in ${name}, close to Cloudflare Pages' 20,000. The place pictures need more room: R2 storage, or retiring places sooner (src/lib/pictures.mjs).`);
+  if (files > 16000 && !(folder === dir && fs.existsSync(path.join(dir, 'chips')))) console.log(`::warning::${files} picture files in ${name}, close to Cloudflare Pages' 20,000. The place pictures need more room: R2 storage, or retiring places sooner (src/lib/pictures.mjs).`);
   if (files > LIMIT) throw new Error(`${files} picture files in ${name} is over ${LIMIT}: Cloudflare Pages takes at most 20,000 per site`);
 }
 

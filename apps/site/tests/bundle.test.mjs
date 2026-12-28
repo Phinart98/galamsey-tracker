@@ -124,3 +124,35 @@ test('a site without places is left alone', async () => {
   assert.deepEqual(fs.readdirSync(empty), ['404.html']);
   fs.rmSync(empty, { recursive: true });
 });
+
+test('the visit counter goes on every page once, before </body>, and the publish is stamped', async () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bundle-test-'));
+  try {
+    fs.mkdirSync(path.join(d, 'places/a'), { recursive: true });
+    fs.mkdirSync(path.join(d, 'og/places'), { recursive: true });
+    fs.writeFileSync(path.join(d, 'places/a/index.html'), '<html><body>Ɔ $& </body></html>');
+    fs.writeFileSync(path.join(d, 'og/places/a.jpg'), card('a'));
+    await bundleSite(d, { build: 'b1', counter: "<script data-cf-beacon='$1'></script>" });
+    fs.copyFileSync(path.join(d, '_worker.js'), path.join(d, 'worker-copy.mjs'));
+    const { default: worker } = await import(pathToFileURL(path.join(d, 'worker-copy.mjs')));
+    const get = (address) => worker.fetch(new Request(`https://galamseytracker.org${address}`), assets(d));
+    const res = await get('/places/a/');
+    assert.equal(res.headers.get('x-site-build'), 'b1');
+    assert.equal(await res.text(), "<html><body>Ɔ $& <script data-cf-beacon='$1'></script></body></html>");
+    const img = await get('/og/places/a.jpg');
+    assert.equal(img.headers.get('x-site-build'), 'b1');
+    assert.deepEqual(Buffer.from(await img.arrayBuffer()), card('a'));
+  } finally {
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+});
+
+test('a page with nowhere to put the counter stops the publish, with the originals still there', async () => {
+  const d = site(ids.slice(0, 2));
+  try {
+    await assert.rejects(bundleSite(d, { counter: '<script></script>' }), /has no <\/body>/);
+    assert.ok(fs.existsSync(path.join(d, 'places', ids[0], 'index.html')));
+  } finally {
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+});
