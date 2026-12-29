@@ -29,6 +29,9 @@ PLACE_BUDGET_S = 180
 # ground is bright but yellow or orange. Measured on 120 images: clear ones score 0 to 0.13 (grey
 # tailings), cloudy ones 0.22 (broken cloud), 0.34 and 0.91 (fog) (spike log section 14).
 MAX_GREY = 0.18
+# In mostly cloudy scenes the one small cloud a picture may have can sit right on the place. Of 16 pictures from such
+# scenes, the 3 with cloud on the place scored 0.17 to 0.19 over the middle half, the rest 0.08 or less (29 Dec 2026).
+MAX_GREY_MIDDLE = 0.12
 
 
 def usable_chip(scl: np.ndarray) -> bool:
@@ -37,11 +40,17 @@ def usable_chip(scl: np.ndarray) -> bool:
     return nodata <= MAX_NODATA and cloudy <= MAX_CLOUD + 1e-9
 
 
-def hazy(rgb: np.ndarray) -> bool:
+def hazy(rgb: np.ndarray, most: float = MAX_GREY) -> bool:
     v = rgb.astype(np.int16)
     low = v.min(axis=2)
     grey = (low >= 90) & (v.max(axis=2) - low < 35)
-    return float(grey.mean()) > MAX_GREY
+    return float(grey.mean()) > most
+
+
+def middle(rgb: np.ndarray) -> np.ndarray:
+    """The middle half of a picture, each way: the place itself and the ground around it."""
+    h, w = rgb.shape[0] // 4, rgb.shape[1] // 4
+    return rgb[h:rgb.shape[0] - h, w:rgb.shape[1] - w]
 
 
 def _bbox(lon: float, lat: float, half_km: float) -> list[float]:
@@ -88,21 +97,22 @@ def search(bbox: list[float], start, end, max_items: int, cloud: tuple[int, int]
 
 
 def clearest(lon: float, lat: float, half_km: float, start: dt.date, end: dt.date, max_items: int = 40,
-             cloud: tuple[int, int] = CLOUD):
+             cloud: tuple[int, int] = CLOUD, clear_middle: bool = False):
     """The least cloudy usable true-colour crop between start and end, as (date, HxWx3 uint8) or None."""
     deadline = time.monotonic() + PLACE_BUDGET_S
     bbox = _bbox(lon, lat, half_km)
     for item in search(bbox, start, end, max_items, cloud):
         if time.monotonic() > deadline:
             return None
-        rgb = scene(item, bbox)
+        rgb = scene(item, bbox, clear_middle)
         if rgb is not None:
             return item.datetime.date(), rgb
     return None
 
 
-def scene(item, bbox: list[float]) -> np.ndarray | None:
-    """The true-colour crop of one scene, or None if it is cloudy, hazy, has gaps or cannot be read."""
+def scene(item, bbox: list[float], clear_middle: bool = False) -> np.ndarray | None:
+    """The true-colour crop of one scene, or None if it is cloudy, hazy, has gaps or cannot be read. `clear_middle`
+    also refuses a cloud over the place itself."""
     try:
         if not usable_chip(_read(item.assets["scl"].href, bbox)[0]):
             return None
@@ -110,6 +120,8 @@ def scene(item, bbox: list[float]) -> np.ndarray | None:
     except RasterioIOError:  # a broken file on Earth Search once ended a whole run (2026-10-25)
         return None
     if (rgb.sum(axis=2) == 0).mean() > MAX_NODATA or hazy(rgb):
+        return None
+    if clear_middle and hazy(middle(rgb), MAX_GREY_MIDDLE):
         return None
     return rgb
 

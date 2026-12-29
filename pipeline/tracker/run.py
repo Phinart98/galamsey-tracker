@@ -260,7 +260,8 @@ def make_chips(today: dt.date, limit: int):
 
 
 def look_harder(without: list, today: dt.date, save):
-    """Looks for the missing halves in cloudier scenes, with the same checks on the picture itself."""
+    """Looks for the missing halves in cloudier scenes, with the same checks on the picture and one more: no cloud
+    over the place itself."""
     def waiting(rec):
         looked = rec["chips"].get("looked_harder")
         return looked and (today - dt.date.fromisoformat(looked)).days < HARDER_EVERY_DAYS
@@ -274,7 +275,8 @@ def look_harder(without: list, today: dt.date, save):
         tried += 1
         try:
             for half in ("before", "after"):
-                found[half] = found[half] or find_picture(rec, half, today, max_items=HARDER_ITEMS, cloud=HARDER_CLOUD)
+                found[half] = found[half] or find_picture(rec, half, today, max_items=HARDER_ITEMS, cloud=HARDER_CLOUD,
+                                                          clear_middle=True)
                 if not found[half]:
                     break
         except (OSError, APIError) as e:

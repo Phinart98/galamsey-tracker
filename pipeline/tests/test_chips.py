@@ -175,3 +175,29 @@ def test_a_dropped_connection_in_the_cloudier_search_leaves_the_place_for_next_r
 
     monkeypatch.setattr(r.run.chips, "clearest", drops)
     assert r.on("2026-10-05")["a"] == {"missing": True, "checked": "2026-10-05"}
+
+
+def test_a_cloud_over_the_place_itself_is_refused_only_when_a_clear_middle_is_asked_for(monkeypatch):
+    # 100 x 100: a grey cloud of 20 x 25 is 5% of the picture, but 20% of its middle half
+    def picture(row, col):
+        rgb = np.full((3, 100, 100), 60, dtype=np.uint8)
+        rgb[:, row:row + 20, col:col + 25] = 200
+        return lambda href, bbox: np.full((1, 100, 100), 4, dtype=np.uint8) if href.endswith("scl") else rgb
+
+    monkeypatch.setattr(chips, "_read", picture(40, 40))
+    assert chips.scene(_item("cloud on the place"), []) is not None
+    assert chips.scene(_item("cloud on the place"), [], clear_middle=True) is None
+    monkeypatch.setattr(chips, "_read", picture(0, 0))
+    assert chips.scene(_item("cloud in a corner"), [], clear_middle=True) is not None
+
+
+def test_the_search_in_cloudier_scenes_asks_for_a_clear_middle(monkeypatch, tmp_path):
+    from tracker import run
+
+    asked = []
+    monkeypatch.setattr(chips, "search", lambda *a: [_item("one")])
+    monkeypatch.setattr(chips, "scene", lambda item, bbox, clear_middle=False: asked.append(clear_middle))
+    rec = {"id": "a", "lon": -2.0, "lat": 6.0, "first_seen": "2026-05-01", "last_seen": "2026-09-01", "chips": {"missing": True}}
+    run.find_picture(rec, "before", run.dt.date(2026, 12, 29))
+    run.look_harder([(rec, {"before": None, "after": None})], run.dt.date(2026, 12, 29), lambda: None)
+    assert asked == [False, True]
