@@ -30,7 +30,7 @@ from shapely.geometry import LineString, Point, shape
 from shapely.ops import linemerge, nearest_points, substring
 
 from tracker import chips, places, water, zone
-from tracker.config import CACHE, OUT, PIPELINE_DIR, WORK_CRS
+from tracker.config import CACHE, DATA, OUT, PIPELINE_DIR, WORK_CRS
 from tracker.jsonio import write_json
 
 STEP_M = 10            # one picture row (and column) per 10 m: Sentinel-2's pixel
@@ -46,8 +46,11 @@ SAME_PASS_DAYS = 60    # the piece above's day is kept if it is at most this muc
 TRIES = 8              # satellite days read per crop at most
 NEAR_M = 1000          # places within 1 km of the water are marked on the walk
 LOOKBACK_DAYS = 365
+BORDER_M = 300         # this close to Ghana's edge, the river is the border (the two maps of it differ by 44 m, mostly)
+BORDER_MIN_KM = 3
 CONFIG = os.path.join(PIPELINE_DIR, "rivers.json")
 COURSES = os.path.join(PIPELINE_DIR, "rivers")
+COVERED = os.path.join(DATA, "covered.geojson")   # the land we count, written by the weekly run
 RETRY_WAITS = (20, 40, 60)   # seconds: Earth Search refuses bursts, and a slow link drops downloads
 TO_LL = Transformer.from_crs(WORK_CRS, 4326, always_xy=True)
 TO_M = Transformer.from_crs(4326, WORK_CRS, always_xy=True)
@@ -142,6 +145,33 @@ def zone_end_km(inside: list[bool], step_km: float = 0.5) -> float | None:
     return (max(i for i, v in enumerate(inside) if v) + 1) * step_km
 
 
+def zone_start_km(inside: list[bool], step_km: float = 0.5) -> float | None:
+    """Where the river first enters the land we count. Clearing is not counted above it. None when it starts inside."""
+    if not inside or inside[0] or not any(inside):
+        return None
+    return inside.index(True) * step_km
+
+
+def border_from_km(on_border: list[bool], step_km: float = 0.5) -> float | None:
+    """Where the river starts to run along Ghana's border, if it then does so to its end. Under BORDER_MIN_KM does not
+    count: every mouth touches the coast, which is Ghana's edge too, and a river crossing the border touches it once."""
+    run = len(on_border) - (max((i for i, v in enumerate(on_border) if not v), default=-1) + 1)
+    return (len(on_border) - run) * step_km if run * step_km >= BORDER_MIN_KM else None
+
+
+def count_lines(g: LineString) -> dict:
+    """The picture km where counting starts, where it ends, and where the other bank becomes another country."""
+    steps = [g.interpolate(d) for d in np.arange(0, g.length, 500)]
+    forest = gpd.GeoSeries([zone.load()], crs=4326).to_crs(WORK_CRS).iloc[0]
+    # 1 km spare: low down, a river can be the edge of the land we count, and would flicker in and out of it
+    counted = gpd.read_file(COVERED).to_crs(WORK_CRS).union_all().buffer(NEAR_M)
+    ghana = places.country(places.districts(os.path.join(CACHE, "places")))
+    edge = gpd.GeoSeries([ghana.boundary], crs=4326).to_crs(WORK_CRS).iloc[0]
+    return {"zone_start_km": zone_start_km([counted.contains(p) for p in steps]),
+            "zone_end_km": zone_end_km([forest.contains(p) for p in steps]),
+            "border_from_km": border_from_km([p.distance(edge) < BORDER_M for p in steps])}
+
+
 # ---------------------------------------------------------------------------------------------- course
 
 
@@ -160,6 +190,16 @@ def main_stem(reaches, start, named: set) -> list:
         rid = max(on or kids, key=lambda k: reaches.loc[k].UPLAND_SKM)
         if not on and reaches.loc[rid].UPLAND_SKM < 30:
             return chain
+
+
+def trim(course: LineString, start: float, end: list | None, joins: list[dict]) -> tuple[LineString, list[dict]]:
+    """The course from `start` metres down to the point nearest `end` (lon, lat), or to its own end, and the rivers
+    that join it on that stretch. The others would be drawn at the nearest end, where they do not join."""
+    def along(ll):
+        return course.project(Point(TO_M.transform(*ll)))
+
+    stop = along(end) if end else course.length
+    return substring(course, start, stop), [j for j in joins if start <= along(j["at"]) <= stop]
 
 
 def make_course(slug: str) -> dict:
@@ -206,8 +246,7 @@ def make_course(slug: str) -> dict:
     # where the river becomes visible: above the highest reach draining visible_km2 it is under one 10 m pixel wide
     big = [k for k in chain if r.loc[k].UPLAND_SKM >= cfg.get("visible_km2", 500)]
     cut = course.project(Point(r.loc[big[-1]].geometry.coords[0])) if big else 0.0
-    course = substring(course, cut, course.length)
-    joins = _joins(slug, r, chain, every, rivers_osm[rivers_osm["name"].notna()])
+    course, joins = trim(course, cut, cfg.get("end"), _joins(slug, r, chain, every, rivers_osm[rivers_osm["name"].notna()]))
     xy = np.array(course.simplify(2).coords)
     out = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {
         "slug": slug, "streams_km": round(cut / 1000), "joins": joins},
@@ -541,7 +580,6 @@ def build(slug: str, today: dt.date, cache: str | None = None) -> dict:
         # each tile's rows, days and cloud: the page sizes its boxes and the posts date their slices from these
         tiles.append({"rows": r1 - r0, "days": sorted(set(days[r0 // per:-(-r1 // per)])),
                       "cloud": round(float(cloud_mask(img[r0:r1]).mean()), 3)})
-    z = gpd.GeoSeries([zone.load()], crs=4326).to_crs(WORK_CRS).iloc[0]
     simple = np.array(course.simplify(200).coords)
     meta = {
         "slug": slug, "name": cfg["name"], "ends": cfg["ends"], "joins_to": cfg.get("joins_to"), "version": version,
@@ -552,7 +590,7 @@ def build(slug: str, today: dt.date, cache: str | None = None) -> dict:
         "course": [[round(x, 4), round(y, 4)] for x, y in zip(*TO_LL.transform(simple[:, 0], simple[:, 1]))],
         "towns": towns(places.settlements(os.path.join(CACHE, "places")).to_crs(WORK_CRS), g, course),
         "joins": _join_marks(props["joins"], g), "plants": _plants(course, g),
-        "zone_end_km": zone_end_km([z.contains(g.interpolate(d)) for d in np.arange(0, g.length, 500)]),
+        **count_lines(g),
         "tiles": tiles, "dates": sorted(set(days)),
     }
     # beside its tiles, so the two are always saved and restored together (rivers.yml, rivers-state release)

@@ -155,3 +155,28 @@ def test_river_fields_are_redone_from_saved_outlines_by_id():
     got = rivers.places_by_id(shapes, {"south": (SOUTH, SOUTH)})
     assert got["a"][0]["slug"] == "south" and abs(got["a"][0]["km"] - 10.0) < 0.1
     assert got["b"] == []
+
+
+def test_a_course_is_cut_at_its_start_and_its_end_and_loses_the_rivers_that_join_outside_the_cut():
+    def ll(y):
+        return list(rivers.TO_LL.transform(600300, y))
+    joins = [{"name": "Above", "at": ll(619000)}, {"name": "On it", "at": ll(610000)}, {"name": "Below", "at": ll(601000)}]
+    got, kept = rivers.trim(SOUTH, 2000, ll(603000), joins)
+    assert round(got.length) == 15000
+    assert [j["name"] for j in kept] == ["On it"]
+    whole, every = rivers.trim(SOUTH, 0, None, joins)
+    assert whole.length == SOUTH.length and len(every) == 3
+
+
+def test_counting_starts_where_the_river_first_enters_the_land_we_count():
+    assert rivers.zone_start_km([False, False, True, False, True]) == 1.0
+    assert rivers.zone_start_km([True, False]) is None
+    assert rivers.zone_start_km([False, False]) is None
+
+
+def test_the_border_line_starts_where_the_river_stays_on_the_border_to_its_end():
+    assert rivers.border_from_km([True, False] + [True] * 10) == 1.0
+    # a mouth touches the coast, which is Ghana's edge too: too short to be a border
+    assert rivers.border_from_km([False] * 10 + [True] * 3) is None
+    assert rivers.border_from_km([True] * 10 + [False]) is None
+    assert rivers.border_from_km([]) is None
