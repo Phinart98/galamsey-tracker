@@ -12,6 +12,7 @@ import { PLANTS } from '../lib/plants';
 import { plantOnRiver, rivers, thumbnail, tileUrl } from '../lib/rivers';
 import { stories } from '../lib/news';
 import { spreadsInTurn } from '../lib/spread';
+import { addedLine } from '../lib/added';
 import { active, doorstep, summary, townsNear, water, where } from '../lib/data';
 import { Count, LICENCES, count, LICENCE_SENTENCE, haNum, hectares, longDate, num, pct, tidyDistrict } from '../lib/format';
 
@@ -38,6 +39,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
         </h1>
         <p class="sub">
           Satellites saw <strong>{num(summary.total_ha)} hectares</strong> of land cleared {where} in the 12 months leading up to <strong>{longDate(summary.data_date)}</strong>.
+          {summary.new_areas && <span class="added">{addedLine(summary.new_areas)}</span>}
         </p>
         {lead && (
           <div class="lead">
@@ -245,6 +247,8 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
   }
   .hero h1 { font-size: clamp(1.875rem, 4.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0; font-weight: 800; max-width: 21ch; }
   .sub { font-size: 1.1875rem; line-height: 1.45; margin: 0; max-width: 46ch; }
+
+  .sub .added { display: block; margin-top: 12px; font-size: 1rem; color: var(--muted); }
 
   .doorstep { display: grid; gap: 20px; }
   .doorstep .intro { margin-bottom: 0; }

@@ -16,7 +16,8 @@ EARTH_SEARCH = "https://earth-search.aws.element84.com/v1"
 # c1-l2a (reprocessed) has almost nothing before 2019, so older dates fall back to l2a
 COLLECTIONS = ("sentinel-2-c1-l2a", "sentinel-2-l2a")
 CLOUDY_SCL = (3, 8, 9, 10)   # cloud shadow, medium and high cloud probability, thin cirrus
-MAX_CLOUD = 0.10
+MAX_CLOUD = 0.10  # over the picture itself
+CLOUD = (0, 30)  # percent, over the whole 110 km scene
 MAX_NODATA = 0.02
 WIDTHS = (720,)
 # A stalled read with no timeout hung a local run for 85 minutes (2026-10-25). Every read now gives
@@ -77,19 +78,21 @@ def _catalogue() -> Client:
     return _local.cat
 
 
-def search(bbox: list[float], start, end, max_items: int) -> list:
-    """Sentinel-2 scenes under 30% cloud over bbox between start and end, least cloudy first, no repeats."""
+def search(bbox: list[float], start, end, max_items: int, cloud: tuple[int, int] = CLOUD) -> list:
+    """Sentinel-2 scenes over bbox between start and end, least cloudy first, no repeats. `cloud` is the least and
+    most cloud over the whole scene, in percent."""
     cat = _catalogue()
     return unique_scenes([cat.search(collections=[c], bbox=bbox, datetime=f"{start}/{end}",
-                                     query={"eo:cloud_cover": {"lt": 30}}, max_items=max_items).items()
+                                     query={"eo:cloud_cover": {"gte": cloud[0], "lt": cloud[1]}}, max_items=max_items).items()
                           for c in COLLECTIONS])
 
 
-def clearest(lon: float, lat: float, half_km: float, start: dt.date, end: dt.date, max_items: int = 40):
+def clearest(lon: float, lat: float, half_km: float, start: dt.date, end: dt.date, max_items: int = 40,
+             cloud: tuple[int, int] = CLOUD):
     """The least cloudy usable true-colour crop between start and end, as (date, HxWx3 uint8) or None."""
     deadline = time.monotonic() + PLACE_BUDGET_S
     bbox = _bbox(lon, lat, half_km)
-    for item in search(bbox, start, end, max_items):
+    for item in search(bbox, start, end, max_items, cloud):
         if time.monotonic() > deadline:
             return None
         rgb = scene(item, bbox)

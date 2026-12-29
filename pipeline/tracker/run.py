@@ -24,6 +24,8 @@ import geopandas as gpd
 import pandas as pd
 from pyproj import Transformer
 from pystac_client.exceptions import APIError
+from rasterio.transform import array_bounds
+from shapely.geometry import box, mapping
 
 from tracker import chips, licences, nasa, places, refresh, rivers, signs, spread, summary, water, zone
 from tracker.config import BELT_BBOX, CACHE, CHIP_HALF_KM, DATA, OUT, PIPELINE_DIR, WORK_CRS
@@ -34,6 +36,13 @@ from tracker.jsonio import write_json as _write_json
 
 METHOD_VERSION = "2027.01.1"  # only land inside Ghana counts, and a tile can have a limit (spike log s42)
 CHIP_RETRY_DAYS = 3  # under a week, so every weekly run retries every cloudy place
+# Some squares by the border had no scene under 30% cloud for two years. A place left without a pair is looked for in
+# cloudier scenes, where its own small picture can still be clear. That is slow, so it goes last, stops after half an
+# hour, and tries each place once in four weeks.
+HARDER_CLOUD = (30, 80)
+HARDER_ITEMS = 100  # the search returns the newest scenes first, before they are sorted by cloud
+HARDER_BUDGET_S = 1800
+HARDER_EVERY_DAYS = 28
 # NASA usually publishes a reading within days, but some take up to three weeks. A reading counts
 # from a week after its day, and a late one only shifts that reading to an image a few days older.
 READING_LAG_DAYS = 7
@@ -72,10 +81,18 @@ def check_granules(tiles, granules: dict) -> dict:
     return {t: granules[t] for t in tiles}
 
 
+def covered(squares: dict, tiles: dict, forest) -> dict:
+    """The land that counts, as GeoJSON for the site's maps: simplified to 100 m, about 30 KB."""
+    land = gpd.GeoSeries([zone.outline(squares, tiles, forest)], crs=4326).to_crs(WORK_CRS).simplify(100).to_crs(4326)
+    return {"type": "FeatureCollection", "features": [{
+        "type": "Feature", "properties": {"tiles": sorted(squares)},
+        "geometry": mapping(land.set_precision(1e-4).iloc[0])}]}
+
+
 def weekly(today: dt.date):
     tiles = enabled_tiles()
     granules = check_granules(list(tiles), nasa.latest_per_tile(BELT_BBOX, today, LOOKBACK_DAYS))
-    per_tile, tile_status = [], {}
+    per_tile, tile_status, squares = [], {}, {}
     for tile in tiles:
         entry = granules[tile]
         status, date, transform, crs = nasa.read_status_and_date(entry)
@@ -83,10 +100,14 @@ def weekly(today: dt.date):
         gdf = cluster_polygons(loss_mask(status, date, data_date), date, transform, crs).to_crs(WORK_CRS)
         gdf["tile"] = tile
         per_tile.append(gdf)
+        square = box(*array_bounds(*status.shape, transform))
+        squares[tile] = gpd.GeoSeries([square], crs=crs).to_crs(WORK_CRS).iloc[0]
         tile_status[tile] = {"granule": entry["title"], "data_date": str(data_date), "patches": len(gdf)}
         print(f"{tile}: {len(gdf)} patches, data up to {data_date}")
 
-    clusters = zone.counted(per_tile, tiles, zone.load())
+    forest = zone.load()
+    clusters = zone.counted(per_tile, tiles, forest)
+    _write_json(os.path.join(DATA, "covered.geojson"), covered(squares, tiles, forest))
     register = licence_layer(today)
     clusters["licence"] = licences.classify(clusters, register)
     if (held := spread.licensed(register)) is not None:
@@ -109,6 +130,9 @@ def weekly(today: dt.date):
     s.update({"data_date": data_date, "window_days": 365, "tiles": sorted(tile_status), "method_version": METHOD_VERSION,
               "towns_near": {"radius_m": places.NEAR_M, "count": len(towns), "with_5ha": int((towns.ha >= 5).sum())},
               "water": water.upstream(clusters, water.load())})
+    older = {t: g for t, g in squares.items() if t not in summary.new_tiles(tiles, data_date)}
+    if added := summary.new_areas(clusters, tiles, zone.outline(older, tiles, forest), data_date):
+        s["new_areas"] = added
     _write_json(os.path.join(DATA, "towns.json"), {"data_date": data_date, "radius_m": places.NEAR_M,
                                                    "towns": towns.round({"lat": 4, "lon": 4, "ha": 1, "no_licence_ha": 1}).to_dict("records")})
     _write_json(os.path.join(DATA, "summary", "latest.json"), s)
@@ -180,45 +204,90 @@ def needs_chips(rec: dict, today: dt.date) -> bool:
     return refresh.due(chips, rec, chips["after"]["date"], today)
 
 
+def find_picture(rec: dict, half: str, today: dt.date, **how):
+    """The clearest picture from before the clearing, or since it was last seen to change, as (date, pixels) or None."""
+    first, last = dt.date.fromisoformat(rec["first_seen"]), dt.date.fromisoformat(rec["last_seen"])
+    days = (first - dt.timedelta(days=450), first - dt.timedelta(days=1)) if half == "before" else (last, today)
+    return chips.clearest(rec["lon"], rec["lat"], CHIP_HALF_KM, *days, **how)
+
+
+def save_pictures(rec: dict, found: dict, kept: dict):
+    """Writes the pictures found ({half: (date, pixels)}) and notes them on the place, beside any half already kept."""
+    entry = dict(kept)
+    for half, (when, rgb) in found.items():
+        files = {}
+        for key, blob in chips.encode(rgb).items():
+            rel = f"chips/{rec['id']}/{half}-{key}"
+            os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
+            with open(os.path.join(OUT, rel), "wb") as f:
+                f.write(blob)
+            files[key] = rel
+        entry[half] = {"date": str(when), "files": files}
+    rec["chips"] = {**entry, "ha": rec["ha"]}
+
+
 def make_chips(today: dt.date, limit: int):
     index_path = os.path.join(OUT, "places", "index.json")
     index = _read_json(index_path, {})
     todo = refresh.queue(index.values(), lambda r: needs_chips(r, today), "chips")[:limit]
     print(f"chips: {len(todo)} places to image")
+    without = []  # places with no clear pair, with the half that was found
     for n, rec in enumerate(todo, 1):
-        old = rec.get("chips") if not (rec.get("chips") or {}).get("missing") else None
-        first = dt.date.fromisoformat(rec["first_seen"])
-        last = dt.date.fromisoformat(rec["last_seen"])
+        chip = rec.get("chips") or {}
+        old = None if chip.get("missing") else rec.get("chips")
         try:
             # A retake keeps the before picture: only the place now has changed
-            before = None if old else chips.clearest(rec["lon"], rec["lat"], CHIP_HALF_KM, first - dt.timedelta(days=450), first - dt.timedelta(days=1))
-            after = chips.clearest(rec["lon"], rec["lat"], CHIP_HALF_KM, last, today)
+            found = {half: find_picture(rec, half, today) for half in (("after",) if old else ("before", "after"))}
         except (OSError, APIError) as e:  # a dropped connection once ended a run 86 places in (2026-10-25)
             print(f"  {rec['id']}: skipped, {type(e).__name__}; tried again next run")
             continue
-        if old and not after:
+        if old and not found["after"]:
             old["checked"] = str(today)
             print(f"  {rec['id']}: no clear picture for a retake, keeping the old one")
             continue
-        if not old and (not before or not after):
-            rec["chips"] = {"missing": True, "checked": str(today)}
+        if not all(found.values()):
+            looked = {"looked_harder": chip["looked_harder"]} if "looked_harder" in chip else {}
+            rec["chips"] = {"missing": True, "checked": str(today), **looked}
+            without.append((rec, found))
             print(f"  {rec['id']}: no clear pair yet")
             continue
-        entry = {"before": old["before"]} if old else {}
-        for label, (when, rgb) in (("after", after),) if old else (("before", before), ("after", after)):
-            files = {}
-            for key, blob in chips.encode(rgb).items():
-                rel = f"chips/{rec['id']}/{label}-{key}"
-                os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
-                with open(os.path.join(OUT, rel), "wb") as f:
-                    f.write(blob)
-                files[key] = rel
-            entry[label] = {"date": str(when), "files": files}
-        rec["chips"] = {**entry, "ha": rec["ha"]}
-        print(f"  {rec['id']}: {entry['before']['date']} -> {after[0]}{' (retake)' if old else ''}")
+        save_pictures(rec, found, {"before": old["before"]} if old else {})
+        print(f"  {rec['id']}: {rec['chips']['before']['date']} -> {rec['chips']['after']['date']}{' (retake)' if old else ''}")
         if n % 20 == 0:
             _write_json(index_path, index)  # save as we go: a long run that dies keeps its finished images
     _write_json(index_path, index)
+    look_harder(without, today, lambda: _write_json(index_path, index))
+
+
+def look_harder(without: list, today: dt.date, save):
+    """Looks for the missing halves in cloudier scenes, with the same checks on the picture itself."""
+    def waiting(rec):
+        looked = rec["chips"].get("looked_harder")
+        return looked and (today - dt.date.fromisoformat(looked)).days < HARDER_EVERY_DAYS
+
+    # Longest ago first, and never before that, or the largest places would take the half hour every month
+    todo = sorted((w for w in without if not waiting(w[0])), key=lambda w: w[0]["chips"].get("looked_harder", ""))
+    start, tried, got = time.monotonic(), 0, 0
+    for rec, found in todo:
+        if time.monotonic() - start >= HARDER_BUDGET_S:
+            break
+        tried += 1
+        try:
+            for half in ("before", "after"):
+                found[half] = found[half] or find_picture(rec, half, today, max_items=HARDER_ITEMS, cloud=HARDER_CLOUD)
+                if not found[half]:
+                    break
+        except (OSError, APIError) as e:
+            print(f"  {rec['id']}: skipped, {type(e).__name__}; tried again next run")
+            continue
+        if all(found.values()):
+            save_pictures(rec, found, {})
+            got += 1
+            print(f"  {rec['id']}: {found['before'][0]} -> {found['after'][0]} (cloudier scenes)")
+        else:
+            rec["chips"]["looked_harder"] = str(today)
+        save()  # each one takes a minute or more, and the step's own time limit can end the run at any point
+    print(f"chips: looked in cloudier scenes for {tried} of {len(todo)} places, {got} now have a pair")
 
 
 def make_signs(today: dt.date, limit: int, workers: int = 4):

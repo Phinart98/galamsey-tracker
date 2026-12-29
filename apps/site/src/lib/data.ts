@@ -1,6 +1,7 @@
 // Everything the pages print comes through here, read once at build time.
 import fs from 'node:fs';
 import path from 'node:path';
+import type { NewAreas } from './added';
 import { count } from './format';
 import { retiredBefore } from './pictures.mjs';
 
@@ -61,6 +62,8 @@ export interface Summary {
   method_version: string;
   towns_near?: { radius_m: number; count: number; with_5ha: number };
   water?: WaterPlant[];
+  // Only while an area switched on lately is still news (90 days)
+  new_areas?: NewAreas;
 }
 
 export interface TrendPoint {
@@ -71,7 +74,8 @@ export interface TrendPoint {
   settled?: boolean;
 }
 
-export interface Tile { enabled: boolean; place: string; area: string; checked: string; checked_patches: number; showed_mining: number; bounds: [number, number, number, number] }
+// `added`: the day it was switched on, for the areas that came after the launch
+export interface Tile { enabled: boolean; place: string; area: string; added?: string; checked: string; checked_patches: number; showed_mining: number; bounds: [number, number, number, number] }
 
 export const summary = read<Summary | null>(path.join(DATA, 'summary/latest.json'), null);
 export const status = read<Record<string, any>>(path.join(DATA, 'status.json'), {});

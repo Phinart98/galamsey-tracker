@@ -4,13 +4,15 @@ import LicenceTag from '../components/LicenceTag.astro';
 import LikelyTag from '../components/LikelyTag.astro';
 import Src from '../components/Src.astro';
 import TrendChart from '../components/TrendChart.astro';
-import { coverage, lastSuccessDate, summary, trendNow } from '../lib/data';
+import { coverage, lastSuccessDate, summary, tiles, trendNow } from '../lib/data';
 import { WEEKLY } from '../lib/site';
-import { count, longDate } from '../lib/format';
+import { count, longDate, monthName } from '../lib/format';
 import { CONTACT_EMAIL } from '../lib/site';
 import { rivers } from '../lib/rivers';
 import { spreads } from '../lib/spread';
 const riverCount = count(rivers.length);
+// The two areas switched on after the launch, and the day that changed what we count
+const addedDay = Object.values(tiles).map((t) => t.added).filter((d) => d !== undefined).sort()[0];
 ---
 <Base title="How it works" description="How the Galamsey Tracker finds cleared land from satellite data, what the licence labels mean, what it can and cannot tell you, and what we tried that did not work.">
   <article class="wrap prose">
@@ -80,8 +82,17 @@ const riverCount = count(rivers.length);
     <ul>
       {coverage.map((a) => <li>{a.charAt(0).toUpperCase() + a.slice(1)}</li>)}
     </ul>
-    <p>Within those areas we only count clearing in the forest zone. Galamsey happens outside forests too. But north of the forest, in the Afram Plains, and on the coastal plain near Kasoa and Winneba, most of the clearing we looked at was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. Most of the southern gold belt lies in the forest zone, so this leaves out only a small share of the cleared land.</p>
+    <p>Within those areas we only count clearing inside Ghana, in the forest zone. Galamsey happens outside forests too. But north of the forest, in the Afram Plains, and on the coastal plain near Kasoa and Winneba, most of the clearing we looked at was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. Most of the southern gold belt lies in the forest zone, so this leaves out only a small share of the cleared land.</p>
     <p>For the same reason the tracker does not cover the north of Ghana, such as the Upper East, where galamsey is also reported. The land there is savanna, with the same farm clearing and burning, so the method would need checking there first.</p>
+    {addedDay && <>
+    <h3 id="changes">Changes to what we count</h3>
+    <p>In {monthName(addedDay.slice(0, 7))} we made two changes, on {longDate(addedDay)}:</p>
+    <ul>
+      <li>We added two areas in the west: Suaman, and the land around Dormaa. People were already mining there. The clearing is not new, we just did not count it before.</li>
+      <li>We stopped counting land across the border. Our map of the forest zone ran on into Côte d'Ivoire, so a few dozen patches there were counted as if they were in Ghana. We took them off the site.</li>
+    </ul>
+    <p>The chart above counts every month again by the new rule. The <a href="/data">monthly records</a> from before the change keep the numbers they had.</p>
+    </>}
     <p>The tracker misses:</p>
     <ul>
       <li>Clearing smaller than 1 hectare</li>
@@ -125,7 +136,7 @@ const riverCount = count(rivers.length);
       <dt>Satellites</dt><dd><Src id="landsat">Landsat 8 and 9</Src> (NASA and USGS) and <Src id="sentinel2">Sentinel-2A, 2B and 2C</Src> (ESA, Copernicus), combined by NASA as <Src id="hls">Harmonized Landsat and Sentinel-2 (HLS)</Src>. The before and after pictures are Sentinel-2 only.</dd>
       <dt>Clearing data</dt><dd><Src id="opera-dist-alert">NASA OPERA DIST-ALERT-HLS version 1</Src>, 30 metre pixels. We count pixels with status 6 or 8 (confirmed loss of at least 50% of plant cover, ongoing or finished) first detected in the last 365 days.</dd>
       <dt>Patches</dt><dd>Pixels joined with their eight neighbours. At least 1 hectare. A patch seen from two overlapping tiles is kept once.</dd>
-      <dt>Forest zone</dt><dd>A patch counts only if it lies in the Eastern Guinean forests area of <Src id="resolve-ecoregions-2017">RESOLVE Ecoregions 2017</Src>. Outside it, farm clearing and burning in the dry season far outweigh the mining.</dd>
+      <dt>Forest zone</dt><dd>A patch counts only if it lies in the Eastern Guinean forests area of <Src id="resolve-ecoregions-2017">RESOLVE Ecoregions 2017</Src>, inside Ghana's border (the outer edge of the <Src id="geoboundaries-gha-adm2">geoBoundaries</Src> districts). Outside it, farm clearing and burning in the dry season far outweigh the mining.</dd>
       <dt>Licences</dt><dd>Active licences from the <Src id="minerals-commission-cadastre">Minerals Commission's public register</Src>. A patch takes the licence that covers the largest share of it, if that share is at least 25%. Leases for stone, sand, gravel or clay (the register calls them restricted leases) get their own label, because they allow quarrying but not gold mining.</dd>
       <dt>Names</dt><dd>An <Src id="openstreetmap">OpenStreetMap</Src> town or village within 1 km of the patch, closest first. Otherwise the nearest town within 15 km or village within 8 km, called near it only within 2 km, else with the distance. Districts from <Src id="geoboundaries-gha-adm2">geoBoundaries</Src>.</dd>
       <dt>Pictures</dt><dd>Copernicus Sentinel-2 Level 2A from <Src id="sentinel2-earth-search">Earth Search</Src>. The clearest picture in the 15 months before the patch was first seen, and the clearest since its last change. Pictures with more than 10% cloud or shadow are not used.</dd>

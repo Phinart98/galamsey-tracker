@@ -112,3 +112,31 @@ def test_json_files_write_missing_values_as_null_not_nan(tmp_path):
     text = path.read_text(encoding="utf-8")
     assert "NaN" not in text
     assert json.loads(text) == {"near": None, "rows": [{"near_km": None, "ha": 2.5}]}
+
+
+def _added(patches, tiles, data_date="2027-01-10"):
+    """new_areas for patches given as (tile, lon, ha), all at 7 N. The older tiles cover -2 to -1."""
+    import geopandas as gpd
+    from shapely.geometry import Point, box
+
+    from tracker.summary import new_areas
+    c = gpd.GeoDataFrame({"tile": [t for t, *_ in patches], "ha": [ha for *_, ha in patches]}, crs=4326,
+                         geometry=[Point(lon, 7).buffer(0.001) for _, lon, _ in patches]).to_crs("EPSG:32630")
+    return new_areas(c, tiles, box(-2, 6, -1, 8), data_date)
+
+
+NEW = {"A": {"place": "Old"}, "B": {"place": "Suaman", "added": "2027-01-04"}, "C": {"place": "Dormaa", "added": "2027-01-05"}}
+
+
+def test_land_an_older_tile_already_covered_is_not_counted_as_added():
+    got = _added([("A", -1.5, 100.0), ("B", -1.9, 20.0), ("B", -2.5, 3.4), ("C", -2.6, 4.2)], NEW)
+    assert got == {"since": "2027-01-04", "names": ["Dormaa", "Suaman"], "ha": 8, "places": 2}
+
+
+def test_added_areas_are_news_for_ninety_days():
+    assert _added([("B", -2.5, 3.0)], NEW, "2027-04-04")["places"] == 1
+    assert _added([("B", -2.5, 3.0)], {k: NEW[k] for k in "AB"}, "2027-04-05") is None
+
+
+def test_no_added_areas_when_no_tile_is_new():
+    assert _added([("A", -1.5, 3.0)], {"A": {"place": "Old"}}) is None

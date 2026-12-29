@@ -34,7 +34,7 @@ def test_a_network_failure_on_one_place_skips_it_and_the_run_carries_on(monkeypa
     (tmp_path / "places" / "index.json").write_text(json.dumps({"a": {**rec, "id": "a", "ha": 20.0}, "b": {**rec, "id": "b"}}))
     calls = []
 
-    def clearest(lon, lat, half_km, start, end):
+    def clearest(lon, lat, half_km, start, end, **harder):
         calls.append(1)
         if len(calls) == 1:
             raise ConnectionError("Failed to resolve 'earth-search.aws.element84.com'")
@@ -44,7 +44,7 @@ def test_a_network_failure_on_one_place_skips_it_and_the_run_carries_on(monkeypa
     run.make_chips(dt.date(2026, 10, 25), limit=10)
     index = json.loads((tmp_path / "places" / "index.json").read_text())
     assert "chips" not in index["a"]  # untouched, so it is tried again next run
-    assert index["b"]["chips"] == {"missing": True, "checked": "2026-10-25"}
+    assert index["b"]["chips"] == {"missing": True, "checked": "2026-10-25", "looked_harder": "2026-10-25"}
 
 
 def test_encode_makes_one_720_webp():
@@ -76,3 +76,102 @@ def test_copies_of_one_scene_a_moment_apart_across_a_minute_still_count_once():
     c1 = SimpleNamespace(datetime=dt.datetime(2026, 1, 5, 10, 39, 59), properties={"grid:code": "MGRS-30NXM", "eo:cloud_cover": 5})
     old = SimpleNamespace(datetime=dt.datetime(2026, 1, 5, 10, 40, 1), properties={"grid:code": "MGRS-30NXM", "eo:cloud_cover": 5})
     assert chips.unique_scenes([[c1], [old]]) == [c1]
+
+
+def test_the_search_asks_for_scenes_between_two_amounts_of_cloud(monkeypatch):
+    from types import SimpleNamespace
+
+    asked = []
+
+    def search(**kw):
+        asked.append((kw["query"], kw["max_items"]))
+        return SimpleNamespace(items=list)
+
+    monkeypatch.setattr(chips, "_catalogue", lambda: SimpleNamespace(search=search))
+    chips.clearest(-2.0, 6.0, 0.8, "2026-01-01", "2026-02-01")
+    chips.clearest(-2.0, 6.0, 0.8, "2026-01-01", "2026-02-01", max_items=100, cloud=(30, 80))
+    assert asked[0] == ({"eo:cloud_cover": {"gte": 0, "lt": 30}}, 40)
+    assert asked[-1] == ({"eo:cloud_cover": {"gte": 30, "lt": 80}}, 100)
+
+
+class HarderRun:
+    """make_chips on made-up places. `clear` is what each search finds, as (place, half, "normal" or "harder")."""
+
+    def __init__(self, monkeypatch, tmp_path, places, clear=()):
+        import json
+
+        from tracker import run
+        self.run, self.path, self.calls, self.clock = run, tmp_path / "places" / "index.json", [], 0.0
+        base = {"active": True, "lat": 6.0, "first_seen": "2026-05-01", "last_seen": "2026-09-01"}
+        index = {k: {**base, "id": k, "lon": -float(n), **rec} for n, (k, rec) in enumerate(places.items(), 1)}
+        names = {rec["lon"]: k for k, rec in index.items()}
+        self.path.parent.mkdir()
+        self.path.write_text(json.dumps(index))
+
+        def clearest(lon, lat, half_km, start, end, **kw):
+            key = (names[lon], "before" if str(end) < "2026-05-01" else "after", "harder" if kw else "normal")
+            self.calls.append(key)
+            self.clock += 60 if kw else 1
+            return (end, np.full((8, 8, 3), 90, dtype=np.uint8)) if key in clear else None
+
+        monkeypatch.setattr(run, "OUT", str(tmp_path))
+        monkeypatch.setattr(run.chips, "clearest", clearest)
+        monkeypatch.setattr(run.time, "monotonic", lambda: self.clock)
+
+    def on(self, day):
+        import datetime as dt
+        import json
+        self.calls.clear()
+        self.run.make_chips(dt.date.fromisoformat(day), limit=100)
+        return {k: rec["chips"] for k, rec in json.loads(self.path.read_text()).items()}
+
+    def harder(self):
+        return [c[:2] for c in self.calls if c[2] == "harder"]
+
+
+def test_cloudier_scenes_are_searched_last_and_only_for_the_missing_half(monkeypatch, tmp_path):
+    r = HarderRun(monkeypatch, tmp_path, {"a": {"ha": 9.0}, "b": {"ha": 5.0}}, clear={
+        ("a", "after", "normal"), ("a", "before", "harder"), ("b", "before", "normal"), ("b", "after", "normal")})
+    got = r.on("2026-10-05")
+    assert r.calls == [("a", "before", "normal"), ("a", "after", "normal"), ("b", "before", "normal"), ("b", "after", "normal"),
+                       ("a", "before", "harder")]
+    assert got["a"]["ha"] == 9.0 and set(got["a"]) == {"before", "after", "ha"}
+    assert (tmp_path / got["a"]["before"]["files"]["720.webp"]).exists()
+
+
+def test_a_place_with_no_before_picture_at_all_is_not_searched_for_the_other_half(monkeypatch, tmp_path):
+    r = HarderRun(monkeypatch, tmp_path, {"a": {"ha": 9.0}})
+    r.on("2026-10-05")
+    assert r.harder() == [("a", "before")]
+
+
+def test_a_place_waits_four_weeks_between_searches_in_cloudier_scenes(monkeypatch, tmp_path):
+    r = HarderRun(monkeypatch, tmp_path, {"a": {"ha": 9.0}})
+    assert r.on("2026-10-05")["a"] == {"missing": True, "checked": "2026-10-05", "looked_harder": "2026-10-05"}
+    assert r.on("2026-10-26")["a"] == {"missing": True, "checked": "2026-10-26", "looked_harder": "2026-10-05"}
+    assert r.harder() == []
+    assert r.on("2026-11-02")["a"]["looked_harder"] == "2026-11-02"
+
+
+def test_the_search_in_cloudier_scenes_stops_after_half_an_hour_and_starts_with_places_never_tried(monkeypatch, tmp_path):
+    missing = {"missing": True, "checked": "2026-09-01"}
+    places = {"tried": {"ha": 900.0, "chips": {**missing, "looked_harder": "2026-08-01"}},
+              **{f"p{n:02d}": {"ha": 100.0 - n, "chips": missing} for n in range(40)}}
+    r = HarderRun(monkeypatch, tmp_path, places)
+    got = r.on("2026-10-05")
+    assert [c[0] for c in r.harder()] == [f"p{n:02d}" for n in range(30)]  # a minute each
+    assert got["p30"] == got["p39"] == {"missing": True, "checked": "2026-10-05"}
+    assert got["tried"]["looked_harder"] == "2026-08-01"
+
+
+def test_a_dropped_connection_in_the_cloudier_search_leaves_the_place_for_next_run(monkeypatch, tmp_path):
+    r = HarderRun(monkeypatch, tmp_path, {"a": {"ha": 9.0}})
+    found = r.run.chips.clearest
+
+    def drops(*a, **kw):
+        if kw:
+            raise ConnectionError("dropped")
+        return found(*a)
+
+    monkeypatch.setattr(r.run.chips, "clearest", drops)
+    assert r.on("2026-10-05")["a"] == {"missing": True, "checked": "2026-10-05"}

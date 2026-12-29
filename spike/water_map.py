@@ -15,7 +15,7 @@ import geopandas as gpd
 from shapely.geometry import box, mapping
 from shapely.ops import linemerge, unary_union
 
-FRAME = (-3.1, 4.75, -0.1, 7.35)
+FRAME = (-3.3, 4.7, -0.1, 7.55)
 WORK_CRS = "EPSG:32630"
 MIN_UPLAND_KM2 = 800
 OUT = os.path.join("..", "apps", "site", "src", "data", "water-map.json")

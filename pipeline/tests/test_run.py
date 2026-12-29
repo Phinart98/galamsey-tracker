@@ -49,3 +49,18 @@ def test_a_place_outside_ghana_leaves_the_index_the_seeds_the_redirects_and_its_
     assert sorted(gpd.read_file(out / "places" / "seeds.geojson").id) == ["here", "quiet"]
     assert json.loads((data / "places" / "aliases.json").read_text()) == {"older": "here"}
     assert sorted(p.name for p in (out / "chips").iterdir()) == ["here", "quiet"]
+
+
+def test_the_covered_land_is_written_in_lon_lat_with_its_tiles():
+    import geopandas as gpd
+    from shapely.geometry import Point, box, shape
+
+    from tracker.run import WORK_CRS, covered
+    square = gpd.GeoSeries([box(-3, 7, -2, 8)], crs=4326).to_crs(WORK_CRS).iloc[0]
+    got = covered({"B": square}, {"B": {"limit": [-3.3, 7.0, -2.6, 7.45]}}, box(-4, 6, 0, 9))
+    [feature] = got["features"]
+    land = shape(feature["geometry"])
+    assert got["type"] == "FeatureCollection" and feature["properties"] == {"tiles": ["B"]}
+    assert land.contains(Point(-2.8, 7.3)) and not land.contains(Point(-2.4, 7.3))
+    lon, lat = land.exterior.coords[0]
+    assert (round(lon, 4), round(lat, 4)) == (lon, lat)

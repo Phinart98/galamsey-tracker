@@ -109,7 +109,7 @@ const withoutPic = active.find((p) => !hasPair(p));
             <li><span class="sw likely"></span>Likely galamsey</li>
             <li><span class="sw alarm"></span>No licence to mine</li>
             <li><span class="sw ring"></span>Inside a licence or lease</li>
-            <li><span class="sw area"></span>Area we have covered</li>
+            <li><span class="sw area"></span>Edge of the land we count</li>
           </ul>
           <p class="muted">Bigger circles, bigger patches. Tap one to see it.</p>
         </div>
@@ -162,8 +162,7 @@ const withoutPic = active.find((p) => !hasPair(p));
   function addData(m: MLMap) {
     // A theme switch before the first load would otherwise add everything twice
     if (m.getSource('places')) return;
-    const [w, s, e, n] = box;
-    m.addSource('area', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] } } });
+    m.addSource('area', { type: 'geojson', data: '/covered.geojson' });
     m.addLayer({ id: 'area', type: 'line', source: 'area', paint: { 'line-color': css('--ink'), 'line-width': 1.5, 'line-dasharray': [3, 2] } });
     m.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, promoteId: 'id' });
     placesData()
