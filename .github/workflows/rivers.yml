@@ -1,6 +1,6 @@
 name: River walks
 
-# The six river walks' pictures, every three months: the newest clear day for every 2.5 km of each river (most of
+# The river walks' pictures, every three months: the newest clear day for every 2.5 km of each river (most of
 # a rainy-season run keeps the pictures it had). Each river is built on its own runner at the same time. Its tiles
 # and the data that names them (pipeline/out/rivers/<slug>.json) are kept together on the `rivers-state` release,
 # so they can never point at each other wrongly. The weekly run, which this workflow starts when it is done (publish
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       river:
-        description: "One river's slug (pra, offin, birim, ankobra, densu, ayensu), or empty for all six"
+        description: "One river's slug, as in pipeline/rivers.json (pra, tano...), or empty for all of them"
         default: ""
 
 permissions:
@@ -37,12 +37,12 @@ jobs:
           RIVER: ${{ inputs.river }}
         run: |
           if [ -n "$RIVER" ]; then
-            jq -e --arg r "$RIVER" 'any(.[]; .slug == $r)' pipeline/rivers.json >/dev/null || { echo "::error::No river '$RIVER'"; exit 1; }
+            jq -e --arg r "$RIVER" 'any(.[]; .slug == $r and .pictures != false)' pipeline/rivers.json >/dev/null || { echo "::error::No river '$RIVER'"; exit 1; }
             echo "list=[\"$RIVER\"]" >> "$GITHUB_OUTPUT"
           else
-            echo "list=$(jq -c '[.[].slug]' pipeline/rivers.json)" >> "$GITHUB_OUTPUT"
+            echo "list=$(jq -c '[.[] | select(.pictures != false) | .slug]' pipeline/rivers.json)" >> "$GITHUB_OUTPUT"
           fi
-      # The town names the weekly run keeps, taken out of its archive once and handed to the six runners, so each
+      # The town names the weekly run keeps, taken out of its archive once and handed to the runners, so each
       # downloads a few MB instead of the whole archive or all of Ghana's map data
       - name: Town and village names
         env:

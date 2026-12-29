@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import LikelyTag from '../../components/LikelyTag.astro';
 import base from '../../data/water-map.json';
 import { PLANTS } from '../../lib/plants';
-import { endText, rivers, parentOf, pictureSpan, tileUrl, toSea, totals, walkHref, type River } from '../../lib/rivers';
+import { alongText, endText, onwardOf, pictureSpan, riverBySlug, rivers, tileUrl, totals, walkHref, type River } from '../../lib/rivers';
+import { downTo, ending } from '../../lib/rivers-geo';
 import { chipSrc, count, Count, hectares, LICENCE_SHORT, longDate, nearText, NO_PICTURE, noLicenceToMine, noPicture, shortDate } from '../../lib/format';
 import { hasPair } from '../../lib/data';
 
@@ -12,31 +13,35 @@ export function getStaticPaths() {
 }
 const { r } = Astro.props as { r: River };
 const { places, ha, likely } = totals(r.slug);
-const parent = parentOf(r);
-const sea = toSea(r);
+const onward = onwardOf(r);
+const next = onward[0];
+const end = ending(r);
 const span = pictureSpan(r.dates);
 // within 1 km of the water itself
 const near = r.towns.filter((t) => t.water_m <= 1000);
 // Small coastal rivers start lower down (pipeline/rivers.json visible_km2), where they are still narrow
 const narrow = r.visible_km2 < 500;
-const title = sea ? `The ${r.name}, all the way to the sea` : `The ${r.name}, down to ${r.ends}`;
+// A river that shows only once it is large starts well below the hills, so it is already a river there
+const large = r.visible_km2 > 500;
+const starts = large ? 'where it can be seen from space' : 'where it becomes a river';
 const stops = [
-  { km: 0, label: 'Where it becomes a river' },
+  { km: 0, label: `${starts.charAt(0).toUpperCase()}${starts.slice(1)}` },
   ...r.joins.filter((j) => j.name).map((j) => ({ km: j.km, label: `The ${j.name} joins` })),
   ...r.towns.filter((t) => t.place !== 'village' && Math.abs(t.off_m) <= 2000).map((t) => ({ km: t.km, label: t.name })),
   ...r.plants.map((p) => ({ km: p.km, label: `${p.name} water plant` })),
-  { km: r.length_km, label: sea ? 'The sea' : `Where it joins ${r.ends}` },
+  { km: r.length_km, label: end.kind === 'river' ? `Where it joins ${r.ends}` : `${end.short.charAt(0).toUpperCase()}${end.short.slice(1)}` },
 ].sort((a, b) => a.km - b.km);
 
 // Everything the walk's script needs, in one block of JSON
 const data = {
   end: endText(r), length_km: r.length_km, river_km: r.river_km, km_left: r.km_left, half_m: r.half_m,
   towns: r.towns.map(({ name, place, km, off_m, water_m }) => ({ name, place, km, off_m, water_m })), // lon/lat stay out
-  joins: r.joins, zone_end_km: r.zone_end_km, course: r.course,
+  joins: r.joins.map((j) => ({ ...j, walk: riverBySlug.has(j.slug ?? ''), along: alongText(j.slug) })),
+  zone_start_km: r.zone_start_km ?? null, zone_end_km: r.zone_end_km, border_from_km: r.border_from_km ?? null, course: r.course,
   plants: r.plants.map((p) => ({ ...p, supplies: PLANTS[p.name]?.supplies ?? null })),
   others: rivers.filter((o) => o.slug !== r.slug).map((o) => ({ slug: o.slug, name: o.name, course: o.course })),
   land: base.land, faint: (base.rivers as { lines: number[][][] }[]).map((x) => x.lines),
-  parent: parent && { name: parent.river.name, left: parent.left, course: parent.river.course },
+  onward: onward.map((o) => o.river.course), then: onward.length ? downTo(onward.map((o) => ({ name: o.river.name, left: o.left }))) : null,
   rings: places.map((p) => ({
     id: p.id, km: p.on.km, off: p.on.off_m, inside: p.on.in_picture, water: p.on.river_m, ha: p.ha, likely: !!p.likely_galamsey,
     licence: LICENCE_SHORT[p.licence], alarm: noLicenceToMine(p.licence), where: nearText(p), first: longDate(p.first_seen),
@@ -47,11 +52,11 @@ const data = {
   })),
 };
 ---
-<Base title={`The ${r.name}`} description={`Follow the ${r.name} for ${Math.round(r.river_km)} km, from where it becomes a river to ${r.ends}, as satellites saw it, with the land cleared along it.`} image={`/og/rivers/${r.slug}.jpg`}>
+<Base title={`The ${r.name}`} description={`Follow the ${r.name} for ${Math.round(r.river_km)} km, from ${starts} to ${r.ends}, as satellites saw it, with the land cleared along it.`} image={`/og/rivers/${r.slug}.jpg`}>
   <section class="wrap intro">
     <p class="crumb"><a href="/rivers/">Rivers</a></p>
-    <h1>{title}</h1>
-    <p class="lead">Follow the {r.name} for {Math.round(r.river_km)} km, from where it becomes a river to {r.ends}, as satellites saw it{span && ` from ${span}`}. Scroll down to travel downstream. Rings mark land first seen cleared in the 12 months up to the latest satellite data, within 1 km of the river. Bare ground without a ring was cleared earlier, or lies further from the water.</p>
+    <h1>{end.title}</h1>
+    <p class="lead">Follow the {r.name} for {Math.round(r.river_km)} km, from {starts} to {r.ends}, as satellites saw it{span && ` from ${span}`}. Scroll down to travel downstream. Rings mark land first seen cleared in the 12 months up to the latest satellite data, within 1 km of the river. Bare ground without a ring was cleared earlier, or lies further from the water.</p>
     <nav class="switch" aria-label="Other rivers">
       <b>Rivers:</b>
       {rivers.map((o) => <a href={`/rivers/${o.slug}/`} aria-current={o.slug === r.slug ? 'page' : undefined}>{o.name}</a>)}
@@ -88,7 +93,9 @@ const data = {
       </div>
       <div class="end start">
         <button class="locbtn wide" type="button" data-map-open aria-label={`Show the whole ${r.name} on a map`}><svg class="loc" data-loc="360"></svg></button>
-        {r.streams_km
+        {large
+          ? <><h2>Where the {r.name} comes into view</h2><p>The {r.name} rises about {r.streams_km} km further up. Up there it is too narrow or too hidden by trees to follow from space, so we start here, {Math.round(r.river_km)} km from {r.ends}.</p></>
+          : r.streams_km
           ? <><h2>Where the {r.name} becomes a river</h2><p>The {r.name} starts as streams in the hills, about {r.streams_km} km further up. They are too narrow to see from space, so we start here, {Math.round(r.river_km)} km from {r.ends}.</p></>
           : <><h2>The {r.name} starts here</h2><p>{Math.round(r.river_km)} km to {r.ends}.</p></>}
         <p>The picture follows the river's valley down the page, so the river winds inside it as it does from above. North is roughly up.</p>
@@ -99,11 +106,12 @@ const data = {
         <div class="marks" data-marks></div>
       </div>
       <div class="end finish">
-        <h2>{sea ? `The ${r.name} meets the sea` : `The ${r.name} joins ${r.ends}`}</h2>
+        <h2>{end.finish}</h2>
         <p>{places.length === 1 ? 'One patch' : `${Count(places.length)} patches`} of land first seen cleared in the last 12 months lie within 1 km of it on the way, {hectares(ha)} in all.</p>
-        {parent && <>
-          <p>From here the water runs {Math.round(parent.left)} km down the {parent.river.name} to the sea.</p>
-          <a class="btn primary" href={walkHref(parent.river.slug, parent.km).replace('/#', `/?from=${r.slug}#`)}>Carry on down the {parent.river.name} to the sea</a>
+        {end.kind === 'border' && <p>It flows on through Côte d'Ivoire. We count only land in Ghana, so the walk ends here.</p>}
+        {next && <>
+          <p>From here the water runs {data.then}.</p>
+          <a class="btn primary" href={walkHref(next.river.slug, next.km).replace('/#', `/?from=${r.slug}#`)}>Carry on down the {next.river.name}{!next.river.joins_to && ' to the sea'}</a>
         </>}
       </div>
     </div>
@@ -137,7 +145,7 @@ const data = {
 </Base>
 
 <script>
-  import { labelOnLeft, leftOf, pictureKm, kmText, TOWN_ORDER } from '../../lib/rivers-geo';
+  import { joinLine, labelOnLeft, leftOf, pictureKm, kmText, TOWN_ORDER } from '../../lib/rivers-geo';
   import { hectares, pictureAlt } from '../../lib/format';
 
   type Ring = { id: string; km: number; off: number; inside: boolean; water: number; ha: number; likely: boolean; licence: string; alarm: boolean;
@@ -145,10 +153,10 @@ const data = {
     pair: null | { src: string; beforeLong: string; afterLong: string; beforeShort: string; afterShort: string } };
   const D = JSON.parse(document.getElementById('walk-data')!.textContent!) as {
     end: string; length_km: number; river_km: number; km_left: number[]; half_m: number;
-    towns: { name: string; place: string; km: number; off_m: number; water_m: number }[]; joins: { name: string | null; slug: string | null; km: number; side: string }[];
-    plants: { name: string; km: number; supplies: string | null }[]; zone_end_km: number | null; course: number[][];
+    towns: { name: string; place: string; km: number; off_m: number; water_m: number }[]; joins: { name: string | null; slug: string | null; km: number; side: string; walk: boolean; along: string | null }[];
+    plants: { name: string; km: number; supplies: string | null }[]; zone_start_km: number | null; zone_end_km: number | null; border_from_km: number | null; course: number[][];
     others: { slug: string; name: string; course: number[][] }[]; land: number[][][][]; faint: number[][][][];
-    parent: null | { name: string; left: number; course: number[][] }; rings: Ring[];
+    onward: number[][][]; then: string | null; rings: Ring[];
   };
   const L = D.length_km, RK = D.river_km;
   const left = (km: number) => leftOf(D, km);
@@ -196,18 +204,20 @@ const data = {
     const st = add('stub', j.km);
     st.style[side === 'l' ? 'left' : 'right'] = '0';
     st.setAttribute('aria-hidden', 'true');
-    if (j.slug) {
-      const a = add(`tag ${side}`, j.km, `The ${n} joins here. Follow the ${n}`, undefined, 'a') as HTMLAnchorElement;
-      a.href = `/rivers/${j.slug}/`;
-    } else add(`tag ${side}`, j.km, `The ${n} joins here`);
+    const e = add(`tag ${side}`, j.km, joinLine(n, j), undefined, j.walk ? 'a' : 'span');
+    if (j.walk) (e as HTMLAnchorElement).href = `/rivers/${j.slug}/`;
   });
   D.plants.forEach((p) => add('tag plant', p.km, `${p.name} water plant takes ${p.supplies ? `water for ${p.supplies}` : 'its water'} here`));
-  if (D.zone_end_km != null) {
-    const z = add('zone', D.zone_end_km);
+  // Dashed lines across the picture, where what we count changes. The note sits on the side it is about
+  const line = (km: number | null, text: string, above = false) => {
+    if (km == null) return;
     const s = document.createElement('span');
-    s.textContent = 'Below here we do not count clearing. It is outside the forest zone we cover.';
-    z.append(s);
-  }
+    s.textContent = text;
+    add(`zone${above ? ' above' : ''}`, km).append(s);
+  };
+  line(D.zone_start_km, 'Above here we do not count clearing yet.', true);
+  line(D.border_from_km, "From here the river is mostly the border. The other bank is Côte d'Ivoire. We count only Ghana's side.");
+  line(D.zone_end_km, 'Below here we do not count clearing. It is outside the forest zone we cover.');
   // Rings, the size of the patch (a circle of the same area), at least 24 px to tap. A patch can be within 1 km of
   // the water but just past the picture's edge where the river swings (the pipeline marks it `inside: false`): it is
   // pinned to that edge, not hidden
@@ -235,9 +245,9 @@ const data = {
   jump.addEventListener('change', () => { if (jump.value !== '') scrollToKm(+jump.value); });
 
   // ------------------------------------------------------------------ the locator maps
-  // Southern Ghana around this river (and the river it flows into), every river faint, the walked ones stronger,
+  // Southern Ghana around this river (and the rivers it flows on into), every river faint, the walked ones stronger,
   // this one strong, the part already passed in ink, and a dot where you are
-  const frameOf = D.parent ? D.course.concat(D.parent.course) : D.course;
+  const frameOf = D.course.concat(...D.onward);
   const xs = frameOf.map((c) => c[0]), ys = frameOf.map((c) => c[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const half = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / 2 + 0.2;
@@ -267,7 +277,7 @@ const data = {
     const walked = D.others.map((o) => path(o.course, W)).join('');
     const dot = W > 100 ? 7 : 4.5;
     svg.innerHTML = `<rect class="sea" width="${W}" height="${W}"/><path class="land" d="${land}"/><path class="other" d="${faint}"/>`
-      + `<path class="walked" d="${walked}"/>${D.parent ? `<path class="next" d="${path(D.parent.course, W)}"/>` : ''}`
+      + `<path class="walked" d="${walked}"/>${D.onward.map((c) => `<path class="next" d="${path(c, W)}"/>`).join('')}`
       + `<path class="this" d="${path(D.course, W)}"/><path class="seen" d=""/><circle class="dot" r="${dot}"/>`;
     return { svg, W, seen: svg.querySelector('.seen')!, dot: svg.querySelector('.dot')! };
   });
@@ -327,7 +337,7 @@ const data = {
     const pool = named.filter((t) => Math.abs(t.km - km) < 4);
     const near = (pool.length ? pool : D.towns).reduce<typeof D.towns[0] | undefined>((a, b) => (!a || Math.abs(b.km - km) < Math.abs(a.km - km) ? b : a), undefined);
     const nearWords = (near && Math.abs(near.km - km) < 6 ? `Near ${near.name}.` : 'Between towns.')
-      + (D.parent ? ` Then ${Math.round(D.parent.left)} km down the ${D.parent.name} to the sea.` : '');
+      + (D.then ? ` Then ${D.then}.` : '');
     const k = left(km);
     kmEls.forEach((e) => { e.textContent = k < 0.5 ? 'Here' : kmText(k); });
     toEls.forEach((e) => { e.textContent = k < 0.5 ? `at ${endText}` : `to ${endText}`; });
@@ -549,6 +559,7 @@ const data = {
   .marks :global(.tick) { left: 4px; transform: translateY(-50%); font-size: 0.75rem; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.72); padding: 1px 6px; border-radius: 3px; }
   .marks :global(.zone) { left: 0; right: 0; height: 0; border-top: 2px dashed #fff; }
   .marks :global(.zone span) { position: absolute; left: 8px; right: 8px; top: 4px; font-size: 0.8125rem; font-weight: 700; background: #000; color: #fff; padding: 2px 8px; border-radius: 3px; }
+  .marks :global(.zone.above span) { top: auto; bottom: 4px; }
   .marks :global(.ring) { transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000; background: none; padding: 0; cursor: pointer; min-width: 24px; min-height: 24px; }
   .marks :global(.ring.likely) { border-color: #FF3D8B; }
   .marks :global(.ring.open) { border-width: 4px; }

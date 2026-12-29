@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import base from '../../data/water-map.json';
-import { rivers, parentOf, pictureSpan, thumbnail, tileUrl, toSea, totals, type River } from '../../lib/rivers';
-import { count, hectares } from '../../lib/format';
+import { onwardOf, pictureSpan, riverBySlug, rivers, thumbnail, tileUrl, totals, type River } from '../../lib/rivers';
+import { ending } from '../../lib/rivers-geo';
+import { active } from '../../lib/data';
+import { count, hectares, pct } from '../../lib/format';
 
 // One map of southern Ghana framing all the walks, every other river faint
 const pts = rivers.flatMap((r) => r.course);
@@ -20,21 +22,33 @@ const CITIES: [string, number, number][] = [['Kumasi', -1.62, 6.69], ['Accra', -
 
 const item = (r: River) => {
   const t = totals(r.slug);
-  const parent = parentOf(r);
+  // How many rivers its water still runs down: 1 for the Offin (into the Pra), 2 for the Oda (into the Offin)
+  const depth = onwardOf(r).length;
   // A few towns spread down the river, the ones readers know
   const big = r.towns.filter((x) => x.place !== 'village' && Math.abs(x.off_m) < 2000);
   const names = big.length <= 3 ? big.map((x) => x.name)
     : [...new Set([0.15, 0.5, 0.85].map((f) => big.reduce((a, x) => (Math.abs(x.km - f * r.length_km) < Math.abs(a.km - f * r.length_km) ? x : a)).name))];
-  return { r, t, parent, names, thumb: tileUrl(r, thumbnail(r)), label: toSea(r) ? `To ${r.ends}` : `Into ${r.ends}` };
+  return { r, t, depth, names, thumb: tileUrl(r, thumbnail(r)), label: ending(r).label };
 };
-const family = rivers.filter((r) => r.slug === 'pra' || r.joins_to === 'pra').map(item);
-const alone = rivers.filter((r) => r.slug !== 'pra' && r.joins_to !== 'pra').map(item);
+const inPra = (r: River) => r.slug === 'pra' || onwardOf(r).some((o) => o.river.slug === 'pra');
+const family = rivers.filter(inPra).map(item);
+const alone = rivers.filter((r) => !inPra(r) && ending(r).kind === 'sea').map(item);
+const west = rivers.filter((r) => !inPra(r) && ending(r).kind !== 'sea').map(item);
+const has = (slug: string) => riverBySlug.has(slug);
+const groups = [
+  { title: 'The Pra and the rivers that join it', text: 'The Pra reaches the sea at Shama. A river that flows into another is set in below it, and its walk carries on down the next one.', list: family },
+  { title: "In the west, towards Côte d'Ivoire", text: 'The Tano ends in a lagoon at the border. The Bia crosses the border, so we follow it only that far.', list: west },
+  { title: 'Rivers that run to the sea on their own', text: null, list: alone },
+].filter((g) => g.list.length);
+// How much of the cleared land these walks pass
+const all = active.reduce((a, p) => a + p.ha, 0);
+const passed = active.filter((p) => p.rivers?.some((x) => has(x.slug))).reduce((a, p) => a + p.ha, 0);
 const span = pictureSpan(rivers.flatMap((r) => r.dates).sort());
 ---
-<Base title="Rivers" description={`Follow ${count(rivers.length)} of Ghana's rivers down to the sea in satellite pictures, and see the land cleared along the water, the towns they pass and the plants that make drinking water from them.`}>
+<Base title="Rivers" description={`Follow ${count(rivers.length)} of Ghana's rivers downstream in satellite pictures, and see the land cleared along the water, the towns they pass and the plants that make drinking water from them.`}>
   <div class="wrap">
-    <h1>Follow {count(rivers.length)} of Ghana's rivers down to the sea</h1>
-    <p class="lead">Satellite pictures carry you down each river, from where it grows wide enough to see from space to where it meets the sea. On the way you see the land cleared along the water, the towns it passes, and the plants that make drinking water from it.{span && ` The pictures were taken from ${span}.`} The Offin and the Birim flow into the Pra, so their walks carry on down the Pra.</p>
+    <h1>Follow {count(rivers.length)} of Ghana's rivers downstream</h1>
+    <p class="lead">Satellite pictures carry you down each river, from where it grows wide enough to see from space to its end. On the way you see the land cleared along the water, the towns it passes, and the plants that make drinking water from it.{span && ` The pictures were taken from ${span}.`}</p>
     {rivers.length === 0 ? <p>The river pictures have not been made yet.</p> : (
       <div class="layout">
         <figure class="mapbox">
@@ -56,14 +70,13 @@ const span = pictureSpan(rivers.flatMap((r) => r.dates).sort());
           <figcaption class="muted small">Tap a river to follow it. Faint lines are other rivers.</figcaption>
         </figure>
         <div>
-          {[{ title: 'The Pra and the rivers that join it', text: 'The Offin from north of Kumasi and the Birim from the Atewa hills flow into the Pra, which reaches the sea at Shama.', list: family },
-            { title: 'Rivers that run to the sea on their own', text: null, list: alone }].filter((g) => g.list.length).map((g) => (
+          {groups.map((g) => (
             <section class="group">
               <h2>{g.title}</h2>
               {g.text && <p class="muted">{g.text}</p>}
               <ul class="list">
-                {g.list.map(({ r, t, parent, names, thumb, label }) => (
-                  <li class:list={{ sub: !!parent }}>
+                {g.list.map(({ r, t, depth, names, thumb, label }) => (
+                  <li class:list={[depth > 0 && 'sub', depth > 1 && 'deeper']}>
                     <a href={`/rivers/${r.slug}/`}>
                       <img class="thumb" src={thumb} alt="" loading="lazy" width="56" height="112" />
                       <div>
@@ -81,7 +94,7 @@ const span = pictureSpan(rivers.flatMap((r) => r.dates).sort());
               </ul>
             </section>
           ))}
-          <p class="muted small note">Counts are for each river on its own. Near where two rivers meet, a patch can be within 1 km of both, so the rivers are not added up.</p>
+          <p class="muted small note">Counts are for each river on its own. Near where two rivers meet, a patch can be within 1 km of both, so the rivers are not added up.{all > 0 && passed > 0 && ` Together the walks pass ${pct(passed / all)} of the cleared land we count. The rest lies by smaller streams or further from the water.`} <a href="/map">See all of it on the map</a></p>
         </div>
       </div>
     )}
@@ -118,6 +131,7 @@ const span = pictureSpan(rivers.flatMap((r) => r.dates).sort());
   .list a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 14px 0; text-decoration: none; }
   .list a:hover h3 { text-decoration: underline; }
   .list .sub { margin-left: 28px; }
+  .list .deeper { margin-left: 56px; }
   .thumb { width: 56px; height: 112px; object-fit: cover; object-position: top; background: #3d4a37; border-radius: 3px; }
   .list h3 { margin: 0; font-size: 1.125rem; }
   .ends { color: var(--muted); margin: 0 0 6px; font-size: 0.9375rem; }

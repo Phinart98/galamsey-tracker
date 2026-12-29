@@ -20,8 +20,8 @@
       ]
      },
      {
-      "name": null,
-      "slug": null,
+      "name": "Mankran",
+      "slug": "mankran",
       "at": [
        -1.90625,
        6.73958
@@ -33,7 +33,7 @@
      },
      {
       "name": "Oda",
-      "slug": null,
+      "slug": "oda",
       "at": [
        -1.97708,
        6.09375

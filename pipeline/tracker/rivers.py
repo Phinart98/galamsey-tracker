@@ -1,4 +1,5 @@
-"""River walks: six rivers from where they become rivers to the sea (or the river they join), as satellites saw them.
+"""River walks: the rivers in rivers.json from where they become rivers to the sea, a lagoon, the border or the river
+they join, as satellites saw them.
 
 Two steps:
 - course (now and then, by hand, needs HydroRIVERS and the OpenStreetMap Ghana extract in pipeline/out/cache):
@@ -48,6 +49,7 @@ NEAR_M = 1000          # places within 1 km of the water are marked on the walk
 LOOKBACK_DAYS = 365
 BORDER_M = 300         # this close to Ghana's edge, the river is the border (the two maps of it differ by 44 m, mostly)
 BORDER_MIN_KM = 3
+BORDER_SHARE = 0.75
 CONFIG = os.path.join(PIPELINE_DIR, "rivers.json")
 COURSES = os.path.join(PIPELINE_DIR, "rivers")
 COVERED = os.path.join(DATA, "covered.geojson")   # the land we count, written by the weekly run
@@ -61,6 +63,12 @@ OSM = os.path.join(CACHE, "osm", "ghana.osm.pbf")
 def config() -> dict:
     with open(CONFIG, encoding="utf-8") as f:
         return {r["slug"]: r for r in json.load(f)}
+
+
+def walks() -> list[str]:
+    """The rivers with a page and pictures. The others (`"pictures": false`) only have their patches counted, for the
+    line where they join a river we walk."""
+    return [slug for slug, r in config().items() if r.get("pictures", True)]
 
 
 # ---------------------------------------------------------------------------------------------- geometry
@@ -142,7 +150,8 @@ def zone_end_km(inside: list[bool], step_km: float = 0.5) -> float | None:
     Clearing is not counted below it, so the page draws a line there."""
     if not inside or inside[-1] or not any(inside):
         return None
-    return (max(i for i, v in enumerate(inside) if v) + 1) * step_km
+    out = max(i for i, v in enumerate(inside) if v) + 1
+    return out * step_km if out < len(inside) - 1 else None   # not for the last step alone: the walk ends there
 
 
 def zone_start_km(inside: list[bool], step_km: float = 0.5) -> float | None:
@@ -153,10 +162,15 @@ def zone_start_km(inside: list[bool], step_km: float = 0.5) -> float | None:
 
 
 def border_from_km(on_border: list[bool], step_km: float = 0.5) -> float | None:
-    """Where the river starts to run along Ghana's border, if it then does so to its end. Under BORDER_MIN_KM does not
-    count: every mouth touches the coast, which is Ghana's edge too, and a river crossing the border touches it once."""
-    run = len(on_border) - (max((i for i, v in enumerate(on_border) if not v), default=-1) + 1)
-    return (len(on_border) - run) * step_km if run * step_km >= BORDER_MIN_KM else None
+    """Where the river becomes Ghana's border, if it then is the border most of the way to its end. Most, not all:
+    our lines of the river and of the border drift apart in places, and the Tano ends a few km inside Ghana. Its
+    first BORDER_MIN_KM must be mostly border too, so one touch does not start it, and a stretch shorter than that
+    does not count: every mouth touches the coast, which is Ghana's edge as well."""
+    on, need = np.array(on_border, float), int(BORDER_MIN_KM / step_km)
+    for i in range(len(on) - need + 1):
+        if on[i] and min(on[i:].mean(), on[i:i + need].mean()) >= BORDER_SHARE:
+            return i * step_km
+    return None
 
 
 def count_lines(g: LineString) -> dict:
@@ -257,10 +271,15 @@ def make_course(slug: str) -> dict:
     return out
 
 
+def river_name(name: str | None) -> str | None:
+    """"River Disue" and "Anum River" without the word, so the page can say "The Disue joins here"."""
+    return re.sub(r"^River | River$", "", name) if name else None
+
+
 def _joins(slug, r, chain, every, named) -> list[dict]:
     """Branches draining at least 400 km2 that join the walked reaches: where they join, a point 1.5 km up them
     (which bank they come in from) and their name, from our own list or from OpenStreetMap (`named`: named river
-    lines). A name loses its trailing " River", so the page can say "The Anum joins here"."""
+    lines)."""
     seeds = {k: Point(TO_M.transform(*v["seed"])) for k, v in every.items() if k != slug}
     me = "|".join([every[slug]["name"], *every[slug].get("aliases", [])])
     on, out = set(chain), []
@@ -284,7 +303,7 @@ def _joins(slug, r, chain, every, named) -> list[dict]:
             name = near["name"].mode().iloc[0] if len(near) else None
         end = Point(r.loc[k].geometry.coords[-1])
         up = geom.interpolate(max(geom.length * 0.5, geom.length - 1500)) if geom.geom_type == "LineString" else end
-        out.append({"name": re.sub(r" River$", "", name) if name else None, "slug": walked, "at": to_ll(end), "up": to_ll(up)})
+        out.append({"name": river_name(name), "slug": walked, "at": to_ll(end), "up": to_ll(up)})
     return out
 
 

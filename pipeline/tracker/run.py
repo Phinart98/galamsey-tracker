@@ -471,7 +471,7 @@ def main():
             river_fields()
             mine["outcome"] = "ok"
         elif a.command == "rivers":
-            for slug in [a.river] if a.river else list(rivers.config()):
+            for slug in [a.river] if a.river else list(rivers.config() if a.course else rivers.walks()):
                 if a.course:
                     rivers.make_course(slug)
                 else:

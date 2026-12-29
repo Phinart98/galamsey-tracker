@@ -5,9 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { active, type Place, type PlaceOnRiver } from './data';
-import { chipUrl, monthName } from './format';
+import { chipUrl, count, hectares, monthName } from './format';
 import { tileRel } from './pictures.mjs';
-import { kmText, leftOf } from './rivers-geo';
+import { ending, kmText, leftOf } from './rivers-geo';
 
 const REPO = path.resolve(process.cwd(), '../..');
 
@@ -17,7 +17,10 @@ export interface River {
   slug: string; name: string; ends: string; joins_to: string | null; version: string; visible_km2: number;
   length_km: number; river_km: number; streams_km: number; step_m: number; half_m: number; width: number; tile_km: number;
   km_left: number[]; course: [number, number][]; towns: Town[]; joins: Join[]; plants: { name: string; km: number }[];
-  zone_end_km: number | null; tiles: { rows: number; days: string[]; cloud: number }[]; dates: string[];
+  // Picture km where counting starts and ends, and where the other bank becomes another country. Pictures made before
+  // 2027 have only the end
+  zone_start_km?: number | null; zone_end_km: number | null; border_from_km?: number | null;
+  tiles: { rows: number; days: string[]; cloud: number }[]; dates: string[];
 }
 
 const order = (JSON.parse(fs.readFileSync(path.join(REPO, 'pipeline/rivers.json'), 'utf8')) as { slug: string }[]).map((r) => r.slug);
@@ -31,18 +34,18 @@ export const rivers: River[] = order.filter((s) => fs.existsSync(file(s)))
   .map((s): River => JSON.parse(fs.readFileSync(file(s), 'utf8'))).filter(complete);
 export const riverBySlug = new Map(rivers.map((r) => [r.slug, r]));
 
-export const toSea = (r: River) => /sea/.test(r.ends);
-// Where a walk ends, as the words read: "the sea" or "the Pra"
-export const endText = (r: River) => (toSea(r) ? 'the sea' : r.ends);
+// Where a walk ends, as the words read: "the sea", "the Pra" or "the border"
+export const endText = (r: River) => ending(r).short;
 export const tileUrl = (r: River, i: number) => chipUrl(tileRel(r.slug, r.version, i));
 // A spot on a walk: #km-N is picture km, which the walk's script scrolls to
 export const walkHref = (slug: string, km: number) => `/rivers/${slug}/#km-${km.toFixed(1)}`;
 
-// The river this one flows into, if we walk that one too, and where on its walk (picture km) they meet
-export function parentOf(r: River) {
-  const parent = r.joins_to ? riverBySlug.get(r.joins_to) : undefined;
-  const at = parent?.joins.find((j) => j.slug === r.slug)?.km;
-  return parent && at != null ? { river: parent, km: at, left: leftOf(parent, at) } : null;
+// The rivers this one's water runs down on its way to the sea, if we walk them too, and where on each walk (picture
+// km) it comes in: the Oda flows into the Offin, and the Offin into the Pra
+export function onwardOf(r: River): { river: River; km: number; left: number }[] {
+  const next = r.joins_to ? riverBySlug.get(r.joins_to) : undefined;
+  const km = next?.joins.find((j) => j.slug === r.slug)?.km;
+  return next && km != null ? [{ river: next, km, left: leftOf(next, km) }, ...onwardOf(next)] : [];
 }
 
 // Active places within 1 km of each river's water, down the river, worked out once per build
@@ -57,6 +60,12 @@ export const placesOn = (slug: string) => onEach.get(slug) ?? [];
 export function totals(slug: string) {
   const ps = placesOn(slug);
   return { places: ps, ha: ps.reduce((a, p) => a + p.ha, 0), likely: ps.filter((p) => p.likely_galamsey).length };
+}
+
+// The clearing along a joining river, whether we walk it or only count it ("47 patches, 160 hectares"), or null
+export function alongText(slug: string | null) {
+  const { places, ha } = totals(slug ?? '');
+  return places.length ? `${places.length === 1 ? 'one patch' : `${count(places.length)} patches`}, ${hectares(ha)}` : null;
 }
 
 // The 5 km of picture shown small for a river: the one with most cleared land, among those with almost no cloud

@@ -134,7 +134,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
           {praWalk && (
             <a class="walks" href="/rivers/">
               <img src={tileUrl(praWalk, thumbnail(praWalk))} alt="" width="48" height="96" loading="lazy" />
-              <span><strong>Follow {rivers.length === 1 ? 'the Pra' : `${count(rivers.length)} rivers`} to the sea</strong> Walk down each river as satellites saw it, with the land cleared along it.</span>
+              <span><strong>Follow {rivers.length === 1 ? 'the Pra' : `${count(rivers.length)} rivers`} downstream</strong> Walk down each river as satellites saw it, with the land cleared along it.</span>
             </a>
           )}
           {onRivers.length > 0 && (

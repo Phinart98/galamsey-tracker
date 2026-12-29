@@ -39,3 +39,24 @@ export const TOWN_ORDER: Record<string, number> = { city: 0, town: 1, village: 2
 // A town's name runs away from the river, except near the picture's edge, where it turns inward so it is not cut off.
 // off_m is positive on the picture's left. True: the name sits to the left of its dot
 export const labelOnLeft = (offM: number) => (Math.abs(offM) > 400 ? offM < 0 : offM > 0);
+
+// How a walk ends, in the words each part of the site needs. `ends` is the pipeline's (rivers.json): the sea, a river
+// we walk or not (joins_to), Ghana's border, or a lagoon
+export function ending(r: { name: string; ends: string; joins_to: string | null }) {
+  const kind = r.joins_to ? 'river' : /sea/.test(r.ends) ? 'sea' : /border/.test(r.ends) ? 'border' : 'lagoon';
+  return {
+    kind,
+    short: kind === 'sea' ? 'the sea' : kind === 'border' ? 'the border' : r.ends,
+    title: kind === 'sea' ? `The ${r.name}, all the way to the sea` : `The ${r.name}, down to ${r.ends}`,
+    finish: `The ${r.name} ${{ sea: 'meets the sea', river: `joins ${r.ends}`, border: 'leaves Ghana', lagoon: `reaches ${r.ends}` }[kind]}`,
+    label: `${kind === 'river' ? 'Into' : 'To'} ${r.ends}`,
+  };
+}
+
+// The way on from where a walk joins another river, down to the sea: "64 km down the Offin and 110 km down the Pra to the sea"
+export const downTo = (chain: { name: string; left: number }[]) =>
+  `${chain.map((c) => `${Math.round(c.left)} km down the ${c.name}`).join(' and ')} to the sea`;
+
+// The label where a river joins: a link to its walk, or the clearing along a smaller one ("47 patches, 160 hectares")
+export const joinLine = (name: string, o: { walk?: boolean; along?: string | null } = {}) =>
+  `The ${name} joins here${o.walk ? `. Follow the ${name}` : o.along ? `. Cleared along it in 12 months: ${o.along}` : ''}`;

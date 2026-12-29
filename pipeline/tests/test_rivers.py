@@ -1,4 +1,5 @@
 import itertools
+import os
 
 import geopandas as gpd
 import numpy as np
@@ -108,6 +109,7 @@ def test_the_zone_ends_where_the_river_leaves_it_for_good():
     assert rivers.zone_end_km([True, True, False, True, False, False]) == 2.0
     assert rivers.zone_end_km([True, True]) is None
     assert rivers.zone_end_km([False, False]) is None
+    assert rivers.zone_end_km([True] * 5 + [False]) is None   # only its last step: the Bia, cut at the border
 
 
 def test_the_main_stem_follows_the_named_branch_even_when_another_drains_more():
@@ -174,9 +176,29 @@ def test_counting_starts_where_the_river_first_enters_the_land_we_count():
     assert rivers.zone_start_km([False, False]) is None
 
 
-def test_the_border_line_starts_where_the_river_stays_on_the_border_to_its_end():
-    assert rivers.border_from_km([True, False] + [True] * 10) == 1.0
+def test_the_border_line_starts_where_the_river_is_the_border_most_of_the_way_to_its_end():
+    # two maps of one river drift apart here and there, and the Tano's last 4 km swing back inside Ghana
+    assert rivers.border_from_km([False] * 10 + [True] * 9 + [False] + [True] * 10 + [False] * 4) == 5.0
+    # touching the border once, far above, does not start it
+    assert rivers.border_from_km([True] + [False] * 5 + [True] * 40) == 3.0
     # a mouth touches the coast, which is Ghana's edge too: too short to be a border
     assert rivers.border_from_km([False] * 10 + [True] * 3) is None
-    assert rivers.border_from_km([True] * 10 + [False]) is None
+    assert rivers.border_from_km([True] * 10 + [False] * 10) is None   # it leaves the border for good
     assert rivers.border_from_km([]) is None
+
+
+def test_a_joining_river_keeps_only_its_name():
+    # the page writes "The Disue joins here", and OpenStreetMap writes it both ways
+    assert rivers.river_name("River Disue") == "Disue"
+    assert rivers.river_name("Anum River") == "Anum"
+    assert rivers.river_name("Riverside") == "Riverside"
+    assert rivers.river_name(None) is None
+
+
+def test_a_river_counted_only_where_it_joins_gets_no_pictures():
+    # "The Disue joins here", with its patches counted every week, but no walk of its own
+    assert {"tano", "bia", "anum", "oda"} <= set(rivers.walks())
+    assert "disue" in rivers.config() and "disue" not in rivers.walks()
+    for slug, r in rivers.config().items():
+        assert os.path.exists(os.path.join(rivers.COURSES, f"{slug}.geojson")), slug
+        assert r.get("joins_to") is None or r["joins_to"] in rivers.walks(), slug
