@@ -7,6 +7,9 @@ from collections.abc import Callable
 
 import geopandas as gpd
 import pandas as pd
+from shapely.geometry import Point
+from shapely.geometry.base import BaseGeometry
+from shapely.prepared import prep
 
 DUPLICATE_SHARE = 0.5  # MGRS tiles overlap by ~10 km, so the same patch can arrive from two tiles
 
@@ -38,6 +41,13 @@ def dedupe_tiles(per_tile: list[gpd.GeoDataFrame]) -> gpd.GeoDataFrame:
         if not any(j in kept and g.intersection(geoms[j]).area >= DUPLICATE_SHARE * g.area for j in touching.get(i, ())):
             kept.add(i)
     return allc.loc[sorted(kept)].reset_index(drop=True)
+
+
+def abroad(index: dict, ghana: BaseGeometry) -> set[str]:
+    """Places to remove because they were saved outside Ghana (lon/lat outline). One still counted this week stays:
+    most of it is in Ghana, even if it was first seen just over the border."""
+    ghana = prep(ghana)
+    return {k for k, r in index.items() if not r["active"] and not ghana.contains(Point(r["lon"], r["lat"]))}
 
 
 def resolve_aliases(aliases: dict[str, str], active: set[str]) -> dict[str, str]:

@@ -94,3 +94,12 @@ def test_aliases_point_at_the_end_of_a_chain_and_drop_old_ids_that_came_back():
     # a merged into b, which later merged into c. d came back as a place of its own. x and y point at each other.
     # g is inactive this week: f stays, so its redirect returns if g does (the site only redirects to active places)
     assert resolve_aliases(aliases, active={"c", "d", "e"}) == {"a": "c", "b": "c", "f": "g"}
+
+
+def test_only_inactive_places_saved_outside_ghana_are_abroad():
+    from tracker.identity import abroad
+    ghana = box(-3, 5, 0, 8)
+    index = {"gone": {"active": False, "lon": -3.1, "lat": 6}, "kept": {"active": False, "lon": -2.9, "lat": 6},
+             "across": {"active": True, "lon": -3.001, "lat": 6}}
+    # "across" is counted this week, so most of it is in Ghana even though it was first seen just over the border
+    assert abroad(index, ghana) == {"gone"}

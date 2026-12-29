@@ -14,6 +14,7 @@ pipeline/out, which the workflow saves as an archive on the `pipeline-state` Git
 import argparse
 import datetime as dt
 import os
+import shutil
 import time
 import traceback
 from collections import OrderedDict
@@ -27,7 +28,7 @@ from pystac_client.exceptions import APIError
 from tracker import chips, licences, nasa, places, refresh, rivers, signs, spread, summary, water, zone
 from tracker.config import BELT_BBOX, CACHE, CHIP_HALF_KM, DATA, OUT, PIPELINE_DIR, WORK_CRS
 from tracker.dist import SETTLE_OFFSETS_MONTHS, cluster_polygons, loss_mask, reading_days, window_mask
-from tracker.identity import match_ids, resolve_aliases
+from tracker.identity import abroad, match_ids, resolve_aliases
 from tracker.jsonio import read_json as _read_json
 from tracker.jsonio import write_json as _write_json
 
@@ -100,7 +101,8 @@ def weekly(today: dt.date):
     to_ll = Transformer.from_crs(WORK_CRS, 4326, always_xy=True)
     clusters, new_aliases = match_ids(clusters, previous, to_ll.transform)
 
-    write_places(clusters, previous, new_aliases, to_ll.transform, rivers.river_places(clusters.geometry, rivers.lines()))
+    write_places(clusters, previous, new_aliases, to_ll.transform, rivers.river_places(clusters.geometry, rivers.lines()),
+                 district_polys.to_crs(4326).union_all())
     data_date = max(v["data_date"] for v in tile_status.values())
     s = summary.summarise(clusters.drop(columns=["geometry", "seed"]), top=12)
     towns = places.towns_near(clusters, settlements, district_polys)
@@ -126,7 +128,7 @@ def river_fields():
     _write_json(index_path, index)
 
 
-def write_places(clusters, previous, new_aliases, to_ll, near_rivers):
+def write_places(clusters, previous, new_aliases, to_ll, near_rivers, ghana):
     index_path = os.path.join(OUT, "places", "index.json")
     index = _read_json(index_path, {})
     for rec in index.values():
@@ -140,16 +142,23 @@ def write_places(clusters, previous, new_aliases, to_ll, near_rivers):
         rec["likely_galamsey"] = signs.likely_galamsey(r.licence, (rec.get("signs") or {}).get("water"))
         # walked rivers within 1 km of the place, nearest first: where it sits on each river walk
         rec["rivers"] = near_rivers[i]
+    # An inactive place keeps its page for two years, so one that turns out to lie outside Ghana is taken out altogether
+    if gone := abroad(index, ghana):
+        print(f"removed {len(gone)} places outside Ghana: {', '.join(sorted(gone))}")
+    for pid in gone:
+        del index[pid]
+        shutil.rmtree(os.path.join(OUT, "chips", pid), ignore_errors=True)
     _write_json(index_path, index)
 
     aliases_path = os.path.join(DATA, "places", "aliases.json")
     active = {k for k, rec in index.items() if rec["active"]}
-    _write_json(aliases_path, resolve_aliases({**_read_json(aliases_path, {}), **new_aliases}, active))
+    aliases = {old: to for old, to in {**_read_json(aliases_path, {}), **new_aliases}.items() if not {old, to} & gone}
+    _write_json(aliases_path, resolve_aliases(aliases, active))
 
     seeds = gpd.GeoDataFrame({"id": clusters.id, "first_seen": clusters.first_seen},
                              geometry=clusters.seed, crs=clusters.crs)
     if previous is not None:  # keep seeds of places no longer active, so their ids can come back
-        seeds = pd.concat([seeds, previous[~previous.id.isin(seeds.id)].to_crs(clusters.crs)], ignore_index=True)
+        seeds = pd.concat([seeds, previous[~previous.id.isin({*seeds.id, *gone})].to_crs(clusters.crs)], ignore_index=True)
     seeds.to_file(os.path.join(OUT, "places", "seeds.geojson"), driver="GeoJSON")
 
     shapes = clusters[["id", "ha", "licence", "geometry"]].copy()
