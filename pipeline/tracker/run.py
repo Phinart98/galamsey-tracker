@@ -27,11 +27,11 @@ from pystac_client.exceptions import APIError
 from tracker import chips, licences, nasa, places, refresh, rivers, signs, spread, summary, water, zone
 from tracker.config import BELT_BBOX, CACHE, CHIP_HALF_KM, DATA, OUT, PIPELINE_DIR, WORK_CRS
 from tracker.dist import SETTLE_OFFSETS_MONTHS, cluster_polygons, loss_mask, reading_days, window_mask
-from tracker.identity import dedupe_tiles, match_ids, resolve_aliases
+from tracker.identity import match_ids, resolve_aliases
 from tracker.jsonio import read_json as _read_json
 from tracker.jsonio import write_json as _write_json
 
-METHOD_VERSION = "2026.10.3"  # .3: only clearing inside the forest zone counts (spike log s20)
+METHOD_VERSION = "2027.01.1"  # only land inside Ghana counts, and a tile can have a limit (spike log s42)
 CHIP_RETRY_DAYS = 3  # under a week, so every weekly run retries every cloudy place
 # NASA usually publishes a reading within days, but some take up to three weeks. A reading counts
 # from a week after its day, and a late one only shifts that reading to an image a few days older.
@@ -85,7 +85,7 @@ def weekly(today: dt.date):
         tile_status[tile] = {"granule": entry["title"], "data_date": str(data_date), "patches": len(gdf)}
         print(f"{tile}: {len(gdf)} patches, data up to {data_date}")
 
-    clusters = zone.inside(dedupe_tiles(per_tile), zone.load()).reset_index(drop=True)
+    clusters = zone.counted(per_tile, tiles, zone.load())
     register = licence_layer(today)
     clusters["licence"] = licences.classify(clusters, register)
     if (held := spread.licensed(register)) is not None:
@@ -329,7 +329,7 @@ def trend(today: dt.date, start: str = "2024-01"):
     for m in months:
         if not per_month[m]:
             continue
-        c = zone.inside(dedupe_tiles(per_month[m]), forest).reset_index(drop=True)
+        c = zone.counted(per_month[m], tiles, forest)
         c["licence"] = licences.classify(c, lic)
         s = summary.summarise(c.drop(columns="geometry"), top=0)
         series["points"][m.strftime("%Y-%m")] = {

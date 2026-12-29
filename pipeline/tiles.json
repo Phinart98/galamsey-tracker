@@ -118,5 +118,43 @@
    -2.0089,
    5.4284
   ]
+ },
+ "T30NVM": {
+  "enabled": true,
+  "place": "Suaman",
+  "area": "Suaman and the western edge of Juaboso and Bodi, by the border with Côte d'Ivoire, in the Western North region",
+  "checked": "2026-12-28",
+  "checked_patches": 23,
+  "showed_mining": 23,
+  "result": "23 of 23 judgeable random patches showed mining",
+  "added": "2027-01-04",
+  "bounds": [
+   -3.186,
+   5.71,
+   -2.953,
+   6.333
+  ]
+ },
+ "T30NWP": {
+  "enabled": true,
+  "place": "Dormaa",
+  "area": "Dormaa, Dormaa East and the south of Berekum West, in the Bono region",
+  "checked": "2026-12-28",
+  "checked_patches": 23,
+  "showed_mining": 16,
+  "result": "16 of 23 judgeable random patches west of 2.6 W showed mining. The weak ones were further north, so only the part south of 7.45 N is counted, where 14 of 15 did",
+  "added": "2027-01-04",
+  "limit": [
+   -3.3,
+   7.0,
+   -2.6,
+   7.45
+  ],
+  "bounds": [
+   -2.983,
+   7.195,
+   -2.6,
+   7.45
+  ]
  }
 }

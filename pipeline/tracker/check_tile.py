@@ -15,8 +15,9 @@ from PIL import Image, ImageDraw, ImageFont
 from pyproj import Transformer
 
 from tracker import chips, nasa, zone
-from tracker.config import CHIP_HALF_KM, GHANA_BBOX, OUT
+from tracker.config import CHIP_HALF_KM, GHANA_BBOX, OUT, PIPELINE_DIR
 from tracker.dist import cluster_polygons, loss_mask
+from tracker.jsonio import read_json
 
 SIDE = 320
 PER_SHEET = 10
@@ -67,7 +68,8 @@ def main():
     status, date, transform, crs = nasa.read_status_and_date(entry)
     clusters = cluster_polygons(loss_mask(status, date, nasa.acquired(entry["title"])), date, transform, crs)
     # Check the same patches the site counts
-    clusters = zone.inside(clusters, zone.load())
+    limit = read_json(os.path.join(PIPELINE_DIR, "tiles.json"), {}).get(a.tile, {}).get("limit")
+    clusters = zone.inside(zone.limited(clusters, limit), zone.load())
     to_ll = Transformer.from_crs(crs, 4326, always_xy=True)
     print(f"{a.tile}: {len(clusters)} patches, {round(float(clusters.ha.sum()))} ha")
 
