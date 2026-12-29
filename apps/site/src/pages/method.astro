@@ -6,7 +6,7 @@ import Src from '../components/Src.astro';
 import TrendChart from '../components/TrendChart.astro';
 import { coverage, lastSuccessDate, summary, trendNow } from '../lib/data';
 import { WEEKLY } from '../lib/site';
-import { count, longDate, monthName } from '../lib/format';
+import { count, longDate } from '../lib/format';
 import { CONTACT_EMAIL } from '../lib/site';
 import { rivers } from '../lib/rivers';
 import { spreads } from '../lib/spread';
@@ -84,15 +84,6 @@ const addedDay = summary?.added?.T30NVM;
     </ul>
     <p>Within those areas we only count clearing inside Ghana, in the forest zone. Galamsey happens outside forests too. But north of the forest, in the Afram Plains, and on the coastal plain near Kasoa and Winneba, most of the clearing we looked at was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. Most of the southern gold belt lies in the forest zone, so this leaves out only a small share of the cleared land.</p>
     <p>For the same reason the tracker does not cover the north of Ghana, such as the Upper East, where galamsey is also reported. The land there is savanna, with the same farm clearing and burning, so the method would need checking there first.</p>
-    {addedDay && <>
-    <h3 id="changes">Changes to what we count</h3>
-    <p>In {monthName(addedDay.slice(0, 7))} we made two changes, on {longDate(addedDay)}:</p>
-    <ul>
-      <li>We added two areas in the west: Suaman, and the land around Dormaa. People were already mining there. The clearing is not new, we just did not count it before.</li>
-      <li>We stopped counting land across the border. Our map of the forest zone ran on into Côte d'Ivoire, so a few dozen patches there were counted as if they were in Ghana. We took them off the site.</li>
-    </ul>
-    <p>The chart above counts every month again by the new rule. The <a href="/data">monthly records</a> from before the change keep the numbers they had.</p>
-    </>}
     <p>The tracker misses:</p>
     <ul>
       <li>Clearing smaller than 1 hectare</li>
@@ -100,6 +91,15 @@ const addedDay = summary?.added?.T30NVM;
       <li>Mining on rivers, such as dredging from boats, because it removes no plants. We are still looking for ways to spot more signs of galamsey like this.{CONTACT_EMAIL && <> If you have an idea, <a href="/about#help">tell us</a>.</>}</li>
       <li>Old sites that stopped growing more than 12 months ago. A site that is still growing stays on the map, because its new edges are counted.</li>
     </ul>
+    {addedDay && <>
+    <h3 id="changes">Changes to what we count</h3>
+    <p>On {longDate(addedDay)} we made two changes:</p>
+    <ul>
+      <li>We added two areas in the west: Suaman, and the land around Dormaa. People were already mining there. The clearing is not new, we just did not count it before.</li>
+      <li>We stopped counting land across the border. Our map of the forest zone ran on into Côte d'Ivoire, so a few dozen patches there were counted as if they were in Ghana. We took them off the site.</li>
+    </ul>
+    <p>{trendNow.length > 1 && 'The chart above counts every month again by the new rule. '}The <a href="/data">monthly records</a> from before the change keep the numbers they had.</p>
+    </>}
     {summary && <p>Satellite data up to {longDate(summary.data_date)}.</p>}
 
     {rivers.length > 0 && <>
