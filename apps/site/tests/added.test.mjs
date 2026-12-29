@@ -1,7 +1,7 @@
 // The line under the total while an area we just added is still news
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addedLine } from '../src/lib/added.ts';
+import { addedLine, countedTiles } from '../src/lib/added.ts';
 
 test('added areas are dated and named, so the bigger total is not read as new clearing', () => {
   assert.equal(addedLine({ since: '2027-01-04', names: ['Dormaa', 'Suaman'], ha: 821, places: 112 }),
@@ -19,4 +19,11 @@ test('three added areas read as a list', () => {
 
 test('nothing to say when no area is new', () => {
   assert.equal(addedLine(undefined), null);
+});
+
+test('an area counts on the site only once a weekly run has counted it', () => {
+  const tiles = { A: { enabled: true }, B: { enabled: false }, C: { enabled: true } };
+  assert.deepEqual(countedTiles(tiles, { tiles: ['A', 'B'] }), { A: { enabled: true } });
+  assert.deepEqual(Object.keys(countedTiles(tiles, { tiles: ['A', 'C'] })), ['A', 'C']);
+  assert.deepEqual(Object.keys(countedTiles(tiles, null)), ['A', 'C']); // before the very first run
 });

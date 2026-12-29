@@ -9,6 +9,8 @@ import time
 import geopandas as gpd
 import pandas as pd
 import requests
+from shapely.geometry import Polygon
+from shapely.geometry.base import BaseGeometry
 
 from tracker.config import HEADERS
 from tracker.licences import NO_LICENCE_TO_MINE
@@ -19,6 +21,7 @@ GHANA_OSM = "https://download.geofabrik.de/africa/ghana-latest.osm.pbf"
 TOWN_M = 15000    # readers recognise towns from further away than villages
 VILLAGE_M = 8000  # beyond this, "near X" stops helping and the district alone is clearer
 SAME_PLACE_M = 2000  # two OSM points with one name this close are one village mapped twice
+DISTRICT_GAP_M = 1000  # some district outlines do not quite meet: a patch in the gap gets the nearest one
 NEAR_M = 1000     # "on the doorstep": cleared land this close to a town or village (spike log s19)
 NAMES_MAX_AGE_DAYS = 90  # OpenStreetMap names improve over time, so the saved list is refreshed every three months
 
@@ -48,6 +51,12 @@ def districts(cache_dir: str) -> gpd.GeoDataFrame:
         return r.content
     gdf = gpd.read_file(_cached(os.path.join(cache_dir, "districts.geojson"), fetch))
     return gdf[["shapeName", "geometry"]].rename(columns={"shapeName": "district"})
+
+
+def country(districts: gpd.GeoDataFrame) -> BaseGeometry:
+    """Ghana in lon/lat. Some district outlines do not quite meet, which left 82 small holes in it, up to 24 ha."""
+    parts = gpd.GeoSeries([districts.to_crs(4326).union_all()], crs=4326).explode()
+    return gpd.GeoSeries([Polygon(p.exterior) for p in parts], crs=4326).union_all()
 
 
 def _read_osm_places(pbf: str) -> gpd.GeoDataFrame:
@@ -91,7 +100,7 @@ def name(clusters: gpd.GeoDataFrame, towns_and_villages: gpd.GeoDataFrame, distr
     towns = nearest(places[places.place.isin(["city", "town"])], TOWN_M)
     villages = nearest(places[places.place == "village"], VILLAGE_M)
     near = towns.where(towns["name"].notna(), villages)
-    dist = gpd.sjoin(pts, district_polys.to_crs(clusters.crs), how="left", predicate="within")
+    dist = gpd.sjoin_nearest(pts, district_polys.to_crs(clusters.crs), how="left", max_distance=DISTRICT_GAP_M)
     dist = dist[~dist.index.duplicated()]
     return near["name"], (near["m"] / 1000).round(1), dist["district"]
 

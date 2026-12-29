@@ -984,6 +984,8 @@ After a code review on 28 December the list of words for a death, a cave-in or a
 116 ha, were in Côte d'Ivoire. The zone is now cut at Ghana's border (geoBoundaries districts), with no margin: that border is a middle 44 m
 from OpenStreetMap's, and within 360 m for 95% of it. The six places less than 1 km outside were checked one by one, and all are across.
 No place inside Ghana is lost. Places already published outside Ghana are removed, not kept for two years.
+The district outlines do not all meet, which left 82 slivers in Ghana as a whole (up to 24 ha) and 44 in the zone (up to 14 ha). They are filled.
+That adds 88 ha of counted land and no patch. A place first seen just over the border that has been counted stays when it stops growing.
 
 **Two areas in the west.** Random patches, before and after pictures, judged by one reader (Claude), with the mark set before looking.
 - Suaman (30NVM): 23 of 23 clear pairs showed mining.
@@ -995,10 +997,12 @@ No place inside Ghana is lost. Places already published outside Ghana are remove
 **The same day's NASA files, old rule against new:** 7,928 patches and 24,165 ha, then 8,009 patches and 24,985 ha. 49 patches, 107 ha,
 left as outside Ghana. The two new areas hold 126 patches, 883 ha that lie outside the older areas. Of those, 4 ha was in the old total,
 from patches on the edge between tiles. The rest of the change is edge patches that the old tile cut short and the new one sees whole.
-The site says for 90 days how much of the total lies in the added land, so it is not read as new clearing. The trend is counted
-again for every month by the new rule.
+The site says for 90 days how much of the total lies in the added land, so it is not read as new clearing. The day comes from the
+weekly run that first counted it, so the site cannot announce it early. A month that is over keeps its last record by the old rule, even when
+the first run by the new one still reaches into it. The trend is counted again for every month by the new rule.
 
 **Pictures from cloudier days.** 127 places on the site had no picture, because no day with under 30% cloud over the whole 110 km scene
 gave a clear one. For those, days with 30 to 80% are now tried, with the same checks on the picture itself. On 10 random places it gave 8
 pairs. All 8 were looked at: 3 had a cloud right on or beside the patch, which the check on the whole picture allows (up to 10% cloud). So this search
-also asks for a clear middle: grey cloud over at most 12% of the middle half. Those 3 pictures scored 17 to 19%, the other 13 at most 8%.
+also asks for a clear middle: grey cloud over at most 12% of the middle half. Those 3 pictures scored 17 to 19%, the other 13 at most 8%. Tried again with this check, 2 of the 3 places got a clear
+pair from other days and 1 stays without, so 7 of the 10 places gain a clear pair.

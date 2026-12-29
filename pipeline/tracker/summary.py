@@ -12,22 +12,31 @@ CLASSES = (NONE, PROSPECTING, RESTRICTED, SMALL_SCALE, LARGE_SCALE)
 NEW_AREA_DAYS = 90  # how long the site says an area was added
 
 
-def new_tiles(tiles: dict, data_date: str) -> list[str]:
-    """Tiles switched on in the last NEW_AREA_DAYS days."""
-    day = dt.date.fromisoformat(data_date)
-    return [t for t, v in tiles.items()
-            if v.get("added") and (day - dt.date.fromisoformat(v["added"])).days <= NEW_AREA_DAYS]
+def first_counted(tiles: list[str], before: dict | None, today: dt.date) -> dict[str, str | None]:
+    """The day each tile was first counted, or None for those there from the start. `before` is the last run's summary,
+    so it is the day the numbers really changed, whenever the tile was switched on. A tile switched off stays in the
+    list, so it is not new when it comes back."""
+    if not before:
+        return dict.fromkeys(tiles)
+    known = before.get("added") or dict.fromkeys(before["tiles"])
+    return {**known, **{t: str(today) for t in tiles if t not in known}}
 
 
-def new_areas(clusters: gpd.GeoDataFrame, tiles: dict, older: BaseGeometry, data_date: str) -> dict | None:
+def new_tiles(added: dict[str, str | None], today: dt.date) -> list[str]:
+    """Tiles first counted in the last NEW_AREA_DAYS days."""
+    return [t for t, day in added.items() if day and (today - dt.date.fromisoformat(day)).days <= NEW_AREA_DAYS]
+
+
+def new_areas(clusters: gpd.GeoDataFrame, tiles: dict, added: dict[str, str | None], older: BaseGeometry,
+              today: dt.date) -> dict | None:
     """How much of the total lies in areas added lately, so nobody reads the added land as new clearing. `older` is the
     land the other tiles count (lon/lat): tiles overlap, and patches there were counted before."""
-    new = new_tiles(tiles, data_date)
+    new = new_tiles(added, today)
     if not new:
         return None
     here = clusters[clusters.tile.isin(new)]
     here = here[~here.geometry.representative_point().to_crs(4326).within(older).values]
-    return {"since": min(tiles[t]["added"] for t in new), "names": sorted(tiles[t]["place"] for t in new),
+    return {"since": min(added[t] for t in new), "names": sorted(tiles[t]["place"] for t in new),
             "ha": round(float(here.ha.sum())), "places": len(here)}
 
 

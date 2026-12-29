@@ -114,18 +114,19 @@ def test_json_files_write_missing_values_as_null_not_nan(tmp_path):
     assert json.loads(text) == {"near": None, "rows": [{"near_km": None, "ha": 2.5}]}
 
 
-def _added(patches, tiles, data_date="2027-01-10"):
+def _added(patches, added, today="2027-01-06"):
     """new_areas for patches given as (tile, lon, ha), all at 7 N. The older tiles cover -2 to -1."""
     import geopandas as gpd
     from shapely.geometry import Point, box
 
     from tracker.summary import new_areas
+    tiles = {"A": {"place": "Old"}, "B": {"place": "Suaman"}, "C": {"place": "Dormaa"}}
     c = gpd.GeoDataFrame({"tile": [t for t, *_ in patches], "ha": [ha for *_, ha in patches]}, crs=4326,
                          geometry=[Point(lon, 7).buffer(0.001) for _, lon, _ in patches]).to_crs("EPSG:32630")
-    return new_areas(c, tiles, box(-2, 6, -1, 8), data_date)
+    return new_areas(c, tiles, added, box(-2, 6, -1, 8), dt.date.fromisoformat(today))
 
 
-NEW = {"A": {"place": "Old"}, "B": {"place": "Suaman", "added": "2027-01-04"}, "C": {"place": "Dormaa", "added": "2027-01-05"}}
+NEW = {"B": "2027-01-04", "C": "2027-01-05"}
 
 
 def test_land_an_older_tile_already_covered_is_not_counted_as_added():
@@ -135,8 +136,25 @@ def test_land_an_older_tile_already_covered_is_not_counted_as_added():
 
 def test_added_areas_are_news_for_ninety_days():
     assert _added([("B", -2.5, 3.0)], NEW, "2027-04-04")["places"] == 1
-    assert _added([("B", -2.5, 3.0)], {k: NEW[k] for k in "AB"}, "2027-04-05") is None
+    assert _added([("B", -2.5, 3.0)], {"B": "2027-01-04"}, "2027-04-05") is None
 
 
 def test_no_added_areas_when_no_tile_is_new():
-    assert _added([("A", -1.5, 3.0)], {"A": {"place": "Old"}}) is None
+    assert _added([("A", -1.5, 3.0)], {}) is None
+
+
+def test_a_tile_is_added_on_the_day_a_run_first_counts_it():
+    from tracker.summary import first_counted
+    today = dt.date(2027, 1, 4)
+    before = {"tiles": ["A"]}
+    assert first_counted(["A", "B"], before, today) == {"A": None, "B": "2027-01-04"}
+    assert first_counted(["A", "B"], None, today) == {"A": None, "B": None}  # the very first run
+
+
+def test_a_tile_switched_off_for_a_while_is_not_new_when_it_comes_back():
+    from tracker.summary import first_counted, new_tiles
+    s = {"tiles": ["A", "B"], "added": {"A": None, "B": "2026-06-01"}}
+    for tiles in ([], ["A", "B"]):
+        s = {"tiles": tiles, "added": first_counted(tiles, s, dt.date(2027, 1, 4))}
+    assert s["added"] == {"A": None, "B": "2026-06-01"}
+    assert new_tiles(s["added"], dt.date(2027, 1, 4)) == []

@@ -4,15 +4,15 @@ import LicenceTag from '../components/LicenceTag.astro';
 import LikelyTag from '../components/LikelyTag.astro';
 import Src from '../components/Src.astro';
 import TrendChart from '../components/TrendChart.astro';
-import { coverage, lastSuccessDate, summary, tiles, trendNow } from '../lib/data';
+import { coverage, lastSuccessDate, summary, trendNow } from '../lib/data';
 import { WEEKLY } from '../lib/site';
 import { count, longDate, monthName } from '../lib/format';
 import { CONTACT_EMAIL } from '../lib/site';
 import { rivers } from '../lib/rivers';
 import { spreads } from '../lib/spread';
 const riverCount = count(rivers.length);
-// The two areas switched on after the launch, and the day that changed what we count
-const addedDay = Object.values(tiles).map((t) => t.added).filter((d) => d !== undefined).sort()[0];
+// The day a weekly run first counted Suaman (and Dormaa with it), and stopped counting land across the border
+const addedDay = summary?.added?.T30NVM;
 ---
 <Base title="How it works" description="How the Galamsey Tracker finds cleared land from satellite data, what the licence labels mean, what it can and cannot tell you, and what we tried that did not work.">
   <article class="wrap prose">

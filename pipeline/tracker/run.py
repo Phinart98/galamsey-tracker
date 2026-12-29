@@ -107,7 +107,6 @@ def weekly(today: dt.date):
 
     forest = zone.load()
     clusters = zone.counted(per_tile, tiles, forest)
-    _write_json(os.path.join(DATA, "covered.geojson"), covered(squares, tiles, forest))
     register = licence_layer(today)
     clusters["licence"] = licences.classify(clusters, register)
     if (held := spread.licensed(register)) is not None:
@@ -123,21 +122,32 @@ def weekly(today: dt.date):
     clusters, new_aliases = match_ids(clusters, previous, to_ll.transform)
 
     write_places(clusters, previous, new_aliases, to_ll.transform, rivers.river_places(clusters.geometry, rivers.lines()),
-                 district_polys.to_crs(4326).union_all())
+                 places.country(district_polys))
     data_date = max(v["data_date"] for v in tile_status.values())
     s = summary.summarise(clusters.drop(columns=["geometry", "seed"]), top=12)
     towns = places.towns_near(clusters, settlements, district_polys)
     s.update({"data_date": data_date, "window_days": 365, "tiles": sorted(tile_status), "method_version": METHOD_VERSION,
               "towns_near": {"radius_m": places.NEAR_M, "count": len(towns), "with_5ha": int((towns.ha >= 5).sum())},
               "water": water.upstream(clusters, water.load())})
-    older = {t: g for t, g in squares.items() if t not in summary.new_tiles(tiles, data_date)}
-    if added := summary.new_areas(clusters, tiles, zone.outline(older, tiles, forest), data_date):
-        s["new_areas"] = added
+    s["added"] = summary.first_counted(sorted(tiles), _read_json(os.path.join(DATA, "summary", "latest.json"), None), today)
+    older = {t: g for t, g in squares.items() if t not in summary.new_tiles(s["added"], today)}
+    if new := summary.new_areas(clusters, tiles, s["added"], zone.outline(older, tiles, forest), today):
+        s["new_areas"] = new
     _write_json(os.path.join(DATA, "towns.json"), {"data_date": data_date, "radius_m": places.NEAR_M,
                                                    "towns": towns.round({"lat": 4, "lon": 4, "ha": 1, "no_licence_ha": 1}).to_dict("records")})
-    _write_json(os.path.join(DATA, "summary", "latest.json"), s)
-    _write_json(os.path.join(DATA, "summary", f"{data_date[:7]}.json"), s)
+    _write_json(os.path.join(DATA, "covered.geojson"), covered(squares, tiles, forest))  # beside the numbers it goes with
+    save_summary(s, today)
     return tile_status, data_date
+
+
+def save_summary(s: dict, today: dt.date):
+    """The newest numbers, and the record of the month they reach. NASA's newest day is a few days old, so the first run
+    of a month can still reach the month before. When what we count has just changed, that month keeps its own numbers."""
+    _write_json(os.path.join(DATA, "summary", "latest.json"), s)
+    path = os.path.join(DATA, "summary", f"{s['data_date'][:7]}.json")
+    record = _read_json(path, None)
+    if not record or s["data_date"][:7] == str(today)[:7] or all(record.get(k) == s[k] for k in ("method_version", "tiles")):
+        _write_json(path, s)
 
 
 def river_fields():
@@ -160,7 +170,7 @@ def write_places(clusters, previous, new_aliases, to_ll, near_rivers, ghana):
     for i, (_, r) in enumerate(clusters.iterrows()):
         lon, lat = to_ll(r.seed.x, r.seed.y)
         rec = index.setdefault(r.id, {"chips": None})
-        rec.update({"id": r.id, "active": True, "ha": round(float(r.ha), 2), "first_seen": r.first_seen,
+        rec.update({"id": r.id, "active": True, "in_ghana": True, "ha": round(float(r.ha), 2), "first_seen": r.first_seen,
                     "last_seen": r.last_seen, "licence": r.licence, "near": r.near, "near_km": r.near_km,
                     "district": r.district, "lon": round(lon, 5), "lat": round(lat, 5), "tile": r.tile})
         rec["likely_galamsey"] = signs.likely_galamsey(r.licence, (rec.get("signs") or {}).get("water"))
@@ -176,8 +186,8 @@ def write_places(clusters, previous, new_aliases, to_ll, near_rivers, ghana):
 
     aliases_path = os.path.join(DATA, "places", "aliases.json")
     active = {k for k, rec in index.items() if rec["active"]}
-    aliases = {old: to for old, to in {**_read_json(aliases_path, {}), **new_aliases}.items() if not {old, to} & gone}
-    _write_json(aliases_path, resolve_aliases(aliases, active))
+    aliases = resolve_aliases({**_read_json(aliases_path, {}), **new_aliases}, active)
+    _write_json(aliases_path, {old: to for old, to in aliases.items() if to not in gone})
 
     seeds = gpd.GeoDataFrame({"id": clusters.id, "first_seen": clusters.first_seen},
                              geometry=clusters.seed, crs=clusters.crs)
@@ -357,7 +367,8 @@ def trend(today: dt.date, start: str = "2024-01"):
     series = _read_json(path, {"method_version": METHOD_VERSION, "points": {}})
     if series.get("method_version") != METHOD_VERSION:
         series = {"method_version": METHOD_VERSION, "points": {}}
-    tiles = sorted(enabled_tiles())
+    enabled = enabled_tiles()
+    tiles = sorted(enabled)
     months = []
     month = dt.date.fromisoformat(start + "-22")
     while (days := readings_as_of(month, today)[0]):
@@ -409,7 +420,7 @@ def trend(today: dt.date, start: str = "2024-01"):
     for m in months:
         if not per_month[m]:
             continue
-        c = zone.counted(per_month[m], tiles, forest)
+        c = zone.counted(per_month[m], enabled, forest)
         c["licence"] = licences.classify(c, lic)
         s = summary.summarise(c.drop(columns="geometry"), top=0)
         series["points"][m.strftime("%Y-%m")] = {

@@ -1,7 +1,7 @@
 // Everything the pages print comes through here, read once at build time.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { NewAreas } from './added';
+import { countedTiles, type NewAreas } from './added';
 import { count } from './format';
 import { retiredBefore } from './pictures.mjs';
 
@@ -64,6 +64,8 @@ export interface Summary {
   water?: WaterPlant[];
   // Only while an area switched on lately is still news (90 days)
   new_areas?: NewAreas;
+  // The day a weekly run first counted each area, or null for those there from the start
+  added?: Record<string, string | null>;
 }
 
 export interface TrendPoint {
@@ -74,8 +76,7 @@ export interface TrendPoint {
   settled?: boolean;
 }
 
-// `added`: the day it was switched on, for the areas that came after the launch
-export interface Tile { enabled: boolean; place: string; area: string; added?: string; checked: string; checked_patches: number; showed_mining: number; bounds: [number, number, number, number] }
+export interface Tile { enabled: boolean; place: string; area: string; checked: string; checked_patches: number; showed_mining: number; bounds: [number, number, number, number] }
 
 export const summary = read<Summary | null>(path.join(DATA, 'summary/latest.json'), null);
 export const status = read<Record<string, any>>(path.join(DATA, 'status.json'), {});
@@ -83,9 +84,7 @@ export const aliases = read<Record<string, string>>(path.join(DATA, 'places/alia
 export const trend = Object.values(
   read<{ points: Record<string, TrendPoint> }>(path.join(DATA, 'trend.json'), { points: {} }).points,
 ).sort((a, b) => a.date.localeCompare(b.date));
-export const tiles = Object.fromEntries(
-  Object.entries(read<Record<string, Tile>>(path.join(REPO, 'pipeline/tiles.json'), {})).filter(([, t]) => t.enabled),
-);
+export const tiles = countedTiles(read<Record<string, Tile>>(path.join(REPO, 'pipeline/tiles.json'), {}), summary);
 // A place leaves the site two years after its land last changed (lib/pictures.mjs, the same rule the pictures site
 // uses): no page, share card or pictures. Its old link gets the 404 page, which says why.
 const keepFrom = retiredBefore(summary?.data_date);

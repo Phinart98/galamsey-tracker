@@ -30,6 +30,7 @@ def test_patches_count_only_when_they_sit_in_the_forest_zone():
     ("Dormaa East", -2.7998, 7.3602, True),
     ("Cote d'Ivoire, by the Tano", -2.7927, 5.5969, False),
     ("Cote d'Ivoire, further south", -2.9937, 5.4334, False),
+    ("Between two districts whose outlines do not quite meet", -0.8915, 5.7406, True),
     ("Togo", 0.75, 7.2, False),
 ])
 def test_only_land_in_ghana_is_in_the_zone(name, lon, lat, counts):

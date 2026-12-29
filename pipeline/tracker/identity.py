@@ -44,10 +44,10 @@ def dedupe_tiles(per_tile: list[gpd.GeoDataFrame]) -> gpd.GeoDataFrame:
 
 
 def abroad(index: dict, ghana: BaseGeometry) -> set[str]:
-    """Places to remove because they were saved outside Ghana (lon/lat outline). One still counted this week stays:
-    most of it is in Ghana, even if it was first seen just over the border."""
+    """Places to remove because they were saved outside Ghana (lon/lat outline). One a run has counted since the border
+    was put right (`in_ghana`) stays: most of it is in Ghana, even if it was first seen just over the border."""
     ghana = prep(ghana)
-    return {k for k, r in index.items() if not r["active"] and not ghana.contains(Point(r["lon"], r["lat"]))}
+    return {k for k, r in index.items() if not r["active"] and not r.get("in_ghana") and not ghana.contains(Point(r["lon"], r["lat"]))}
 
 
 def resolve_aliases(aliases: dict[str, str], active: set[str]) -> dict[str, str]:

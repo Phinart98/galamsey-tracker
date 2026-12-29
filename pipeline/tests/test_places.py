@@ -1,5 +1,6 @@
 import geopandas as gpd
-from shapely.geometry import Point
+import pandas as pd
+from shapely.geometry import Point, box
 
 from tracker import places
 
@@ -91,3 +92,21 @@ def test_old_names_are_kept_when_the_new_download_fails(monkeypatch, tmp_path):
         raise OSError("no network")
     monkeypatch.setattr(places, "_download", fail)
     assert list(places.settlements(str(tmp_path)).name) == ["Dunkwa"]
+
+
+def test_ghana_has_no_holes_where_the_district_outlines_do_not_quite_meet():
+    # Four districts round a gap, as near 5.74 N 0.88 W, and one apart from them
+    around = [box(0, 0, 3, 1), box(0, 2, 3, 3), box(0, 1, 1, 2), box(2, 1, 3, 2), box(9, 9, 10, 10)]
+    ghana = places.country(gpd.GeoDataFrame({"district": list("abcde")}, geometry=around, crs=4326))
+    assert ghana.contains(Point(1.5, 1.5)) and ghana.contains(Point(9.5, 9.5))
+    assert not ghana.contains(Point(5, 5))
+    assert ghana.area == 10
+
+
+def test_a_patch_in_a_gap_between_districts_gets_the_nearest_one():
+    crs = "EPSG:32630"
+    districts = gpd.GeoDataFrame({"district": ["West", "East"]}, geometry=[box(0, 0, 5000, 9000), box(5400, 0, 9000, 9000)], crs=crs)
+    clusters = gpd.GeoDataFrame(geometry=[Point(x, 4000).buffer(50) for x in (4000, 5100, 5300, 30000)], crs=crs)
+    towns = gpd.GeoDataFrame({"name": ["T"], "place": ["town"]}, geometry=[Point(0, 0)], crs=crs)
+    _, _, district = places.name(clusters, towns, districts)
+    assert district.tolist()[:3] == ["West", "West", "East"] and pd.isna(district.tolist()[3])

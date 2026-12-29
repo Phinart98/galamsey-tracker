@@ -100,6 +100,8 @@ def test_only_inactive_places_saved_outside_ghana_are_abroad():
     from tracker.identity import abroad
     ghana = box(-3, 5, 0, 8)
     index = {"gone": {"active": False, "lon": -3.1, "lat": 6}, "kept": {"active": False, "lon": -2.9, "lat": 6},
-             "across": {"active": True, "lon": -3.001, "lat": 6}}
-    # "across" is counted this week, so most of it is in Ghana even though it was first seen just over the border
+             "across": {"active": True, "lon": -3.001, "lat": 6},
+             "was across": {"active": False, "lon": -3.001, "lat": 6, "in_ghana": True}}
+    # The last two were first seen just over the border, but a run counted them, so most of each is in Ghana. The
+    # second stopped growing since, and still keeps its page
     assert abroad(index, ghana) == {"gone"}

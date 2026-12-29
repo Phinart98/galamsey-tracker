@@ -127,7 +127,6 @@
   "checked_patches": 23,
   "showed_mining": 23,
   "result": "23 of 23 judgeable random patches showed mining",
-  "added": "2027-01-04",
   "bounds": [
    -3.186,
    5.71,
@@ -143,7 +142,6 @@
   "checked_patches": 23,
   "showed_mining": 16,
   "result": "16 of 23 judgeable random patches west of 2.6 W showed mining. The weak ones were further north, so only the part south of 7.45 N is counted, where 14 of 15 did",
-  "added": "2027-01-04",
   "limit": [
    -3.3,
    7.0,

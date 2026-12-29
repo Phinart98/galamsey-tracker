@@ -15,12 +15,12 @@ import geopandas as gpd
 from shapely.geometry import box
 
 from tracker.config import CACHE
-from tracker.places import districts
+from tracker.places import country, districts
 
 eco = gpd.read_file("zip://spike/data/eco/eco.zip", bbox=(-3.5, 4.5, 1.5, 8.5))
 forest = eco[eco.ECO_NAME == "Eastern Guinean forests"].to_crs(32630).union_all().simplify(100)
 ghana_south = gpd.GeoSeries([box(-3.5, 4.5, 1.5, 8.5)], crs=4326).to_crs(32630).iloc[0]
-ghana = districts(os.path.join(CACHE, "places")).to_crs(32630).union_all()
+ghana = gpd.GeoSeries([country(districts(os.path.join(CACHE, "places")))], crs=4326).to_crs(32630).iloc[0]
 zone = gpd.GeoDataFrame({"name": ["Eastern Guinean forests (RESOLVE Ecoregions 2017, CC BY 4.0)"]},
                         geometry=[forest.intersection(ghana_south).intersection(ghana)], crs=32630).to_crs(4326)
 zone.to_file("pipeline/forest_zone.geojson", driver="GeoJSON", COORDINATE_PRECISION=4)
