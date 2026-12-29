@@ -22,8 +22,8 @@ on:
         description: "Time limit in minutes for the open-water step"
         default: "45"
       trend_minutes:
-        description: "Time limit in minutes for the trend step (switching on a new area recounts every month: give it 150, with chips_limit 300 so the run fits in 6 hours)"
-        default: "45"
+        description: "Time limit in minutes for the trend step (switching on a new area recounts every month: give it 150, with chips_limit 300 so the run fits in 6 hours). The default is enough to finish a recount by itself the next Monday if that run fails"
+        default: "75"
       publish_only:
         description: "Only publish the pictures, site and studio from the saved data (rivers.yml and spread.yml use this after new pictures)"
         type: boolean
@@ -177,7 +177,7 @@ jobs:
       # stop the site from being published
       - name: Monthly trend point
         if: ${{ !inputs.publish_only }}
-        timeout-minutes: ${{ fromJSON(inputs.trend_minutes || '45') }}
+        timeout-minutes: ${{ fromJSON(inputs.trend_minutes || '75') }}
         continue-on-error: true
         run: uv run python -m tracker.run trend
 

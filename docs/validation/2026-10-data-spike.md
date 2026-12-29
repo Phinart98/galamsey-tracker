@@ -977,3 +977,28 @@ Judged by one reader (Claude), on stories not read before, with the mark set bef
   threads, it failed on five pictures.
 
 After a code review on 28 December the list of words for a death, a cave-in or an attack was made as wide as the one that lets a story in (perish, lynched, gunmen, caves in and more). None of the 54 headlines changed side. A story or picture in `removed` is now hidden by the site itself, so it stays down when the weekly picture step fails.
+
+## 42. Only land inside Ghana, two more areas, and pictures from cloudy days (2026-12-29)
+
+**The border.** The forest zone file ran on into Côte d'Ivoire and Togo, about a fifth of it. On 29 December 51 places on the site,
+116 ha, were in Côte d'Ivoire. The zone is now cut at Ghana's border (geoBoundaries districts), with no margin: that border is a middle 44 m
+from OpenStreetMap's, and within 360 m for 95% of it. The six places less than 1 km outside were checked one by one, and all are across.
+No place inside Ghana is lost. Places already published outside Ghana are removed, not kept for two years.
+
+**Two areas in the west.** Random patches, before and after pictures, judged by one reader (Claude), with the mark set before looking.
+- Suaman (30NVM): 23 of 23 clear pairs showed mining.
+- Dormaa (30NWP), west of 2.6 W: 16 of 23, a pass by one picture. The weak ones were further north (Jaman North 2 of 6, Berekum West near
+  7.49 N 0 of 2). South of 7.45 N it was 14 of 15, so only that part counts. The line was drawn after seeing the results, and 15 is
+  fewer than the 18 asked of a big area. It only takes ground out of an area that passed. Do not widen it without a new check.
+- Sunyani, Tano North and Jaman North are not counted: they failed or were not proven.
+
+**The same day's NASA files, old rule against new:** 7,928 patches and 24,165 ha, then 8,009 patches and 24,985 ha. 49 patches, 107 ha,
+left as outside Ghana. The two new areas hold 126 patches, 883 ha that lie outside the older areas. Of those, 4 ha was in the old total,
+from patches on the edge between tiles. The rest of the change is edge patches that the old tile cut short and the new one sees whole.
+The site says for 90 days how much of the total lies in the added land, so it is not read as new clearing. The trend is counted
+again for every month by the new rule.
+
+**Pictures from cloudier days.** 127 places on the site had no picture, because no day with under 30% cloud over the whole 110 km scene
+gave a clear one. For those, days with 30 to 80% are now tried, with the same checks on the picture itself. On 10 random places it gave 8
+pairs. All 8 were looked at: 3 had a cloud right on or beside the patch, which the check on the whole picture allows (up to 10% cloud). So this search
+also asks for a clear middle: grey cloud over at most 12% of the middle half. Those 3 pictures scored 17 to 19%, the other 13 at most 8%.

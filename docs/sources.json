@@ -1,6 +1,6 @@
 {
  "about": "Every outside source the tracker relies on, and every claim the public site makes or plans to make, with how it is backed. Status values. Sources: live-data (our code reads it directly), checked (opened and the specific fact confirmed, with date), cited (from docs/research, not re-opened for this use), rejected (tested or considered and not used). Claims: measured (our own test, see evidence), sourced (backed by a checked source), unverified (needs a source before it is published), to-confirm (Philip must confirm). Rule: add a source here the moment research uses it. Nothing marked unverified or to-confirm goes on the public site. This file is the full reading list. The public site's reference list is derived from it: a source is listed on the site only if a claim published on the site cites it, like a paper's references.",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "sources": [
   {
    "id": "opera-dist-alert",
@@ -139,7 +139,7 @@
    "publisher": "William & Mary geoLab",
    "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/GHA/ADM2/",
    "licence": "CC BY 4.0",
-   "used_for": "District of every patch",
+   "used_for": "District of every patch, and Ghana's border: only land inside it counts",
    "status": "live-data",
    "todo": "Check the district count against Ghana's current 261 districts",
    "link": "https://www.geoboundaries.org/"
@@ -329,7 +329,7 @@
    "url": "https://ecoregions.appspot.com/",
    "access": "https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
    "licence": "CC BY 4.0",
-   "used_for": "Forest zone mask: only clearing in the Eastern Guinean forests ecoregion counts",
+   "used_for": "Forest zone mask: only clearing in the Eastern Guinean forests ecoregion, inside Ghana, counts",
    "status": "live-data",
    "todo": "Confirm the CC BY 4.0 wording on the RESOLVE page",
    "link": "https://ecoregions.appspot.com/"
@@ -1045,7 +1045,7 @@
   },
   {
    "id": "forest-zone",
-   "text": "Only clearing in the forest zone is counted; north of it and on the coastal plain almost none of the clearing checked was mining (farms, burnt bush, building sites, Lake Volta shore); about 4% of cleared land is left out",
+   "text": "Only clearing in the forest zone, inside Ghana, is counted; north of it and on the coastal plain almost none of the clearing checked was mining (farms, burnt bush, building sites, Lake Volta shore); about 4% of cleared land is left out",
    "where": "/method",
    "evidence": [
     "resolve-ecoregions-2017",
@@ -1233,6 +1233,19 @@
     "citi-changfan-ban-2025"
    ],
    "status": "verified"
+  },
+  {
+   "id": "added-areas",
+   "text": "Land around Dormaa and Suaman is counted since the date shown, and holds the hectares shown. That clearing was there before, it was not counted. Land across the border in Côte d'Ivoire is no longer counted",
+   "where": "home, monthly records, /method#changes",
+   "evidence": [
+    "opera-dist-alert",
+    "geoboundaries-gha-adm2",
+    "own-spike-log s42"
+   ],
+   "status": "measured",
+   "checked": "2026-12-29",
+   "caveat": "The hectares leave out ground the older areas already covered. About 4 of 883 ha was in the old total, from patches on the edge between tiles"
   }
  ]
 }

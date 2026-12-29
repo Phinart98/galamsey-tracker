@@ -10,10 +10,10 @@ Nobody has to visit a site or file a report for a patch to appear. The whole thi
 
 ## How it works
 
-1. **Cleared land.** NASA's [OPERA DIST-ALERT](https://lpdaac.usgs.gov/products/opera_l3_dist-alert-hls_v1v001/) product compares each new Landsat and Sentinel-2 picture of a spot with what it normally looks like, and marks land that has lost at least half its plant cover. Marked spots that touch and add up to at least 1 hectare become a patch. Only patches in the forest zone count. North of it and on the coastal plain, most of the clearing we checked was farms, burnt bush and building sites.
+1. **Cleared land.** NASA's [OPERA DIST-ALERT](https://lpdaac.usgs.gov/products/opera_l3_dist-alert-hls_v1v001/) product compares each new Landsat and Sentinel-2 picture of a spot with what it normally looks like, and marks land that has lost at least half its plant cover. Marked spots that touch and add up to at least 1 hectare become a patch. Only patches in the forest zone, inside Ghana, count. North of it and on the coastal plain, most of the clearing we checked was farms, burnt bush and building sites.
 2. **Licence on the land.** Each patch is checked against the active licences in the Minerals Commission's [public register](https://ghana.revenuedev.org/), every week. Prospecting licences allow exploring, not mining, so they count as no licence to mine. Licence holders are never named, because a licence on the land does not show who cleared it.
 3. **Names.** The nearest OpenStreetMap town or village, and the district from geoBoundaries.
-4. **Pictures.** The clearest Copernicus Sentinel-2 picture from before the patch was first seen and a recent one, from Element 84's Earth Search. A patch that keeps growing gets a new recent picture.
+4. **Pictures.** The clearest Copernicus Sentinel-2 picture from before the patch was first seen and a recent one, from Element 84's Earth Search. When no fairly clear day gives a pair, cloudier days are tried, as long as the patch itself is clear. A patch that keeps growing gets a new recent picture.
 5. **Likely galamsey.** For patches with no licence to mine, a water index (green light against shortwave infrared, Xu 2006) from a clear Sentinel-2 picture shows whether there is open water in the patch or within 60 metres of it.
 6. **Trend.** The land cleared in the 12 months before the same day each month.
 7. **Site.** A static [Astro](https://astro.build/) site with a [MapLibre](https://maplibre.org/) map, built from the results and published on Cloudflare Pages.
@@ -25,7 +25,7 @@ The full method, its limits, and what was tried and dropped are on the site's [H
 - Who cleared the land or why. Farms, roads and building sites clear land too.
 - Clearing smaller than 1 hectare, or hidden by cloud in every picture for a year.
 - Mining on rivers, such as dredging from boats, because it removes no plants.
-- Anything outside the eight areas of the southern gold belt covered so far. The savanna north, including the Upper East, is not covered.
+- Anything outside the areas of the southern forest zone covered so far, listed in [`pipeline/tiles.json`](pipeline/tiles.json). Mining is reported in other places too, such as the savanna north, and is not covered.
 
 ## Repository layout
 
