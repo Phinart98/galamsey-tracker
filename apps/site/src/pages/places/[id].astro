@@ -43,7 +43,8 @@ const around = place ? spreadAround(place) : undefined;
         description={`${hectares(place.ha)} of land cleared ${placeName(place)}, first seen by satellite on ${longDate(place.first_seen)}. ${LICENCE_SENTENCE[place.licence]}`}>
     <article class="wrap">
       <p class="crumb small"><a href="/map">All places</a></p>
-      <h1>{title}</h1>
+      {/* The distance stays on one line */}
+      <h1>{title.replace(/(\d) km /, '$1\u00a0km ')}</h1>
       <div class="grid">
         <div class="pic">
           {hasPair(place)
