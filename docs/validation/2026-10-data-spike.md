@@ -1015,12 +1015,19 @@ up or vanish under trees, unless the valley is mined. Five rivers got a walk: th
 the Mankran, Disue, Boin, Bonsa and Opon, get a line where they join, with the clearing along them. No picture walk for those.
 
 **Where a walk starts.** Normally where the river drains 500 km2, and 200 km2 for the Densu, Ayensu and Mansi. The Oda starts at 1,500 km2.
+The Tano first started at 500 km2, but its first 32 km showed only trees, so it now starts at 1,400 km2. That is also below the line where
+our counting starts.
 The Bia first started at 3,100 km2, but its first 24 km showed only forest, so it now starts at 3,650 km2. Only 3 places, 4 ha,
 were on the part left out.
 
 **Where a walk stops.** The Tano ends in the Tano Lagoon and the Bia at the border. The Bia's end was set where the border really is, because
-the river had left the picture before the old end. On the Tano a line marks where our counting starts (30 km down) and where the river
-becomes the border (302 km down the picture). From there we count only Ghana's side.
+the river had left the picture before the old end. On the Tano a line marks where the river
+becomes the border (269 km down the picture). From there we count only Ghana's side.
+
+**Which arm of the Tano.** The river splits about 5 km before the lagoon. The course first took the southern arm, where HydroRIVERS puts the river, and cut
+across two wide loops of it. The western arm is the one OpenStreetMap names Tano River, it lies within about 100 m of the border all the way, and it is plain in the
+picture of 19 December 2026. So the walk takes that arm. From 2.7657 W, 5.1063 N down it follows OpenStreetMap's line itself (`follow_from` in
+rivers.json), because our course cut bends there by up to 790 m.
 
 **The right arm at a fork.** The course normally goes up the arm that drains more land. Above 5.640 N, 2.010 W that would be the Opon (537 km2)
 and not the Mansi (521 km2), and OpenStreetMap has no name there. So a river can be given a point it passes through (`via` in rivers.json).

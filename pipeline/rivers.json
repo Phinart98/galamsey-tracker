@@ -4,7 +4,7 @@
  {"slug": "oda", "name": "Oda", "seed": [-1.965, 6.102], "ends": "the Offin", "joins_to": "offin", "visible_km2": 1500},
  {"slug": "birim", "name": "Birim", "seed": [-0.997, 5.920], "ends": "the Pra", "joins_to": "pra", "visible_km2": 500},
  {"slug": "anum", "name": "Anum", "seed": [-1.202, 6.213], "ends": "the Pra", "joins_to": "pra", "visible_km2": 500},
- {"slug": "tano", "name": "Tano", "seed": [-2.758, 5.101], "end": [-2.932, 5.104], "ends": "the Tano Lagoon", "visible_km2": 500},
+ {"slug": "tano", "name": "Tano", "seed": [-2.758, 5.101], "follow_from": [-2.7657, 5.1063], "end": [-2.9408, 5.1253], "ends": "the Tano Lagoon", "visible_km2": 1400},
  {"slug": "bia", "name": "Bia", "seed": [-3.085, 6.098], "end": [-3.0851, 6.0946], "ends": "the border with Côte d'Ivoire", "visible_km2": 3650},
  {"slug": "ankobra", "name": "Ankobra", "seed": [-2.281, 4.906], "ends": "the sea near Axim", "visible_km2": 500},
  {"slug": "mansi", "name": "Mansi", "seed": [-2.104, 5.496], "via": [-1.9354, 5.7271], "ends": "the Ankobra", "joins_to": "ankobra", "visible_km2": 200},

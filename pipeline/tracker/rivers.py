@@ -165,7 +165,7 @@ def zone_start_km(inside: list[bool], step_km: float = 0.5) -> float | None:
 
 def border_from_km(on_border: list[bool], step_km: float = 0.5) -> float | None:
     """Where the river becomes Ghana's border, if it then is the border most of the way to its end. Most, not all:
-    our lines of the river and of the border drift apart in places, and the Tano ends a few km inside Ghana. Its
+    our lines of the river and of the border drift apart in places, by up to 600 m on the Tano. Its
     first BORDER_MIN_KM must be mostly border too, so one touch does not start it, and a stretch shorter than that
     does not count: every mouth touches the coast, which is Ghana's edge as well."""
     on, need = np.array(on_border, float), int(BORDER_MIN_KM / step_km)
@@ -227,6 +227,15 @@ def trim(course: LineString, start: float, end: list | None, joins: list[dict]) 
     return substring(course, start, stop), [j for j in joins if start <= along(j["at"]) <= stop]
 
 
+def follow(course: LineString, way, start: list, end: list) -> LineString:
+    """The course down to `start` (lon, lat), then OpenStreetMap's own line of the river (`way`) down to `end`. For a
+    river that splits near its end, where HydroRIVERS takes the other arm."""
+    p, q = (Point(TO_M.transform(*ll)) for ll in (start, end))
+    way = min(getattr(way, "geoms", [way]), key=q.distance)
+    tail = substring(way, way.project(p), way.project(q))   # turned round if the way is drawn uphill
+    return LineString([*substring(course, 0, course.project(p)).coords, *tail.coords])
+
+
 def make_course(slug: str) -> dict:
     """Builds and saves the river's course and the rivers joining it. Needs HydroRIVERS (Africa, from
     data.hydrosheds.org) at HYDRO and Geofabrik's Ghana extract at OSM."""
@@ -270,6 +279,8 @@ def make_course(slug: str) -> dict:
     w = np.convolve(on, np.ones(21) / 21, mode="same")[:, None]   # snapped stretches keep their meanders
     xy = raw + shift
     course = LineString(w * _box(xy, 5, mode="edge") + (1 - w) * _box(xy, 21, mode="edge"))
+    if cfg.get("follow_from"):
+        course = follow(course, linemerge(osm), cfg["follow_from"], cfg["end"])
     # where the river becomes visible: above the highest reach draining visible_km2 it is under one 10 m pixel wide
     big = [k for k in chain if r.loc[k].UPLAND_SKM >= cfg.get("visible_km2", 500)]
     cut = course.project(Point(r.loc[big[-1]].geometry.coords[0])) if big else 0.0

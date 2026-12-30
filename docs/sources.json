@@ -1192,7 +1192,7 @@
   },
   {
    "id": "river-walks",
-   "text": "Each river walk follows the river from where it drains enough land to be wider than a 10 m pixel (500 km2, 200 km2 for the Densu, the Ayensu and the Mansi), or lower down where it only then shows in the pictures (1,500 km2 for the Oda, 3,650 km2 for the Bia), to the sea, the river it joins, the Tano Lagoon or the border, along the HydroRIVERS main stem moved onto OpenStreetMap's river line, with the river km stated on the page. /method reads these figures from the rivers' own data",
+   "text": "Each river walk follows the river from where it drains enough land to be wider than a 10 m pixel (500 km2, 200 km2 for the Densu, the Ayensu and the Mansi), or lower down where it only then shows in the pictures (1,400 km2 for the Tano, 1,500 km2 for the Oda, 3,650 km2 for the Bia), to the sea, the river it joins, the Tano Lagoon or the border, along the HydroRIVERS main stem moved onto OpenStreetMap's river line, with the river km stated on the page. /method reads these figures from the rivers' own data",
    "where": "/rivers/, /rivers/<slug>/, /method#rivers",
    "evidence": [
     "hydrorivers",

@@ -172,6 +172,21 @@ def test_a_course_is_cut_at_its_start_and_its_end_and_loses_the_rivers_that_join
     assert whole.length == SOUTH.length and len(every) == 3
 
 
+def test_the_last_stretch_can_follow_the_mapped_river_itself_down_the_right_arm():
+    # by its lagoon the Tano splits in two, and the course went down the arm without its name, across two wide loops
+    def ll(x, y):
+        return list(rivers.TO_LL.transform(x, y))
+    course = LineString([(600000, 620000), (600000, 610000), (605000, 600000)])
+    mapped = LineString([(599000, 615000), (600010, 610000), (599500, 605000), (600000, 600000), (600000, 595000)])
+    for way in (mapped, mapped.reverse()):   # drawn from either end
+        got = rivers.follow(course, way, ll(600000, 610000), ll(600000, 600000))
+        assert got.coords[0] == (600000, 620000)
+        assert Point(got.coords[-1]).distance(Point(600000, 600000)) < 5
+        assert got.distance(Point(599500, 605000)) < 5             # the mapped bend, not the straight cut
+        assert got.distance(Point(605000, 600000)) > 4000          # and nothing of the other arm
+        assert abs(got.length - 10000 - 2 * (500**2 + 5000**2) ** 0.5) < 30
+
+
 def test_counting_starts_where_the_river_first_enters_the_land_we_count():
     assert rivers.zone_start_km([False, False, True, False, True]) == 1.0
     assert rivers.zone_start_km([True, False]) is None
@@ -179,7 +194,7 @@ def test_counting_starts_where_the_river_first_enters_the_land_we_count():
 
 
 def test_the_border_line_starts_where_the_river_is_the_border_most_of_the_way_to_its_end():
-    # two maps of one river drift apart here and there, and the Tano's last 4 km swing back inside Ghana
+    # two maps of one river drift apart here and there, and a river may end a few km inside Ghana
     assert rivers.border_from_km([False] * 10 + [True] * 9 + [False] + [True] * 10 + [False] * 4) == 5.0
     # touching the border once, far above, does not start it
     assert rivers.border_from_km([True] + [False] * 5 + [True] * 40) == 3.0
