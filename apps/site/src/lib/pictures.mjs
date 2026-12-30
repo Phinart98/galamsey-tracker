@@ -5,6 +5,10 @@
 // chips/<id>/before-720.webp and chips/<id>/after-720.webp become chips/<id>/pair-720.webp
 export const pairRel = (rel) => rel.replace(/(before|after)-720\.webp$/, 'pair-720.webp');
 
+// Does a place have a pair to show? A picture taken on or after the day the clearing was first seen is no "before": the
+// weekly run looks for an earlier one, and until then the place has no pictures.
+export const hasPictures = (p) => !!p.chips && 'before' in p.chips && p.chips.before.date < p.first_seen;
+
 // A steady number for a place id, the same in Node and on Cloudflare. NEVER change it or PICTURE_SHARDS: they decide which
 // project holds each picture, so a change would move pictures away from the pages that point at them.
 export function hashId(id) {

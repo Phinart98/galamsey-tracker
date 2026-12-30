@@ -20,10 +20,17 @@ export const h = (type: string, style: Record<string, unknown>, ...children: (No
   ({ type, props: { style, children } });
 export const img = (src: string, style: Record<string, unknown>): Node => ({ type: 'img', props: { src, style } });
 
-async function download(url: string) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Share card picture failed: ${res.status} ${url}`);
-  return Buffer.from(await res.arrayBuffer());
+// One dropped connection among hundreds of pictures must not cost the whole build
+async function download(url: string, tries = 3): Promise<Buffer> {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) throw new Error(`${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  } catch (e) {
+    if (tries <= 1) throw new Error(`Share card picture failed: ${(e as Error).message} ${url}`);
+    await new Promise((done) => setTimeout(done, 3000));
+    return download(url, tries - 1);
+  }
 }
 
 // A file of the pictures site, from wherever it is: pipeline/out (the weekly run restores it, as does a local copy),

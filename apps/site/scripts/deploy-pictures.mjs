@@ -11,7 +11,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { splitPairs, writePairs } from './pairs.mjs';
+import { checkPairs, splitPairs, writePairs } from './pairs.mjs';
 import { copyRiverTiles } from './rivers.mjs';
 import { copySpread } from './spread.mjs';
 
@@ -28,6 +28,8 @@ const { written, missing } = await writePairs(out, index, dir, dataDate);
 const tiles = copyRiverTiles(out, dir);
 const spread = copySpread(out, dir);
 console.log(`pictures: ${written} pairs, ${tiles} river tiles, ${spread} pictures over the years, ${missing} places listed with pictures not on disk`);
+checkPairs({ written, missing });
+if (missing) console.log(`::warning::${missing} places are listed with pictures that are not on disk or cannot be read. Their pages show an empty picture`);
 
 // Until every page people have open points at the four projects, the main one keeps a copy of every pair as well, for
 // as long as there is room.

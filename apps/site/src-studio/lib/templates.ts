@@ -36,7 +36,7 @@ From this week's data, which you are free to use:
 
 ${facts.map((f) => `- ${f}`).join('\n')}
 
-Every place has before and after satellite pictures, and the full data can be downloaded as a spreadsheet: ${SITE}/data
+Most places have before and after satellite pictures, and the full data can be downloaded as a spreadsheet: ${SITE}/data
 
 If it would help a story or report, I can pull the numbers and pictures for a particular district, river or town.
 

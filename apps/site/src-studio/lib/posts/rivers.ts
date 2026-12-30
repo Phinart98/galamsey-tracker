@@ -76,14 +76,14 @@ ready.forEach(({ r, shown }, ri) => {
     slug: `river-${r.slug}`,
     kind: `River walk: the ${r.name}`,
     title: where,
-    alt: `A satellite picture of ${long} of the ${r.name}${past ? ` at ${past.name}` : ''}, the river running from top to bottom, 2 km wide. Rings mark ${patches} of land cleared in the last 12 months within 1 km of the water, labelled Likely galamsey, ${haText} hectares in all.`,
+    alt: `A satellite picture of ${long} of the ${r.name}${past ? ` at ${past.name}` : ''}, the river running from top to bottom, 2 km wide. Rings mark ${patches} of land cleared in the last 12 months that reach within 1 km of the water, labelled Likely galamsey, ${haText} hectares in all.`,
     text: compose(words.river({
       stretch: `${long} of the ${r.name}${past ? ` at ${past.name}` : `, ${kmText(leftTop)} before ${end}`}`, ha: haText, patches,
     }), [`${SITE}${walkHref(r.slug, k0 + SLICE_KM / 2)}`], turn + ri),
     render: async () => riverPost({
       title: where,
       big: haText,
-      line: `cleared in 12 months within 1 km of the water, in ${patches} with signs of mining and no licence to mine`,
+      line: `cleared in 12 months, in ${patches} that ${inside.length === 1 ? 'reaches' : 'reach'} within 1 km of the water, with signs of mining and no licence to mine`,
       sub: `${long} of the ${r.name}, ${kmText(leftTop)} to ${kmText(leftBottom)} before ${end}. The river runs from top to bottom.`,
       caption: pictureSpan(days, shortMonth), // "Jan 2026 to Oct 2026" fits the picture's width
       slice: await slice(r, Math.round((k0 * 1000) / r.step_m)),

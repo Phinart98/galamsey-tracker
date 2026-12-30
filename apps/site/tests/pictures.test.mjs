@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { splitPairs } from '../scripts/pairs.mjs';
-import { PICTURE_SHARDS, hashId, pictureBase, shardOf } from '../src/lib/pictures.mjs';
+import sharp from 'sharp';
+import { checkPairs, splitPairs, writePairs } from '../scripts/pairs.mjs';
+import { PICTURE_SHARDS, hasPictures, hashId, pictureBase, shardOf } from '../src/lib/pictures.mjs';
 
 const BASE = 'https://galamsey-tracker-pictures.pages.dev';
 const pair = (id) => `chips/${id}/pair-720.webp`;
@@ -46,4 +47,46 @@ test('each pair is published in the project its page points at, and the first fo
     assert.ok(fs.existsSync(path.join(root, 'all', pair(id))));
   }
   fs.rmSync(root, { recursive: true });
+});
+
+sharp.cache(false); // or Windows keeps the test's files open
+const REST = { last_seen: '2026-12-01' };
+async function indexWith(root, ids) {
+  const index = {};
+  for (const id of ids) {
+    const files = Object.fromEntries(['before', 'after'].map((half) => [half, { files: { '720.webp': `chips/${id}/${half}-720.webp` } }]));
+    index[id] = { id, ...REST, chips: files };
+    fs.mkdirSync(path.join(root, 'chips', id), { recursive: true });
+    for (const half of ['before', 'after']) {
+      await sharp({ create: { width: 8, height: 8, channels: 3, background: '#555' } }).webp().toFile(path.join(root, `chips/${id}/${half}-720.webp`));
+    }
+  }
+  return index;
+}
+
+test('one picture that cannot be read does not stop the others from being published', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pairs-test-'));
+  const index = await indexWith(root, ['a', 'b', 'c']);
+  fs.writeFileSync(path.join(root, 'chips/b/after-720.webp'), 'half a pict');
+  fs.rmSync(path.join(root, 'chips/c/before-720.webp'));
+  const said = [];
+  const got = await writePairs(root, index, path.join(root, 'out'), '2026-12-27', (line) => said.push(line));
+  assert.deepEqual(got, { written: 1, missing: 2 });
+  assert.ok(!fs.existsSync(path.join(root, 'out', pair('b')))); // never half a file
+  assert.match(said.join(), /::warning::.*\bb\b/);
+  fs.rmSync(root, { recursive: true });
+});
+
+test('publishing stops when many pictures are missing, because a publish replaces everything that was there', () => {
+  assert.doesNotThrow(() => checkPairs({ written: 7800, missing: 12 }));
+  assert.throws(() => checkPairs({ written: 0, missing: 0 }), /no pictures/i);
+  assert.throws(() => checkPairs({ written: 7000, missing: 900 }), /900/);
+});
+
+test('a before picture taken after the clearing began is not shown as one', () => {
+  const place = (before) => ({ first_seen: '2025-10-24', chips: { before: { date: before }, after: { date: '2026-10-01' } } });
+  assert.equal(hasPictures(place('2025-10-23')), true);
+  assert.equal(hasPictures(place('2025-10-24')), false);
+  assert.equal(hasPictures({ first_seen: '2025-10-24', chips: { missing: true } }), false);
+  assert.equal(hasPictures({ first_seen: '2025-10-24', chips: null }), false);
 });

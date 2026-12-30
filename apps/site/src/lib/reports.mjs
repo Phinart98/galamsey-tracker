@@ -194,7 +194,7 @@ export const namesSomeone = (title) => NAME.test(title);
 
 const plain = (s) => s.toLowerCase().replace(/[-/]/g, ' ').replace(/atiwa/g, 'atewa');
 /** Does the headline already say the place, so the line need not repeat it? */
-export const saysPlace = (title, { name }) => plain(title).includes(plain(districtCore(name)));
+export const saysPlace = (title, { name }) => ` ${plain(title).replace(/[^\p{L}\d]+/gu, ' ')} `.includes(` ${plain(districtCore(name)).replace(/[^\p{L}\d]+/gu, ' ').trim()} `);
 
 const cap = (s) => s.replace(/([-/])(\w)/g, (_, a, c) => a + c.toUpperCase());
 /** The place as the page prints it: "River Offin", "Atewa Forest", "Bole district", "Ashanti Region". */

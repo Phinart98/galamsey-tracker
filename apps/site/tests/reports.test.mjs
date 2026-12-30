@@ -132,6 +132,7 @@ test('the place is added only when the headline does not say it', () => {
   assert.ok(saysPlace('Raid in Atiwa Forest', { kind: 'forest', name: 'Atewa' }));
   assert.ok(saysPlace('Arrests in Mpohor-Fiase', { kind: 'district', name: 'Mpohor Fiase Municipal' }));
   assert.ok(!saysPlace('Pit collapses at Sefwi Datano', { kind: 'district', name: 'Bodi' }));
+  assert.ok(!saysPlace('Soldiers burn 12 machines today', { kind: 'river', name: 'Oda' }));
 });
 test('the preview picture is read from a story page, https only', () => {
   assert.equal(previewPicture('<meta property="og:image" content="https://a.com/x.jpg?w=1&amp;h=2" />'), 'https://a.com/x.jpg?w=1&h=2');

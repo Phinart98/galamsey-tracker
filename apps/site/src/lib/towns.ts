@@ -53,17 +53,17 @@ export function townKeys(rows: TownRow[]): string[] {
 }
 
 // The town meant by a link or a typed name: the exact key, else a town with exactly that name (spellings and
-// capitals aside), in the named district if one was given, the one with most cleared land if several. A partial
+// capitals aside), in the named district if one was given (never a
+// namesake somewhere else), the one with most cleared land if several. A partial
 // name finds nothing here: the list under the box is for those.
 export function findTown(rows: TownRow[], keys: string[], typed: string): number {
   const exact = keys.indexOf(typed);
   if (exact >= 0) return exact;
   const [, name, district] = typed.match(/^(.*?)(?:\s*\(([^)]*)\))?\s*$/) ?? [];
-  // In the named district first, then most cleared land
-  const score = ([, d, ha]: TownRow) => (district && fold(d ?? '') === fold(district) ? 1e9 : 0) + ha;
   let best = -1;
   rows.forEach((row, i) => {
-    if (matchRank(row[0], name ?? typed) === 0 && (best < 0 || score(row) > score(rows[best]))) best = i;
+    if (matchRank(row[0], name ?? typed) !== 0 || (district && fold(row[1] ?? '') !== fold(district))) return;
+    if (best < 0 || row[2] > rows[best][2]) best = i;
   });
   return best;
 }

@@ -111,13 +111,15 @@ export const pictureAlt = (side: 'before' | 'after', date: string) => (side === 
   : `Satellite image of the same place on ${date}`);
 
 // Why a place has no pictures. Most have simply not been tried yet, so never blame cloud unless we looked.
-export type NoPicture = 'cloudy' | 'pending';
+export type NoPicture = 'cloudy' | 'late' | 'pending';
 export const NO_PICTURE: Record<NoPicture, string> = {
   cloudy: 'No clear picture yet. Cloud or haze covered this place in every picture we checked.',
+  late: 'No clear picture from before the clearing yet, so there is nothing to compare.',
   pending: 'No pictures yet. New places get them within a week or two, the largest first.',
 };
 export function noPicture(p: Place): NoPicture {
-  return p.chips && 'missing' in p.chips ? 'cloudy' : 'pending';
+  if (!p.chips) return 'pending';
+  return 'missing' in p.chips ? 'cloudy' : 'late';
 }
 
 // Sharper pictures than ours, but often years older and undated in Maps: every link carries GOOGLE_NOTE nearby.

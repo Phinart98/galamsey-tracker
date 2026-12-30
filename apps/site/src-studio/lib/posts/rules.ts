@@ -7,10 +7,11 @@
 // 2. Every picture, outline and named place in a post is Likely galamsey: no licence to mine AND open water in or
 //    right beside the patch, as in mining pits. Posts call this "signs of mining", in plain words.
 import { active, hasPair, onePictureEach, placeById, summary, towns, type Chip, type Place, type Town } from '../../../src/lib/data';
-import { DAY_MS, PITCH_HA, longDate, nearText, noLicenceToMine, placeName } from '../../../src/lib/format';
+import { PITCH_HA, longDate, nearText, noLicenceToMine, placeName } from '../../../src/lib/format';
 import { SITE } from '../../../src/lib/site';
 import { outlines } from '../../../src/lib/outlines';
 import { compose } from '../compose';
+import { reviewedMonth, weekNo } from '../weeks';
 
 // One post: the picture plus the two things Philip copies (post text, image description)
 export interface Post {
@@ -28,9 +29,9 @@ export { SITE, compose, outlines };
 export const pitches = (ha: number) => Math.round(ha / PITCH_HA);
 export const dataDate = summary ? longDate(summary.data_date) : '';
 
-// A number that moves on by one each week of data, so the posts rotate places and wording without anyone
-// choosing: same data, same pick; next week, the next pick
-export const WEEK = summary ? Math.floor(Date.parse(summary.data_date) / (7 * DAY_MS)) : 0;
+// A number that moves on by one every Monday, so the posts rotate places and wording without anyone choosing: every
+// studio built in one week makes the same pick. (Counted from the data's own day it stood still or jumped by two)
+export const WEEK = weekNo(new Date());
 export const pick = <T>(list: T[], salt = 0): T => list[(WEEK + salt) % list.length];
 // For kinds that come round every `every` weeks: a number that moves on by one each time they do
 export const round = (every: number) => Math.floor(WEEK / every);
@@ -70,13 +71,10 @@ export const ranked = onePictureEach(townTotals, (r) => r.mine.filter(likelyLand
 export const lead = ranked.length ? ranked[WEEK % ranked.length] : undefined;
 export const second = ranked.length > 1 ? ranked[(WEEK + 1) % ranked.length] : undefined;
 
-// The month in review covers the last month the data covers to its end. `top` is its largest pictured patch,
-// which the New clearing post then skips, so the two never show the same place.
+// The month in review covers the month before this week's Friday (../weeks.ts). `top` is its largest pictured patch, which the New clearing post then skips, so the two never show the same place.
 export const reviewMonth = (() => {
   if (!summary) return null;
-  const dd = new Date(summary.data_date);
-  const lastDay = new Date(dd.getTime() + DAY_MS).getUTCDate() === 1;
-  const start = new Date(Date.UTC(dd.getUTCFullYear(), dd.getUTCMonth() - (lastDay ? 0 : 1), 1));
+  const start = reviewedMonth(new Date());
   const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1));
   const inMonth = unlicensed.filter((p) => { const t = Date.parse(p.first_seen); return t >= start.getTime() && t < end.getTime(); });
   return { start, inMonth, top: inMonth.filter(showable)[0] };

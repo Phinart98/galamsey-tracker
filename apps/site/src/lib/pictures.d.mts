@@ -6,3 +6,4 @@ export function hashId(id: string): number;
 export const PICTURE_SHARDS: number;
 export function shardOf(id: string): number;
 export function pictureBase(base: string, rel: string): string;
+export function hasPictures(p: { first_seen: string; chips?: unknown }): boolean;

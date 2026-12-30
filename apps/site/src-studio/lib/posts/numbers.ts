@@ -4,7 +4,7 @@ import { coverage, summary, type Licence } from '../../../src/lib/data';
 import { LICENCE_SHORT, NO_LICENCE_TO_MINE, PITCH_HA, count, hectares, nearText, num, pct, placeName, shortDate, tidyDistrict } from '../../../src/lib/format';
 import { barsPost, districtPost, licencePost, mapPost, ratePost, statPost } from '../designs';
 import * as words from '../words';
-import { SITE, compose, dataDate, districtTotals, likely, near, newest, photo, pick, pitches, reviewMonth, unlicensed, type Post } from './rules';
+import { SITE, compose, dataDate, districtTotals, likely, likelyLand, near, newest, photo, pick, pitches, reviewMonth, unlicensed, type Post } from './rules';
 import waterMap from '../../../src/data/water-map.json';
 
 export const numberPosts: Post[] = [];
@@ -71,7 +71,7 @@ if (districtsReady.length) {
     text: compose(words.district({
       name, ha: num(d.ha), pitches: num(pitches(d.ha)),
       standing: d.rank === 0 ? 'the district' : `one of the ${count(Math.min(5, districtTotals.length))} districts`,
-    }), [`${SITE}/map?district=${encodeURIComponent(d.district)}`]),
+    }), [`${SITE}/map?licence=alarm&district=${encodeURIComponent(d.district)}`]),
     render: () => districtPost({
       title: `${name}, ${standing}`,
       big: `${num(d.ha)} ha`,
@@ -89,7 +89,7 @@ if (byDistrict.length >= 5) {
   numberPosts.push({
     slug: 'districts', kind: 'Districts compared', title: 'The districts with the most land cleared with no licence to mine',
     alt: `Bars for the ${count(byDistrict.length)} districts with the most land cleared with no licence to mine: ${byDistrict.map((d) => `${tidyDistrict(d.district)} ${num(d.ha)} hectares`).join(', ')}.`,
-    text: compose(words.districts({ n: count(byDistrict.length), first: tidyDistrict(byDistrict[0].district), ha: num(byDistrict[0].ha), pitches: num(pitches(byDistrict[0].ha)) }), [`${SITE}/map`]),
+    text: compose(words.districts({ n: count(byDistrict.length), first: tidyDistrict(byDistrict[0].district), ha: num(byDistrict[0].ha), pitches: num(pitches(byDistrict[0].ha)) }), [`${SITE}/map?licence=alarm`]),
     render: () => barsPost({ title: 'Where the most land was cleared', line: `With no licence to mine, by district, in the 12 months leading up to ${dataDate}`, rows: byDistrict.map((d) => ({ label: tidyDistrict(d.district), value: d.ha, text: `${num(d.ha)} ha` })), sub: `From ${AREAS}.` }),
   });
 }
@@ -109,7 +109,7 @@ if (unlicensed.length) {
   numberPosts.push({
     slug: 'sizes', kind: 'Patch sizes', title: 'Small patches, a lot of land',
     alt: `Bars showing how many patches with no licence to mine there are of each size: ${rows.map((r) => `${r.label}, ${r.text}`).join('. ')}.`,
-    text: compose(words.sizes({ tenths: num(tenths), share: smallHa, many: small >= 2000 ? 'Thousands of' : 'Many', n: num(unlicensed.length) }), [`${SITE}/map`]),
+    text: compose(words.sizes({ tenths: num(tenths), share: smallHa, many: small >= 2000 ? 'Thousands of' : 'Many', n: num(unlicensed.length) }), [`${SITE}/map?licence=alarm`]),
     render: () => barsPost({ title: 'How big the patches are', big: `${tenths} in 10`, line: `patches with no licence to mine are under 5 hectares. They hold ${smallHa} of that land.`, rows, sub: `${num(unlicensed.length)} patches of 1 hectare or more with no licence to mine, in the 12 months leading up to ${dataDate}.` }),
   });
 }
@@ -119,7 +119,7 @@ if (unlicensed.length) {
   numberPosts.push({
     slug: 'map', kind: 'Where it is', title: 'Every patch with no licence to mine, on one map',
     alt: `A map of southern Ghana with ${num(unlicensed.length)} pink dots, one for each patch of land cleared with no licence to mine, bigger dots for bigger patches.`,
-    text: compose(words.dotsMap({ n: num(unlicensed.length) }), [`${SITE}/map`]),
+    text: compose(words.dotsMap({ n: num(unlicensed.length) }), [`${SITE}/map?licence=alarm`]),
     render: () => mapPost({ title: 'No licence to mine, one dot each', big: num(unlicensed.length), line: 'patches of land cleared in 12 months', sub: `Bigger dots are bigger patches. ${AREAS.charAt(0).toUpperCase() + AREAS.slice(1)}, in the 12 months leading up to ${dataDate}.`, frame: waterMap.frame, land: waterMap.land as number[][][][], abroad: waterMap.wide.abroad as number[][][][], dots: unlicensed.map((p) => ({ lon: p.lon, lat: p.lat, ha: p.ha })) }),
   });
 }
@@ -148,11 +148,12 @@ if (reviewMonth?.inMonth.length) {
   const smallShare = inMonth.filter((p) => p.ha < 2).length / inMonth.length;
   const spread = `across the ${count(coverage.length)} areas we cover${smallShare > 0.5 ? ', most under 2 hectares' : ''}`;
   // What the picture is: one of the month's patches, or (when none has a clear picture yet) a recent one
-  const which = top ? 'one of them, the largest with signs of mining' : 'a recent patch with signs of mining';
+  const largest = top && inMonth.find(likelyLand)?.id === top.id;
+  const which = top ? `one of them, ${largest ? 'the largest' : 'one of the largest'} with signs of mining` : 'a recent patch with signs of mining';
   numberPosts.push({
     slug: 'month', kind: 'Month in review', title: `${month} in review`,
     alt: `${num(ha)} hectares of land with no licence to mine first seen cleared in ${month}, in ${num(inMonth.length)} patches ${spread}.${shown ? ` A satellite picture of ${which}: ${hectares(shown.ha)} ${near(shown)}.` : ''}`,
-    text: compose(words.month({ month, ha: num(ha), n: num(inMonth.length) }), [`${SITE}/map?sort=new`]),
+    text: compose(words.month({ month, ha: num(ha), n: num(inMonth.length) }), [`${SITE}/map?licence=alarm&sort=new`]),
     render: () => statPost({ title: `${month} in review`, big: `${num(ha)} ha`, line: `newly cleared with no licence to mine, in ${num(inMonth.length)} patches ${spread}`, body: 'First seen by satellite that month. NASA confirms clearing over several weeks, so the number can still go up.', picture: shown?.chips.after, caption: shown ? `${top ? 'One of them, with signs of mining' : 'A recent patch with signs of mining'}: ${hectares(shown.ha)}, ${near(shown)}` : undefined }),
   });
 }

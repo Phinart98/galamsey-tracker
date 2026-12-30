@@ -122,6 +122,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
               <li>
                 <span class="p"><strong>{w.plant}</strong> on the {w.river}</span>
                 <span class="v">{num(w.ha)} ha</span>
+                {w.no_licence_ha != null && <span class="t">{num(w.no_licence_ha)} ha of it with no licence to mine</span>}
                 {PLANTS[w.plant] && <span class="t">Supplies {PLANTS[w.plant].supplies}</span>}
                 {PLANTS[w.plant]?.news.map((n) => (
                   <span class="n"><span class="when">{n.when}</span> {n.text} <Src id={n.src}>{n.outlet}</Src></span>

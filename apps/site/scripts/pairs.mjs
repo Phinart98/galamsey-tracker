@@ -26,16 +26,28 @@ export async function writePair(from, chips, root) {
 }
 
 // Every place with both pictures and not retired, a few at a time. Returns how many pairs were written and missed.
-export async function writePairs(from, index, root, dataDate) {
+// A picture that cannot be read is told and passed over: the rest must still be published.
+export async function writePairs(from, index, root, dataDate, say = console.log) {
   const cutoff = retiredBefore(dataDate);
   const todo = Object.values(index).filter((p) => p.chips?.before && p.chips?.after && (!cutoff || p.last_seen >= cutoff));
   let written = 0;
   let missing = 0;
   for (let i = 0; i < todo.length; i += 16) {
-    const done = await Promise.all(todo.slice(i, i + 16).map((p) => writePair(from, p.chips, root)));
+    const done = await Promise.all(todo.slice(i, i + 16).map((p) => writePair(from, p.chips, root).catch((e) => {
+      say(`::warning::The pictures of ${p.id} could not be read and are left out: ${e.message}`);
+      fs.rmSync(path.join(root, pairRel(p.chips.before.files['720.webp'])), { force: true });
+      return null;
+    })));
     for (const rel of done) rel ? written++ : missing++;
   }
   return { written, missing };
+}
+
+// A publish replaces everything that was there, so one with many pictures missing would take good ones down.
+const MOST_MISSING = 0.02;
+export function checkPairs({ written, missing }) {
+  if (!written) throw new Error('There are no pictures to publish: was pipeline/out restored?');
+  if (missing > MOST_MISSING * (written + missing)) throw new Error(`${missing} of ${written + missing} places have no pictures on disk. Nothing was published`);
 }
 
 // Shares the pairs in `dir` (chips/<id>/) out over one folder per picture project, by the same rule as the pages

@@ -10,7 +10,8 @@ export function getStaticPaths() {
   return bulletins.map((b) => ({ params: { month: b.month }, props: { s: b.summary, month: b.month } }));
 }
 const { s, month } = Astro.props as { s: Summary; month: string };
-const top = s.top_places.map((t) => placeById.get(t.id)).filter((p) => p !== undefined).slice(0, 10);
+// The size is that month's, like every number on this page
+const top = s.top_places.flatMap((t) => { const p = placeById.get(t.id); return p ? [{ ...p, ha: t.ha }] : []; }).slice(0, 10);
 ---
 <Base title={`${monthName(month)} record`} description={`${num(s.total_ha)} hectares cleared in the 12 months leading up to ${longDate(s.data_date)}. ${pct(s.no_licence_to_mine.share)} with no licence to mine.`}>
   <article class="wrap">

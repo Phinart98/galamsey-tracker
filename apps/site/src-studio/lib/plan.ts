@@ -8,6 +8,9 @@ import { status as runs } from '../../src/lib/data';
 import { DAY_MS } from '../../src/lib/format';
 import { viaGoogle } from './news-links';
 import { sharePosts, type Post } from './posts';
+import { mondayOf, weekNo } from './weeks';
+
+export { mondayOf };
 
 // Rivers with no Likely galamsey patch by them have no post, and the others take turns without them
 const RIVERS = ['river-pra', 'river-tano', 'river-offin', 'river-birim', 'river-bia', 'river-ankobra', 'river-anum', 'river-mansi', 'river-densu', 'river-oda', 'river-ayensu'];
@@ -33,11 +36,8 @@ const KIND: Record<string, string> = {
 };
 // Kinds whose picture or numbers name a place: made from Monday's data, so not shown before it arrives
 const NAMES_A_PLACE = new Set(['district', 'month', 'explain-pictures', 'water-test', 'plate', ...RIVERS, ...WATER.filter((k) => k !== 'plants'), ...PLACE]);
-const EPOCH = Date.UTC(2026, 0, 5); // a Monday: weeks are counted from here, so the lists never restart in January
 const FRESH_HOURS = 48; // a story older than this is not worth quoting
 const DAY = DAY_MS;
-
-const weekNo = (d: Date) => Math.floor((d.getTime() - EPOCH) / (7 * DAY));
 
 // The kind at this step of a list, skipping any the data could not make this week
 function fromList(list: string[], step: number, have: Set<string>, not = '') {
@@ -70,8 +70,6 @@ export interface Slot {
 
 // GitHub sometimes starts the Monday run hours late (9 hours on 2 November 2026)
 const ranToday = (d: Date) => String(runs.weekly?.last_success ?? '').slice(0, 10) === d.toISOString().slice(0, 10);
-
-export const mondayOf = (d: Date) => new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY);
 
 // The five weekdays from `monday`, seen from `today` (both at 00:00 UTC). `stories` are news posts, newest first
 export function week(monday: Date, today: Date, stories: Story[]): Slot[] {

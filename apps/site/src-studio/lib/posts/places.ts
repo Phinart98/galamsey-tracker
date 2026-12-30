@@ -19,8 +19,9 @@ if (summary) {
   const days = notMonth(since(60)).length ? 60 : 120;
   const months = days === 60 ? 'two' : 'four';
   const [fresh] = notMonth(since(days));
-  // When the month in review took the largest, this is the next one, and the words say so
-  const rank = fresh && since(days)[0]?.id !== fresh.id ? 'one of the largest patches' : 'the largest patch';
+  // The largest may have no picture yet, or be the month in review's, and then the words say so
+  const largest = likely.find((p) => Date.parse(p.first_seen) >= end - days * DAY_MS);
+  const rank = fresh && largest?.id !== fresh.id ? 'one of the largest patches' : 'the largest patch';
   if (fresh) {
     const where = placeName(fresh);
     placePosts.push({
@@ -65,7 +66,7 @@ if (plate.length === 12) {
   placePosts.push({
     slug: 'plate', kind: 'Twelve shapes', title: 'Twelve shapes of galamsey',
     alt: `Twelve black outlines of cleared patches, all at the same scale: ${plate.map((p) => `${hectares(p.ha)} ${near(p)}`).join(', ')}.`,
-    text: compose(words.twelveShapes(), [`${SITE}/map`]),
+    text: compose(words.twelveShapes(), [`${SITE}/map?likely=1`]),
     render: () => platePost({ title: 'Twelve shapes of galamsey', line: 'The largest patches with no licence to mine and signs of mining, traced from satellite data, all at one scale.', items: plate.map((p) => ({ rings: outlines.get(p.id)!, label: `${hectares(p.ha)}, ${nearLabel(p) ?? tidyDistrict(p.district ?? '')}` })) }),
   });
 }
@@ -101,7 +102,7 @@ if (tenTowns.length === 10) {
   placePosts.push({
     slug: 'towns', kind: 'Ten towns', title: 'Ten towns, ranked by land cleared with no licence to mine',
     alt: `A ranked table of ten towns by land cleared within 1 km with no licence to mine: ${tenTowns.map((r, i) => `${i + 1}, ${r.town.name}, ${num(r.town.ha)} hectares`).join('. ')}.`,
-    text: compose(words.tenTowns({ first: tenTowns[0].town.name, ha: hectares(tenTowns[0].town.ha) }), [`${SITE}/#towns`]),
+    text: compose(words.tenTowns({ first: tenTowns[0].town.name, ha: hectares(tenTowns[0].town.ha) }), [`${SITE}/#others`]),
     render: () => townsPost({ title: 'Ten towns, ranked', line: 'Land cleared within 1 km of each, with no licence to mine, in 12 months', rows: tenTowns.map((r) => ({ name: r.town.name, district: r.town.district ? tidyDistrict(r.town.district) : '', ha: `${num(r.town.ha)} ha` })), sub: `Up to ${dataDate}. Town points from OpenStreetMap, licences from the Minerals Commission's register.` }),
   });
 }
@@ -111,7 +112,7 @@ if (newest.length === 6) {
   placePosts.push({
     slug: 'sheet', kind: 'Newest patches', title: 'The six newest patches',
     alt: `Six satellite pictures of newly cleared land with signs of mining and no licence to mine: ${newest.map((p) => `${hectares(p.ha)} ${near(p)}`).join(', ')}.`,
-    text: compose(words.newest({ since: longDate(newest[5].first_seen) }), [`${SITE}/map?sort=new`]),
+    text: compose(words.newest({ since: longDate(newest[5].first_seen) }), [`${SITE}/map?likely=1&pics=1&sort=new`]),
     render: () => sheetPost({ title: 'The six newest patches', line: `Signs of mining and no licence to mine, 2 hectares or more, first seen between ${shortDate(newest[5].first_seen)} and ${shortDate(newest[0].first_seen)}.`, places: newest.map((p) => ({ label: `${hectares(p.ha)}, ${nearLabel(p) ?? 'unnamed place'}`, after: p.chips.after })) }),
   });
 }

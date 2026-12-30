@@ -138,11 +138,11 @@ export const month = (v: { month: string; ha: string; n: string }): Words => ({
 });
 
 // ---- Water ----
-export const cityWater = (v: { lead: string; ha: string; plants: string; tap: string; city: string }): Words => ({
+export const cityWater = (v: { lead: string; ha: string; plants: string; tap: string }): Words => ({
   full: [
     `${v.lead}\n\nUpstream, ${v.ha} hectares of land was cleared with no mining licence in 12 months. ${MUD}`,
     `${v.ha} hectares of land was cleared with no mining licence in 12 months, all of it on land that drains to ${v.plants}. ${v.tap}.\n\n${MUD}`,
-    `Water for taps in ${v.city} is treated at ${v.plants}.\n\nUpstream, satellites saw ${v.ha} hectares of land cleared with no mining licence in 12 months. ${MUD}`,
+    `Upstream of ${v.plants}, satellites saw ${v.ha} hectares of land cleared with no mining licence in 12 months.\n\n${v.tap}. ${MUD}`,
   ],
   short: `Upstream of ${v.plants}, ${v.ha} hectares of land was cleared with no mining licence in 12 months.`,
 });
@@ -155,8 +155,8 @@ export const allPlants = (v: { plant: string; river: string; ha: string }): Word
 // `stretch` is "5 km of the Birim at Kibi", or "5 km of the Pra, 53 km before the sea" when no town is close
 export const river = (v: { stretch: string; ha: string; patches: string }): Words => ({
   full: [
-    `This is ${v.stretch}, as seen by satellites.\n\nThe rings mark ${v.ha} hectares cleared within 1 km of the water in 12 months, with signs of mining and no licence to mine. ${DOWNSTREAM}`,
-    `${v.stretch}. Satellites saw ${v.ha} hectares cleared within 1 km of the water in 12 months: ${v.patches} with signs of mining and no licence to mine.\n\n${DOWNSTREAM}`,
+    `This is ${v.stretch}, as seen by satellites.\n\nThe rings mark ${v.patches} cleared in 12 months close to the water, ${v.ha} hectares in all, with signs of mining and no licence to mine. ${DOWNSTREAM}`,
+    `${v.stretch}. Close to the water, satellites saw ${v.patches} cleared in 12 months, ${v.ha} hectares in all, with signs of mining and no licence to mine.\n\n${DOWNSTREAM}`,
   ],
   short: `${v.stretch}. The rings mark ${v.ha} hectares cleared near the water, with signs of mining and no licence to mine.`,
 });

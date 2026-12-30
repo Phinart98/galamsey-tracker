@@ -1,11 +1,13 @@
 import { active, summary, type Place } from '../lib/data';
+import { noLicenceToMine } from '../lib/format';
 
 const FIELDS = ['id', 'ha', 'first_seen', 'last_seen', 'licence', 'near', 'near_km', 'district', 'lat', 'lon'] as const;
 // Every row repeats the data date, so a copy saved months ago still says how old it is
 const DATA_UP_TO = summary?.data_date ?? '';
-// Blank until the weekly job has measured the place (it only measures land with no licence to mine)
+// Blank until the weekly job has measured the place. It only measures land with no licence to mine, and `likely` is
+// also blank when the land has got one since
 const water = (p: Place) => (p.signs && 'water' in p.signs ? p.signs.water : null);
-const likely = (p: Place) => (water(p) == null ? null : p.likely_galamsey ? 'yes' : 'no');
+const likely = (p: Place) => (water(p) == null || !noLicenceToMine(p.licence) ? null : p.likely_galamsey ? 'yes' : 'no');
 // Town names come from OpenStreetMap, which anyone can edit. A text cell starting with = + - or @ would run as a
 // formula in Excel or Google Sheets, so it gets a leading apostrophe (numbers such as -1.9 are left alone)
 const safe = (v: unknown) => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v));

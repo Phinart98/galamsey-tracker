@@ -35,6 +35,8 @@ if (preview) {
 const build = crypto.randomUUID();
 const packed = await bundleSite(dist, { noindex: preview, build, counter: project === LIVE ? COUNTER : '' });
 console.log(`site: ${packed.pages} place pages and ${packed.cards} share cards in ${packed.bundles} bundles`);
+// A build that found no place index still succeeds, with an empty map
+if (project === LIVE && !packed.pages) throw new Error('The build has no place pages: was pipeline/out/places restored? Nothing was published');
 // Pages refuses more than 20,000 files per site: stop with a clear message before that happens
 const count = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(dir, e.name)) : 1), 0);
 const files = count(dist);

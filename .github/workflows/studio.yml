@@ -68,6 +68,18 @@ jobs:
           ALLOW_OLDER: ""
         run: bash .github/scripts/restore-release.sh "$SPREAD_TAG" "$SPREAD_FILE" pipeline/out || echo "No pictures over the years, so no such post today"
 
+      # New river pictures can come between weekly runs, with a course a little different from the one the saved places
+      # were matched to. Without this the posts of a new river are missing
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        if: steps.check.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Match the places to the newest river walks
+        if: steps.check.outputs.go == 'true'
+        working-directory: pipeline
+        run: uv sync && uv run python -m tracker.run rivers --places || echo "::warning::The places keep last week's spots on the rivers"
+
       - uses: actions/setup-node@v5
         if: steps.check.outputs.go == 'true'
         with:

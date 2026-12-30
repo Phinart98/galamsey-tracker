@@ -9,7 +9,7 @@ import { DAY_MS, closeTo, tidyDistrict } from '../../src/lib/format';
 import { isBadNews } from '../../src/lib/news-rules.mjs';
 import { districtFinder, officialArrested } from '../../src/lib/reports.mjs';
 import { townFinder } from '../../src/lib/town-match.mjs';
-import { viaGoogle } from './news-links';
+import { viaGoogle, worthPosting } from './news-links';
 import { newsPlacePost, showable, type Pictured, type Post } from './posts';
 
 const DAYS = 7;
@@ -84,7 +84,7 @@ async function load(): Promise<NewsItem[]> {
   const items = (await Promise.all(FEEDS.map(read))).flat()
     // Feeds are outside data: keep only web links, so a bad feed cannot put a script link on the page
     .filter((i) => i.title && /^https?:\/\//i.test(i.link) && URL.canParse(i.link) && Date.parse(i.date) >= lookBack)
-    .filter((i) => isBadNews(i.title) && !REPAIR.test(i.title) && !officialArrested(i.title))
+    .filter((i) => worthPosting(i) && isBadNews(i.title) && !REPAIR.test(i.title) && !officialArrested(i.title))
     // The same story from its newsroom and from Google News: the newsroom's own copy is kept
     .sort((a, b) => Number(viaGoogle(a.link)) - Number(viaGoogle(b.link)))
     .filter((i) => {

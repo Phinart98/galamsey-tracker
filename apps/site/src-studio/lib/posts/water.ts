@@ -44,7 +44,7 @@ CITIES.forEach((c, ci) => {
     kind: 'City water',
     title: `From this to your tap in ${c.city}`,
     alt: `${haText} hectares of land cleared with no licence to mine in 12 months, on the land that drains to ${c.name}.${shown ? ` A satellite picture of one cleared patch upstream, ${placeName(shown)}, with a line following the water from it` : ' A line follows the water'} down ${c.river.replace('The ', 'the ')} to ${c.plant} and to taps in ${c.city}.`,
-    text: compose(words.cityWater({ lead: c.lead, ha: haText, plants: c.name, tap: c.tap, city: c.city }), [`${SITE}/#mud`], WEEK + ci),
+    text: compose(words.cityWater({ lead: c.lead, ha: haText, plants: c.name, tap: c.tap }), [`${SITE}/#mud`], WEEK + ci),
     render: () => waterPost({
       title: `From this to your tap in ${c.city}`, big: haText,
       line: `cleared with no licence to mine in 12 months, on the land that drains to ${c.name}`,

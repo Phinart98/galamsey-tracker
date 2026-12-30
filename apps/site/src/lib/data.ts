@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { countedTiles, type NewAreas } from './added';
 import { count } from './format';
-import { retiredBefore } from './pictures.mjs';
+import { hasPictures, retiredBefore } from './pictures.mjs';
 
 const SITE = process.cwd();
 const REPO = path.resolve(SITE, '../..');
@@ -113,7 +113,7 @@ export const spreadPlaces = read<{ places: SpreadPlace[] }>(path.join(REPO, 'pip
 export const spreadLicensed = read<string[]>(path.join(DATA, 'spread-licensed.json'), []);
 
 export function hasPair(p: Place): p is Place & { chips: { before: Chip; after: Chip } } {
-  return !!p.chips && 'before' in p.chips;
+  return hasPictures(p);
 }
 
 export const active = places.filter((p) => p.active).sort((a, b) => b.ha - a.ha);

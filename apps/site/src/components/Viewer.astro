@@ -94,8 +94,13 @@
     };
 
     // The phone back button closes the viewer instead of leaving the page
-    const close = () => { if (history.state?.viewer) history.back(); else d.close(); };
-    addEventListener('popstate', () => { if (d.open) d.close(); });
+    // Going back takes a moment, so a second tap on Close must not go back twice and leave the page
+    let leaving = false;
+    const close = () => {
+      if (leaving) return;
+      if (history.state?.viewer) { leaving = true; history.back(); } else d.close();
+    };
+    addEventListener('popstate', () => { leaving = false; if (d.open) d.close(); });
     // Safari does not focus a tapped link, so the dialog would otherwise return focus to the page top
     d.addEventListener('close', () => opener?.focus());
 
