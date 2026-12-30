@@ -11,5 +11,5 @@ export function districtCore(district: string): string;
 export function regionsNamed(text: string): string[];
 export function officialArrested(title: string): boolean;
 export function namesSomeone(title: string): boolean;
-export function notMeasured(where: Where, shares: Record<string, number>, regionOf: Record<string, string>): boolean;
+export function notMeasured(where: Where, shares: Record<string, number>, regionOf: Record<string, string>, ha?: number): boolean;
 export function saysPlace(title: string, where: Where): boolean;

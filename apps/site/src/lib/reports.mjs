@@ -160,8 +160,10 @@ export const isGalamsey = (text) => /galamsey|illegal (?:small-scale )?(?:gold )
 // Under this share of a district, what we count is a sliver along its edge, so we do not measure the district
 const MEASURED = 0.01;
 /** Is the story from a place we do not measure? `shares` is how much of each district we count, `regionOf` maps a district
- * to its region. A river or forest is never marked: it can run through land we count and land we do not. */
-export function notMeasured({ kind, name }, shares, regionOf) {
+ * to its region. A river or forest is never marked: it can run through land we count and land we do not. `ha` is what the
+ * site shows for the place, and a place with hectares is never marked. */
+export function notMeasured({ kind, name }, shares, regionOf, ha = 0) {
+  if (ha > 0) return false;
   const measured = kind === 'district' ? [shares[name]] : kind === 'region' ? Object.keys(shares).filter((d) => regionOf[d] === name).map((d) => shares[d]) : [];
   return measured.length > 0 && measured.every((s) => s < MEASURED); // unknown is not under
 }

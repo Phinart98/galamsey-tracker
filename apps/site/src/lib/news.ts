@@ -75,7 +75,7 @@ const shares: Record<string, number> = read<any>(path.join(DATA, 'covered.geojso
 // The newsroom's headline leads. The place is added when the headline does not say it, and stands in for a headline that names someone
 export const stories = reports.map((r) => {
   const place = placeText(r.where), headline = r.title && !namesSomeone(r.title) ? r.title : null;
-  return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link), unmeasured: notMeasured(r.where, shares, regionOf) };
+  return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link), unmeasured: notMeasured(r.where, shares, regionOf, measured.find((p) => p.name === place)?.ha) };
 });
 export type Story = (typeof stories)[number];
 /** What we measured in a story's place. */

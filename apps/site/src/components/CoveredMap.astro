@@ -32,7 +32,7 @@ const labels = [
 <figure class="covered">
   <div class="frame">
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-labelledby="cov-title">
-      <title id="cov-title">Map of Ghana's regions. The land we count is filled in. It covers most of the south, except the south-east and the coast near Accra. Nothing north of it is counted, including the regions named on the map: {labels.map((l) => l.text).join(', ')}.</title>
+      <title id="cov-title">Map of Ghana's regions. The land we count is filled in. It covers most of the south, except the south-east and the coast near Accra. Nothing north of it is counted. The regions named on the map have galamsey reported on land we do not count: {labels.map((l) => l.text).join(', ')}.</title>
       {regions.map((r) => <path class="region" d={r.map(ring).join('')} />)}
       <path class="counted" fill-rule="evenodd" d={counted.flat().map(ring).join('')} />
       <path class="borders" d={regions.flat().map(ring).join('')} />

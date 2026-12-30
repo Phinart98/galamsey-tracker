@@ -180,6 +180,11 @@ test('a report from a place we measure, even in part, is not marked', () => {
   assert.equal(unmeasured('region', 'Western North'), false);
   assert.equal(unmeasured('region', 'Bono'), false);
 });
+test('a place is never marked when we show hectares there, even if we count only a sliver of it', () => {
+  const sliver = { kind: 'district', name: 'Kwahu Afram Plains South', region: null };
+  assert.equal(notMeasured(sliver, shares, names.districts, 0), true);
+  assert.equal(notMeasured(sliver, shares, names.districts, 3.2), false);
+});
 test('rivers and forests are never marked, nor anything when the shares are not known', () => {
   for (const [kind, name] of [['river', 'Black Volta'], ['river', 'Offin'], ['forest', 'Atewa']]) assert.equal(unmeasured(kind, name), false);
   assert.equal(unmeasured('district', 'Bole', {}), false);
