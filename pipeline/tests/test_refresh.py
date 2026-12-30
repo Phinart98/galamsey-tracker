@@ -127,6 +127,17 @@ def test_a_picture_from_before_the_place_last_grew_is_not_looked_for_again_every
     assert needs_chips(again, TODAY + dt.timedelta(days=91))
 
 
+def test_a_recent_picture_from_just_before_the_place_last_grew_is_replaced_when_it_grows_by_half(monkeypatch, tmp_path):
+    grew = TODAY - dt.timedelta(days=5)
+    clear = str(grew - dt.timedelta(days=3))
+    rec = {"first_seen": "2025-11-01", "last_seen": str(grew), "before": "2025-02-04", "after": "2026-04-30"}
+    got, _ = _retake(monkeypatch, tmp_path, rec, lambda start, end: clear if start < clear else None)
+    assert got["after"]["date"] == clear
+    same = {"active": True, "ha": got["ha"], "first_seen": "2025-11-01", "last_seen": str(TODAY), "chips": got}
+    assert not needs_chips(same, TODAY + dt.timedelta(days=7))
+    assert needs_chips({**same, "ha": 2 * got["ha"]}, TODAY + dt.timedelta(days=30))
+
+
 def test_a_before_picture_from_after_the_clearing_began_is_taken_again(monkeypatch, tmp_path):
     rec = {"first_seen": "2025-10-24", "last_seen": "2026-03-01", "ha": 10.0, "before": "2026-01-25", "after": "2026-10-01"}
     got, asked = _retake(monkeypatch, tmp_path, rec, lambda start, end: "2025-02-04")

@@ -26,7 +26,7 @@ WIDTHS = (720,)
 HTTP = {"GDAL_HTTP_TIMEOUT": "60", "GDAL_HTTP_CONNECTTIMEOUT": "20", "GDAL_HTTP_MAX_RETRY": "2",
         "GDAL_HTTP_RETRY_DELAY": "5", "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
 PLACE_BUDGET_S = 180
-MAX_BROKEN = 5  # Earth Search has a few broken files, but more than this one after another is our connection
+MAX_BROKEN = 2  # Earth Search has a few broken files, but more than this one after another is our connection
 # The scene cloud mask misses thick haze and broken cloud. Those look bright and grey, while mining
 # ground is bright but yellow or orange. Measured on 120 images: clear ones score 0 to 0.13 (grey
 # tailings), cloudy ones 0.22 (broken cloud), 0.34 and 0.91 (fog) (spike log section 14).
@@ -101,10 +101,12 @@ def search(bbox: list[float], start, end, max_items: int, cloud: tuple[int, int]
 def first_good(items, read: Callable, deadline: float = float("inf")):
     """(item, what `read` gives) for the first item it gives something for, or None. A broken file is passed over: one
     once ended a whole run (2026-10-25). Raises RasterioIOError (an OSError) when the connection looks lost, so the
-    place is not marked as having no clear day: many failures in a row, or nothing read at all."""
-    lost, in_a_row, any_read = None, 0, False
+    place is not marked as having no clear day: several failures in a row, or the time ran out on one."""
+    lost, in_a_row = None, 0
     for item in items:
         if time.monotonic() > deadline:
+            if in_a_row:
+                raise lost
             break
         try:
             got = read(item)
@@ -115,9 +117,7 @@ def first_good(items, read: Callable, deadline: float = float("inf")):
             continue
         if got is not None:
             return item, got
-        in_a_row, any_read = 0, True
-    if lost and not any_read:
-        raise lost
+        in_a_row = 0
     return None
 
 

@@ -2,6 +2,7 @@ import datetime as dt
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 from rasterio.errors import RasterioIOError
 
 from tracker import chips
@@ -208,7 +209,6 @@ def test_the_search_in_cloudier_scenes_asks_for_a_clear_middle(monkeypatch, tmp_
 def test_files_that_fail_one_after_another_are_the_connection_not_the_weather(monkeypatch):
     import datetime as dt
 
-    import pytest
     clear = np.full((8, 8, 3), 60, dtype=np.uint8)
 
     def look(*days):
@@ -229,14 +229,24 @@ def test_files_that_fail_one_after_another_are_the_connection_not_the_weather(mo
     assert look(*["broken", "cloudy"] * 6, "clear")[1] is clear  # and so are more, when others between them can be read
     with pytest.raises(OSError):  # which leaves the place for the next run
         look(*many, "clear")
-    with pytest.raises(OSError):  # not one could be read, so nothing is known about the weather
-        look("broken")
+    with pytest.raises(OSError):  # the connection went after some cloudy days, so the rest are not known to be cloudy
+        look(*["cloudy"] * 7, *["broken"] * 3)
+    assert look("broken") is None  # one damaged file is no lost connection, so find_newer goes on to its wider search
     monkeypatch.setattr(chips, "PLACE_BUDGET_S", -1)
     assert look("clear") is None  # out of time, with nothing broken
 
 
+def test_time_running_out_on_a_file_that_would_not_load_is_not_a_cloudy_place(monkeypatch):
+    clock = iter([0, 200])  # the first file stalls until the time is up
+
+    def stalls(item):
+        raise RasterioIOError("timed out")
+    monkeypatch.setattr(chips.time, "monotonic", lambda: next(clock))
+    with pytest.raises(OSError):
+        chips.first_good(["a", "b"], stalls, deadline=180)
+
+
 def test_a_run_cut_short_keeps_its_pictures_even_when_the_twentieth_place_had_none(monkeypatch, tmp_path):
-    import pytest
     places = {f"p{n:02d}": {"ha": 100.0 - n} for n in range(25)}
     r = HarderRun(monkeypatch, tmp_path, places, clear={
         (k, half, "normal") for k in places if k != "p19" for half in ("before", "after")})
