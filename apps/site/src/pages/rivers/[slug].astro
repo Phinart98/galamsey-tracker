@@ -234,6 +234,13 @@ const data = {
   const size = () => {
     const pxPerM = river.clientWidth / (2 * D.half_m);
     rings.forEach(({ b, p }) => { const d = Math.max(24, 2 * Math.sqrt((p.ha * 1e4) / Math.PI) * pxPerM); b.style.width = b.style.height = `${d}px`; });
+    // Words lie over rings, but a ring they would mostly hide goes on top, so no patch is lost
+    const words = [...marks.querySelectorAll('.town, .edge, .tag, .tick, .zone span')].map((e) => e.getBoundingClientRect());
+    const hidden = rings.map(({ b }) => {
+      const q = b.getBoundingClientRect();
+      return words.some((w) => Math.max(0, Math.min(w.right, q.right) - Math.max(w.left, q.left)) * Math.max(0, Math.min(w.bottom, q.bottom) - Math.max(w.top, q.top)) > q.width * q.height * 0.5);
+    });
+    rings.forEach(({ b }, i) => b.classList.toggle('over', hidden[i]));
   };
   size();
   addEventListener('resize', size);
@@ -573,6 +580,7 @@ const data = {
   /* Words stay readable over a ring. A tap on words that are not a link still reaches the ring under them */
   .marks :global(:is(.town, .edge, .tag, .tick, .zone span)) { z-index: 1; }
   .marks :global(:is(.town, .edge, .tick, .zone, span.tag)) { pointer-events: none; }
+  .marks :global(:is(.ring.over, .ring.open, .ring:focus-visible)) { z-index: 2; }
 
   .end { max-width: 520px; margin: 0 auto; padding: 20px var(--gutter) 24px; background: var(--paper-2); }
   .end h2 { margin: 0 0 6px; font-size: 1.375rem; }
