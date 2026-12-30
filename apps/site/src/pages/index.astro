@@ -12,14 +12,16 @@ import { PLANTS } from '../lib/plants';
 import { plantOnRiver, rivers, thumbnail, tileUrl } from '../lib/rivers';
 import { stories } from '../lib/news';
 import { spreadsInTurn } from '../lib/spread';
+import type { DistrictRow } from '../lib/towns';
 import { addedLine } from '../lib/added';
-import { active, doorstep, summary, townsNear, water, where } from '../lib/data';
+import { active, activeDistricts, doorstep, summary, townsNear, water, where } from '../lib/data';
 import { Count, LICENCES, count, LICENCE_SENTENCE, haNum, hectares, longDate, num, pct, tidyDistrict } from '../lib/format';
 
 const [lead, ...villages] = doorstep(10);
 const districts = summary?.top_districts.slice(0, 8) ?? [];
 const districtMax = Math.max(...districts.map((d) => d.ha), 1);
 const tidy = (d: string | null) => (d ? tidyDistrict(d) : null);
+const searchDistricts = activeDistricts.map((d): DistrictRow => [d.name, tidyDistrict(d.name), Math.round(d.ha * 10) / 10, d.patches]);
 const pra = water.find((w) => w.plant === 'Daboase');
 const total = summary?.total_ha ?? 0;
 // The Pra walk's picture on the way in to the river walks
@@ -87,7 +89,7 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
 
     {spreadsInTurn.length > 0 && <YearsCarousel />}
 
-    <section class="band find" aria-labelledby="find" data-find hidden>
+    <section class="band find" aria-labelledby="find" data-find data-districts={JSON.stringify(searchDistricts)} hidden>
       <h2 id="find">Find a town or village</h2>
       <p class="intro">Look for a place you know. See how much land was cleared within 1 km of it in the last 12 months.</p>
       <label class="field">
@@ -187,12 +189,13 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
 <script>
   import { count } from '../lib/format';
   import { loadTowns } from '../lib/town-file';
-  import { matchRank } from '../lib/towns';
+  import { searchNames, type DistrictRow } from '../lib/towns';
   const box = document.querySelector<HTMLElement>('[data-find]');
   if (box) {
     const q = box.querySelector<HTMLInputElement>('[data-find-q]')!;
     const status = box.querySelector<HTMLElement>('[data-find-status]')!;
     const results = box.querySelector<HTMLUListElement>('[data-find-results]')!;
+    const districts = JSON.parse(box.dataset.districts!) as DistrictRow[];
     const fmt = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
     box.hidden = false;
     // Start loading the names early. A failure is forgotten (lib/once.ts), and the search says so if it happens again
@@ -209,25 +212,27 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
         return;
       }
       if (q.value !== term) return;
-      // The exact name first, then names that start with what was typed, then names that contain it, each by land cleared
-      const found = all.rows.map((r, i) => ({ r, key: all.keys[i], rank: matchRank(r[0], term) })).filter((m) => m.rank < 3)
-        .sort((a, b) => a.rank - b.rank || b.r[2] - a.r[2]).slice(0, 8);
-      status.textContent = found.length
-        ? ''
-        : 'No cleared land found within 1 km of a place with that name. It may be outside the areas we cover so far, or missing from OpenStreetMap.';
-      results.replaceChildren(...found.map(({ r: [, dist, ha, n], key }) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = `/map?town=${encodeURIComponent(key)}`;
-        const b = document.createElement('strong');
+      const found = searchNames(all.rows, districts, term);
+      status.textContent = found.named ? ''
+        : 'No cleared land found within 1 km of a town or village with that name. '
+          + (found.towns.length || found.districts.length ? 'The closest names we have are below.'
+            : 'There may be some further out, which the map shows. The place can also be outside the areas we cover so far, or missing from OpenStreetMap.');
+      const cleared = (ha: number, n: number, where: string) => `${fmt.format(ha)} ha cleared${where}, in ${count(n)} ${n === 1 ? 'patch' : 'patches'}. Opens ${n === 1 ? 'it' : 'them'} on the map.`;
+      const towns = found.towns.map((i) => {
+        const [, dist, ha, n] = all.rows[i], key = all.keys[i];
         // The key's name part, which tells apart two towns of the same name in one district (lib/towns.ts)
-        b.textContent = key.replace(/ \([^)]*\)$/, '');
-        a.append(b, dist ? `, ${dist}` : '');
-        const s = document.createElement('span');
-        s.textContent = `${fmt.format(ha)} ha cleared within 1 km, in ${count(n)} ${n === 1 ? 'patch' : 'patches'}. Opens them on the map.`;
-        li.append(a, s);
-        return li;
-      }));
+        return line(`/map?town=${encodeURIComponent(key)}`, key.replace(/ \([^)]*\)$/, ''), dist ? `, ${dist}` : '', cleared(ha, n, ' within 1 km'));
+      });
+      const wide = found.districts.map(([name, label, ha, n]) => line(`/map?district=${encodeURIComponent(name)}`, label, ' district', cleared(ha, n, '')));
+      // A town really called that comes first, else the district is the better answer
+      results.replaceChildren(...(found.named ? [...towns, ...wide] : [...wide, ...towns]));
+    }
+    function line(href: string, name: string, after: string, words: string) {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = href;
+      a.append(Object.assign(document.createElement('strong'), { textContent: name }), after);
+      li.append(a, Object.assign(document.createElement('span'), { textContent: words }));
+      return li;
     }
     q.addEventListener('input', search);
   }

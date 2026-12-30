@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import LabelKey from '../components/LabelKey.astro';
 import PlaceRow from '../components/PlaceRow.astro';
-import { active, coverage, hasPair, summary, tiles } from '../lib/data';
-import { count, district, longDate, num } from '../lib/format';
+import { active, activeDistricts, coverage, hasPair, summary, tiles } from '../lib/data';
+import { count, longDate, num, tidyDistrict } from '../lib/format';
 import maplibre from '../../.data/maplibre.json';
 
 const LIST = 60;
@@ -11,9 +11,7 @@ const bounds = Object.values(tiles).map((t) => t.bounds).filter(Boolean);
 const box = bounds.length
   ? [Math.min(...bounds.map((b) => b[0])), Math.min(...bounds.map((b) => b[1])), Math.max(...bounds.map((b) => b[2])), Math.max(...bounds.map((b) => b[3]))]
   : [-3.3, 4.7, -0.3, 7.5];
-const counts = new Map<string, number>();
-for (const p of active) if (p.district) counts.set(p.district, (counts.get(p.district) ?? 0) + 1);
-const districts = [...counts].map(([raw, n]) => ({ raw, n, label: district({ district: raw } as any)! }))
+const districts = activeDistricts.map((d) => ({ raw: d.name, n: d.patches, label: tidyDistrict(d.name) }))
   .sort((a, b) => a.label.localeCompare(b.label));
 // One row of each kind, cloned by the filter script so its rows match the built ones exactly
 const withPic = active.find(hasPair);
@@ -130,7 +128,7 @@ const withoutPic = active.find((p) => !hasPair(p));
 
 <script>
   import type { Map as MLMap, GeoJSONSource, ExpressionSpecification } from 'maplibre-gl';
-  import { LICENCE_SHORT, NO_LICENCE_TO_MINE, NO_PICTURE, googleMaps, hectares, longDate, num, pictureAlt, shortDate, type NoPicture } from '../lib/format';
+  import { LICENCE_SHORT, NO_LICENCE_TO_MINE, NO_PICTURE, googleMaps, hectares, keepKm, longDate, num, pictureAlt, shortDate, type NoPicture } from '../lib/format';
   import { json, once } from '../lib/once';
   import { pairFigure } from '../lib/pair-figure';
   import { SIZES, nearestCircle } from '../lib/circles';
@@ -231,7 +229,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     const head = document.createElement('div');
     head.className = 'dhead';
     const h = document.createElement('h2');
-    h.textContent = title;
+    h.textContent = keepKm(title);
     const hide = document.createElement('button');
     hide.type = 'button'; hide.className = 'hide'; hide.textContent = 'Close';
     hide.addEventListener('click', unpick);
@@ -444,7 +442,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const title = `${hectares(p.ha)} cleared ${p.name}`;
     const a = li.querySelector<HTMLAnchorElement>('h3 a')!;
-    a.href = `/places/${p.id}/`; a.textContent = title;
+    a.href = `/places/${p.id}/`; a.textContent = keepKm(title);
     li.querySelector('.text p')!.textContent = `First seen ${longDate(p.first_seen)}.`;
     const tag = li.querySelector<HTMLElement>('.tag')!;
     tag.classList.toggle('alarm', NO_LICENCE_TO_MINE.includes(p.licence));
@@ -484,7 +482,7 @@ const withoutPic = active.find((p) => !hasPair(p));
   // What the filters found, or why they found nothing
   function countWords(ha: number, all: number, w: Wanted, townsFailed: boolean) {
     const n = shown.length;
-    if (town && n) return `${num(n)} ${n === 1 ? 'patch reaches' : 'patches reach'} within 1 km of ${town.key}, ${hectares(ha)}. A big patch can reach the ring even when its dot sits outside it.`;
+    if (town && n) return `${num(n)} ${n === 1 ? 'patch reaches' : 'patches reach'} within 1 km of ${town.key}. ${n === 1 ? 'The whole patch is' : 'Together, the whole patches are'} ${hectares(ha)}, and some of that can lie further out.`;
     if (n === all) return `Showing all ${num(all)} patches.`;
     if (n) return `${num(n)} of ${num(all)} patches match, ${hectares(ha)} in all.`;
     if (townsFailed) return 'The list of towns could not be loaded. Check your connection and try again.';

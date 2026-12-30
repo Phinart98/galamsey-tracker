@@ -21,6 +21,23 @@ export function matchRank(name: string, typed: string) {
   return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3;
 }
 
+// [name in the data, name to show, hectares, patches]
+export type DistrictRow = [string, string, number, number];
+
+// What the home page search finds: up to 8 towns (row numbers), the exact name first, then names that start with what
+// was typed, then names that contain it, each by land cleared. And up to 2 districts whose name starts with it: the
+// big mining towns (Obuasi, Tarkwa) often have no clearing right beside them, while their districts have a lot.
+// `named` is false when no town here is called that, only something like it
+export function searchNames(rows: TownRow[], districts: DistrictRow[], typed: string) {
+  const towns = rows.map((r, i) => ({ i, ha: r[2], rank: matchRank(r[0], typed) })).filter((m) => m.rank < 3)
+    .sort((a, b) => a.rank - b.rank || b.ha - a.ha).slice(0, 8);
+  return {
+    towns: towns.map((m) => m.i),
+    districts: districts.filter((d) => matchRank(d[1], typed) < 2).sort((a, b) => b[2] - a[2]).slice(0, 2),
+    named: towns.length > 0 && towns[0].rank < 2,
+  };
+}
+
 // What a town is called in links and the map's town filter: "Name (District)", the same from week to week.
 // OpenStreetMap has a few names more than once in one district. Two are told apart by where each lies from the
 // other ("Brofoyedru, north (Adansi North)"); three or more, or two on the same spot, are numbered from north to south.

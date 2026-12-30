@@ -10,7 +10,7 @@ import { CONTACT_EMAIL, mailto } from '../../lib/site';
 import { spreadAround, spreadHeading, yearOf } from '../../lib/spread';
 import { onRiver } from '../../lib/rivers';
 import { hasCard, hasPair, places, redirects, type Place } from '../../lib/data';
-import { GOOGLE_NOTE, LICENCE_SENTENCE, NO_PICTURE, noLicenceToMine, noPicture, coords, district, googleEarth, googleMaps, hectares, longDate, placeName } from '../../lib/format';
+import { GOOGLE_NOTE, LICENCE_SENTENCE, NO_PICTURE, noLicenceToMine, noPicture, coords, district, googleEarth, googleMaps, hectares, keepKm, longDate, placeName } from '../../lib/format';
 
 export function getStaticPaths() {
   const real = places.filter((p) => !redirects.has(p.id)).map((place) => ({ params: { id: place.id }, props: { place, to: null } }));
@@ -43,8 +43,7 @@ const around = place ? spreadAround(place) : undefined;
         description={`${hectares(place.ha)} of land cleared ${placeName(place)}, first seen by satellite on ${longDate(place.first_seen)}. ${LICENCE_SENTENCE[place.licence]}`}>
     <article class="wrap">
       <p class="crumb small"><a href="/map">All places</a></p>
-      {/* The distance stays on one line */}
-      <h1>{title.replace(/(\d) km /, '$1\u00a0km ')}</h1>
+      <h1>{keepKm(title)}</h1>
       <div class="grid">
         <div class="pic">
           {hasPair(place)

@@ -6,6 +6,8 @@ export const num = (n: number) => nf.format(Math.round(n));
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 // Small counts read better as words in a sentence
 export const count = (n: number) => WORDS[n] ?? num(n);
+// For headings: "3 km" never breaks between the number and the unit
+export const keepKm = (s: string) => s.replace(/(\d) km /, '$1\u00a0km ');
 export const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const Count = (n: number) => capital(count(n));
 export const pct = (share: number | null | undefined) => (share == null ? 'n/a' : `${Math.round(share * 100)}%`);

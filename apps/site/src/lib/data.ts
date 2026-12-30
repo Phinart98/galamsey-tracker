@@ -169,6 +169,13 @@ export const towns = townFile.towns;
     if (d < (best.get(id) ?? Infinity)) { best.set(id, d); p.close = t.name; }
   }
 }
+// Every district with a patch, with its hectares and patches
+export const activeDistricts = [...active.reduce((m, p) => {
+  if (!p.district) return m;
+  const d = m.get(p.district) ?? { name: p.district, ha: 0, patches: 0 };
+  d.ha += p.ha; d.patches += 1;
+  return m.set(p.district, d);
+}, new Map<string, { name: string; ha: number; patches: number }>()).values()];
 export const townsNear = summary?.towns_near ?? null;
 export const water = (summary?.water ?? []).slice().sort((a, b) => b.ha - a.ha);
 

@@ -51,6 +51,7 @@ const staleAtBuild = WEEKLY && (lastSuccess ? Date.now() - Date.parse(lastSucces
   <script is:inline>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
   </script>
+  <noscript><style is:inline>[data-theme-toggle], [data-open-map], [data-share], label:has([data-jump]) { display: none !important; }</style></noscript>
   <slot name="head" />
 </head>
 <body>
