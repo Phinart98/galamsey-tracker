@@ -2,6 +2,9 @@
 
 A patch keeps its id while its seed point (where it was first seen) stays inside it. When patches
 merge, the oldest id wins and the others become aliases that the site redirects.
+
+A place also keeps the day it was first seen. NASA drops a cleared spot about 365 days after it was cleared, so the
+earliest day still visible in a patch moves forward every week.
 """
 from collections.abc import Callable
 
@@ -69,9 +72,9 @@ def resolve_aliases(aliases: dict[str, str], active: set[str]) -> dict[str, str]
 
 def match_ids(new: gpd.GeoDataFrame, previous: gpd.GeoDataFrame | None,
               to_lonlat: Callable[[float, float], tuple[float, float]]) -> tuple[gpd.GeoDataFrame, dict[str, str]]:
-    """Assign ids and seed points to new patches; return them plus {old_id: surviving_id} aliases."""
+    """Assign ids, seed points and first-seen days to new patches; return them plus {old_id: surviving_id} aliases."""
     out = new.copy()
-    ids, seeds, aliases, used = [], [], {}, set()
+    ids, seeds, first, aliases, used = [], [], [], {}, set()
     seeds_prev = previous.to_crs(new.crs) if previous is not None and len(previous) else None
     # Old ids stay reserved, so a new patch never takes over an old place's page and pictures
     taken = set(seeds_prev.id) if seeds_prev is not None else set()
@@ -92,6 +95,7 @@ def match_ids(new: gpd.GeoDataFrame, previous: gpd.GeoDataFrame | None,
             winner = inside.iloc[0]
             ids.append(winner.id)
             seeds.append(winner.geometry)
+            first.append(min(winner.first_seen, row.first_seen))
             for loser in inside.iloc[1:].id:
                 aliases[loser] = winner.id
         else:
@@ -103,7 +107,8 @@ def match_ids(new: gpd.GeoDataFrame, previous: gpd.GeoDataFrame | None,
                 candidate, n = f"{base}-{n}", n + 1
             ids.append(candidate)
             seeds.append(seed)
+            first.append(row.first_seen)
         used.add(ids[-1])
-    out["id"] = ids
+    out["id"], out["first_seen"] = ids, first
     out["seed"] = gpd.GeoSeries(seeds, crs=new.crs, index=new.index)
     return out, aliases

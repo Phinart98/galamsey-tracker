@@ -85,3 +85,51 @@ def test_a_growth_retake_with_no_clear_picture_also_waits_three_months():
            "chips": _pictured(10.0, after="2026-06-01", checked="2026-10-22")}
     assert not needs_chips(rec, TODAY)
     assert needs_chips({**rec, "chips": _pictured(10.0, after="2026-06-01", checked="2026-07-01")}, TODAY)
+
+
+def _retake(monkeypatch, tmp_path, rec, clear):
+    """make_chips on one place that has pictures. clear(start, end) is the day of the picture found, or None."""
+    import json
+
+    import numpy as np
+
+    from tracker import run
+    old = {h: {"date": d, "files": {"720.webp": f"chips/a/{h}-720.webp"}} for h, d in (("before", rec.pop("before")), ("after", rec.pop("after")))}
+    rec = {"id": "a", "active": True, "ha": 20.0, "lon": -2.0, "lat": 6.0, "chips": {**old, "ha": 10.0}, **rec}
+    (tmp_path / "places").mkdir()
+    (tmp_path / "places" / "index.json").write_text(json.dumps({"a": rec}))
+    asked = []
+
+    def clearest(lon, lat, half_km, start, end):
+        asked.append((str(start), str(end)))
+        day = clear(str(start), str(end))
+        return day and (dt.date.fromisoformat(day), np.full((8, 8, 3), 90, dtype=np.uint8))
+
+    monkeypatch.setattr(run, "OUT", str(tmp_path))
+    monkeypatch.setattr(run.chips, "clearest", clearest)
+    run.make_chips(TODAY, limit=5)
+    return json.loads((tmp_path / "places" / "index.json").read_text())["a"]["chips"], asked
+
+
+def test_a_growing_place_with_no_clear_day_since_it_last_grew_gets_the_clearest_since_its_old_picture(monkeypatch, tmp_path):
+    rec = {"first_seen": "2025-11-01", "last_seen": "2026-10-19", "before": "2025-02-04", "after": "2026-04-30"}
+    got, asked = _retake(monkeypatch, tmp_path, rec, lambda start, end: "2026-08-02" if start < "2026-08-02" else None)
+    assert asked == [("2026-10-19", "2026-10-29"), ("2026-05-01", "2026-10-18")]
+    assert got["after"]["date"] == "2026-08-02" and got["before"]["date"] == "2025-02-04"
+
+
+def test_a_before_picture_from_after_the_clearing_began_is_taken_again(monkeypatch, tmp_path):
+    rec = {"first_seen": "2025-10-24", "last_seen": "2026-03-01", "ha": 10.0, "before": "2026-01-25", "after": "2026-10-01"}
+    got, asked = _retake(monkeypatch, tmp_path, rec, lambda start, end: "2025-02-04")
+    assert [end for _, end in asked] == ["2025-10-23"]  # only the before picture
+    assert got["before"]["date"] == "2025-02-04" and got["after"]["date"] == "2026-10-01"
+    assert got["ha"] == 10.0
+
+
+def test_a_wrong_before_picture_with_no_clear_day_waits_three_months(monkeypatch, tmp_path):
+    rec = {"first_seen": "2025-10-24", "last_seen": "2026-03-01", "ha": 10.0, "before": "2026-01-25", "after": "2026-10-01"}
+    got, _ = _retake(monkeypatch, tmp_path, rec, lambda start, end: None)
+    assert got["before"]["date"] == "2026-01-25" and "checked" not in got
+    again = {"active": True, "ha": 10.0, "first_seen": "2025-10-24", "last_seen": "2026-03-01", "chips": got}
+    assert not needs_chips(again, TODAY)
+    assert needs_chips(again, TODAY + dt.timedelta(days=91))

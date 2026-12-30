@@ -1,3 +1,4 @@
+import datetime as dt
 from types import SimpleNamespace
 
 import numpy as np
@@ -7,7 +8,7 @@ from tracker import chips
 
 
 def _item(name):
-    return SimpleNamespace(assets={"scl": SimpleNamespace(href=f"{name}/scl"), "visual": SimpleNamespace(href=f"{name}/rgb")})
+    return SimpleNamespace(datetime=dt.datetime(2026, 12, 1), assets={"scl": SimpleNamespace(href=f"{name}/scl"), "visual": SimpleNamespace(href=f"{name}/rgb")})
 
 
 def test_a_scene_whose_file_cannot_be_read_is_skipped_not_fatal(monkeypatch):
@@ -19,8 +20,9 @@ def test_a_scene_whose_file_cannot_be_read_is_skipped_not_fatal(monkeypatch):
         return np.full((3, 4, 4), 60, dtype=np.uint8)
 
     monkeypatch.setattr(chips, "_read", read)
-    assert chips.scene(_item("broken"), []) is None
-    assert chips.scene(_item("good"), []).shape == (4, 4, 3)
+    day = dt.date(2026, 12, 1)
+    monkeypatch.setattr(chips, "search", lambda *a: [_item("broken"), _item("good")])
+    assert chips.clearest(-2.0, 6.0, 0.8, day, day)[1].shape == (4, 4, 3)
 
 
 def test_a_network_failure_on_one_place_skips_it_and_the_run_carries_on(monkeypatch, tmp_path):
@@ -201,3 +203,46 @@ def test_the_search_in_cloudier_scenes_asks_for_a_clear_middle(monkeypatch, tmp_
     run.find_picture(rec, "before", run.dt.date(2026, 12, 29))
     run.look_harder([(rec, {"before": None, "after": None})], run.dt.date(2026, 12, 29), lambda: None)
     assert asked == [False, True]
+
+
+def test_files_that_fail_one_after_another_are_the_connection_not_the_weather(monkeypatch):
+    import datetime as dt
+
+    import pytest
+    clear = np.full((8, 8, 3), 60, dtype=np.uint8)
+
+    def look(broken, then):
+        items = [SimpleNamespace(datetime=dt.datetime(2026, 12, 1), n=n) for n in range(broken + 1)]
+
+        def scene(item, bbox, clear_middle=False):
+            if item.n < broken:
+                raise RasterioIOError("timed out")
+            return then
+        monkeypatch.setattr(chips, "search", lambda *a: items)
+        monkeypatch.setattr(chips, "scene", scene)
+        return chips.clearest(-2.0, 6.0, 0.8, dt.date(2026, 11, 1), dt.date(2026, 12, 1))
+
+    assert look(2, clear)[1] is clear  # a broken file or two is passed over
+    assert look(2, None) is None
+    with pytest.raises(OSError):  # which leaves the place for the next run
+        look(3, clear)
+
+
+def test_a_run_cut_short_keeps_its_pictures_even_when_the_twentieth_place_had_none(monkeypatch, tmp_path):
+    import pytest
+    places = {f"p{n:02d}": {"ha": 100.0 - n} for n in range(25)}
+    r = HarderRun(monkeypatch, tmp_path, places, clear={
+        (k, half, "normal") for k in places if k != "p19" for half in ("before", "after")})
+    found = r.run.chips.clearest
+
+    def killed(lon, *a, **kw):
+        if lon == -23.0:
+            raise KeyboardInterrupt
+        return found(lon, *a, **kw)
+    monkeypatch.setattr(r.run.chips, "clearest", killed)
+    import datetime as dt
+    import json
+    with pytest.raises(KeyboardInterrupt):
+        r.run.make_chips(dt.date(2026, 10, 5), limit=100)
+    saved = json.loads(r.path.read_text())
+    assert "after" in saved["p18"]["chips"] and saved["p19"]["chips"]["missing"]

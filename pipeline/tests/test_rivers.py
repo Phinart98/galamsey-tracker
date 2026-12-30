@@ -304,3 +304,17 @@ def test_a_clear_whole_day_is_enough(monkeypatch):
     read = _scenes(monkeypatch, [(np.full((100, 100), 80), np.ones((100, 100), bool))] * 5)
     _crop()
     assert len(read) == 1
+
+
+def test_a_place_past_the_end_of_a_walk_is_not_on_its_picture():
+    # 900 m beyond the last row, on the river's own line: nearest to the end, but the picture stops before it
+    lines = {"r": (SOUTH, SOUTH)}
+    past, on = rivers.river_places(gpd.GeoSeries([Point(600000, 599100).buffer(50), Point(600000, 600050).buffer(50)], crs=CRS), lines)
+    assert past[0]["in_picture"] is False
+    assert on[0]["in_picture"] is True
+
+
+def test_a_village_past_the_end_of_a_walk_is_left_out():
+    s = gpd.GeoDataFrame({"name": ["Past", "End"], "place": ["village", "village"]},
+                         geometry=[Point(600000, 599100), Point(600200, 599900)], crs=CRS)
+    assert [t["name"] for t in rivers.towns(s, SOUTH)] == ["End"]

@@ -31,7 +31,7 @@ def new_areas(clusters: gpd.GeoDataFrame, tiles: dict, added: dict[str, str | No
               today: dt.date) -> dict | None:
     """How much of the total lies in areas added lately, so nobody reads the added land as new clearing. `older` is the
     land the other tiles count (lon/lat): tiles overlap, and patches there were counted before."""
-    new = new_tiles(added, today)
+    new = [t for t in new_tiles(added, today) if t in tiles]  # `added` also remembers tiles switched off since
     if not new:
         return None
     here = clusters[clusters.tile.isin(new)]

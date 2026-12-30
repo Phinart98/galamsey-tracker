@@ -36,6 +36,7 @@ from tracker.jsonio import write_json
 
 STEP_M = 10            # one picture row (and column) per 10 m: Sentinel-2's pixel
 HALF_M = 1000          # 1 km either side of the river
+PAST_END_M = 250       # a patch or town this little beyond a walk's end still counts as beside it
 CHUNK_M = 2500         # one satellite crop per 2.5 km of picture
 CROP_HALF_KM = 2.3     # a crop 4.6 km across holds the band around its chunk even where the river bends
 MIDDLE_M = 1700        # the part of a crop the band can use: clouds outside it do not matter
@@ -124,6 +125,18 @@ def offset(line: LineString, pt: Point) -> float:
     """Metres across the river, positive to the right bank looking downstream: the left of the picture."""
     c, right = _frame(line, line.project(pt))
     return round(float(np.dot([pt.x - c[0], pt.y - c[1]], right)))
+
+
+def past_end(line: LineString, pt: Point) -> float:
+    """Metres a point lies beyond either end of the line, along it: everything out there is nearest to the end, and
+    would otherwise be put on the first or last row of the picture. 0 beside the line."""
+    d = line.project(pt)
+    if 0 < d < line.length:
+        return 0.0
+    end, inner = (0, 1) if d == 0 else (-1, -2)
+    xy = np.array(line.coords)
+    out = xy[end] - xy[inner]
+    return max(0.0, float(np.dot([pt.x, pt.y] - xy[end], out / np.hypot(*out))))
 
 
 def band_points(line: LineString, d: float) -> np.ndarray:
@@ -377,6 +390,7 @@ def towns(settlements: gpd.GeoDataFrame, line: LineString, water: LineString | N
     s = settlements[settlements["name"].notna()]
     d = s.distance(water)
     keep = ((s.place == "village") & (d < 1500)) | (s.place.isin(["city", "town"]) & (d < 5000))
+    keep &= s.geometry.apply(lambda pt: past_end(line, pt) <= PAST_END_M)
     s, d = s[keep], d[keep]
     lon, lat = TO_LL.transform(s.geometry.x.to_numpy(), s.geometry.y.to_numpy())
     # lon/lat: posts name a town only within 2 km of a patch on the ground (studio posts/rivers.ts)
@@ -389,7 +403,7 @@ def towns(settlements: gpd.GeoDataFrame, line: LineString, water: LineString | N
 def river_places(geoms: gpd.GeoSeries, rivers: dict) -> list[list[dict]]:
     """For each place, the walked rivers whose water is within 1 km of it, nearest first: picture km (the page's
     #km-N), bank offset, distance to the water, and whether it lies inside the 2 km picture (the river winds up to
-    about 500 m off the picture's middle, so a patch near the water can sit just past its edge)."""
+    about 500 m off the picture's middle, so a patch near the water can sit just past its edge or its end)."""
     geoms = geoms.reset_index(drop=True)
     out = [[] for _ in range(len(geoms))]
     for slug, (course, g) in rivers.items():
@@ -401,7 +415,7 @@ def river_places(geoms: gpd.GeoSeries, rivers: dict) -> list[list[dict]]:
             c = geoms.iloc[i].representative_point()
             off = offset(g, c)
             out[i].append({"slug": slug, "km": round(g.project(c) / 1000, 3), "off_m": off,
-                           "river_m": round(float(d)), "in_picture": abs(off) <= HALF_M})
+                           "river_m": round(float(d)), "in_picture": abs(off) <= HALF_M and past_end(g, c) <= PAST_END_M})
     return [sorted(o, key=lambda r: r["river_m"]) for o in out]
 
 

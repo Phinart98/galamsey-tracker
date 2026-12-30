@@ -1,7 +1,8 @@
-"""Reading and writing the pipeline's JSON files (the site reads several of them at build time)."""
+"""Reading and writing the pipeline's files (the site reads several of them at build time)."""
 import json
 import math
 import os
+from contextlib import contextmanager
 
 
 def read_json(path, default):
@@ -22,9 +23,25 @@ def jsonable(v):
     return v
 
 
-def write_json(path, obj):
+@contextmanager
+def whole(path):
+    """A temporary name to write to. It takes the place of `path` only once complete, so a run that is stopped halfway
+    leaves the old file, never half of a new one."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
+    try:
+        yield tmp
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+def write_bytes(path, data: bytes):
+    with whole(path) as tmp, open(tmp, "wb") as f:
+        f.write(data)
+
+
+def write_json(path, obj):
+    with whole(path) as tmp, open(tmp, "w", encoding="utf-8") as f:
         json.dump(jsonable(obj), f, ensure_ascii=False, indent=1, default=str, allow_nan=False)
-    os.replace(tmp, path)

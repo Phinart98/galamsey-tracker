@@ -30,14 +30,16 @@ NO_LICENCE_TO_MINE = (NONE, PROSPECTING)  # no licence at all, or only one to ex
 # The register held 1,058 usable licences in November 2026. Far fewer means the download came back incomplete,
 # and classifying with it would label licensed mines "no licence", so the run stops instead.
 MIN_USABLE = 800
+# The same for one kind missing on its own, at about half of what the register held in December 2026.
+MIN_EACH = {SMALL_SCALE: 250, PROSPECTING: 100, LARGE_SCALE: 90, RESTRICTED: 80}
 
 
 def licence_class(licence_type: str) -> str | None:
     t = licence_type.lower()
+    if "prospecting" in t or "reconnaissance" in t:  # first: one is a "Restricted Prospecting License"
+        return PROSPECTING
     if "restricted" in t:
         return RESTRICTED
-    if "prospecting" in t or "reconnaissance" in t:
-        return PROSPECTING
     if "small scale" in t:
         return SMALL_SCALE
     if "mining lease" in t:
@@ -70,6 +72,9 @@ def parse(geojson: dict) -> tuple[gpd.GeoDataFrame, int]:
 def check(licences: gpd.GeoDataFrame):
     if len(licences) < MIN_USABLE:
         raise RuntimeError(f"the licence register gave only {len(licences)} usable licences (expected {MIN_USABLE}+)")
+    held = licences.cls.value_counts()
+    if short := [f"{held.get(c, 0)} of the kind '{c}' (expected {n}+)" for c, n in MIN_EACH.items() if held.get(c, 0) < n]:
+        raise RuntimeError(f"the licence register gave only {', '.join(short)}")
 
 
 def classify(clusters: gpd.GeoDataFrame, licences: gpd.GeoDataFrame, min_share=MIN_SHARE):

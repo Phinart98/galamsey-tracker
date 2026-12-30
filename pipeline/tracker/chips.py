@@ -25,6 +25,7 @@ WIDTHS = (720,)
 HTTP = {"GDAL_HTTP_TIMEOUT": "60", "GDAL_HTTP_CONNECTTIMEOUT": "20", "GDAL_HTTP_MAX_RETRY": "2",
         "GDAL_HTTP_RETRY_DELAY": "5", "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
 PLACE_BUDGET_S = 180
+MAX_BROKEN = 2  # Earth Search has a few broken files, but more than this at one place is our connection
 # The scene cloud mask misses thick haze and broken cloud. Those look bright and grey, while mining
 # ground is bright but yellow or orange. Measured on 120 images: clear ones score 0 to 0.13 (grey
 # tailings), cloudy ones 0.22 (broken cloud), 0.34 and 0.91 (fog) (spike log section 14).
@@ -98,27 +99,32 @@ def search(bbox: list[float], start, end, max_items: int, cloud: tuple[int, int]
 
 def clearest(lon: float, lat: float, half_km: float, start: dt.date, end: dt.date, max_items: int = 40,
              cloud: tuple[int, int] = CLOUD, clear_middle: bool = False):
-    """The least cloudy usable true-colour crop between start and end, as (date, HxWx3 uint8) or None."""
+    """The least cloudy usable true-colour crop between start and end, as (date, HxWx3 uint8) or None. Raises
+    RasterioIOError (an OSError) when the connection fails, so the place is not marked as having no clear picture."""
     deadline = time.monotonic() + PLACE_BUDGET_S
     bbox = _bbox(lon, lat, half_km)
+    broken = 0
     for item in search(bbox, start, end, max_items, cloud):
         if time.monotonic() > deadline:
             return None
-        rgb = scene(item, bbox, clear_middle)
+        try:
+            rgb = scene(item, bbox, clear_middle)
+        except RasterioIOError:  # one broken file once ended a whole run (2026-10-25)
+            broken += 1
+            if broken > MAX_BROKEN:
+                raise
+            continue
         if rgb is not None:
             return item.datetime.date(), rgb
     return None
 
 
 def scene(item, bbox: list[float], clear_middle: bool = False) -> np.ndarray | None:
-    """The true-colour crop of one scene, or None if it is cloudy, hazy, has gaps or cannot be read. `clear_middle`
-    also refuses a cloud over the place itself."""
-    try:
-        if not usable_chip(_read(item.assets["scl"].href, bbox)[0]):
-            return None
-        rgb = np.moveaxis(_read(item.assets["visual"].href, bbox), 0, -1)
-    except RasterioIOError:  # a broken file on Earth Search once ended a whole run (2026-10-25)
+    """The true-colour crop of one scene, or None if it is cloudy, hazy or has gaps. `clear_middle` also refuses a cloud
+    over the place itself."""
+    if not usable_chip(_read(item.assets["scl"].href, bbox)[0]):
         return None
+    rgb = np.moveaxis(_read(item.assets["visual"].href, bbox), 0, -1)
     if (rgb.sum(axis=2) == 0).mean() > MAX_NODATA or hazy(rgb):
         return None
     if clear_middle and hazy(middle(rgb), MAX_GREY_MIDDLE):

@@ -55,3 +55,38 @@ def test_a_failed_read_is_retried(monkeypatch):
                                         {"href": f"https://x/{TITLE}_VEG-DIST-DATE.tif"}]}
     date = nasa.read_status_and_date(entry)[1]
     assert date.dtype == np.int32 and calls["n"] == 4
+
+
+def test_a_search_nasa_refuses_for_a_moment_is_asked_again(monkeypatch):
+    import pytest
+    import requests
+
+    from tracker import nasa
+
+    def answer(status):
+        r = requests.Response()
+        r.status_code = status
+        r._content = b'{"feed": {"entry": [{"title": "a"}]}}'
+        return r
+
+    waits = []
+    monkeypatch.setattr(nasa.time, "sleep", waits.append)
+    today = dt.date(2026, 12, 30)
+
+    def search(*answers):
+        left = list(answers)
+
+        def get(*a, **kw):
+            r = left.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        monkeypatch.setattr(nasa.requests, "get", get)
+        return nasa.search("x", "y", today, today)
+
+    assert search(answer(503), requests.ConnectionError("dropped"), answer(200)) == [{"title": "a"}]
+    assert len(waits) == 2
+    with pytest.raises(requests.HTTPError):  # our own mistake: asking again cannot help
+        search(answer(400))
+    with pytest.raises(requests.HTTPError):
+        search(*[answer(503)] * 9)

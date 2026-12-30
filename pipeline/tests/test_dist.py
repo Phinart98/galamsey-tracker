@@ -90,10 +90,10 @@ def test_reading_days_cross_the_new_year():
 
 def test_a_point_is_recomputed_only_when_its_tiles_change_or_a_new_reading_has_arrived():
     from tracker.run import needs_point
-    point = {"settled": True, "covered": ["T30NXM"], "readings": 3}
+    point = {"settled": True, "covered": ["T30NXM"], "readings": 3, "granules": ["g"] * 3}
     assert not needs_point(point, ["T30NXM"], readings=3)
     assert needs_point(point, ["T30NXM", "T30NXN"], readings=3)
-    waiting = {"settled": False, "covered": ["T30NXM"], "readings": 2}
+    waiting = {"settled": False, "covered": ["T30NXM"], "readings": 2, "granules": ["g"] * 2}
     assert not needs_point(waiting, ["T30NXM"], readings=2)  # no new NASA reading since last week
     assert needs_point(waiting, ["T30NXM"], readings=3)
     assert needs_point({"settled": False, "covered": ["T30NXM"]}, ["T30NXM"], readings=1)  # written before readings were tracked

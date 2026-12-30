@@ -105,3 +105,27 @@ def test_only_inactive_places_saved_outside_ghana_are_abroad():
     # The last two were first seen just over the border, but a run counted them, so most of each is in Ghana. The
     # second stopped growing since, and still keeps its page
     assert abroad(index, ghana) == {"gone"}
+
+
+def test_a_place_keeps_the_day_it_was_first_seen_after_that_day_has_left_the_twelve_months():
+    prev = _gdf([{"id": "2025-11-a", "first_seen": "2025-11-01", "geometry": Point(50, 50)}])
+    new = _gdf([{"ha": 30.0, "first_seen": "2026-01-10", "geometry": box(0, 0, 300, 300)}])
+    out, _ = match_ids(new, prev, to_lonlat=lambda x, y: (0, 0))
+    assert out.iloc[0].first_seen == "2025-11-01"
+    # An earlier day than the saved one is news about the same place, and is kept too
+    out, _ = match_ids(new.assign(first_seen="2025-10-20"), prev, to_lonlat=lambda x, y: (0, 0))
+    assert out.iloc[0].first_seen == "2025-10-20"
+
+
+def test_merged_places_do_not_swap_ids_as_the_twelve_months_move_on():
+    prev = _gdf([{"id": "A", "first_seen": "2025-12-01", "geometry": Point(50, 50)},
+                 {"id": "B", "first_seen": "2025-12-20", "geometry": Point(250, 50)}])
+    won = []
+    for first_seen in ("2025-12-01", "2025-12-28", "2026-01-15"):
+        out, _ = match_ids(_gdf([{"ha": 40.0, "first_seen": first_seen, "geometry": box(0, 0, 300, 100)}]), prev,
+                           to_lonlat=lambda x, y: (0, 0))
+        won.append(out.iloc[0].id)
+        # what run.write_places saves: this week's seeds, and the old ones of places no longer on their own
+        prev = _gdf([{"id": r.id, "first_seen": r.first_seen, "geometry": r.seed} for r in out.itertuples()]
+                    + [r for r in prev.to_dict("records") if r["id"] not in set(out.id)])
+    assert won == ["A", "A", "A"]

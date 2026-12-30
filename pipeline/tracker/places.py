@@ -13,6 +13,7 @@ from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
 
 from tracker.config import HEADERS
+from tracker.jsonio import write_bytes
 from tracker.licences import NO_LICENCE_TO_MINE
 
 ADM2 = ("https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/GHA/ADM2/"
@@ -33,14 +34,12 @@ def _cached(path: str, fetch, max_age_days: int | None = None) -> str:
     if not os.path.exists(path) or stale:
         try:
             data = fetch()
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, RuntimeError) as e:  # RuntimeError: a file the map reader cannot open
             if not stale:
                 raise
             print(f"places: could not refresh {os.path.basename(path)} ({type(e).__name__}), keeping the saved copy")
             return path
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "wb") as f:
-            f.write(data)
+        write_bytes(path, data)
     return path
 
 
@@ -78,14 +77,21 @@ def settlements(cache_dir: str) -> gpd.GeoDataFrame:
     From Geofabrik's daily Ghana extract: the Overpass API returned 502 and its mirrors timed out (2026-10-25),
     and a cache made for one tile's area once left five newer tiles without town names.
     """
+    saved = os.path.join(cache_dir, "settlements_ghana.geojson")
+
     def fetch():
+        os.makedirs(cache_dir, exist_ok=True)
         pbf = os.path.join(cache_dir, "ghana.osm.pbf")
-        _download(GHANA_OSM, pbf)
         try:
-            return _read_osm_places(pbf).to_json().encode()
+            _download(GHANA_OSM, pbf)
+            found = _read_osm_places(pbf)
         finally:
-            os.remove(pbf)
-    return gpd.read_file(_cached(os.path.join(cache_dir, "settlements_ghana.geojson"), fetch, NAMES_MAX_AGE_DAYS))
+            if os.path.exists(pbf):
+                os.remove(pbf)
+        if os.path.exists(saved) and len(found) < len(gpd.read_file(saved)) / 2:
+            raise ValueError(f"the new list has only {len(found)} names")
+        return found.to_json().encode()
+    return gpd.read_file(_cached(saved, fetch, NAMES_MAX_AGE_DAYS))
 
 
 def name(clusters: gpd.GeoDataFrame, towns_and_villages: gpd.GeoDataFrame, district_polys: gpd.GeoDataFrame):

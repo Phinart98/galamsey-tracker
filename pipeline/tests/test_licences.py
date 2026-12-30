@@ -80,7 +80,27 @@ def test_a_register_with_far_fewer_licences_than_usual_stops_the_run():
     import pytest
 
     from tracker.licences import MIN_USABLE, check
-    rows = gpd.GeoDataFrame({"cls": [LARGE_SCALE] * MIN_USABLE}, geometry=[box(0, 0, 1, 1)] * MIN_USABLE, crs=4326)
+    kinds = ([SMALL_SCALE, SMALL_SCALE, PROSPECTING, LARGE_SCALE, RESTRICTED] * MIN_USABLE)[:MIN_USABLE]
+    rows = gpd.GeoDataFrame({"cls": kinds}, geometry=[box(0, 0, 1, 1)] * MIN_USABLE, crs=4326)
     check(rows)  # a full register passes
     with pytest.raises(RuntimeError):
         check(rows.iloc[: MIN_USABLE // 2])
+
+
+def test_a_licence_to_explore_is_never_read_as_one_to_quarry():
+    assert licence_class("Restricted Prospecting License (Ghanaian)") == PROSPECTING
+
+
+def test_a_register_without_its_mining_leases_stops_the_run():
+    import pytest
+
+    from tracker.licences import check
+    full = {SMALL_SCALE: 500, PROSPECTING: 200, LARGE_SCALE: 185, RESTRICTED: 163}  # December 2026
+
+    def register(**less):
+        cls = [c for c, n in {**full, **less}.items() for _ in range(n)]
+        return gpd.GeoDataFrame({"cls": cls}, geometry=[box(0, 0, 1, 1)] * len(cls), crs=4326)
+
+    check(register())
+    with pytest.raises(RuntimeError, match=LARGE_SCALE):
+        check(register(**{LARGE_SCALE: 0}))

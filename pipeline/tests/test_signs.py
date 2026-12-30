@@ -140,3 +140,21 @@ def test_a_place_refused_twice_by_the_picture_service_is_tried_again_and_kept(mo
     monkeypatch.setattr(run.signs, "reading", reading)
     run.make_signs(TODAY, limit=5, workers=1)
     assert _index(tmp_path)["a"]["signs"] == {"water": 0.2, "scene": "2026-09-01", "ha": 2.0}
+
+
+def test_files_that_fail_one_after_another_are_the_connection_not_a_cloudy_place(monkeypatch):
+    import pytest
+    from rasterio.errors import RasterioIOError
+    from shapely.geometry import box
+
+    def look(broken):
+        def one(item, poly):
+            if item < broken:
+                raise RasterioIOError("timed out")
+        monkeypatch.setattr(signs.chips, "search", lambda *a: list(range(6)))
+        monkeypatch.setattr(signs, "_scene_reading", one)
+        return signs.reading(box(-2, 6, -1.99, 6.01), "2026-05-01", TODAY)
+
+    assert look(2) is None
+    with pytest.raises(OSError):
+        look(3)

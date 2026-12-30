@@ -121,3 +121,45 @@ def test_the_trend_counts_each_month_by_the_same_rule_as_the_weekly_run(monkeypa
     points = json.loads((tmp_path / "trend.json").read_text())["points"]
     assert {m: (p["total_ha"], p["covered"]) for m, p in points.items()} == {
         "2024-01": (3, ["A", "B"]), "2024-02": (3, ["A", "B"])}
+
+
+def test_first_seen_days_lost_before_2027_come_back_once(monkeypatch, tmp_path):
+    import json
+
+    import geopandas as gpd
+    from shapely.geometry import Point
+
+    from tracker import run
+    (tmp_path / "places").mkdir()
+    (tmp_path / "places" / "first-seen.json").write_text(json.dumps({"a": "2025-10-23", "b": "2026-05-01", "gone": "2025-01-01"}))
+    monkeypatch.setattr(run, "DATA", str(tmp_path))
+    path = tmp_path / "seeds.geojson"
+    gpd.GeoDataFrame({"id": ["a", "b", "c"], "first_seen": ["2026-01-02", "2026-03-01", "2026-02-01"]},
+                     geometry=[Point(0, 0)] * 3, crs=4326).to_file(path, driver="GeoJSON")
+    saved = run.read_seeds(str(path))
+    assert saved.first_seen.tolist() == ["2026-01-02", "2026-03-01", "2026-02-01"]  # text, as everywhere else
+    assert run.restore_first_seen(saved).first_seen.tolist() == ["2025-10-23", "2026-03-01", "2026-02-01"]
+
+
+def test_a_month_with_a_reading_missing_for_one_tile_is_counted_again():
+    from tracker.run import needs_point
+    point = {"covered": ["A", "B"], "settled": True, "readings": 3, "granules": ["g"] * 6}
+    assert not needs_point(point, ["A", "B"], 3)
+    short = {**point, "granules": ["g"] * 5}
+    assert needs_point(short, ["A", "B"], 3)
+    # Made with the longer search, it stays short because NASA has nothing for that tile: once is enough
+    assert not needs_point({**short, "lookback_days": 45}, ["A", "B"], 3)
+
+
+def test_the_trend_looks_as_far_back_for_a_reading_as_the_weekly_run(monkeypatch, tmp_path):
+    import datetime as dt
+
+    from tracker import run
+    asked = []
+    monkeypatch.setattr(run, "DATA", str(tmp_path))
+    monkeypatch.setattr(run, "enabled_tiles", lambda: {"A": {}})
+    monkeypatch.setattr(run.nasa, "latest_per_tile", lambda bbox, day, back=12: asked.append(back) or {})
+    monkeypatch.setattr(run, "licence_layer", lambda today: None)
+    monkeypatch.setattr(run.zone, "load", lambda: None)
+    run.trend(dt.date(2024, 2, 5))
+    assert set(asked) == {run.LOOKBACK_DAYS}

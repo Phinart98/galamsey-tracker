@@ -158,3 +158,8 @@ def test_a_tile_switched_off_for_a_while_is_not_new_when_it_comes_back():
         s = {"tiles": tiles, "added": first_counted(tiles, s, dt.date(2027, 1, 4))}
     assert s["added"] == {"A": None, "B": "2026-06-01"}
     assert new_tiles(s["added"], dt.date(2027, 1, 4)) == []
+
+
+def test_a_new_tile_that_is_switched_off_again_does_not_stop_the_run():
+    got = _added([("B", -2.5, 3.0)], {**NEW, "GONE": "2027-01-01"})
+    assert got["names"] == ["Dormaa", "Suaman"] and got["since"] == "2027-01-04"

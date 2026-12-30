@@ -110,3 +110,49 @@ def test_a_patch_in_a_gap_between_districts_gets_the_nearest_one():
     towns = gpd.GeoDataFrame({"name": ["T"], "place": ["town"]}, geometry=[Point(0, 0)], crs=crs)
     _, _, district = places.name(clusters, towns, districts)
     assert district.tolist()[:3] == ["West", "West", "East"] and pd.isna(district.tolist()[3])
+
+
+def _saved_names(monkeypatch, tmp_path, n=4):
+    """A saved list of n towns, old enough to be downloaded again."""
+    import os
+    import time
+
+    def towns(n):
+        return gpd.GeoDataFrame({"name": [f"T{i}" for i in range(n)], "place": "town"},
+                                geometry=[Point(-1.78, 5 + i / 10) for i in range(n)], crs=4326)
+    monkeypatch.setattr(places, "_download", lambda url, path: open(path, "wb").close())
+    monkeypatch.setattr(places, "_read_osm_places", lambda pbf: towns(n))
+    places.settlements(str(tmp_path))
+    old = time.time() - (places.NAMES_MAX_AGE_DAYS + 1) * 86400
+    os.utime(tmp_path / "settlements_ghana.geojson", (old, old))
+    return towns
+
+
+def test_old_names_are_kept_when_the_new_file_is_damaged(monkeypatch, tmp_path):
+    _saved_names(monkeypatch, tmp_path)
+
+    def damaged(pbf):
+        gpd.read_file(__file__)  # what the real reader raises for a file that is not a map
+    monkeypatch.setattr(places, "_read_osm_places", damaged)
+    assert len(places.settlements(str(tmp_path))) == 4
+
+
+def test_old_names_are_kept_when_the_new_list_has_lost_most_of_them(monkeypatch, tmp_path):
+    towns = _saved_names(monkeypatch, tmp_path)
+    monkeypatch.setattr(places, "_read_osm_places", lambda pbf: towns(1))
+    assert len(places.settlements(str(tmp_path))) == 4
+    monkeypatch.setattr(places, "_read_osm_places", lambda pbf: towns(3))
+    assert len(places.settlements(str(tmp_path))) == 3
+
+
+def test_a_download_that_stops_halfway_leaves_nothing_behind(monkeypatch, tmp_path):
+    import pytest
+
+    def halfway(url, path):
+        with open(path, "wb") as f:
+            f.write(b"half")
+        raise OSError("dropped")
+    monkeypatch.setattr(places, "_download", halfway)
+    with pytest.raises(OSError):
+        places.settlements(str(tmp_path))
+    assert list(tmp_path.iterdir()) == []

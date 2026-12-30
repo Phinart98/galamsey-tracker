@@ -65,7 +65,7 @@ def _scene_reading(item, poly_ll) -> dict | None:
         green, transform, crs = _read(item.assets["green"].href, area_ll.bounds)
         swir16 = _read(item.assets["swir16"].href, area_ll.bounds, green.shape)[0]
         scl = _read(item.assets["scl"].href, area_ll.bounds, green.shape)[0]
-    except (RasterioIOError, KeyError):
+    except KeyError:  # a scene listed without one of the bands
         return None
     near = ~geometry_mask([transform_geom(4326, crs, mapping(area_ll))], green.shape, transform)
     if near.sum() < 5:
@@ -75,10 +75,18 @@ def _scene_reading(item, poly_ll) -> dict | None:
 
 
 def reading(poly_ll, since: str, today: dt.date, tries: int = 12) -> dict | None:
-    """The water reading from the clearest scene since `since` (first seen, or the start of a retake), or None."""
+    """The water reading from the clearest scene since `since` (first seen, or the start of a retake), or None. Raises
+    when the connection fails, as chips.clearest does."""
     bbox = list(poly_ll.buffer(0.002).bounds)
+    broken = 0
     for item in chips.search(bbox, since, today, 30)[:tries]:
-        r = _scene_reading(item, poly_ll)
+        try:
+            r = _scene_reading(item, poly_ll)
+        except RasterioIOError:
+            broken += 1
+            if broken > chips.MAX_BROKEN:
+                raise
+            continue
         if r:
             return r
     return None

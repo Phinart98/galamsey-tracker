@@ -10,6 +10,7 @@ import requests
 
 CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 DIST_ALERT = "OPERA_L3_DIST-ALERT-HLS_V1"
+SEARCH_WAITS = (5, 20, 60)  # seconds before asking again, when NASA's search is busy or the connection drops
 
 
 def gdal_env() -> dict:
@@ -26,13 +27,27 @@ def gdal_env() -> dict:
             "GDAL_HTTP_TIMEOUT": "120", "GDAL_HTTP_CONNECTTIMEOUT": "20"}
 
 
+def _ask(headers: dict, params: dict) -> requests.Response:
+    """One page of NASA's search. A refusal that is our own mistake (400) is not asked again."""
+    for wait in (*SEARCH_WAITS, None):
+        try:
+            r = requests.get(CMR, headers=headers, timeout=60, params=params)
+            r.raise_for_status()
+            return r
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError, requests.exceptions.ChunkedEncodingError) as e:
+            ours = isinstance(e, requests.HTTPError) and e.response.status_code != 429 and e.response.status_code < 500
+            if ours or wait is None:
+                raise
+            print(f"  NASA search: {type(e).__name__}, asking again in {wait} s", flush=True)
+            time.sleep(wait)
+
+
 def search(short_name: str, bbox: str, start: dt.date, end: dt.date, page_size: int = 2000) -> list[dict]:
     out, headers = [], {}
     while True:
-        r = requests.get(CMR, headers=headers, timeout=60, params={
+        r = _ask(headers, {
             "short_name": short_name, "bounding_box": bbox, "page_size": page_size, "sort_key": "-start_date",
             "temporal": f"{start}T00:00:00Z,{end}T23:59:59Z"})
-        r.raise_for_status()
         entries = r.json()["feed"]["entry"]
         out += entries
         after = r.headers.get("CMR-Search-After")
