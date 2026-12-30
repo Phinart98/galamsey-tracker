@@ -729,6 +729,156 @@
    "used_for": "The News page: what a changfan is",
    "status": "verified",
    "checked": "2026-12-28"
+  },
+  {
+   "id": "reported-bole",
+   "title": "Galamsey: NAIMOS arrests six illegal miners in follow-up operation at Bole",
+   "publisher": "Citi Newsroom, 29 Oct 2026",
+   "url": "https://www.citinewsroom.com/2026/10/galamsey-naimos-arrests-six-illegal-miners-in-follow-up-operation-at-bole/",
+   "link": "https://www.citinewsroom.com/2026/10/galamsey-naimos-arrests-six-illegal-miners-in-follow-up-operation-at-bole/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-kpali",
+   "title": "NAIMOS, security agencies raid illegal mining camps threatening Black Volta River in Savannah Region",
+   "publisher": "MyJoyOnline, 28 Aug 2026",
+   "url": "https://www.myjoyonline.com/naimos-security-agencies-raid-illegal-mining-camps-threatening-black-volta-river-in-savannah-region/",
+   "link": "https://www.myjoyonline.com/naimos-security-agencies-raid-illegal-mining-camps-threatening-black-volta-river-in-savannah-region/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-kintampo-2025",
+   "title": "Kintampo North MCE leads galamsey crackdown, four arrested on Black Volta",
+   "publisher": "3News, 21 Aug 2025",
+   "url": "https://3news.com/news/crime/kintampo-north-mce-leads-galamsey-crackdown-four-arrested-on-black-volta",
+   "link": "https://3news.com/news/crime/kintampo-north-mce-leads-galamsey-crackdown-four-arrested-on-black-volta",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-kintampo-2026",
+   "title": "MCE declares Kintampo a no-go area for illegal mining",
+   "publisher": "Adom Online, 8 Mar 2026",
+   "url": "https://www.adomonline.com/mce-declares-kintampo-a-no-go-area-for-illegal-mining/",
+   "link": "https://www.adomonline.com/mce-declares-kintampo-a-no-go-area-for-illegal-mining/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-banda",
+   "title": "NAIMOS arrests 44 suspected illegal miners, dismantles mining sites in Bono Region",
+   "publisher": "Adom Online, 14 Dec 2026",
+   "url": "https://www.adomonline.com/naimos-arrests-44-suspected-illegal-miners-dismantles-mining-sites-in-bono-region/",
+   "link": "https://www.adomonline.com/naimos-arrests-44-suspected-illegal-miners-dismantles-mining-sites-in-bono-region/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-wenchi",
+   "title": "5 illegal miners arrested, 4 excavators seized at Wenchi",
+   "publisher": "Graphic Online, 18 Jan 2025",
+   "url": "https://www.graphic.com.gh/news/general-news/5-illegal-miners-arrested-4-excavators-seized-at-wenchi.html",
+   "link": "https://www.graphic.com.gh/news/general-news/5-illegal-miners-arrested-4-excavators-seized-at-wenchi.html",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-wa-west",
+   "title": "Foundation launches project to tackle illegal mining in Wa West",
+   "publisher": "Ghana News Agency, 4 Nov 2025",
+   "url": "https://gna.org.gh/2025/11/foundation-launches-project-to-tackle-illegal-mining-in-wa-west/",
+   "link": "https://gna.org.gh/2025/11/foundation-launches-project-to-tackle-illegal-mining-in-wa-west/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-nadowli",
+   "title": "Nadowli-Kaleo appeals for Blue Water Guards to tackle galamsey on Black Volta",
+   "publisher": "GBC, 17 Nov 2025",
+   "url": "https://www.gbcghanaonline.com/general/nadowli-kaleo-galamsey/2025/",
+   "link": "https://www.gbcghanaonline.com/general/nadowli-kaleo-galamsey/2025/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-tilli",
+   "title": "73 illegal miners arrested in Tilli Forest",
+   "publisher": "Graphic Online, 4 Mar 2025",
+   "url": "https://www.graphic.com.gh/news/general-news/galamsey-73-illegal-miners-arrested-in-tilli-forest.html",
+   "link": "https://www.graphic.com.gh/news/general-news/galamsey-73-illegal-miners-arrested-in-tilli-forest.html",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-naaga",
+   "title": "Upper East Regional Minister leads operation to stop illegal mining",
+   "publisher": "Ghana News Agency, 18 May 2025",
+   "url": "https://gna.org.gh/2025/05/upper-east-regional-minister-leads-operation-to-stop-illegal-mining/",
+   "link": "https://gna.org.gh/2025/05/upper-east-regional-minister-leads-operation-to-stop-illegal-mining/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "reported-nangruma",
+   "title": "Stripping northern Ghana naked: illegal mining wreaking havoc on fragile vegetation cover",
+   "publisher": "Graphic Online, 19 Nov 2022",
+   "url": "https://www.graphic.com.gh/news/general-news/ghana-news-stripping-northern-ghana-naked-illegal-mining-wreaking-havoc-on-fragile-vegetation-cover.html",
+   "link": "https://www.graphic.com.gh/news/general-news/ghana-news-stripping-northern-ghana-naked-illegal-mining-wreaking-havoc-on-fragile-vegetation-cover.html",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "naimos-operations-2026",
+   "title": "1,970 chanfangs destroyed in 738 anti-galamsey operations in four months: NAIMOS",
+   "publisher": "Citi Newsroom, 22 Oct 2026",
+   "url": "https://www.citinewsroom.com/2026/10/1970-chanfangs-destroyed-in-738-anti-galamsey-operations-in-four-months-naimos/",
+   "link": "https://www.citinewsroom.com/2026/10/1970-chanfangs-destroyed-in-738-anti-galamsey-operations-in-four-months-naimos/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "none-oti",
+   "title": "President Mahama in Oti: \"I'm happy that there's no galamsey in Oti\"",
+   "publisher": "3News, 21 Nov 2026",
+   "url": "https://3news.com/news/politics/mahama-oti-iron-ore-nickel-chiefs-youth-consulted",
+   "link": "https://3news.com/news/politics/mahama-oti-iron-ore-nickel-chiefs-youth-consulted",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "none-volta-accra",
+   "title": "Volta, Gt. Accra identified as galamsey-free in national risk study",
+   "publisher": "Citi Newsroom, 11 Oct 2025",
+   "url": "https://www.citinewsroom.com/2025/10/volta-gt-accra-identified-as-galamsey-free-in-national-risk-study/",
+   "link": "https://www.citinewsroom.com/2025/10/volta-gt-accra-identified-as-galamsey-free-in-national-risk-study/",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "africa-center-map-2026",
+   "title": "Illegal mining in Ghana (map)",
+   "publisher": "Africa Center for Strategic Studies, July 2026",
+   "url": "https://africacenter.org/wp-content/uploads/2026/07/ghana-illegal-mining-map.pdf",
+   "link": "https://africacenter.org/wp-content/uploads/2026/07/ghana-illegal-mining-map.pdf",
+   "used_for": "/method#not-measured: reported or said about places we do not measure",
+   "status": "checked",
+   "checked": "2026-12-30"
   }
  ],
  "claims": [
@@ -1319,6 +1469,42 @@
    "status": "measured",
    "checked": "2026-12-29",
    "caveat": "The hectares leave out ground the older areas already covered. About 4 of 883 ha was in the old total, from patches on the edge between tiles"
+  },
+  {
+   "id": "reported-not-measured",
+   "text": "Newsrooms have reported galamsey in Savannah, Bono East, northern Bono, Upper West, Upper East and North East, on land we do not measure. NAIMOS listed the Northern operational area for 13 June to 30 September 2026. Officials or experts said Oti, Volta and Greater Accra have none, and one map marks places in Oti and Volta",
+   "where": "/method#not-measured, /map",
+   "evidence": [
+    "reported-bole",
+    "reported-kpali",
+    "reported-kintampo-2025",
+    "reported-kintampo-2026",
+    "reported-banda",
+    "reported-wenchi",
+    "reported-wa-west",
+    "reported-nadowli",
+    "reported-tilli",
+    "reported-naaga",
+    "reported-nangruma",
+    "naimos-operations-2026",
+    "none-oti",
+    "none-volta-accra",
+    "africa-center-map-2026"
+   ],
+   "status": "verified",
+   "checked": "2026-12-30",
+   "caveat": "Examples, each one opened and read. The searches named several districts at a time, so finding no report proves nothing. The Africa Center map gives no source per district and was read by eye (Krachi East, Hohoe). The consultant spoke of the original ten regions, when Oti was part of Volta"
+  },
+  {
+   "id": "north-tried",
+   "text": "Three ways of finding mining in the north did not work well enough",
+   "where": "/method#tried",
+   "evidence": [
+    "own-spike-log s44"
+   ],
+   "status": "measured",
+   "checked": "2026-12-30",
+   "caveat": "No scores on the site, and the other project is not named"
   }
  ]
 }

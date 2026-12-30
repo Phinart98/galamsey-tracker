@@ -157,6 +157,15 @@ export function whereFinder(districts) {
 /** Is the story about illegal mining at all? Search results and tags are looser than that. */
 export const isGalamsey = (text) => /galamsey|illegal (?:small-scale )?(?:gold )?min(?:ing|ers?)|NAIMOS/i.test(text);
 
+// Under this share of a district, what we count is a sliver along its edge, so we do not measure the district
+const MEASURED = 0.01;
+/** Is the story from a place we do not measure? `shares` is how much of each district we count, `regionOf` maps a district
+ * to its region. A river or forest is never marked: it can run through land we count and land we do not. */
+export function notMeasured({ kind, name }, shares, regionOf) {
+  const measured = kind === 'district' ? [shares[name]] : kind === 'region' ? Object.keys(shares).filter((d) => regionOf[d] === name).map((d) => shares[d]) : [];
+  return measured.length > 0 && measured.every((s) => s < MEASURED); // unknown is not under
+}
+
 const DAY = 864e5;
 /** The counts in a headline ("destroys 86 machines"), kept so two reports of one raid can be told to be the same. */
 export const countsIn = (title) => [...title.matchAll(/\b\d[\d,]*\b(?![- ]?(?:years?|months?|day)\b)/g)].map(([n]) => +n.replace(/,/g, '')).filter((n) => n > 9 && (n < 1990 || n > 2100));

@@ -6,7 +6,7 @@ import names from '../data/ghana-names.json';
 import reporting from '../data/reporting.json';
 import { active, hasPair, read, DATA, type Chip, type Place } from './data';
 import { noLicenceToMine } from './format';
-import { namesSomeone, placeText, saysPlace, type Where } from './reports.mjs';
+import { namesSomeone, notMeasured, placeText, saysPlace, type Where } from './reports.mjs';
 import { placesOn, rivers } from './rivers';
 
 // The newsroom's own preview picture of a story, as a small copy. A story without one is shown as text
@@ -69,10 +69,13 @@ const all: InNews[] = [...byPlace].map(([name, told]) => {
 export const pictured = all.filter((p): p is InNews & { picture: Pictured } => !!p.picture);
 export const measured = all.filter((p) => p.ha > 0).sort((a, b) => b.ha - a.ha);
 
+// How much of each district we count, written by the weekly run beside the outline
+const shares: Record<string, number> = read<any>(path.join(DATA, 'covered.geojson'), null)?.features[0].properties.districts ?? {};
+
 // The newsroom's headline leads. The place is added when the headline does not say it, and stands in for a headline that names someone
 export const stories = reports.map((r) => {
   const place = placeText(r.where), headline = r.title && !namesSomeone(r.title) ? r.title : null;
-  return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link) };
+  return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link), unmeasured: notMeasured(r.where, shares, regionOf) };
 });
 export type Story = (typeof stories)[number];
 /** What we measured in a story's place. */

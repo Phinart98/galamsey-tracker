@@ -81,12 +81,20 @@ def check_granules(tiles, granules: dict) -> dict:
     return {t: granules[t] for t in tiles}
 
 
-def covered(squares: dict, tiles: dict, forest) -> dict:
-    """The land that counts, as GeoJSON for the site's maps: simplified to 100 m, about 30 KB."""
+def counted_shares(land, districts) -> dict:
+    """{district: the share of it, 0 to 1, that is land we count}, so the site can say where we do not measure."""
+    shapes = districts.to_crs(WORK_CRS)
+    share = shapes.geometry.buffer(0).intersection(land.to_crs(WORK_CRS).iloc[0]).area / shapes.area
+    return {name: round(float(s), 3) for name, s in sorted(zip(shapes.district, share))}
+
+
+def covered(squares: dict, tiles: dict, forest, districts) -> dict:
+    """The land that counts, as GeoJSON for the site's maps: simplified to 100 m, about 40 KB."""
     land = gpd.GeoSeries([zone.outline(squares, tiles, forest)], crs=4326).to_crs(WORK_CRS).simplify(100).to_crs(4326)
+    land = land.set_precision(1e-4)
     return {"type": "FeatureCollection", "features": [{
-        "type": "Feature", "properties": {"tiles": sorted(squares)},
-        "geometry": mapping(land.set_precision(1e-4).iloc[0])}]}
+        "type": "Feature", "properties": {"tiles": sorted(squares), "districts": counted_shares(land, districts)},
+        "geometry": mapping(land.iloc[0])}]}
 
 
 def weekly(today: dt.date):
@@ -135,7 +143,7 @@ def weekly(today: dt.date):
         s["new_areas"] = new
     _write_json(os.path.join(DATA, "towns.json"), {"data_date": data_date, "radius_m": places.NEAR_M,
                                                    "towns": towns.round({"lat": 4, "lon": 4, "ha": 1, "no_licence_ha": 1}).to_dict("records")})
-    _write_json(os.path.join(DATA, "covered.geojson"), covered(squares, tiles, forest))  # beside the numbers it goes with
+    _write_json(os.path.join(DATA, "covered.geojson"), covered(squares, tiles, forest, district_polys))  # beside the numbers it goes with
     save_summary(s, today)
     return tile_status, data_date
 

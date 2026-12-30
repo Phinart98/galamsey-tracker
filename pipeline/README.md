@@ -17,7 +17,7 @@ Files in `data/` are small and committed. Larger files (the places index with re
 
 ## Coverage
 
-Only tiles listed with `"enabled": true` in `tiles.json` are processed, and only patches inside the forest zone (`forest_zone.geojson`, from RESOLVE Ecoregions 2017, cut at Ghana's border) count. A tile can have a `limit` (west, south, east, north) when only part of it passed the check, and `added`, the day it was switched on: for 90 days the site then says how much of the total lies in the added land. The land that counts is written to `data/covered.geojson`, which the map draws. Before a tile is switched on, a random sample of about 20 patches is checked by eye with before/after images, and the result is recorded in `tiles.json`. The method and its known limits are in `docs/validation/2026-10-data-spike.md`.
+Only tiles listed with `"enabled": true` in `tiles.json` are processed, and only patches inside the forest zone (`forest_zone.geojson`, from RESOLVE Ecoregions 2017, cut at Ghana's border) count. A tile can have a `limit` (west, south, east, north) when only part of it passed the check, and `added`, the day it was switched on: for 90 days the site then says how much of the total lies in the added land. The land that counts is written to `data/covered.geojson`, which the map draws, with the share of each district that counts. The News page uses the shares to say which reports come from places we do not measure. Before a tile is switched on, a random sample of about 20 patches is checked by eye with before/after images, and the result is recorded in `tiles.json`. The method and its known limits are in `docs/validation/2026-10-data-spike.md`.
 
 ## Running locally
 

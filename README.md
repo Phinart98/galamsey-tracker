@@ -25,7 +25,7 @@ The full method, its limits, and what was tried and dropped are on the site's [H
 - Who cleared the land or why. Farms, roads and building sites clear land too.
 - Clearing smaller than 1 hectare, or hidden by cloud in every picture for a year.
 - Mining on rivers, such as dredging from boats, because it removes no plants.
-- Anything outside the areas of the southern forest zone covered so far, listed in [`pipeline/tiles.json`](pipeline/tiles.json). Mining is reported in other places too, such as the savanna north, and is not covered.
+- Anything outside the areas of the southern forest zone covered so far, listed in [`pipeline/tiles.json`](pipeline/tiles.json). Mining is reported in other places too, such as the Savannah, Bono East and Upper East regions, and is not measured there. The [method page](https://galamseytracker.org/method#not-measured) lists examples with their sources.
 
 ## Repository layout
 

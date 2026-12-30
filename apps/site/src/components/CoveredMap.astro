@@ -1,0 +1,70 @@
+---
+// Ghana with the land we count filled in, drawn at build time as plain SVG. The outline is the one the weekly run writes, so a new
+// area shows by itself. The names are the regions the text beside it lists: galamsey is reported there and we do not measure it.
+import fs from 'node:fs';
+import path from 'node:path';
+import shapes from '../data/regions.json';
+import { DATA } from '../lib/data';
+import Src from './Src.astro';
+
+type Ring = number[][];
+const regions = Object.values(shapes) as Ring[][];
+const land = JSON.parse(fs.readFileSync(path.join(DATA, 'covered.geojson'), 'utf8')).features[0].geometry;
+const counted = (land.type === 'Polygon' ? [land.coordinates] : land.coordinates) as Ring[][];
+
+const [W, S, E, N] = [-3.42, 4.6, 1.36, 11.3];
+const K = Math.cos((((S + N) / 2) * Math.PI) / 180);
+const WIDTH = 400, scale = WIDTH / ((E - W) * K), HEIGHT = Math.round((N - S) * scale);
+const x = (lon: number) => +((lon - W) * K * scale).toFixed(1);
+const y = (lat: number) => +((N - lat) * scale).toFixed(1);
+const ring = (r: Ring) => `M${r.map(([lon, lat]) => `${x(lon)} ${y(lat)}`).join('L')}Z`;
+
+// Placed by hand, in the middle of the land they name
+const labels = [
+  { text: 'Upper West', lon: -2.17, lat: 10.4 },
+  { text: 'Upper East', lon: -0.73, lat: 10.78 },
+  { text: 'North East', lon: -0.85, lat: 10.34 },
+  { text: 'Savannah', lon: -1.78, lat: 9.1 },
+  { text: 'Bono East', lon: -0.75, lat: 7.75 },
+  { text: 'Bono', lon: -2.45, lat: 7.9 },
+];
+---
+<figure class="covered">
+  <div class="frame">
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-labelledby="cov-title">
+      <title id="cov-title">Map of Ghana's regions. The land we count is filled in. It covers most of the south, except the south-east and the coast near Accra. Nothing north of it is counted, including the regions named on the map: {labels.map((l) => l.text).join(', ')}.</title>
+      {regions.map((r) => <path class="region" d={r.map(ring).join('')} />)}
+      <path class="counted" fill-rule="evenodd" d={counted.flat().map(ring).join('')} />
+      <path class="borders" d={regions.flat().map(ring).join('')} />
+    </svg>
+    <div aria-hidden="true">
+      <span class="label on" style={`left:${(x(-1.75) / WIDTH) * 100}%;top:${(y(6.2) / HEIGHT) * 100}%`}>Land we count</span>
+      {labels.map((l) => <span class="label" style={`left:${(x(l.lon) / WIDTH) * 100}%;top:${(y(l.lat) / HEIGHT) * 100}%`}>{l.text}</span>)}
+    </div>
+  </div>
+  <figcaption>
+    <ul>
+      <li><span class="sw on"></span>Land we count</li>
+      <li><span class="sw"></span>Land we do not measure. The names are regions where galamsey is reported.</li>
+    </ul>
+    <p>Region borders from <Src id="geoboundaries-gha-adm2">geoBoundaries</Src>.</p>
+  </figcaption>
+</figure>
+
+<style>
+  .covered { margin: 20px 0 28px; display: grid; gap: 14px 28px; }
+  .frame { position: relative; max-width: 400px; }
+  svg { display: block; width: 100%; height: auto; }
+  .region { fill: var(--paper-2); stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: round; }
+  .counted { fill: var(--muted); }
+  .borders { fill: none; stroke: var(--paper-2); stroke-width: 0.8; opacity: 0.45; }
+  /* HTML, so the names stay readable at phone width */
+  .label { position: absolute; transform: translate(-50%, -50%); font-size: 0.875rem; font-weight: 700; line-height: 1.1; white-space: nowrap; background: var(--paper-2); padding: 0 3px; }
+  .label.on { background: var(--muted); color: var(--paper); }
+  ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; font-size: 0.9375rem; }
+  li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; line-height: 1.4; }
+  .sw { width: 16px; height: 16px; margin-top: 3px; background: var(--paper-2); border: 1px solid var(--muted); }
+  .sw.on { background: var(--muted); }
+  figcaption p { margin: 0; font-size: 0.8125rem; color: var(--muted); }
+  @media (min-width: 640px) { .covered { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: end; } }
+</style>

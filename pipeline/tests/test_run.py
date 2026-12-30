@@ -60,13 +60,18 @@ def test_the_covered_land_is_written_in_lon_lat_with_its_tiles():
 
     from tracker.run import WORK_CRS, covered
     square = gpd.GeoSeries([box(-3, 7, -2, 8)], crs=4326).to_crs(WORK_CRS).iloc[0]
-    got = covered({"B": square}, {"B": {"limit": [-3.3, 7.0, -2.6, 7.45]}}, box(-4, 6, 0, 9))
+    districts = gpd.GeoDataFrame({"district": ["In", "Half", "Out"]}, crs=4326, geometry=[
+        box(-2.9, 7.1, -2.7, 7.3), box(-2.8, 7.1, -2.4, 7.3), box(-2.4, 7.1, -2.2, 7.3)])
+    got = covered({"B": square}, {"B": {"limit": [-3.3, 7.0, -2.6, 7.45]}}, box(-4, 6, 0, 9), districts)
     [feature] = got["features"]
     land = shape(feature["geometry"])
-    assert got["type"] == "FeatureCollection" and feature["properties"] == {"tiles": ["B"]}
+    assert got["type"] == "FeatureCollection" and feature["properties"]["tiles"] == ["B"]
     assert land.contains(Point(-2.8, 7.3)) and not land.contains(Point(-2.4, 7.3))
     lon, lat = land.exterior.coords[0]
     assert (round(lon, 4), round(lat, 4)) == (lon, lat)
+    # How much of each district is counted, so the site can say where we do not measure
+    shares = feature["properties"]["districts"]
+    assert shares["In"] == 1 and abs(shares["Half"] - 0.5) < 0.01 and shares["Out"] == 0
 
 
 def test_a_month_that_is_over_keeps_its_record_when_what_we_count_changes(monkeypatch, tmp_path):

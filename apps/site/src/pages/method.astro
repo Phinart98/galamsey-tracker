@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CoveredMap from '../components/CoveredMap.astro';
 import LicenceTag from '../components/LicenceTag.astro';
 import LikelyTag from '../components/LikelyTag.astro';
 import Src from '../components/Src.astro';
@@ -79,18 +80,35 @@ const addedDay = summary?.added?.T30NVM;
       : <p class="muted">We are counting every month again to include the newest areas we cover. The chart comes back when that is done.</p>}
 
     <h2 id="covers">What it covers</h2>
-    <p>The tracker does not cover all of Ghana yet. So far it covers {coverage.length === 1 ? 'one area' : `${count(coverage.length)} areas`} of the southern gold belt:</p>
+    <p>The tracker does not cover all of Ghana yet. It counts clearing on the land filled in on this map, inside Ghana and in the forest zone.</p>
+    <CoveredMap />
+    <p>That land is made up of {coverage.length === 1 ? 'one area' : `${count(coverage.length)} areas`} of the southern gold belt:</p>
     <ul>
       {coverage.map((a) => <li>{a.charAt(0).toUpperCase() + a.slice(1)}</li>)}
     </ul>
-    <p>Within those areas we only count clearing inside Ghana, in the forest zone. Galamsey happens outside forests too. But north of the forest, in the Afram Plains, and on the coastal plain near Kasoa and Winneba, most of the clearing we looked at was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. Most of the southern gold belt lies in the forest zone, so this leaves out only a small share of the cleared land.</p>
-    <p>For the same reason the tracker does not cover the north of Ghana, such as the Upper East, where galamsey is also reported. The land there is savanna, with the same farm clearing and burning, so the method would need checking there first.</p>
-    <p>The tracker misses:</p>
+
+    <h3 id="not-measured">Where galamsey is reported and we do not measure it</h3>
+    <p>If our map is empty somewhere, that does not mean there is no galamsey there. Newsrooms have reported it in these regions, on land we do not measure:</p>
+    <dl class="reported">
+      <dt>Savannah</dt><dd>In <Src id="reported-bole">Bole district</Src> in October 2026, and at Kpali in <Src id="reported-kpali">Sawla-Tuna-Kalba district</Src> in August 2026.</dd>
+      <dt>Bono East</dt><dd>On the Black Volta in Kintampo North, in <Src id="reported-kintampo-2025">August 2025</Src> and again in <Src id="reported-kintampo-2026">March 2026</Src>.</dd>
+      <dt>Bono</dt><dd>North of the land we count, in <Src id="reported-banda">Banda district</Src> in December 2026 and at <Src id="reported-wenchi">Wenchi</Src> in January 2025.</dd>
+      <dt>Upper West</dt><dd>In <Src id="reported-wa-west">Wa West district</Src> and on the Black Volta in <Src id="reported-nadowli">Nadowli-Kaleo district</Src>, both in November 2025.</dd>
+      <dt>Upper East</dt><dd>In <Src id="reported-tilli">Tilli Forest</Src> in March 2025, and at Naaga in the <Src id="reported-naaga">Kassena-Nankana area</Src> in May 2025.</dd>
+      <dt>North East</dt><dd>At Nangruma, where five people died in a pit in <Src id="reported-nangruma">September 2022</Src>.</dd>
+    </dl>
+    <p>We gathered these in December 2026. They are examples, not a full list. For the Northern Region we found no report that names a place, but the government's task force against illegal mining, NAIMOS, <Src id="naimos-operations-2026">listed it</Src> in October 2026 among the areas where it had worked in the four months before.</p>
+    <p>Some regions are said to have none. The President said so about <Src id="none-oti">Oti</Src> in November 2026, and a security consultant said so about <Src id="none-volta-accra">Volta and Greater Accra</Src> in October 2025. One <Src id="africa-center-map-2026">map of illegal mining</Src> from July 2026 marks places in Oti and Volta all the same. We measure neither of those two, and only part of Greater Accra, so we cannot say who is right.</p>
+    <h3>Why we do not measure it there</h3>
+    <p>Satellites show us land that lost its plants, and most of the clearing we looked at north of the forest, in the Afram Plains and on the coastal plain near Kasoa and Winneba was not mining. It was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. We tried other ways to find mining in the north, and <a href="#tried">none worked well enough</a>.</p>
+
+    <h3 id="cannot-see">What we miss inside the land we count</h3>
     <ul>
-      <li>Clearing smaller than 1 hectare</li>
-      <li>Places hidden by cloud in every picture for a whole year</li>
       <li>Mining on rivers, such as dredging from boats, because it removes no plants. We are still looking for ways to spot more signs of galamsey like this.{CONTACT_EMAIL && <> If you have an idea, <a href="/about#help">tell us</a>.</>}</li>
-      <li>Old sites that stopped growing more than 12 months ago. A site that is still growing stays on the map, because its new edges are counted.</li>
+      <li>Narrow shafts, because most of the digging is under the ground.</li>
+      <li>Clearing smaller than 1 hectare.</li>
+      <li>Old pits that stopped growing more than 12 months ago. A site that is still growing stays on the map, because its new edges are counted.</li>
+      <li>Places hidden by cloud in every picture for a whole year.</li>
     </ul>
     {addedDay && <>
     <h3 id="changes">Changes to what we count</h3>
@@ -124,8 +142,9 @@ const addedDay = summary?.added?.T30NVM;
     <p>The picture beside a report is a small copy of the one the newsroom gives that story, and it links to the story. A program leaves out every picture when the headline says someone was hurt or killed, and any picture where it finds a face. It is careful, so it also leaves out some harmless ones. The films and longer stories were chosen by hand. {CONTACT_EMAIL && <>If a picture or story of yours should not be here, <a href="/about#help">tell us</a> and we take it down.</>}</p>
     <p>The hectares and the pictures from space are ours. The hectares are for the whole river, district or region. The pictures show one of the largest patches of likely galamsey in that district or along that river, so they may not show the spot in the story. <a href="/news">See the reports</a></p>
 
-    <h2>What we tried that did not work</h2>
+    <h2 id="tried">What we tried that did not work</h2>
     <ul>
+      <li><strong>Finding mining in the north.</strong> We tried three ways: looking for ground that stays bare through the rains, teaching a program from a year of satellite data, and using another project's computer detections. We checked each one against satellite pictures. Too many of the places they gave were not mining, or they missed too many we knew about.</li>
       <li><strong>Radar to see through clouds.</strong> We tested a published method that spots mining ponds in Sentinel-1 radar images. Checked against a published map of mining in Ghana, only about 6% of the pixels it flagged were mining. We do not use it.</li>
       <li><strong>River colour.</strong> We measured how muddy rivers look from space. The change from one picture to the next was bigger than the change from one year to the next, so it cannot show a trend. Rivers are brown in almost every clear picture.</li>
       <li><strong>NASA's yearly summary.</strong> NASA also publishes a yearly version of the same data. Its first year includes a backlog and its latest year is published before late clearing is confirmed, which made it look as if clearing had halved. We use the monthly method above instead.</li>
@@ -156,6 +175,10 @@ const addedDay = summary?.added?.T30NVM;
   p, li { margin: 0 0 14px; }
   ul { padding-left: 1.2em; }
   .facts { gap: 12px 20px; }
+  .reported { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; margin: 0 0 18px; }
+  .reported dt { font-weight: 700; }
+  .reported dd { margin: 0; }
+  @media (max-width: 480px) { .reported { grid-template-columns: minmax(0, 1fr); gap: 0; } .reported dd { margin-bottom: 12px; } }
   .labels { display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; margin: 0 0 18px; align-items: baseline; }
   .labels dd { margin: 0; }
   @media (max-width: 560px) { .labels { grid-template-columns: 1fr; gap: 4px; } .labels dd { margin-bottom: 10px; } }

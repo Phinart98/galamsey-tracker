@@ -6,7 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fromJson, fromRss, isPaywalled, ownLink, pick, previewPicture } from '../scripts/collect-news.mjs';
 import { copyNewsPictures } from '../scripts/news-pictures.mjs';
-import { countsIn, districtFinder, isReport, namesSomeone, placeText, sameEvent, saysPlace, whereFinder } from '../src/lib/reports.mjs';
+import { countsIn, districtFinder, isReport, namesSomeone, notMeasured, placeText, sameEvent, saysPlace, whereFinder } from '../src/lib/reports.mjs';
 import { standsAlone, townFinder } from '../src/lib/town-match.mjs';
 
 const names = JSON.parse(fs.readFileSync(new URL('../src/data/ghana-names.json', import.meta.url), 'utf8'));
@@ -164,4 +164,27 @@ test('only pictures that may be shown are copied, and old copies go', () => {
   assert.equal(copyNewsPictures(out, site, { reports: [{ link: 'x', title: 'Raid on Akonta Mining site' }] }), 0);
   assert.equal(copyNewsPictures(path.join(dir, 'none'), site), 0);
   fs.rmSync(dir, { recursive: true });
+});
+
+// Where we do not measure: from the share of each district's land that data/covered.geojson says we count
+const { districts: shares } = JSON.parse(fs.readFileSync(new URL('../../../data/covered.geojson', import.meta.url), 'utf8')).features[0].properties;
+const unmeasured = (kind, name, s = shares) => notMeasured({ kind, name, region: null }, s, names.districts);
+test('a report from a place we do not measure is marked', () => {
+  assert.equal(unmeasured('district', 'Bole'), true);
+  assert.equal(unmeasured('region', 'Savannah'), true);
+  assert.equal(unmeasured('region', 'Upper East'), true);
+});
+test('a report from a place we measure, even in part, is not marked', () => {
+  assert.equal(unmeasured('district', 'Dormaa Municipal'), false);
+  assert.equal(unmeasured('district', 'Berekum West'), false); // a third counted, and Amomaso lies in that part
+  assert.equal(unmeasured('region', 'Western North'), false);
+  assert.equal(unmeasured('region', 'Bono'), false);
+});
+test('rivers and forests are never marked, nor anything when the shares are not known', () => {
+  for (const [kind, name] of [['river', 'Black Volta'], ['river', 'Offin'], ['forest', 'Atewa']]) assert.equal(unmeasured(kind, name), false);
+  assert.equal(unmeasured('district', 'Bole', {}), false);
+  assert.equal(unmeasured('region', 'Savannah', {}), false);
+});
+test('every district a report can name has a share', () => {
+  assert.deepEqual(Object.keys(names.districts).filter((d) => !(d in shares)), []);
 });

@@ -23,7 +23,7 @@ const withoutPic = active.find((p) => !hasPair(p));
   <div class="sheet wrap">
     <aside class="margin">
       <h1>Every patch cleared in the last 12 months</h1>
-      <p class="muted small">Covers <a href="/method#covers">{coverage.length === 1 ? coverage[0] : `${count(coverage.length)} areas of the southern gold belt`}</a>.</p>
+      <p class="muted small">Covers <a href="/method#covers">{coverage.length === 1 ? coverage[0] : `${count(coverage.length)} areas of the southern gold belt`}</a>. An empty spot outside them does not mean there is no galamsey. <a href="/method#not-measured">See where else it is reported</a></p>
       {summary && (
         <dl class="facts small">
           <dt>Patches</dt><dd>{num(active.length)} of at least 1 hectare</dd>

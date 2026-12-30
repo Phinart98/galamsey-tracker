@@ -1041,3 +1041,18 @@ mouth: 8 m off for the Oda, 17 m for the Bonsa, 22 m for the Ayensu, 200 m for t
 
 **The neighbours on the maps.** Côte d'Ivoire and Togo are now drawn as land, not sea, and the two lagoons at the western border as water.
 Nothing is counted there.
+
+## 44. Where galamsey is reported and we do not measure it (30 December 2026)
+
+We searched the news for every region outside the land we count, and most districts by name, several to a search. Each source the site
+cites was opened and read, and is in docs/sources.json. Finding no report for a place proves nothing.
+
+**Reported:** Savannah, Bono East (Kintampo North, on the Black Volta), Bono north of 7.45 N, Upper West, Upper East and North East. For the Northern
+Region no report names a place. NAIMOS lists it among its operational areas.
+
+**The north.** Three ways of finding mining there were tried on 28 and 29 December and judged by eye: ground still bare in the rains, a simple model on
+yearly satellite data, and another project's detections. None passed the mark set before looking, so the north stays reported and not measured.
+
+**Share counted.** `data/covered.geojson` now holds the share of each of the 260 districts that is land we count. Under 1% is treated as not
+measured. A news story from such a district, or from a region where every district is under 1%, says so. Rivers and forests never do, because
+they can run through both.
