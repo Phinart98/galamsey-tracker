@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import base from '../../data/water-map.json';
-import { onwardOf, pictureSpan, riverBySlug, rivers, thumbnail, tileUrl, totals, type River } from '../../lib/rivers';
+import { downstreamOf, pictureSpan, riverBySlug, rivers, thumbnail, tileUrl, totals, type River } from '../../lib/rivers';
 import { ending } from '../../lib/rivers-geo';
 import { active } from '../../lib/data';
 import { count, hectares, pct } from '../../lib/format';
@@ -47,7 +47,7 @@ const names = lines.map((line, i) => {
 const item = (r: River) => {
   const t = totals(r.slug);
   // How many rivers its water still runs down: 1 for the Offin (into the Pra), 2 for the Oda (into the Offin)
-  const depth = onwardOf(r).length;
+  const depth = downstreamOf(r).filter((d) => riverBySlug.has(d.slug)).length;
   // A few towns spread down the river, the ones readers know
   const big = r.towns.filter((x) => x.place !== 'village' && Math.abs(x.off_m) < 2000);
   const names = big.length <= 3 ? big.map((x) => x.name)
@@ -55,15 +55,16 @@ const item = (r: River) => {
   return { r, t, depth, names, thumb: tileUrl(r, thumbnail(r)), label: ending(r).label };
 };
 // Each river goes with the one its water ends up in: the Oda with the Pra, the Mansi with the Ankobra
-const last = (r: River) => onwardOf(r).at(-1)?.river ?? r;
+const last = (r: River) => downstreamOf(r).at(-1) ?? r;
+const toSea = (r: River) => /sea/.test(last(r).ends);
 const family = rivers.filter((r) => last(r).slug === 'pra').map(item);
-const alone = rivers.filter((r) => last(r).slug !== 'pra' && ending(last(r)).kind === 'sea').map(item);
-const west = rivers.filter((r) => ending(last(r)).kind !== 'sea').map(item);
+const alone = rivers.filter((r) => last(r).slug !== 'pra' && toSea(r)).map(item);
+const west = rivers.filter((r) => !toSea(r)).map(item);
 const has = (slug: string) => riverBySlug.has(slug);
 const groups = [
   { title: 'The Pra and the rivers that join it', text: 'The Pra reaches the sea at Shama. A river that flows into another is set in below it, and its walk carries on down the next one.', list: family },
   { title: "In the west, towards Côte d'Ivoire", text: 'The Tano ends in a lagoon at the border. The Bia crosses the border, so we follow it only that far.', list: west },
-  { title: 'Other rivers that run to the sea', text: has('mansi') ? 'The Mansi flows into the Ankobra, so it is set in below it.' : null, list: alone },
+  { title: 'Other rivers that run to the sea', text: has('mansi') && has('ankobra') ? 'The Mansi flows into the Ankobra, so it is set in below it.' : null, list: alone },
 ].filter((g) => g.list.length);
 // How much of the cleared land these walks pass
 const all = active.reduce((a, p) => a + p.ha, 0);

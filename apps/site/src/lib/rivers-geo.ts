@@ -53,6 +53,14 @@ export function ending(r: { name: string; ends: string; joins_to: string | null 
   };
 }
 
+// The rivers a river's water runs down after its own end, by the river list (pipeline/rivers.json): the Offin and then
+// the Pra for the Oda
+export function downstream<T extends { slug: string; joins_to?: string | null }>(slug: string, list: T[]): T[] {
+  const to = list.find((r) => r.slug === slug)?.joins_to;
+  const next = to ? list.find((r) => r.slug === to) : undefined;
+  return next ? [next, ...downstream(next.slug, list)] : [];
+}
+
 // The way on from where a walk joins another river, down to the sea: "64 km down the Offin and 110 km down the Pra to the sea"
 export const downTo = (chain: { name: string; left: number }[]) =>
   `${chain.map((c) => `${Math.round(c.left)} km down the ${c.name}`).join(' and ')} to the sea`;

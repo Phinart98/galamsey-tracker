@@ -1,7 +1,8 @@
 // How a river walk ends, what joins it, and the way on from there to the sea
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { test } from 'node:test';
-import { downTo, ending, joinLine, startsAt } from '../src/lib/rivers-geo.ts';
+import { downTo, downstream, ending, joinLine, startsAt } from '../src/lib/rivers-geo.ts';
 
 const tano = { name: 'Tano', ends: 'the Tano Lagoon', joins_to: null };
 const bia = { name: 'Bia', ends: "the border with Côte d'Ivoire", joins_to: null };
@@ -36,4 +37,14 @@ test('the method page says how much land each walk starts with, read from the ri
   assert.equal(startsAt([r('Pra', 500), r('Oda', 1500)]), '500 km² (1,500 km² for the Oda)');
   assert.equal(startsAt([r('Bia', 3650), r('Pra', 500), r('Mansi', 200), r('Densu', 200), r('Oda', 1500), r('Ayensu', 200)]),
     '500 km² (200 km² for the Mansi, the Densu and the Ayensu, 1,500 km² for the Oda and 3,650 km² for the Bia)');
+});
+
+test('where a river ends up comes from the river list, not from pictures that may be older than a new walk', () => {
+  const list = JSON.parse(fs.readFileSync(new URL('../../../pipeline/rivers.json', import.meta.url), 'utf8'));
+  const ends = (slug) => downstream(slug, list).map((r) => r.slug);
+  assert.deepEqual(ends('oda'), ['offin', 'pra']);
+  assert.deepEqual(ends('mansi'), ['ankobra']);
+  assert.deepEqual(ends('anum'), ['pra']);
+  assert.deepEqual(ends('tano'), []);
+  assert.deepEqual(downstream('oda', [{ slug: 'oda', joins_to: 'offin' }]), []); // a river missing from the list
 });
