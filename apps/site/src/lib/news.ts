@@ -8,6 +8,7 @@ import { active, hasPair, read, DATA, type Chip, type Place } from './data';
 import { noLicenceToMine } from './format';
 import { namesSomeone, notMeasured, placeText, saysPlace, type Where } from './reports.mjs';
 import { placesOn, rivers } from './rivers';
+import { inSources } from './sources';
 
 // The newsroom's own preview picture of a story, as a small copy. A story without one is shown as text
 export interface Photo { src: string; w: number; h: number }
@@ -72,14 +73,18 @@ export const measured = all.filter((p) => p.ha > 0).sort((a, b) => b.ha - a.ha);
 // How much of each district we count, written by the weekly run beside the outline
 const shares: Record<string, number> = read<any>(path.join(DATA, 'covered.geojson'), null)?.features[0].properties.districts ?? {};
 
+// Every patch we counted in a district or region, licensed or not
+const countedIn = ({ kind, name }: Where) => active
+  .filter((p) => p.district && (kind === 'district' ? p.district === name : kind === 'region' && regionOf[p.district] === name))
+  .reduce((a, p) => a + p.ha, 0);
+
 // The newsroom's headline leads. The place is added when the headline does not say it, and stands in for a headline that names someone
 export const stories = reports.map((r) => {
   const place = placeText(r.where), headline = r.title && !namesSomeone(r.title) ? r.title : null;
-  return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link), unmeasured: notMeasured(r.where, shares, regionOf, measured.find((p) => p.name === place)?.ha) };
+  return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link), unmeasured: notMeasured(r.where, shares, regionOf, countedIn(r.where)) };
 });
 export type Story = (typeof stories)[number];
-// /method lists examples checked by hand on this day. Later reports from places we cannot measure are added under them by themselves
-const EXAMPLES_CHECKED = '2026-12-30';
-export const newerUnmeasured = stories.filter((s) => s.unmeasured && s.date > EXAMPLES_CHECKED).slice(0, 6);
+// /method lists examples checked by hand. Any other report from a place we cannot measure is added under them by itself
+export const moreUnmeasured = stories.filter((s) => s.unmeasured && !inSources(s.link)).slice(0, 6);
 /** What we measured in a story's place. */
 export const placeOf = (story: Story) => all.find((p) => p.name === story.place)!;

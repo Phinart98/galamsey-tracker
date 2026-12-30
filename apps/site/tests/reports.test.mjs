@@ -185,8 +185,25 @@ test('a place is never marked when we show hectares there, even if we count only
   assert.equal(notMeasured(sliver, shares, names.districts, 0), true);
   assert.equal(notMeasured(sliver, shares, names.districts, 3.2), false);
 });
-test('rivers and forests are never marked, nor anything when the shares are not known', () => {
-  for (const [kind, name] of [['river', 'Black Volta'], ['river', 'Offin'], ['forest', 'Atewa']]) assert.equal(unmeasured(kind, name), false);
+test('a river or forest is marked only when we know it lies outside the land we count', () => {
+  const at = (kind, name, region) => notMeasured({ kind, name, region }, shares, names.districts);
+  assert.equal(at('river', 'Black Volta', null), true);
+  assert.equal(at('river', 'White Volta', null), true);
+  assert.equal(at('forest', 'Tilli', 'Upper East'), true);
+  assert.equal(at('river', 'Kulpawn', 'North East'), true);
+  assert.equal(at('river', 'Tano', 'Bono'), false); // part of Bono is counted
+  assert.equal(at('river', 'Offin', null), false);
+  assert.equal(at('forest', 'Atewa', null), false);
+  assert.equal(at('forest', 'Atewa', 'Eastern'), false);
+});
+test('a headline about the Black Volta is found and marked', () => {
+  const w = where('NAIMOS destroys 12 changfans on Black Volta River in Kintampo North', '');
+  assert.equal(w?.name, 'Black Volta');
+  assert.equal(placeText(w), 'Black Volta River');
+  assert.equal(notMeasured(w, shares, names.districts), true);
+});
+test('nothing is marked when the shares are not known', () => {
+  assert.equal(unmeasured('river', 'Black Volta', {}), false);
   assert.equal(unmeasured('district', 'Bole', {}), false);
   assert.equal(unmeasured('region', 'Savannah', {}), false);
 });

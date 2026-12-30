@@ -13,3 +13,6 @@ export function sourceLink(id: string): string {
   if (!link) throw new Error(`docs/sources.json has no link for source "${id}"`);
   return link;
 }
+
+const known = new Set(links.values());
+export const inSources = (link: string) => known.has(link);

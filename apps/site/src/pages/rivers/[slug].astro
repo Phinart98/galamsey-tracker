@@ -217,9 +217,9 @@ const data = {
     s.textContent = text;
     add(`zone${above ? ' above' : ''}`, km).append(s);
   };
-  line(D.zone_start_km, 'Above here we cannot tell mining from other clearing yet.', true);
+  line(D.zone_start_km, 'Clearing above here is not counted. It is outside the land we can measure so far.', true);
   line(D.border_from_km, "From here the river is mostly the border. The other bank is Côte d'Ivoire. We count only Ghana's side.");
-  line(D.zone_end_km, 'Below here we cannot tell mining from other clearing yet.');
+  line(D.zone_end_km, 'Clearing below here is not counted, because we cannot tell mining from other clearing there yet.');
   // Rings, the size of the patch (a circle of the same area), at least 24 px to tap. A patch can be within 1 km of
   // the water but just past the picture's edge where the river swings (the pipeline marks it `inside: false`): it is
   // pinned to that edge, not hidden

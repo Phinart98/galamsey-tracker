@@ -131,7 +131,7 @@ export function whereFinder(districts) {
     const rivers = new Set(RIVERS.filter((r) => new RegExp(`\\bRivers? (?:[A-Z]\\w+(?:,? and |, | & ))*${r}\\b(?! Region)|\\b${r}(?:(?:,? and |, | & )[A-Z]\\w+)* [Rr]ivers?\\b`).test(onWater)));
     if (forests.size || rivers.size) {
       // Rivers we have no list entry for count too, so "the Subin and Offin rivers" is never told as the Offin alone
-      for (const [, before, after] of onWater.matchAll(/([A-Z][\w'’-]+) [Rr]iver\b|\bRiver ([A-Z][\w'’-]+)/g)) {
+      for (const [, before, after] of onWater.replace(/\b(?:Black|White) Volta\b/g, '_').matchAll(/([A-Z][\w'’-]+) [Rr]iver\b|\bRiver ([A-Z][\w'’-]+)/g)) {
         const name = (before ?? after).replace(/['’]s$/, '');
         if (!NOT_RIVER.has(name) && !/(?:s|ed|ing)$/.test(name)) rivers.add(name);
       }
@@ -159,12 +159,16 @@ export const isGalamsey = (text) => /galamsey|illegal (?:small-scale )?(?:gold )
 
 // Under this share of a district, what we count is a sliver along its edge, so we cannot say we measure the district
 const MEASURED = 0.01;
+// Both run far north of all the land we count, which ends at 7.45 N
+const OUTSIDE = new Set(['Black Volta', 'White Volta']);
 /** Is the story from a place we cannot measure yet? `shares` is how much of each district we count, `regionOf` maps a district
- * to its region. A river or forest is never marked: it can run through land we count and land we do not. `ha` is what the
- * site shows for the place, and a place with hectares is never marked. */
-export function notMeasured({ kind, name }, shares, regionOf, ha = 0) {
+ * to its region. A river or forest can run through land we count and land we do not, so it is marked only when the story's region is
+ * all outside it, or the river is. `ha` is all we counted in the place, and a place with hectares is never marked. */
+export function notMeasured({ kind, name, region }, shares, regionOf, ha = 0) {
   if (ha > 0) return false;
-  const measured = kind === 'district' ? [shares[name]] : kind === 'region' ? Object.keys(shares).filter((d) => regionOf[d] === name).map((d) => shares[d]) : [];
+  if (kind === 'river' && OUTSIDE.has(name)) return Object.keys(shares).length > 0;
+  const within = kind === 'region' ? name : region;
+  const measured = kind === 'district' ? [shares[name]] : Object.keys(shares).filter((d) => regionOf[d] === within).map((d) => shares[d]);
   return measured.length > 0 && measured.every((s) => s < MEASURED); // unknown is not under
 }
 
@@ -195,4 +199,4 @@ export const saysPlace = (title, { name }) => plain(title).includes(plain(distri
 const cap = (s) => s.replace(/([-/])(\w)/g, (_, a, c) => a + c.toUpperCase());
 /** The place as the page prints it: "River Offin", "Atewa Forest", "Bole district", "Ashanti Region". */
 export const placeText = ({ kind, name }) =>
-  ({ river: `River ${name}`, forest: `${name} Forest`, district: `${cap(districtCore(name))} district`, region: `${name} Region` })[kind];
+  ({ river: / Volta$/.test(name) ? `${name} River` : `River ${name}`, forest: `${name} Forest`, district: `${cap(districtCore(name))} district`, region: `${name} Region` })[kind];
