@@ -73,10 +73,12 @@ export const measured = all.filter((p) => p.ha > 0).sort((a, b) => b.ha - a.ha);
 // How much of each district we count, written by the weekly run beside the outline
 const shares: Record<string, number> = read<any>(path.join(DATA, 'covered.geojson'), null)?.features[0].properties.districts ?? {};
 
-// Every patch we counted in a district or region, licensed or not
-const countedIn = ({ kind, name }: Where) => active
-  .filter((p) => p.district && (kind === 'district' ? p.district === name : kind === 'region' && regionOf[p.district] === name))
-  .reduce((a, p) => a + p.ha, 0);
+// Every patch we counted in a district or region or along a river we walk, licensed or not
+function countedIn({ kind, name }: Where): number {
+  const walk = kind === 'river' && rivers.find((r) => r.name === name);
+  const found = walk ? placesOn(walk.slug) : active.filter((p) => p.district && (kind === 'district' ? p.district === name : kind === 'region' && regionOf[p.district] === name));
+  return found.reduce((a, p) => a + p.ha, 0);
+}
 
 // The newsroom's headline leads. The place is added when the headline does not say it, and stands in for a headline that names someone
 export const stories = reports.map((r) => {

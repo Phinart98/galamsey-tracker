@@ -192,6 +192,7 @@ test('a river or forest is marked only when we know it lies outside the land we 
   assert.equal(at('forest', 'Tilli', 'Upper East'), true);
   assert.equal(at('river', 'Kulpawn', 'North East'), true);
   assert.equal(at('river', 'Tano', 'Bono'), false); // part of Bono is counted
+  assert.equal(notMeasured({ kind: 'river', name: 'Tano', region: 'Bono East' }, shares, names.districts, 535), false); // we walk it
   assert.equal(at('river', 'Offin', null), false);
   assert.equal(at('forest', 'Atewa', null), false);
   assert.equal(at('forest', 'Atewa', 'Eastern'), false);
