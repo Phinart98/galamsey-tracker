@@ -192,6 +192,7 @@ const data = {
     const onLeft = labelOnLeft(t.off_m);
     const e = add(`town ${onLeft ? 'l' : 'r'}${t.place !== 'village' ? ' big' : ''}`, t.km, t.name, t.off_m);
     e.style.left = `calc(${x(t.off_m)} ${onLeft ? '- 10px' : '+ 10px'})`;
+    e.style.top = `clamp(14px, ${y(t.km)}, 100% - 14px)`; // a town at either end keeps its whole name in the picture
   });
   // Towns just outside the picture: pinned to its edge on their side, with how far they are
   D.towns.filter((t) => Math.abs(t.off_m) > D.half_m && t.place !== 'village').forEach((t) => {
@@ -513,8 +514,8 @@ const data = {
   .key span { display: inline-flex; gap: 8px; align-items: center; }
   .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000; background: #6b7a5e; }
   .key i.likely { border-color: #FF3D8B; }
-  .jump { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; }
-  select { font: inherit; min-height: 44px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); max-width: 100%; }
+  .jump { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; white-space: nowrap; max-width: 100%; }
+  select { font: inherit; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); max-width: 100%; }
 
   /* Phone: one column with a sticky reading bar. 1180 px and up: map | picture | what is on this stretch */
   .walk { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -543,7 +544,8 @@ const data = {
   :global(.loc .dot) { fill: var(--signal); stroke: var(--paper); stroke-width: 1.5; }
 
   .river { position: relative; overflow: clip; max-width: 520px; margin: 0 auto; width: 100%; background: #3d4a37; }
-  .river img { display: block; width: 100%; height: auto; }
+  /* Each picture runs a pixel under the next: a gap of half a pixel would show as a thin dark line across the river */
+  .river img { display: block; width: 100%; height: auto; transform: scaleY(1.001); transform-origin: top; }
   .marks { position: absolute; inset: 0; pointer-events: none; }
   .marks > :global(*) { position: absolute; pointer-events: auto; }
   /* Labels sit on the picture, so their colours are fixed: the pictures look the same in both themes */

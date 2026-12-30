@@ -30,14 +30,15 @@ const hits = (b: Box, [x, y]: number[]) => x > b[0] && x < b[2] && y > b[1] && y
 const taken: Box[] = CITIES.map(([n, lo, la]) => { const [x, y] = P([lo, la]).map(Number); return [x - 4, y - 10, x + 8 + n.length * 8, y + 10]; });
 const names = lines.map((line, i) => {
   const w = rivers[i].name.length * 11 + 4; // at the phone's larger type
-  const spots = [0.45, 0.35, 0.55, 0.25, 0.65, 0.75, 0.15].flatMap((f) => [1, -1].map((side) => {
-    const [x, y] = line[Math.floor(line.length * f)];
+  const spots = [0.45, 0.35, 0.55, 0.25, 0.65, 0.75, 0.15].flatMap((f) => [0, 16, -10].flatMap((dy) => [1, -1].map((side) => {
+    const [x, y0] = line[Math.floor(line.length * f)];
+    const y = y0 + dy;
     const b: Box = side > 0 ? [x + 6, y - 16, x + 8 + w, y + 6] : [x - 8 - w, y - 16, x - 6, y + 6];
     const cost = taken.filter((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]).length * 50
       + inked.reduce((a, l, j) => a + l.filter((p) => hits(b, p)).length * (j === i ? 1 : 5), 0) // another river's line is worse
       + (b[0] < 0 || b[2] > W ? 500 : 0);
     return { x: x + 8 * side, y, anchor: side > 0 ? 'start' : 'end', b, cost };
-  }));
+  })));
   const best = spots.reduce((a, s) => (s.cost < a.cost ? s : a));
   taken.push(best.b);
   return best;

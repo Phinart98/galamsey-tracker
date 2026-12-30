@@ -1,7 +1,7 @@
 // How a river walk ends, what joins it, and the way on from there to the sea
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { downTo, ending, joinLine } from '../src/lib/rivers-geo.ts';
+import { downTo, ending, joinLine, startsAt } from '../src/lib/rivers-geo.ts';
 
 const tano = { name: 'Tano', ends: 'the Tano Lagoon', joins_to: null };
 const bia = { name: 'Bia', ends: "the border with Côte d'Ivoire", joins_to: null };
@@ -28,4 +28,12 @@ test('a river that joins is named, with the clearing along it when we count it',
   assert.equal(joinLine('Ehania'), 'The Ehania joins here');
   assert.equal(joinLine('Oda', { walk: true }), 'The Oda joins here. Follow the Oda');
   assert.equal(joinLine('Disue', { along: '47 patches, 160 hectares' }), 'The Disue joins here. Cleared along it in 12 months: 47 patches, 160 hectares');
+});
+
+test('the method page says how much land each walk starts with, read from the rivers themselves', () => {
+  const r = (name, visible_km2) => ({ name, visible_km2 });
+  assert.equal(startsAt([r('Pra', 500), r('Offin', 500)]), '500 km²');
+  assert.equal(startsAt([r('Pra', 500), r('Oda', 1500)]), '500 km² (1,500 km² for the Oda)');
+  assert.equal(startsAt([r('Bia', 3650), r('Pra', 500), r('Mansi', 200), r('Densu', 200), r('Oda', 1500), r('Ayensu', 200)]),
+    '500 km² (200 km² for the Mansi, the Densu and the Ayensu, 1,500 km² for the Oda and 3,650 km² for the Bia)');
 });

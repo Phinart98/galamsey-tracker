@@ -1,6 +1,6 @@
 {
  "about": "Every outside source the tracker relies on, and every claim the public site makes or plans to make, with how it is backed. Status values. Sources: live-data (our code reads it directly), checked (opened and the specific fact confirmed, with date), cited (from docs/research, not re-opened for this use), rejected (tested or considered and not used). Claims: measured (our own test, see evidence), sourced (backed by a checked source), unverified (needs a source before it is published), to-confirm (Philip must confirm). Rule: add a source here the moment research uses it. Nothing marked unverified or to-confirm goes on the public site. This file is the full reading list. The public site's reference list is derived from it: a source is listed on the site only if a claim published on the site cites it, like a paper's references.",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "sources": [
   {
    "id": "opera-dist-alert",
@@ -145,13 +145,27 @@
    "link": "https://www.geoboundaries.org/"
   },
   {
+   "id": "geoboundaries-neighbours",
+   "title": "geoBoundaries Côte d'Ivoire and Togo ADM0 (country outlines)",
+   "publisher": "William & Mary geoLab, from Natural Earth (Côte d'Ivoire) and OpenStreetMap (Togo)",
+   "url": "https://www.geoboundaries.org/api/current/gbOpen/CIV/ADM0/",
+   "also": [
+    "https://www.geoboundaries.org/api/current/gbOpen/TGO/ADM0/"
+   ],
+   "licence": "Côte d'Ivoire: public domain. Togo: ODbL",
+   "used_for": "The neighbours' land on the maps, so it is not drawn as sea (spike/water_map.py). Nothing is counted there",
+   "status": "checked",
+   "checked": "2026-12-30 (source and licence read from the geoBoundaries API)",
+   "link": "https://www.geoboundaries.org/"
+  },
+  {
    "id": "openstreetmap",
    "title": "OpenStreetMap, via the Overpass API",
    "publisher": "OpenStreetMap contributors",
    "url": "https://www.openstreetmap.org/copyright",
    "access": "https://overpass-api.de/api/interpreter",
    "licence": "ODbL",
-   "used_for": "Nearest town or village of every patch; water treatment plant locations (water spike)",
+   "used_for": "Nearest town or village of every patch, the line of each river walk, the Tendo and Ehy lagoons on the maps, and water treatment plant locations (water spike)",
    "status": "live-data",
    "link": "https://www.openstreetmap.org/copyright"
   },
@@ -173,11 +187,41 @@
    "publisher": "HydroSHEDS / WWF",
    "url": "https://www.hydrosheds.org/products/hydrorivers",
    "licence": "Same HydroSHEDS licence as HydroBASINS (free for scientific, educational and commercial use, with credit); full agreement not yet read",
-   "used_for": "Rivers draining at least 800 km2 on the home page water map (spike/water_map.py)",
+   "used_for": "Rivers draining at least 800 km2 on the home page water map (spike/water_map.py), and the course of each river walk (pipeline/tracker/rivers.py)",
    "status": "checked",
    "checked": "2026-10-25 (downloaded)",
    "todo": "Read the full licence agreement with HydroBASINS",
    "link": "https://www.hydrosheds.org/products/hydrorivers"
+  },
+  {
+   "id": "geonames-ghana",
+   "title": "GeoNames, Ghana (GH.zip)",
+   "publisher": "GeoNames",
+   "url": "https://download.geonames.org/export/dump/",
+   "licence": "CC BY 4.0",
+   "used_for": "Checking the names of the Mansi (2298186), the Opon (2296291) and the Mankran (2298202). Its point for a stream lies at the mouth: 8 to 200 m off on four rivers whose names we already knew",
+   "status": "checked",
+   "checked": "2026-12-30",
+   "link": "https://www.geonames.org/"
+  },
+  {
+   "id": "uenr-mankranso-2025",
+   "title": "Assessing the socioeconomic, environmental and water quality impacts of illegal gold mining in Mankranso (thesis, Elizabeth Kwaa Afi)",
+   "publisher": "University of Energy and Natural Resources, Sunyani, Nov 2025",
+   "url": "https://space.uenr.edu.gh/server/api/core/bitstreams/8df889b9-8207-46a1-8f6b-a1de33d14171/content",
+   "used_for": "The name of the Mankran. It says: 'Rivers like the Mankran and Nwini, which feed into the Offin basin, are visibly polluted'",
+   "status": "checked",
+   "checked": "2026-12-30",
+   "caveat": "Its map draws no rivers, so it gives the name and the basin, not the line"
+  },
+  {
+   "id": "onua-mankran-2024",
+   "title": "Illegal mining: Mankran River in Ashanti Region under siege",
+   "publisher": "Onua Online, 9 Oct 2024",
+   "url": "https://onuaonline.com/illegal-mining-mankran-river-in-ashanti-region-under-siege/",
+   "used_for": "The name of the Mankran, and that Mankranso used its water. It says: 'The continuous pollution of the Mankran River has compelled residents of Mankranso in the Ashanti Region to now rely heavily on groundwater.'",
+   "status": "checked",
+   "checked": "2026-12-30"
   },
   {
    "id": "openfreemap",
@@ -968,13 +1012,14 @@
   },
   {
    "id": "reuse-terms",
-   "text": "NASA OPERA: NASA open data, no limits on use; Copernicus Sentinel-2: free, full and open, with the credit \"Contains modified Copernicus Sentinel data [Year]\"; geoBoundaries GHA ADM2: CC BY 4.0 (checked via the geoBoundaries API); OpenStreetMap: ODbL",
+   "text": "NASA OPERA: NASA open data, no limits on use; Copernicus Sentinel-2: free, full and open, with the credit \"Contains modified Copernicus Sentinel data [Year]\"; geoBoundaries GHA ADM2: CC BY 4.0 (checked via the geoBoundaries API); OpenStreetMap: ODbL. Neighbours' outlines from geoBoundaries: Côte d'Ivoire public domain, Togo ODbL",
    "where": "/data",
    "evidence": [
     "opera-dist-alert",
     "copernicus-legal-notice",
     "geoboundaries-gha-adm2",
-    "openstreetmap"
+    "openstreetmap",
+    "geoboundaries-neighbours"
    ],
    "status": "verified",
    "checked": "2026-10-31"
@@ -1147,14 +1192,42 @@
   },
   {
    "id": "river-walks",
-   "text": "Each river walk follows the river from where it drains enough land to be wider than a 10 m pixel (500 km2, 200 km2 for the Densu and Ayensu), or lower down where it only then shows in the pictures (1,500 km2 for the Oda, 3,100 km2 for the Bia), to the sea, the river it joins, the Tano Lagoon or the border, along the HydroRIVERS main stem moved onto OpenStreetMap's river line, with the river km stated on the page",
+   "text": "Each river walk follows the river from where it drains enough land to be wider than a 10 m pixel (500 km2, 200 km2 for the Densu, the Ayensu and the Mansi), or lower down where it only then shows in the pictures (1,500 km2 for the Oda, 3,650 km2 for the Bia), to the sea, the river it joins, the Tano Lagoon or the border, along the HydroRIVERS main stem moved onto OpenStreetMap's river line, with the river km stated on the page. /method reads these figures from the rivers' own data",
    "where": "/rivers/, /rivers/<slug>/, /method#rivers",
    "evidence": [
     "hydrorivers",
     "openstreetmap",
+    "own-spike-log s43",
     "own-spike-log rivers pilot (pipeline/out/checks/rivers)"
    ],
-   "status": "measured"
+   "status": "measured",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "side-rivers",
+   "text": "Where the Mankran, Disue, Boin, Bonsa and Opon join a walked river, the walk gives the patches and hectares first seen cleared in the last 12 months within 1 km of them, on the part that drains 200 km2 or more",
+   "where": "/rivers/<slug>/",
+   "evidence": [
+    "opera-dist-alert",
+    "hydrorivers",
+    "openstreetmap",
+    "own-spike-log s43"
+   ],
+   "status": "measured",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "river-names",
+   "text": "The names of the Mansi, the Opon and the Mankran",
+   "where": "/rivers/, /rivers/<slug>/",
+   "evidence": [
+    "geonames-ghana",
+    "uenr-mankranso-2025",
+    "onua-mankran-2024",
+    "own-spike-log s43"
+   ],
+   "status": "verified",
+   "checked": "2026-12-30"
   },
   {
    "id": "river-walk-pictures",

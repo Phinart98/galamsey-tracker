@@ -1006,3 +1006,31 @@ gave a clear one. For those, days with 30 to 80% are now tried, with the same ch
 pairs. All 8 were looked at: 3 had a cloud right on or beside the patch, which the check on the whole picture allows (up to 10% cloud). So this search
 also asks for a clear middle: grey cloud over at most 12% of the middle half. Those 3 pictures scored 17 to 19%, the other 13 at most 8%. Tried again with this check, 2 of the 3 places got a clear
 pair from other days and 1 stays without, so 7 of the 10 places gain a clear pair.
+
+## 43. More river walks: where to start, where to stop, and what the rivers are called (2026-12-30)
+
+**Which rivers.** Every river draining 200 km2 or more in the counted land was measured: clearing within 1 km, and pictures judged
+without knowing which river they showed. Most rivers can be followed once they drain about 1,100 to 1,400 km2. Higher up they break
+up or vanish under trees, unless the valley is mined. Five rivers got a walk: the Tano, Bia, Anum, Oda and Mansi. Five smaller ones,
+the Mankran, Disue, Boin, Bonsa and Opon, get a line where they join, with the clearing along them. No picture walk for those.
+
+**Where a walk starts.** Normally where the river drains 500 km2, and 200 km2 for the Densu, Ayensu and Mansi. The Oda starts at 1,500 km2.
+The Bia first started at 3,100 km2, but its first 24 km showed only forest, so it now starts at 3,650 km2. Only 3 places, 4 ha,
+were on the part left out.
+
+**Where a walk stops.** The Tano ends in the Tano Lagoon and the Bia at the border. The Bia's end was set where the border really is, because
+the river had left the picture before the old end. On the Tano a line marks where our counting starts (30 km down) and where the river
+becomes the border (302 km down the picture). From there we count only Ghana's side.
+
+**The right arm at a fork.** The course normally goes up the arm that drains more land. Above 5.640 N, 2.010 W that would be the Opon (537 km2)
+and not the Mansi (521 km2), and OpenStreetMap has no name there. So a river can be given a point it passes through (`via` in rivers.json).
+
+**Names.** Three names were in doubt and were checked against GeoNames. Its point for a stream lies at the
+mouth: 8 m off for the Oda, 17 m for the Bonsa, 22 m for the Ayensu, 200 m for the Anum.
+- Mansi: 115 m from our river, at its mouth on the Ankobra. Two villages called Mansiso lie beside the river.
+- Opon: beside the fork, on the eastern arm, with the villages Opon Valley, Oponso Kakraba and Oponsokese near it.
+- Mankran: 81 m from our line, 528 m from its end at the Offin. A Sunyani thesis (UENR, 2025) says the Mankran feeds into the
+  Offin basin, and Onua Online (9 October 2024) reports that people in Mankranso can no longer rely on it. The smaller stream past Okroase is the Mankrankuma, which joins it.
+
+**The neighbours on the maps.** Côte d'Ivoire and Togo are now drawn as land, not sea, and the two lagoons at the western border as water.
+Nothing is counted there.

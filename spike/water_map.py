@@ -97,7 +97,7 @@ out = {
         "lagoons": coords(to_ll(lagoons)),
         "rivers": coords(linemerge(unary_union(list(wide_rivers.geometry)))) if len(wide_rivers) else [],
     },
-    "credit": "Land: geoBoundaries. Lagoons: OpenStreetMap. Rivers and catchment: HydroSHEDS (Lehner and Grill 2013).",
+    "credit": "Land: geoBoundaries (Togo: OpenStreetMap). Lagoons: OpenStreetMap. Rivers and catchment: HydroSHEDS (Lehner and Grill 2013).",
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(out, open(OUT, "w"), separators=(",", ":"))

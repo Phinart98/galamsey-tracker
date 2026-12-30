@@ -60,3 +60,11 @@ export const downTo = (chain: { name: string; left: number }[]) =>
 // The label where a river joins: a link to its walk, or the clearing along a smaller one ("47 patches, 160 hectares")
 export const joinLine = (name: string, o: { walk?: boolean; along?: string | null } = {}) =>
   `The ${name} joins here${o.walk ? `. Follow the ${name}` : o.along ? `. Cleared along it in 12 months: ${o.along}` : ''}`;
+
+// The land a river drains where its walk starts: the usual 500 km², then the rivers that start higher up or lower down
+export function startsAt(rivers: { name: string; visible_km2: number }[], usual = 500): string {
+  const and = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a.join(''));
+  const others = [...new Set(rivers.map((r) => r.visible_km2))].filter((k) => k !== usual).sort((a, b) => a - b)
+    .map((k) => `${k.toLocaleString('en-GB')} km² for ${and(rivers.filter((r) => r.visible_km2 === k).map((r) => `the ${r.name}`))}`);
+  return `${usual} km²${others.length ? ` (${and(others)})` : ''}`;
+}
