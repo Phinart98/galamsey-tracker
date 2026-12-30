@@ -66,9 +66,10 @@ export function downstream<T extends { slug: string; joins_to?: string | null }>
 export const hardToSee = (slug: string, list: { slug: string; hard_to_see?: boolean }[]) =>
   !!list.find((r) => r.slug === slug)?.hard_to_see;
 
-// The way on from where a walk joins another river, down to the sea: "64 km down the Offin and 110 km down the Pra to the sea"
-export const downTo = (chain: { name: string; left: number }[]) =>
-  `${chain.map((c) => `${Math.round(c.left)} km down the ${c.name}`).join(' and ')} to the sea`;
+// The way on from where a walk joins another river, down to where the last one ends: "64 km down the Offin and 110 km
+// down the Pra to the sea". The last is not always at the sea: a river whose pictures are missing cuts the chain short
+export const downTo = (chain: { name: string; ends: string; joins_to: string | null; left: number }[]) =>
+  `${chain.map((c) => `${Math.round(c.left)} km down the ${c.name}`).join(' and ')} to ${ending(chain.at(-1)!).short}`;
 
 // The label where a river joins: a link to its walk, or the clearing along a smaller one ("47 patches, 160 hectares")
 export const joinLine = (name: string, o: { walk?: boolean; along?: string | null } = {}) =>

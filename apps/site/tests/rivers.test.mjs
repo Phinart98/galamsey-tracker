@@ -21,8 +21,10 @@ test('each walk says truly where it ends', () => {
 });
 
 test('the way on names every river down to the sea', () => {
-  assert.equal(downTo([{ name: 'Pra', left: 110.4 }]), '110 km down the Pra to the sea');
-  assert.equal(downTo([{ name: 'Offin', left: 64 }, { name: 'Pra', left: 110.4 }]), '64 km down the Offin and 110 km down the Pra to the sea');
+  const offin = { name: 'Offin', ends: 'the Pra', joins_to: 'pra', left: 64 };
+  assert.equal(downTo([{ ...pra, left: 110.4 }]), '110 km down the Pra to the sea');
+  assert.equal(downTo([offin, { ...pra, left: 110.4 }]), '64 km down the Offin and 110 km down the Pra to the sea');
+  assert.equal(downTo([offin]), '64 km down the Offin to the Pra');   // the Pra's pictures are missing: not "to the sea"
 });
 
 test('a river that joins is named, with the clearing along it when we count it', () => {

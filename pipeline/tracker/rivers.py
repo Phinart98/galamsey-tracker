@@ -45,7 +45,7 @@ GUIDE_K = 81           # 2 km box smoothing (81 points 25 m apart), applied twic
 CLEAR = 0.97           # a day is clear when this share of a crop's middle has no cloud
 SAME_PASS_DAYS = 60    # the piece above's day is kept if it is at most this much older than the newest clear day
 TRIES = 8              # satellite scenes read per crop, usually
-MOST_TRIES = 24        # and at most, while some ground has not been seen clear in any of them
+MOST_TRIES = 24        # and at most, while some ground is missing from all of them or most have cloud
 SPECK = 0.0005         # a share of a crop too small to look for
 NEAR_M = 1000          # places within 1 km of the water are marked on the walk
 LOOKBACK_DAYS = 365
@@ -485,9 +485,12 @@ def crop(lon: float, lat: float, start: dt.date, end: dt.date, prev: str | None)
     items = sorted(chips.search(bbox, start, end, 60), key=lambda i: i.datetime, reverse=True)
     items = [i for i in items if str(i.datetime.date()) == prev] + [i for i in items if str(i.datetime.date()) != prev]
     # keyed by scene: a crop near the edge of two satellite tiles can have two scenes from one day, each covering part
-    read, h, w, mid, unseen = {}, None, None, None, None   # unseen: ground no scene read so far shows clear
+    read, h, w, mid = {}, None, None, None
+    unseen = missing = None   # ground no scene read so far shows clear, and ground none of them shows at all
     for n, item in enumerate(items[:MOST_TRIES]):
-        if n >= TRIES and unseen is not None and unseen.mean() < SPECK:
+        # past the usual number only for missing ground or a middle still under cloud: a metal roof or pale sand looks
+        # like cloud on every day, and would send the search through all of them
+        if n >= TRIES and mid is not None and missing.mean() < SPECK and unseen[mid].mean() <= 1 - CLEAR:
             break
         got = _read_day(item, bbox, h, w)
         if got is None:
@@ -495,8 +498,9 @@ def crop(lon: float, lat: float, start: dt.date, end: dt.date, prev: str | None)
         h, w = got[0].shape[:2]
         if mid is None:
             mid = _middle(h, w)
-            unseen = np.ones((h, w), bool)
+            unseen, missing = np.ones((h, w), bool), np.ones((h, w), bool)
         black = got[0].max(axis=2) == 0
+        missing &= black
         unseen &= ~(got[1] | (~mid & ~black))   # outside the middle cloud does not matter, only missing ground
         day = str(item.datetime.date())
         read[item.id] = (*got, float((got[1] & mid).sum() / mid.sum()), day)

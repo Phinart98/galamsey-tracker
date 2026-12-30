@@ -285,6 +285,21 @@ def test_ground_seen_only_under_cloud_is_shown_with_its_cloud_not_black(monkeypa
     assert (_crop()[1].max(axis=2) > 0).all()
 
 
+def test_a_roof_that_always_looks_like_cloud_does_not_send_the_search_through_every_scene(monkeypatch):
+    roof = np.ones((100, 100), bool)
+    roof[48:53, 48:53] = False   # shiny metal or pale sand: never "clear", on any day
+    read = _scenes(monkeypatch, [(np.full((100, 100), 80), roof)] * 30)
+    _crop()
+    assert len(read) == rivers.TRIES
+
+
+def test_a_crop_under_cloud_all_season_is_looked_for_further_back(monkeypatch):
+    every = np.ones((100, 100), bool)
+    read = _scenes(monkeypatch, [(np.full((100, 100), 200), ~every)] * 12 + [(np.full((100, 100), 80), every)] * 5)
+    day, _ = _crop()
+    assert len(read) == 13 and day == "2026-10-21"
+
+
 def test_a_clear_whole_day_is_enough(monkeypatch):
     read = _scenes(monkeypatch, [(np.full((100, 100), 80), np.ones((100, 100), bool))] * 5)
     _crop()

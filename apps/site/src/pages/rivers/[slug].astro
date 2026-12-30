@@ -42,7 +42,7 @@ const data = {
   others: rivers.filter((o) => o.slug !== r.slug).map((o) => ({ slug: o.slug, name: o.name, course: o.course })),
   land: base.wide.land, abroad: base.wide.abroad, lagoons: base.wide.lagoons,
   faint: [...(base.rivers as { lines: number[][][] }[]).map((x) => x.lines), base.wide.rivers as number[][][]],
-  onward: onward.map((o) => o.river.course), then: onward.length ? downTo(onward.map((o) => ({ name: o.river.name, left: o.left }))) : null,
+  onward: onward.map((o) => o.river.course), then: onward.length ? downTo(onward.map((o) => ({ ...o.river, left: o.left }))) : null,
   rings: places.map((p) => ({
     id: p.id, km: p.on.km, off: p.on.off_m, inside: p.on.in_picture, water: p.on.river_m, ha: p.ha, likely: !!p.likely_galamsey,
     licence: LICENCE_SHORT[p.licence], alarm: noLicenceToMine(p.licence), where: nearText(p), first: longDate(p.first_seen),
