@@ -102,17 +102,15 @@ def first_good(items, read: Callable, deadline: float = float("inf")):
     """(item, what `read` gives) for the first item it gives something for, or None. A broken file is passed over: one
     once ended a whole run (2026-10-25). Raises RasterioIOError (an OSError) when the connection looks lost, so the
     place is not marked as having no clear day: several failures in a row, or the time ran out on one."""
-    lost, in_a_row = None, 0
+    in_a_row = 0
     for item in items:
         if time.monotonic() > deadline:
-            if in_a_row:
-                raise lost
             break
         try:
             got = read(item)
-        except RasterioIOError as e:
-            lost, in_a_row = e, in_a_row + 1
-            if in_a_row > MAX_BROKEN:
+        except RasterioIOError:
+            in_a_row += 1
+            if in_a_row > MAX_BROKEN or time.monotonic() > deadline:
                 raise
             continue
         if got is not None:

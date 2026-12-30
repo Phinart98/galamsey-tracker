@@ -243,7 +243,7 @@ def test_time_running_out_on_a_file_that_would_not_load_is_not_a_cloudy_place(mo
         raise RasterioIOError("timed out")
     monkeypatch.setattr(chips.time, "monotonic", lambda: next(clock))
     with pytest.raises(OSError):
-        chips.first_good(["a", "b"], stalls, deadline=180)
+        chips.first_good(["only"], stalls, deadline=180)
 
 
 def test_a_run_cut_short_keeps_its_pictures_even_when_the_twentieth_place_had_none(monkeypatch, tmp_path):

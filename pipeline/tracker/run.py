@@ -297,8 +297,9 @@ def retake(rec: dict, today: dt.date) -> bool:
         if got := find_newer(rec, today) if half == "after" else find_picture(rec, half, today):
             found[half] = got
             old = {k: v for k, v in old.items() if k != note}
-            if half == "after" and refresh.days_since(str(got[0]), today) >= refresh.DAYS:
-                old[note] = str(today)  # already old (find_newer), so without this it is due again next week
+            taken = str(got[0])
+            if half == "after" and taken < rec["last_seen"] and refresh.days_since(taken, today) >= refresh.DAYS:
+                old[note] = str(today)  # find_newer's, already out of date: without this it is due again next week
         else:
             old = {**old, note: str(today)}
             print(f"  {rec['id']}: no clear day for a new {half} picture, keeping the old one")
