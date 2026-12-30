@@ -244,6 +244,7 @@ const data = {
   };
   size();
   addEventListener('resize', size);
+  document.fonts.addEventListener('loadingdone', size); // the words' widths change when the web font comes in
 
   // ------------------------------------------------------------------ moving along
   const scrollToKm = (km: number, smooth = true) => {
@@ -580,7 +581,10 @@ const data = {
   /* Words stay readable over a ring. A tap on words that are not a link still reaches the ring under them */
   .marks :global(:is(.town, .edge, .tag, .tick, .zone span)) { z-index: 1; }
   .marks :global(:is(.town, .edge, .tick, .zone, span.tag)) { pointer-events: none; }
-  .marks :global(:is(.ring.over, .ring.open, .ring:focus-visible)) { z-index: 2; }
+  /* A link stays above an open ring, so it keeps its taps. Only a ring the words would mostly hide goes over it */
+  .marks :global(:is(.ring.open, .ring:focus-visible)) { z-index: 2; }
+  .marks :global(a.tag) { z-index: 3; }
+  .marks :global(.ring.over) { z-index: 4; }
 
   .end { max-width: 520px; margin: 0 auto; padding: 20px var(--gutter) 24px; background: var(--paper-2); }
   .end h2 { margin: 0 0 6px; font-size: 1.375rem; }
