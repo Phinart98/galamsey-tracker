@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { LIMIT, TAG, compose, xLength } from '../src-studio/lib/compose.ts';
+import { LIMIT, TAG, compose, titleSize, xLength } from '../src-studio/lib/compose.ts';
 import * as words from '../src-studio/lib/words.ts';
 
 const { towns } = JSON.parse(fs.readFileSync(new URL('../../../data/towns.json', import.meta.url), 'utf8'));
@@ -66,4 +66,14 @@ test('the wording moves on each turn, and one that is too long is passed over', 
 test('a name of any length never breaks the limit', () => {
   const text = compose({ full: [], short: 'Long '.repeat(200) }, [link]);
   assert.ok(xLength(text) <= LIMIT && text.endsWith(TAG));
+});
+
+// The picture starts right under the title, so a second line would hide behind it. At 52 px about 36 letters fit
+test('a long river post title gets smaller letters, so it stays on one line', () => {
+  assert.equal(titleSize('The Mansi, 51 km before the Ankobra'), 52);
+  assert.equal(titleSize('The Tano, 173 km before the Tano Lagoon'), 46);
+  for (const name of [TOWN, 'Apragya Dafoukurom']) {
+    const title = `The Ankobra at ${name}`;
+    assert.ok(titleSize(title) * title.length <= 52 * 36, title);
+  }
 });

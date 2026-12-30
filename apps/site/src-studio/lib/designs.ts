@@ -5,6 +5,7 @@
 import type { Chip } from '../../src/lib/data';
 import { shortDate } from '../../src/lib/format';
 import { spreadFile } from '../../src/lib/spread';
+import { titleSize } from './compose';
 import { card, h, img, jpeg as encode, jpegUri, type Node } from '../../src/lib/og';
 import sharp from 'sharp';
 
@@ -436,7 +437,7 @@ export async function riverPost(o: {
   const W = RIVER_W, H = RIVER_H, X = PAD, Y = 150;
   const pic = await jpegUri(sharp(o.slice).resize(W, H), 84);
   return card(h('div', { display: 'flex', position: 'relative', width: PW, height: PH, background: PAPER, fontFamily: 'Atkinson', color: INK },
-    h('div', { position: 'absolute', left: PAD, top: 56, width: INNER, fontSize: 52, fontWeight: 700, letterSpacing: -1 }, o.title),
+    h('div', { position: 'absolute', left: PAD, top: 56, width: INNER, fontSize: titleSize(o.title), fontWeight: 700, letterSpacing: -1 }, o.title),
     // The picture with its rings and labels, cut at its edges, and the caption inside its bottom corner
     h('div', { display: 'flex', position: 'absolute', left: X, top: Y, width: W, height: H, overflow: 'hidden' },
       img(pic, { position: 'absolute', left: 0, top: 0, width: W, height: H }),

@@ -35,3 +35,6 @@ export function compose({ full, short }: Words, links: string[], turn = 0): stri
   while (words.length > 1 && !fits(join(`${words.join(' ')}...`, links))) words.pop();
   return join(`${words.join(' ')}...`, links);
 }
+
+// The size that keeps a river post's title on one line: 52 px up to 35 letters, smaller for longer ones
+export const titleSize = (title: string) => Math.min(52, Math.floor((52 * 35) / title.length));
