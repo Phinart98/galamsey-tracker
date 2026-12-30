@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { downTo, downstream, ending, hardToSee, joinLine, startsAt, stretchText } from '../src/lib/rivers-geo.ts';
+import { downTo, downstream, ending, hardToSee, passedLine, joinLine, startsAt, stretchText } from '../src/lib/rivers-geo.ts';
 
 const tano = { name: 'Tano', ends: 'the Tano Lagoon', joins_to: null };
 const bia = { name: 'Bia', ends: "the border with Côte d'Ivoire", joins_to: null };
@@ -60,4 +60,10 @@ test('a stretch is as long as the two distances a reader sees, not as long as it
   assert.equal(stretchText(182.4, 176.3), '6 km');  // 5 km of picture, where the river winds
   assert.equal(stretchText(81.6, 76.4), '6 km');    // shown as 82 km to 76 km
   assert.equal(stretchText(5.2, 0), '5.2 km');
+});
+
+test('the end of a walk counts one patch, many or none in its own words', () => {
+  assert.equal(passedLine(1, 'One', '2.0 hectares'), 'One patch of land cleared in the last 12 months lies within 1 km of it on the way, 2.0 hectares in all.');
+  assert.equal(passedLine(27, '27', '147 hectares'), '27 patches of land cleared in the last 12 months lie within 1 km of it on the way, 147 hectares in all.');
+  assert.equal(passedLine(0, 'No', '0.0 hectares'), 'We found no land cleared within 1 km of it in the last 12 months.');
 });

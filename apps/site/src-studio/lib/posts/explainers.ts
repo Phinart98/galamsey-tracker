@@ -15,7 +15,7 @@ export const explainerPosts: Post[] = [
       { mark: '', markColor: '#2E6B34', head: 'Green', body: 'Forest, farms and bush.' },
       { mark: '', markColor: '#C46A2B', head: 'Orange and cream', body: 'Bare ground, where the soil has been dug up.' },
       { mark: '', markColor: '#1D3A4F', head: 'Dark ponds', body: 'Water, often in mining pits.' },
-      { mark: '', head: 'The white ring', body: 'The patch the post is about. Each picture is about 1.6 km across.' },
+      { mark: '', ring: true, head: 'The white ring', body: 'The patch the post is about. Each picture is about 1.6 km across.' },
     ] }),
   },
   {
@@ -31,7 +31,7 @@ export const explainerPosts: Post[] = [
   },
   {
     slug: 'explain-satellites', kind: 'How satellites see it', title: 'How satellites see it',
-    alt: 'Three steps: satellites pass every few days, NASA flags land that lost its cover, we add the licence and pictures.',
+    alt: 'Four points: satellites pass every few days, NASA flags land that lost its cover, every Monday each patch gets its licence and pictures, and it runs by itself.',
     text: compose(words.howItWorks(), [`${SITE}/method`]),
     render: () => explainerPost({ title: 'How satellites see it', points: [
       { mark: '1', head: 'Satellites pass every few days', body: 'American Landsat and European Sentinel-2 satellites photograph the same land again and again.' },

@@ -4,7 +4,7 @@ import LikelyTag from '../../components/LikelyTag.astro';
 import base from '../../data/water-map.json';
 import { PLANTS } from '../../lib/plants';
 import { alongText, endText, isHardToSee, onwardOf, pictureSpan, riverBySlug, rivers, tileUrl, totals, walkHref, type River } from '../../lib/rivers';
-import { downTo, ending } from '../../lib/rivers-geo';
+import { downTo, ending, passedLine } from '../../lib/rivers-geo';
 import { chipSrc, count, Count, hectares, LICENCE_SHORT, longDate, nearText, NO_PICTURE, noLicenceToMine, noPicture, shortDate } from '../../lib/format';
 import { hasPair } from '../../lib/data';
 
@@ -108,7 +108,7 @@ const data = {
       </div>
       <div class="end finish">
         <h2>{end.finish}</h2>
-        <p>{places.length === 1 ? 'One patch' : `${Count(places.length)} patches`} of land cleared in the last 12 months lie within 1 km of it on the way, {hectares(ha)} in all.</p>
+        <p>{passedLine(places.length, Count(places.length), hectares(ha))}</p>
         {end.kind === 'border' && <p>It flows on through Côte d'Ivoire. We count only land in Ghana, so the walk ends here.</p>}
         {next && <>
           <p>From here the water runs {data.then}.</p>

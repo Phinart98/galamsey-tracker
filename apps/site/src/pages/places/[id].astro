@@ -111,10 +111,15 @@ const around = place ? spreadAround(place) : undefined;
       <section class="band">
         <h2>What this page does and does not say</h2>
         <div class="measure">
-          <p>Satellites saw most of the plant cover here disappear, starting on {longDate(place.first_seen)}. The pictures show the place before and after. Mining leaves pits, bare orange ground and muddy ponds, which you can often see in them.</p>
-          <p>We do not know who cleared this land or why. Look at the pictures and the licence, and judge for yourself.</p>
+          {hasPair(place) ? <>
+            <p>Satellites saw most of the plant cover here disappear, starting on {longDate(place.first_seen)}. The pictures show the place before and after. Mining leaves pits, bare orange ground and muddy ponds, which you can often see in them.</p>
+            <p>We do not know who cleared this land or why. Look at the pictures and the licence, and judge for yourself.</p>
+          </> : <>
+            <p>Satellites saw most of the plant cover here disappear, starting on {longDate(place.first_seen)}. We have no before and after pictures of it yet.</p>
+            <p>We do not know who cleared this land or why.</p>
+          </>}
           <p><a href="/method#mining">What mining looks like from above</a></p>
-          {CONTACT_EMAIL && <p>Something wrong with these pictures or this page? <a href={mailto(`Place ${place.id}`)}>Email us</a> and say what you see.</p>}
+          {CONTACT_EMAIL && <p>Something wrong with this page? <a href={mailto(`Place ${place.id}`)}>Email us</a> and say what you see.</p>}
         </div>
       </section>
     </article>
@@ -131,7 +136,7 @@ const around = place ? spreadAround(place) : undefined;
   .about .whyno { margin: 6px 0 16px; font-size: 0.9375rem; color: var(--muted); max-width: 70ch; }
   .whyno a { color: var(--ink); }
   .lic-h { font-size: 1.0625rem; margin: 0 0 8px; }
-  .facts { margin: 8px 0 24px; }
+  .facts { margin: 20px 0 24px; }
   .google { margin-top: 28px; }
   .google h2 { font-size: 1.0625rem; margin: 0 0 10px; }
   .google p { margin: 10px 0 0; max-width: 52ch; }

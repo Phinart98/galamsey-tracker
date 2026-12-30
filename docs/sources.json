@@ -1121,7 +1121,7 @@
     "own-spike-log s17"
    ],
    "status": "measured",
-   "caveat": "Read from DIST-ALERT granule names for tile 30NXM, 23 Oct 2025 to 22 Oct 2026: S2A 23, S2B 25, S2C 28, L8 13, L9 13"
+   "caveat": "Read from DIST-ALERT granule names for tile 30NXM, 23 Oct 2025 to 22 Oct 2026: S2A 23, S2B 25, S2C 28, L8 13, L9 13. Sentinel-2A is an extension that Copernicus runs until 31 December 2027 (https://dataspace.copernicus.eu/news/2026-10-9-sentinel-2a-extension-campaign-continue-until-end-2027). Check the number of satellites again then"
   },
   {
    "id": "satellite-operators",

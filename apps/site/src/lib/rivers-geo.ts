@@ -57,6 +57,11 @@ export function ending(r: { name: string; ends: string; joins_to: string | null 
   };
 }
 
+// The cleared land a walk has passed, said at its end. `words` is n written out, `size` its hectares (lib/format.ts)
+export const passedLine = (n: number, words: string, size: string) =>
+  n === 0 ? 'We found no land cleared within 1 km of it in the last 12 months.'
+    : `${words} ${n === 1 ? 'patch' : 'patches'} of land cleared in the last 12 months ${n === 1 ? 'lies' : 'lie'} within 1 km of it on the way, ${size} in all.`;
+
 // The rivers a river's water runs down after its own end, by the river list (pipeline/rivers.json): the Offin and then
 // the Pra for the Oda
 export function downstream<T extends { slug: string; joins_to?: string | null }>(slug: string, list: T[]): T[] {

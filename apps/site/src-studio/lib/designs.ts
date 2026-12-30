@@ -243,7 +243,7 @@ export async function statPost(o: { title: string; big: string; line: string; bo
 
 // An explainer: a short list of points, each with a marker (a number for steps in order, a colour swatch for
 // labels), and optionally a real before and after pair at the top
-export async function explainerPost(o: { title: string; points: { mark: string; markColor?: string; head: string; body: string }[]; pair?: { before: Chip; after: Chip } }) {
+export async function explainerPost(o: { title: string; points: { mark: string; markColor?: string; ring?: boolean; head: string; body: string }[]; pair?: { before: Chip; after: Chip } }) {
   const S = (INNER - 24) / 2, PH2 = Math.round(S * 0.72);
   const shotOf = async (c: Chip, word: string) => h('div', { display: 'flex', position: 'relative', width: S, height: PH2, overflow: 'hidden' },
     img(await jpeg(c), { position: 'absolute', left: 0, top: -(S - PH2) / 2, width: S, height: S }),
@@ -256,7 +256,7 @@ export async function explainerPost(o: { title: string; points: { mark: string; 
       ...pair,
       h('div', { display: 'flex', flexDirection: 'column', gap: o.pair ? 26 : 48, marginTop: o.pair ? 36 : 64, width: INNER },
         ...o.points.map((p) => h('div', { display: 'flex', gap: 22, alignItems: 'flex-start' },
-          h('div', { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, flexShrink: 0, background: p.markColor ?? INK, color: '#fff', fontSize: 30, fontWeight: 700 }, p.mark),
+          h('div', { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, flexShrink: 0, background: p.markColor ?? INK, color: '#fff', fontSize: 30, fontWeight: 700 }, p.ring ? img(ring(36), { width: 36, height: 36 }) : p.mark),
           h('div', { display: 'flex', flexDirection: 'column', width: INNER - 74 },
             h('div', { fontSize: o.pair ? 32 : 40, fontWeight: 700, lineHeight: 1.15 }, p.head),
             h('div', { fontSize: o.pair ? 27 : 32, lineHeight: 1.35, marginTop: 6, color: '#222' }, p.body)))))),

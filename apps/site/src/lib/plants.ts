@@ -13,8 +13,8 @@ export const PLANTS: Record<string, { supplies: string; news: { when: string; te
     { when: 'May 2026', text: 'Potroase, where the Densu comes down from the Atewa hills, has become a hotspot for illegal mining. Water Resources Commission data show the river getting dirtier there and at Weija over five years.', src: 'fourth-estate-2026-water', outlet: 'The Fourth Estate' },
   ] },
   Kwanyako: { supplies: 'Winneba, Swedru and Kasoa', news: [
-    { when: 'September 2025', text: 'Ghana Water said mud in the Ayensu reached more than 12 times what the plant was built to treat.', src: 'gwcl-kwanyako-news', outlet: 'GNA' },
     { when: 'May 2026', text: 'Ghana Water records show the plant was shut for 2,541 hours in 2025, more than 100 days, because of mud and silt.', src: 'fourth-estate-2026-water', outlet: 'The Fourth Estate' },
+    { when: 'September 2025', text: 'Ghana Water said mud in the Ayensu reached more than 12 times what the plant was built to treat.', src: 'gwcl-kwanyako-news', outlet: 'GNA' },
   ] },
   Barekese: { supplies: 'Greater Kumasi, with Owabi', news: [
     { when: 'April 2025', text: "Ghana Water raised prices partly over the cost of treating water hit by illegal mining. Its Ashanti manager warned that if the Offin, Barekese's main source, is not protected, Barekese will be down.", src: 'joy-barekese-2025', outlet: 'MyJoyOnline' },
