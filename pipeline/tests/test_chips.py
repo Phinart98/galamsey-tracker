@@ -211,21 +211,28 @@ def test_files_that_fail_one_after_another_are_the_connection_not_the_weather(mo
     import pytest
     clear = np.full((8, 8, 3), 60, dtype=np.uint8)
 
-    def look(broken, then):
-        items = [SimpleNamespace(datetime=dt.datetime(2026, 12, 1), n=n) for n in range(broken + 1)]
+    def look(*days):
+        """What clearest gives when each day is "broken", "cloudy" or "clear"."""
+        items = [SimpleNamespace(datetime=dt.datetime(2026, 12, 1), day=day) for day in days]
 
         def scene(item, bbox, clear_middle=False):
-            if item.n < broken:
+            if item.day == "broken":
                 raise RasterioIOError("timed out")
-            return then
+            return clear if item.day == "clear" else None
         monkeypatch.setattr(chips, "search", lambda *a: items)
         monkeypatch.setattr(chips, "scene", scene)
         return chips.clearest(-2.0, 6.0, 0.8, dt.date(2026, 11, 1), dt.date(2026, 12, 1))
 
-    assert look(2, clear)[1] is clear  # a broken file or two is passed over
-    assert look(2, None) is None
+    few, many = ["broken"] * chips.MAX_BROKEN, ["broken"] * (chips.MAX_BROKEN + 1)
+    assert look(*few, "clear")[1] is clear  # a few broken files are passed over
+    assert look(*few, "cloudy") is None
+    assert look(*["broken", "cloudy"] * 6, "clear")[1] is clear  # and so are more, when others between them can be read
     with pytest.raises(OSError):  # which leaves the place for the next run
-        look(3, clear)
+        look(*many, "clear")
+    with pytest.raises(OSError):  # not one could be read, so nothing is known about the weather
+        look("broken")
+    monkeypatch.setattr(chips, "PLACE_BUDGET_S", -1)
+    assert look("clear") is None  # out of time, with nothing broken
 
 
 def test_a_run_cut_short_keeps_its_pictures_even_when_the_twentieth_place_had_none(monkeypatch, tmp_path):

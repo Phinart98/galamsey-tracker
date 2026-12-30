@@ -3,6 +3,7 @@
 import { coverage, summary, type Licence } from '../../../src/lib/data';
 import { LICENCE_SHORT, NO_LICENCE_TO_MINE, PITCH_HA, capital, count, hectares, nearText, num, pct, placeName, shortDate, tidyDistrict } from '../../../src/lib/format';
 import { barsPost, districtPost, licencePost, mapPost, ratePost, statPost } from '../designs';
+import { firstSeen } from '../weeks';
 import * as words from '../words';
 import { SITE, compose, dataDate, districtTotals, likely, likelyLand, near, newest, photo, pick, pitches, reviewMonth, unlicensed, type Post } from './rules';
 import waterMap from '../../../src/data/water-map.json';
@@ -143,6 +144,7 @@ if (reviewMonth?.inMonth.length) {
   // picture, so fall back to the newest pictured one
   const shown = top ?? newest[0];
   const month = start.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const when = firstSeen(start, summary!.data_date);
   const ha = inMonth.reduce((t, p) => t + p.ha, 0);
   // The total is many patches spread over the areas, so say how small most are (only when it is true)
   const smallShare = inMonth.filter((p) => p.ha < 2).length / inMonth.length;
@@ -152,8 +154,8 @@ if (reviewMonth?.inMonth.length) {
   const which = top ? `one of them, ${largest ? 'the largest' : 'one of the largest'} with signs of mining` : 'a recent patch with signs of mining';
   numberPosts.push({
     slug: 'month', kind: 'Month in review', title: `${month} in review`,
-    alt: `${num(ha)} hectares of land with no licence to mine first seen cleared in ${month}, in ${num(inMonth.length)} patches ${spread}.${shown ? ` A satellite picture of ${which}: ${hectares(shown.ha)} ${near(shown)}.` : ''}`,
-    text: compose(words.month({ month, ha: num(ha), n: num(inMonth.length) }), [`${SITE}/map?licence=alarm&sort=new`]),
-    render: () => statPost({ title: `${month} in review`, big: `${num(ha)} ha`, line: `newly cleared with no licence to mine, in ${num(inMonth.length)} patches ${spread}`, body: 'First seen by satellite that month. NASA confirms clearing over several weeks, so the number can still go up.', picture: shown?.chips.after, caption: shown ? `${top ? 'One of them, with signs of mining' : 'A recent patch with signs of mining'}: ${hectares(shown.ha)}, ${near(shown)}` : undefined }),
+    alt: `${num(ha)} hectares of land with no licence to mine first seen cleared ${when}, in ${num(inMonth.length)} patches ${spread}.${shown ? ` A satellite picture of ${which}: ${hectares(shown.ha)} ${near(shown)}.` : ''}`,
+    text: compose(words.month({ when, ha: num(ha), n: num(inMonth.length) }), [`${SITE}/map?licence=alarm&sort=new`]),
+    render: () => statPost({ title: `${month} in review`, big: `${num(ha)} ha`, line: `newly cleared with no licence to mine, in ${num(inMonth.length)} patches ${spread}`, body: `First seen by satellite ${when}. NASA confirms clearing over several weeks, so the number can still go up.`, picture: shown?.chips.after, caption: shown ? `${top ? 'One of them, with signs of mining' : 'A recent patch with signs of mining'}: ${hectares(shown.ha)}, ${near(shown)}` : undefined }),
   });
 }

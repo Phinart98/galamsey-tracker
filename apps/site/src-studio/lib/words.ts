@@ -132,9 +132,10 @@ export const waterTest = (v: { n: string }): Words => ({
   short: `${v.n} cleared patches with no licence to mine also show open water, a sign of mining.`,
 });
 
-export const month = (v: { month: string; ha: string; n: string }): Words => ({
-  full: [`In ${v.month}, satellites first saw ${v.ha} hectares of newly cleared land with no mining licence, in ${v.n} patches.\n\nNASA takes several weeks to confirm clearing, so this number can still go up.`],
-  short: `${v.ha} hectares of land with no mining licence first seen cleared in ${v.month}.`,
+// `when` is "in December 2026", or "from 1 to 27 December 2026" (weeks.ts firstSeen)
+export const month = (v: { when: string; ha: string; n: string }): Words => ({
+  full: [`Satellites first saw ${v.ha} hectares of newly cleared land with no mining licence ${v.when}, in ${v.n} patches.\n\nNASA takes several weeks to confirm clearing, so this number can still go up.`],
+  short: `${v.ha} hectares of land with no mining licence first seen cleared ${v.when}.`,
 });
 
 // ---- Water ----

@@ -151,10 +151,10 @@ def test_files_that_fail_one_after_another_are_the_connection_not_a_cloudy_place
         def one(item, poly):
             if item < broken:
                 raise RasterioIOError("timed out")
-        monkeypatch.setattr(signs.chips, "search", lambda *a: list(range(6)))
+        monkeypatch.setattr(signs.chips, "search", lambda *a: list(range(12)))
         monkeypatch.setattr(signs, "_scene_reading", one)
         return signs.reading(box(-2, 6, -1.99, 6.01), "2026-05-01", TODAY)
 
-    assert look(2) is None
+    assert look(signs.chips.MAX_BROKEN) is None
     with pytest.raises(OSError):
-        look(3)
+        look(signs.chips.MAX_BROKEN + 1)

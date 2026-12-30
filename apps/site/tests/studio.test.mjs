@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { reviewedMonth, weekNo } from '../src-studio/lib/weeks.ts';
+import { firstSeen, reviewedMonth, weekNo } from '../src-studio/lib/weeks.ts';
 import { worthPosting } from '../src-studio/lib/news-links.ts';
 
 const DAY = 864e5;
@@ -18,6 +18,13 @@ test('each first Friday reviews the month before it, whatever day the data reach
     months.push(...seen);
   }
   assert.deepEqual(months, ['2026-12', ...Array.from({ length: 11 }, (_, i) => `2027-${String(i + 1).padStart(2, '0')}`)]);
+});
+
+test('the month in review says how far the data reaches when it stops before the month does', () => {
+  const december = new Date(Date.UTC(2026, 11, 1));
+  assert.equal(firstSeen(december, '2026-12-27'), 'from 1 to 27 December 2026');
+  assert.equal(firstSeen(december, '2026-12-31'), 'in December 2026');
+  assert.equal(firstSeen(december, '2027-01-03'), 'in December 2026');
 });
 
 test('the week moves on by one every Monday and never in between', () => {

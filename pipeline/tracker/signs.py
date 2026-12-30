@@ -9,7 +9,6 @@ import datetime as dt
 import geopandas as gpd
 import numpy as np
 import rasterio
-from rasterio.errors import RasterioIOError
 from rasterio.features import geometry_mask
 from rasterio.warp import transform_bounds, transform_geom
 from rasterio.windows import from_bounds
@@ -76,17 +75,7 @@ def _scene_reading(item, poly_ll) -> dict | None:
 
 def reading(poly_ll, since: str, today: dt.date, tries: int = 12) -> dict | None:
     """The water reading from the clearest scene since `since` (first seen, or the start of a retake), or None. Raises
-    when the connection fails, as chips.clearest does."""
+    when the connection fails (chips.first_good)."""
     bbox = list(poly_ll.buffer(0.002).bounds)
-    broken = 0
-    for item in chips.search(bbox, since, today, 30)[:tries]:
-        try:
-            r = _scene_reading(item, poly_ll)
-        except RasterioIOError:
-            broken += 1
-            if broken > chips.MAX_BROKEN:
-                raise
-            continue
-        if r:
-            return r
-    return None
+    found = chips.first_good(chips.search(bbox, since, today, 30)[:tries], lambda item: _scene_reading(item, poly_ll))
+    return found and found[1]

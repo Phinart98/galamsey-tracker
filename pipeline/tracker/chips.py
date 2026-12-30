@@ -3,6 +3,7 @@ import datetime as dt
 import io
 import threading
 import time
+from collections.abc import Callable
 
 import numpy as np
 import rasterio
@@ -25,7 +26,7 @@ WIDTHS = (720,)
 HTTP = {"GDAL_HTTP_TIMEOUT": "60", "GDAL_HTTP_CONNECTTIMEOUT": "20", "GDAL_HTTP_MAX_RETRY": "2",
         "GDAL_HTTP_RETRY_DELAY": "5", "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
 PLACE_BUDGET_S = 180
-MAX_BROKEN = 2  # Earth Search has a few broken files, but more than this at one place is our connection
+MAX_BROKEN = 5  # Earth Search has a few broken files, but more than this one after another is our connection
 # The scene cloud mask misses thick haze and broken cloud. Those look bright and grey, while mining
 # ground is bright but yellow or orange. Measured on 120 images: clear ones score 0 to 0.13 (grey
 # tailings), cloudy ones 0.22 (broken cloud), 0.34 and 0.91 (fog) (spike log section 14).
@@ -97,26 +98,37 @@ def search(bbox: list[float], start, end, max_items: int, cloud: tuple[int, int]
                           for c in COLLECTIONS])
 
 
-def clearest(lon: float, lat: float, half_km: float, start: dt.date, end: dt.date, max_items: int = 40,
-             cloud: tuple[int, int] = CLOUD, clear_middle: bool = False):
-    """The least cloudy usable true-colour crop between start and end, as (date, HxWx3 uint8) or None. Raises
-    RasterioIOError (an OSError) when the connection fails, so the place is not marked as having no clear picture."""
-    deadline = time.monotonic() + PLACE_BUDGET_S
-    bbox = _bbox(lon, lat, half_km)
-    broken = 0
-    for item in search(bbox, start, end, max_items, cloud):
+def first_good(items, read: Callable, deadline: float = float("inf")):
+    """(item, what `read` gives) for the first item it gives something for, or None. A broken file is passed over: one
+    once ended a whole run (2026-10-25). Raises RasterioIOError (an OSError) when the connection looks lost, so the
+    place is not marked as having no clear day: many failures in a row, or nothing read at all."""
+    lost, in_a_row, any_read = None, 0, False
+    for item in items:
         if time.monotonic() > deadline:
-            return None
+            break
         try:
-            rgb = scene(item, bbox, clear_middle)
-        except RasterioIOError:  # one broken file once ended a whole run (2026-10-25)
-            broken += 1
-            if broken > MAX_BROKEN:
+            got = read(item)
+        except RasterioIOError as e:
+            lost, in_a_row = e, in_a_row + 1
+            if in_a_row > MAX_BROKEN:
                 raise
             continue
-        if rgb is not None:
-            return item.datetime.date(), rgb
+        if got is not None:
+            return item, got
+        in_a_row, any_read = 0, True
+    if lost and not any_read:
+        raise lost
     return None
+
+
+def clearest(lon: float, lat: float, half_km: float, start: dt.date, end: dt.date, max_items: int = 40,
+             cloud: tuple[int, int] = CLOUD, clear_middle: bool = False):
+    """The least cloudy usable true-colour crop between start and end, as (date, HxWx3 uint8) or None. Raises when the
+    connection fails (first_good)."""
+    deadline = time.monotonic() + PLACE_BUDGET_S
+    bbox = _bbox(lon, lat, half_km)
+    found = first_good(search(bbox, start, end, max_items, cloud), lambda item: scene(item, bbox, clear_middle), deadline)
+    return found and (found[0].datetime.date(), found[1])
 
 
 def scene(item, bbox: list[float], clear_middle: bool = False) -> np.ndarray | None:
