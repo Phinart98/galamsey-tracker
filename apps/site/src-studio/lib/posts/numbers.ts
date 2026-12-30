@@ -120,7 +120,7 @@ if (unlicensed.length) {
     slug: 'map', kind: 'Where it is', title: 'Every patch with no licence to mine, on one map',
     alt: `A map of southern Ghana with ${num(unlicensed.length)} pink dots, one for each patch of land cleared with no licence to mine, bigger dots for bigger patches.`,
     text: compose(words.dotsMap({ n: num(unlicensed.length) }), [`${SITE}/map`]),
-    render: () => mapPost({ title: 'No licence to mine, one dot each', big: num(unlicensed.length), line: 'patches of land cleared in 12 months', sub: `Bigger dots are bigger patches. ${AREAS.charAt(0).toUpperCase() + AREAS.slice(1)}, in the 12 months leading up to ${dataDate}.`, frame: waterMap.frame, land: waterMap.land as number[][][][], dots: unlicensed.map((p) => ({ lon: p.lon, lat: p.lat, ha: p.ha })) }),
+    render: () => mapPost({ title: 'No licence to mine, one dot each', big: num(unlicensed.length), line: 'patches of land cleared in 12 months', sub: `Bigger dots are bigger patches. ${AREAS.charAt(0).toUpperCase() + AREAS.slice(1)}, in the 12 months leading up to ${dataDate}.`, frame: waterMap.frame, land: waterMap.land as number[][][][], abroad: waterMap.wide.abroad as number[][][][], dots: unlicensed.map((p) => ({ lon: p.lon, lat: p.lat, ha: p.ha })) }),
   });
 }
 

@@ -40,6 +40,11 @@ test('the place is the river, forest, district or region the story names', () =>
   assert.equal(place('Four arrested', 'in the Twifo Atti-Morkwa District of the Central Region'), 'Twifo Atti-Morkwa district');
   assert.equal(place('One dead in pit collapse', 'at Nkonteng in the Ashanti Region'), 'Ashanti Region');
 });
+test('a story about any river with a walk names that river, so the News page can link to its walk', () => {
+  const walks = JSON.parse(fs.readFileSync(new URL('../../../pipeline/rivers.json', import.meta.url), 'utf8')).filter((r) => r.pictures !== false);
+  assert.ok(walks.some((r) => r.name === 'Tano'));
+  for (const { name } of walks) assert.deepEqual(where(`NAIMOS raids six galamsey sites along River ${name}`, ''), { kind: 'river', name, region: null });
+});
 test('two places, or only a town, give no place', () => {
   assert.equal(place('Raids on River Pra and River Offin'), null);
   assert.equal(place('Galamsey pit collapses at Tarkwa'), null);

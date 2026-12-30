@@ -79,6 +79,7 @@ const labels = [
   <div class="frame">
   <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-labelledby="wm-title">
     <title id="wm-title">Map of southern Ghana. The Pra and its tributaries drain a large area from north of Kumasi down to the Daboase treatment plant near the coast. {num(praHa)} hectares of the cleared land lie in that area. The smaller areas that drain to the Barekese, Owabi, Weija and Kwanyako plants are outlined and {othersSay}.</title>
+    <path class="abroad" d={area(base.wide.abroad as Ring[][])} />
     <path class="land" d={area(base.land as Ring[][])} />
     {others.map((o) => <path class="other" d={o.d} />)}
     <path class="pra" d={area(base.pra as Ring[][])} />
@@ -113,6 +114,7 @@ const labels = [
 <style>
   .watermap { margin: 0; }
   svg { display: block; width: 100%; height: auto; background: var(--sea); border: 1px solid var(--line); }
+  .abroad { fill: var(--paper-2); }
   .land { fill: var(--paper); stroke: var(--muted); stroke-width: 0.8; }
   .pra { fill: var(--river-wash); stroke: var(--river); stroke-width: 1.2; }
   .other { fill: none; stroke: var(--river); stroke-width: 1.4; stroke-dasharray: 5 3; }

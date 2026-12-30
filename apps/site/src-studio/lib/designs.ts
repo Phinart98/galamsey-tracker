@@ -202,14 +202,14 @@ export async function barsPost(o: { title: string; big?: string; line: string; r
 }
 
 // The belt as a map: land outline, then every cleared patch as a dot sized by its area
-export async function mapPost(o: { title: string; big: string; line: string; sub: string; frame: number[]; land: number[][][][]; dots: { lon: number; lat: number; ha: number }[] }) {
+export async function mapPost(o: { title: string; big: string; line: string; sub: string; frame: number[]; land: number[][][][]; abroad: number[][][][]; dots: { lon: number; lat: number; ha: number }[] }) {
   const [W0, S0, E0, N0] = o.frame;
   const MW = INNER, MH = Math.round(MW * ((N0 - S0) / (E0 - W0)));
   const x = (lon: number) => ((lon - W0) / (E0 - W0)) * MW;
   const y = (lat: number) => ((N0 - lat) / (N0 - S0)) * MH;
   const land = landPath(o.land, x, y);
   const dots = o.dots.map((d) => `<circle cx="${x(d.lon).toFixed(1)}" cy="${y(d.lat).toFixed(1)}" r="${Math.min(9, 1.6 + Math.sqrt(d.ha) * 0.9).toFixed(1)}"/>`).join('');
-  const map = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${MW}" height="${MH}"><rect width="${MW}" height="${MH}" fill="#DCE6EE"/><path d="${land}" fill="#fff" stroke="#888" stroke-width="1.5"/><g fill="${SIGNAL}" fill-opacity="0.75">${dots}</g></svg>`);
+  const map = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${MW}" height="${MH}"><rect width="${MW}" height="${MH}" fill="#DCE6EE"/><path d="${landPath(o.abroad, x, y)}" fill="#EDEDEA"/><path d="${land}" fill="#fff" stroke="#888" stroke-width="1.5"/><g fill="${SIGNAL}" fill-opacity="0.75">${dots}</g></svg>`);
   return card(h('div', { display: 'flex', position: 'relative', width: PW, height: PH, background: PAPER, fontFamily: 'Atkinson', color: INK },
     h('div', { display: 'flex', flexDirection: 'column', position: 'absolute', left: PAD, top: PAD, width: INNER },
       h('div', { width: INNER, fontSize: 40, fontWeight: 700 }, o.title),

@@ -44,6 +44,12 @@ for (const [kind, make] of Object.entries(words)) {
   });
 }
 
+// A stretch with no town close by names the end of the walk instead, and the Tano's is the longest
+test('a river walk far from any town keeps a full wording, with the lagoon named', () => {
+  const w = words.river({ stretch: '5 km of the Tano, 412 km before the Tano Lagoon', ha: '999', patches: '99 patches' });
+  for (let turn = 0; turn < 2; turn++) assert.ok(w.full.some((body) => compose(w, [link], turn).startsWith(body)));
+});
+
 test('a link counts as 23 characters, however long', () => {
   assert.equal(xLength('ab https://example.org/x'), 26);
   assert.equal(xLength(`ab https://example.org/${'x'.repeat(300)}`), 26);

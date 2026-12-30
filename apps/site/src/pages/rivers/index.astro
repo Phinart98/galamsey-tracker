@@ -8,7 +8,7 @@ import { count, hectares, pct } from '../../lib/format';
 
 // One map of southern Ghana framing all the walks, every other river faint
 const pts = rivers.flatMap((r) => r.course);
-const [x0, x1] = [Math.min(...pts.map((p) => p[0])) - 0.25, Math.max(...pts.map((p) => p[0])) + 0.25];
+const [x0, x1] = [Math.min(...pts.map((p) => p[0])) - 0.25, Math.max(...pts.map((p) => p[0])) + 0.5]; // room for Accra's name
 const [y0, y1] = [Math.min(...pts.map((p) => p[1])) - 0.2, Math.max(...pts.map((p) => p[1])) + 0.2];
 const COS = Math.cos((6 * Math.PI) / 180);
 const W = 520;
@@ -16,9 +16,32 @@ const k = W / Math.max((x1 - x0) * COS, y1 - y0);
 const H = Math.round((y1 - y0) * k);
 const P = ([lon, lat]: number[]) => [((lon - x0) * COS * k).toFixed(1), ((y1 - lat) * k).toFixed(1)];
 const path = (l: number[][]) => `M${l.map((p) => P(p).join(',')).join('L')}`;
-const land = (base.land as number[][][][]).map((poly) => poly.map((ring) => `${path(ring)}Z`).join('')).join('');
-const faint = (base.rivers as { lines: number[][][] }[]).map((r) => r.lines.map(path).join('')).join('');
+const area = (polys: number[][][][]) => polys.map((poly) => poly.map((ring) => `${path(ring)}Z`).join('')).join('');
+const wide = base.wide as unknown as Record<'land' | 'abroad' | 'lagoons', number[][][][]> & { rivers: number[][][] };
+const faint = [...(base.rivers as { lines: number[][][] }[]).flatMap((r) => r.lines), ...wide.rivers].map(path).join('');
 const CITIES: [string, number, number][] = [['Kumasi', -1.62, 6.69], ['Accra', -0.19, 5.6], ['Takoradi', -1.76, 4.9]];
+
+// Each river's name goes beside its line, at the spot along it that covers the fewest names and lines
+type Box = [number, number, number, number];
+const lines = rivers.map((r) => r.course.map((c) => P(c).map(Number)));
+// Points close together along every line: a stored course has long straight pieces that would slip through a name
+const inked = lines.map((l) => l.slice(1).flatMap(([x, y], i) => [0, 0.25, 0.5, 0.75].map((f) => [l[i][0] + f * (x - l[i][0]), l[i][1] + f * (y - l[i][1])])));
+const hits = (b: Box, [x, y]: number[]) => x > b[0] && x < b[2] && y > b[1] && y < b[3];
+const taken: Box[] = CITIES.map(([n, lo, la]) => { const [x, y] = P([lo, la]).map(Number); return [x - 4, y - 10, x + 8 + n.length * 8, y + 10]; });
+const names = lines.map((line, i) => {
+  const w = rivers[i].name.length * 11 + 4; // at the phone's larger type
+  const spots = [0.45, 0.35, 0.55, 0.25, 0.65, 0.75, 0.15].flatMap((f) => [1, -1].map((side) => {
+    const [x, y] = line[Math.floor(line.length * f)];
+    const b: Box = side > 0 ? [x + 6, y - 16, x + 8 + w, y + 6] : [x - 8 - w, y - 16, x - 6, y + 6];
+    const cost = taken.filter((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]).length * 50
+      + inked.reduce((a, l, j) => a + l.filter((p) => hits(b, p)).length * (j === i ? 1 : 5), 0) // another river's line is worse
+      + (b[0] < 0 || b[2] > W ? 500 : 0);
+    return { x: x + 8 * side, y, anchor: side > 0 ? 'start' : 'end', b, cost };
+  }));
+  const best = spots.reduce((a, s) => (s.cost < a.cost ? s : a));
+  taken.push(best.b);
+  return best;
+});
 
 const item = (r: River) => {
   const t = totals(r.slug);
@@ -53,15 +76,17 @@ const span = pictureSpan(rivers.flatMap((r) => r.dates).sort());
       <div class="layout">
         <figure class="mapbox">
           <svg class="map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Map of southern Ghana with the ${count(rivers.length)} rivers you can follow`}>
-            <path class="land" d={land} />
+            <path class="abroad" d={area(wide.abroad)} />
+            <path class="land" d={area(wide.land)} />
             <path class="faint" d={faint} />
-            {rivers.map((r) => {
-              const [mx, my] = P(r.course[Math.floor(r.course.length * 0.45)]);
+            <path class="lagoon" d={area(wide.lagoons)} />
+            {rivers.map((r, i) => {
+              const at = names[i];
               return (
                 <a href={`/rivers/${r.slug}/`} aria-label={`Follow the ${r.name}`}>
                   <path class="hit" d={path(r.course)} />
                   <path class="walk" d={path(r.course)} />
-                  <text x={+mx + 8} y={my}>{r.name}</text>
+                  <text x={at.x} y={at.y} text-anchor={at.anchor}>{r.name}</text>
                 </a>
               );
             })}
@@ -115,6 +140,8 @@ const span = pictureSpan(rivers.flatMap((r) => r.dates).sort());
   .mapbox figcaption { margin-top: 6px; }
   .map { width: 100%; height: auto; display: block; background: var(--sea); border: 1px solid var(--line); }
   .map .land { fill: var(--paper-2); stroke: var(--line); stroke-width: 0.8; }
+  .map .abroad { fill: var(--paper); stroke: var(--line); stroke-width: 0.8; }
+  .map .lagoon { fill: var(--river); fill-opacity: 0.45; }
   .map .faint { fill: none; stroke: var(--river); stroke-opacity: 0.25; stroke-width: 1; }
   .map .walk { fill: none; stroke: var(--river); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
   .map .hit { fill: none; stroke: transparent; stroke-width: 24; cursor: pointer; }
