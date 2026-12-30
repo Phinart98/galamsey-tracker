@@ -110,15 +110,6 @@ def read_seeds(path: str) -> gpd.GeoDataFrame | None:
     return seeds.assign(first_seen=pd.to_datetime(seeds.first_seen).dt.strftime("%Y-%m-%d"))
 
 
-def restore_first_seen(previous: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    """ONE TIME, January 2027: until then a place's first-seen day moved forward every week. data/places/first-seen.json
-    holds the earliest day each place had in our own older published copies. The first good weekly run writes those days
-    into the saved seeds, and then this function, its call, its test and the file can go."""
-    earliest = read_json(os.path.join(DATA, "places", "first-seen.json"), {})
-    first = [min(day, earliest.get(pid, day)) for pid, day in zip(previous.id, previous.first_seen)]
-    return previous.assign(first_seen=first)
-
-
 def read_tile(tile: str, entry: dict) -> tuple[gpd.GeoDataFrame, BaseGeometry, dict]:
     """One tile's patches, its square on the ground (both in WORK_CRS) and its line in status.json."""
     status, date, transform, crs = nasa.read_status_and_date(entry)
@@ -149,8 +140,6 @@ def weekly(today: dt.date):
     clusters["near"], clusters["near_km"], clusters["district"] = near.values, near_km.values, district.values
 
     previous = read_seeds(os.path.join(OUT, "places", "seeds.geojson"))
-    if previous is not None:
-        previous = restore_first_seen(previous)
     to_ll = Transformer.from_crs(WORK_CRS, 4326, always_xy=True)
     clusters, new_aliases = match_ids(clusters, previous, to_ll.transform)
     near_rivers = rivers.river_places(clusters.geometry, rivers.lines())

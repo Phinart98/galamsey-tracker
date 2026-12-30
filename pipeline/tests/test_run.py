@@ -123,22 +123,15 @@ def test_the_trend_counts_each_month_by_the_same_rule_as_the_weekly_run(monkeypa
         "2024-01": (3, ["A", "B"]), "2024-02": (3, ["A", "B"])}
 
 
-def test_first_seen_days_lost_before_2027_come_back_once(monkeypatch, tmp_path):
-    import json
-
+def test_saved_first_seen_days_are_read_as_text(tmp_path):
     import geopandas as gpd
     from shapely.geometry import Point
 
     from tracker import run
-    (tmp_path / "places").mkdir()
-    (tmp_path / "places" / "first-seen.json").write_text(json.dumps({"a": "2025-10-23", "b": "2026-05-01", "gone": "2025-01-01"}))
-    monkeypatch.setattr(run, "DATA", str(tmp_path))
     path = tmp_path / "seeds.geojson"
-    gpd.GeoDataFrame({"id": ["a", "b", "c"], "first_seen": ["2026-01-02", "2026-03-01", "2026-02-01"]},
-                     geometry=[Point(0, 0)] * 3, crs=4326).to_file(path, driver="GeoJSON")
-    saved = run.read_seeds(str(path))
-    assert saved.first_seen.tolist() == ["2026-01-02", "2026-03-01", "2026-02-01"]  # text, as everywhere else
-    assert run.restore_first_seen(saved).first_seen.tolist() == ["2025-10-23", "2026-03-01", "2026-02-01"]
+    gpd.GeoDataFrame({"id": ["a", "b"], "first_seen": ["2026-01-02", "2026-03-01"]},
+                     geometry=[Point(0, 0)] * 2, crs=4326).to_file(path, driver="GeoJSON")
+    assert run.read_seeds(str(path)).first_seen.tolist() == ["2026-01-02", "2026-03-01"]
 
 
 def test_a_month_with_a_reading_missing_for_one_tile_is_counted_again():

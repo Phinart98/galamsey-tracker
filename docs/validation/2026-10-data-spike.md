@@ -1067,7 +1067,7 @@ showed a first-seen month later than the month in their own id, which is set on 
 seen more than 12 months ago. The hectares still count only what NASA's data holds.
 
 **How the days came back.** Our own older published copies of the site still held the true days. The earliest day for each place
-was read from them (2,908 places, `data/places/first-seen.json`). No day was estimated. A full weekly run on a copy of the live
+was read from them (2,908 places, in a file used once and then removed, still in the git history as `data/places/first-seen.json`). No day was estimated. A full weekly run on a copy of the live
 data then gave no date later than before and 1,832 earlier. Five active places stay later than the month in their id, because no copy holds their day.
 
 **Before pictures.** For 129 places the before picture turned out to be from the first-seen day or after it. The site does not show such a pair, and the
