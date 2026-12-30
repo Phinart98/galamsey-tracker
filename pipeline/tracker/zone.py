@@ -13,10 +13,10 @@ import geopandas as gpd
 from shapely.geometry import Polygon, box
 from shapely.geometry.base import BaseGeometry
 
-from tracker.config import WORK_CRS
+from tracker.config import PIPELINE_DIR, WORK_CRS
 from tracker.identity import dedupe_tiles
 
-PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "forest_zone.geojson")
+PATH = os.path.join(PIPELINE_DIR, "forest_zone.geojson")
 
 
 def load() -> BaseGeometry:

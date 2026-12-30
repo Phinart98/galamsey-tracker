@@ -43,7 +43,7 @@ def needs_reading(rec: dict, today: dt.date) -> bool:
     if not s:
         return True
     if s.get("missing"):
-        return (today - dt.date.fromisoformat(s["checked"])).days >= RETRY_DAYS
+        return refresh.days_since(s["checked"], today) >= RETRY_DAYS
     return refresh.due(s, rec, s["scene"], today)
 
 

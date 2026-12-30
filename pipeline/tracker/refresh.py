@@ -12,15 +12,19 @@ GROWTH = 1.5
 DAYS = 90
 
 
+def days_since(day: str | None, today: dt.date) -> float:
+    return (today - dt.date.fromisoformat(day)).days if day else float("inf")
+
+
 def due(done: dict, rec: dict, taken: str, today: dt.date) -> bool:
     """True if `done` (a picture pair or reading, taken on day `taken`) should be redone for place `rec`."""
-    if done.get("checked") and (today - dt.date.fromisoformat(done["checked"])).days < DAYS:
+    if days_since(done.get("checked"), today) < DAYS:
         return False  # a retake found no clear picture recently
     if done.get("ha") and rec.get("ha", 0) >= GROWTH * done["ha"]:
         return True
     last_try = max(taken, done.get("checked", taken))
     still_growing = rec.get("last_seen", "") > taken
-    return still_growing and (today - dt.date.fromisoformat(last_try)).days >= DAYS
+    return still_growing and days_since(last_try, today) >= DAYS
 
 
 def queue(records: Iterable[dict], needs: Callable[[dict], bool], key: str) -> list[dict]:

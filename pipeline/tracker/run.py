@@ -13,6 +13,7 @@ pipeline/out, which the workflow saves as an archive on the `pipeline-state` Git
 """
 import argparse
 import datetime as dt
+import functools
 import os
 import shutil
 import time
@@ -23,17 +24,16 @@ from concurrent.futures import ThreadPoolExecutor
 import geopandas as gpd
 import pandas as pd
 from pyproj import Transformer
-from pystac_client.exceptions import APIError
 from rasterio.transform import array_bounds
 from shapely.geometry import box, mapping
+from shapely.geometry.base import BaseGeometry
 
 from tracker import chips, licences, nasa, places, refresh, rivers, signs, spread, summary, water, zone
 from tracker.config import BELT_BBOX, CACHE, CHIP_HALF_KM, DATA, OUT, PIPELINE_DIR, WORK_CRS
 from tracker.dist import SETTLE_OFFSETS_MONTHS, cluster_polygons, loss_mask, reading_days, window_mask
 from tracker.identity import abroad, match_ids, resolve_aliases
-from tracker.jsonio import read_json as _read_json
-from tracker.jsonio import whole, write_bytes
-from tracker.jsonio import write_json as _write_json
+from tracker.jsonio import read_json, whole, write_bytes, write_json
+from tracker.retry import LOST, patient
 
 METHOD_VERSION = "2027.01.1"  # only land inside Ghana counts, and a tile can have a limit (spike log s42)
 CHIP_RETRY_DAYS = 3  # under a week, so every weekly run retries every cloudy place
@@ -51,15 +51,19 @@ READING_LAG_DAYS = 7
 SIGNS_RETRY_WAITS = (20, 40, 80)
 
 
+def index_path() -> str:
+    """Every place we have counted, by its id."""
+    return os.path.join(OUT, "places", "index.json")
+
 
 def enabled_tiles() -> dict:
-    return {t: v for t, v in _read_json(os.path.join(PIPELINE_DIR, "tiles.json"), {}).items() if v.get("enabled")}
+    return {t: v for t, v in read_json(os.path.join(PIPELINE_DIR, "tiles.json"), {}).items() if v.get("enabled")}
 
 
 def licence_layer(today: dt.date) -> gpd.GeoDataFrame:
     path = os.path.join(CACHE, "licences", f"{today}.geojson")
     if not os.path.exists(path):
-        _write_json(path, licences.fetch())
+        write_json(path, licences.fetch())
     lic, bad = licences.parse(licences.load(path))
     print(f"licences: {len(lic)} usable, {bad} unrepairable")
     try:
@@ -110,26 +114,29 @@ def restore_first_seen(previous: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     """ONE TIME, January 2027: until then a place's first-seen day moved forward every week. data/places/first-seen.json
     holds the earliest day each place had in our own older published copies. The first good weekly run writes those days
     into the saved seeds, and then this function, its call, its test and the file can go."""
-    earliest = _read_json(os.path.join(DATA, "places", "first-seen.json"), {})
+    earliest = read_json(os.path.join(DATA, "places", "first-seen.json"), {})
     first = [min(day, earliest.get(pid, day)) for pid, day in zip(previous.id, previous.first_seen)]
     return previous.assign(first_seen=first)
+
+
+def read_tile(tile: str, entry: dict) -> tuple[gpd.GeoDataFrame, BaseGeometry, dict]:
+    """One tile's patches, its square on the ground (both in WORK_CRS) and its line in status.json."""
+    status, date, transform, crs = nasa.read_status_and_date(entry)
+    data_date = nasa.acquired(entry["title"])
+    patches = cluster_polygons(loss_mask(status, date, data_date), date, transform, crs).to_crs(WORK_CRS)
+    patches["tile"] = tile
+    square = gpd.GeoSeries([box(*array_bounds(*status.shape, transform))], crs=crs).to_crs(WORK_CRS).iloc[0]
+    print(f"{tile}: {len(patches)} patches, data up to {data_date}")
+    return patches, square, {"granule": entry["title"], "data_date": str(data_date), "patches": len(patches)}
 
 
 def weekly(today: dt.date):
     tiles = enabled_tiles()
     granules = check_granules(list(tiles), nasa.latest_per_tile(BELT_BBOX, today, LOOKBACK_DAYS))
-    per_tile, tile_status, squares = [], {}, {}
+    per_tile, squares, tile_status = [], {}, {}
     for tile in tiles:
-        entry = granules[tile]
-        status, date, transform, crs = nasa.read_status_and_date(entry)
-        data_date = nasa.acquired(entry["title"])
-        gdf = cluster_polygons(loss_mask(status, date, data_date), date, transform, crs).to_crs(WORK_CRS)
-        gdf["tile"] = tile
-        per_tile.append(gdf)
-        square = box(*array_bounds(*status.shape, transform))
-        squares[tile] = gpd.GeoSeries([square], crs=crs).to_crs(WORK_CRS).iloc[0]
-        tile_status[tile] = {"granule": entry["title"], "data_date": str(data_date), "patches": len(gdf)}
-        print(f"{tile}: {len(gdf)} patches, data up to {data_date}")
+        patches, squares[tile], tile_status[tile] = read_tile(tile, granules[tile])
+        per_tile.append(patches)
 
     forest = zone.load()
     clusters = zone.counted(per_tile, tiles, forest)
@@ -154,7 +161,7 @@ def weekly(today: dt.date):
     s.update({"data_date": data_date, "window_days": 365, "tiles": sorted(tile_status), "method_version": METHOD_VERSION,
               "towns_near": {"radius_m": places.NEAR_M, "count": len(towns), "with_5ha": int((towns.ha >= 5).sum())},
               "water": water.upstream(clusters, water.load())})
-    s["added"] = summary.first_counted(sorted(tiles), _read_json(os.path.join(DATA, "summary", "latest.json"), None), today)
+    s["added"] = summary.first_counted(sorted(tiles), read_json(os.path.join(DATA, "summary", "latest.json"), None), today)
     older = {t: g for t, g in squares.items() if t not in summary.new_tiles(s["added"], today)}
     if new := summary.new_areas(clusters, tiles, s["added"], zone.outline(older, tiles, forest), today):
         s["new_areas"] = new
@@ -163,10 +170,10 @@ def weekly(today: dt.date):
     # Everything is worked out before the first file is written, so a run that fails leaves last week's files, all of
     # one week. The summary goes last: it says the rest is there
     if held is not None:
-        _write_json(os.path.join(DATA, "spread-licensed.json"), held)
-    _write_json(os.path.join(DATA, "towns.json"), {"data_date": data_date, "radius_m": places.NEAR_M,
-                                                   "towns": towns.round({"lat": 4, "lon": 4, "ha": 1, "no_licence_ha": 1}).to_dict("records")})
-    _write_json(os.path.join(DATA, "covered.geojson"), land)
+        write_json(os.path.join(DATA, "spread-licensed.json"), held)
+    write_json(os.path.join(DATA, "towns.json"), {"data_date": data_date, "radius_m": places.NEAR_M,
+                                                  "towns": towns.round({"lat": 4, "lon": 4, "ha": 1, "no_licence_ha": 1}).to_dict("records")})
+    write_json(os.path.join(DATA, "covered.geojson"), land)
     write_places(clusters, previous, new_aliases, to_ll.transform, near_rivers, ghana)
     save_summary(s, today)
     return tile_status, data_date
@@ -175,28 +182,26 @@ def weekly(today: dt.date):
 def save_summary(s: dict, today: dt.date):
     """The newest numbers, and the record of the month they reach. NASA's newest day is a few days old, so the first run
     of a month can still reach the month before. When what we count has just changed, that month keeps its own numbers."""
-    _write_json(os.path.join(DATA, "summary", "latest.json"), s)
+    write_json(os.path.join(DATA, "summary", "latest.json"), s)
     path = os.path.join(DATA, "summary", f"{s['data_date'][:7]}.json")
-    record = _read_json(path, None)
+    record = read_json(path, None)
     if not record or s["data_date"][:7] == str(today)[:7] or all(record.get(k) == s[k] for k in ("method_version", "tiles")):
-        _write_json(path, s)
+        write_json(path, s)
 
 
 def river_fields():
     """Each active place's walked rivers again, from the saved outlines and the courses of the river pictures now
     restored: a publish-only run (new river pictures between weekly runs) has no weekly step to do it."""
-    index_path = os.path.join(OUT, "places", "index.json")
-    index = _read_json(index_path, {})
+    index = read_json(index_path(), {})
     shapes = gpd.read_file(os.path.join(OUT, "places", "latest.geojson")).to_crs(WORK_CRS)
     for pid, near in rivers.places_by_id(shapes, rivers.lines()).items():
         if pid in index:
             index[pid]["rivers"] = near
-    _write_json(index_path, index)
+    write_json(index_path(), index)
 
 
 def write_places(clusters, previous, new_aliases, to_ll, near_rivers, ghana):
-    index_path = os.path.join(OUT, "places", "index.json")
-    index = _read_json(index_path, {})
+    index = read_json(index_path(), {})
     for rec in index.values():
         rec["active"] = False
     for i, (_, r) in enumerate(clusters.iterrows()):
@@ -214,12 +219,12 @@ def write_places(clusters, previous, new_aliases, to_ll, near_rivers, ghana):
     for pid in gone:
         del index[pid]
         shutil.rmtree(os.path.join(OUT, "chips", pid), ignore_errors=True)
-    _write_json(index_path, index)
+    write_json(index_path(), index)
 
     aliases_path = os.path.join(DATA, "places", "aliases.json")
     active = {k for k, rec in index.items() if rec["active"]}
-    aliases = resolve_aliases({**_read_json(aliases_path, {}), **new_aliases}, active)
-    _write_json(aliases_path, {old: to for old, to in aliases.items() if to not in gone})
+    aliases = resolve_aliases({**read_json(aliases_path, {}), **new_aliases}, active)
+    write_json(aliases_path, {old: to for old, to in aliases.items() if to not in gone})
 
     seeds = gpd.GeoDataFrame({"id": clusters.id, "first_seen": clusters.first_seen},
                              geometry=clusters.seed, crs=clusters.crs)
@@ -234,10 +239,6 @@ def write_places(clusters, previous, new_aliases, to_ll, near_rivers, ghana):
         shapes.to_crs(4326).to_file(path, driver="GeoJSON", COORDINATE_PRECISION=5)
 
 
-def _days_since(day: str | None, today: dt.date) -> float:
-    return (today - dt.date.fromisoformat(day)).days if day else float("inf")
-
-
 def pictures_due(rec: dict, today: dt.date) -> list[str]:
     """Which pictures ("before", "after") an active place needs. Both when it has none, or when none were clear enough
     a week or more ago. A before picture again when the place turns out to have been cleared by then, and an after
@@ -246,9 +247,9 @@ def pictures_due(rec: dict, today: dt.date) -> list[str]:
         return []
     chips = rec.get("chips")
     if not chips or chips.get("missing"):
-        return ["before", "after"] if not chips or _days_since(chips["checked"], today) >= CHIP_RETRY_DAYS else []
+        return ["before", "after"] if not chips or refresh.days_since(chips["checked"], today) >= CHIP_RETRY_DAYS else []
     too_late = "first_seen" in rec and chips["before"]["date"] >= rec["first_seen"]
-    due = ["before"] if too_late and _days_since(chips.get("before_checked"), today) >= refresh.DAYS else []
+    due = ["before"] if too_late and refresh.days_since(chips.get("before_checked"), today) >= refresh.DAYS else []
     return due + ["after"] * refresh.due(chips, rec, chips["after"]["date"], today)
 
 
@@ -304,8 +305,7 @@ def retake(rec: dict, today: dt.date) -> bool:
 
 
 def make_chips(today: dt.date, limit: int):
-    index_path = os.path.join(OUT, "places", "index.json")
-    index = _read_json(index_path, {})
+    index = read_json(index_path(), {})
     todo = refresh.queue(index.values(), lambda r: needs_chips(r, today), "chips")[:limit]
     print(f"chips: {len(todo)} places to image")
     without = []  # places with no clear pair, with the half that was found
@@ -324,7 +324,7 @@ def make_chips(today: dt.date, limit: int):
                     rec["chips"] = {"missing": True, "checked": str(today), **looked}
                     without.append((rec, found))
                     print(f"  {rec['id']}: no clear pair yet")
-        except (OSError, APIError) as e:  # a dropped connection once ended a run 86 places in (2026-10-25)
+        except LOST as e:  # a dropped connection once ended a run 86 places in (2026-10-25)
             print(f"  {rec['id']}: skipped, {type(e).__name__}; tried again next run")
         else:
             if not rec["chips"].get("missing"):
@@ -332,17 +332,16 @@ def make_chips(today: dt.date, limit: int):
         # Save as we go: a long run that dies keeps its finished pictures. A retake has just replaced a picture file,
         # so its new date is saved at once
         if replaced or n % 20 == 0:
-            _write_json(index_path, index)
-    _write_json(index_path, index)
-    look_harder(without, today, lambda: _write_json(index_path, index))
+            write_json(index_path(), index)
+    write_json(index_path(), index)
+    look_harder(without, today, lambda: write_json(index_path(), index))
 
 
 def look_harder(without: list, today: dt.date, save):
     """Looks for the missing halves in cloudier scenes, with the same checks on the picture and one more: no cloud
     over the place itself."""
     def waiting(rec):
-        looked = rec["chips"].get("looked_harder")
-        return looked and (today - dt.date.fromisoformat(looked)).days < HARDER_EVERY_DAYS
+        return refresh.days_since(rec["chips"].get("looked_harder"), today) < HARDER_EVERY_DAYS
 
     # Longest ago first, and never before that, or the largest places would take the half hour every month
     todo = sorted((w for w in without if not waiting(w[0])), key=lambda w: w[0]["chips"].get("looked_harder", ""))
@@ -357,7 +356,7 @@ def look_harder(without: list, today: dt.date, save):
                                                           clear_middle=True)
                 if not found[half]:
                     break
-        except (OSError, APIError) as e:
+        except LOST as e:
             print(f"  {rec['id']}: skipped, {type(e).__name__}; tried again next run")
             continue
         if all(found.values()):
@@ -372,25 +371,21 @@ def look_harder(without: list, today: dt.date, save):
 
 def make_signs(today: dt.date, limit: int, workers: int = 4):
     """Water readings for places with no licence to mine, largest first, so a backlog clears over a few runs."""
-    index_path = os.path.join(OUT, "places", "index.json")
-    index = _read_json(index_path, {})
+    index = read_json(index_path(), {})
     todo = refresh.queue(index.values(), lambda r: signs.needs_reading(r, today), "signs")[:limit]
     outlines = gpd.read_file(os.path.join(OUT, "places", "latest.geojson"))
     polys = dict(zip(outlines["id"], outlines.geometry, strict=True))
     print(f"signs: {len(todo)} places to measure")
 
     def measure(rec):
-        for wait in (*SIGNS_RETRY_WAITS, None):
-            try:
-                # A retake reads only recent pictures, or it would find the same clear day as before
-                old = rec.get("signs") or {}
-                since = str(today - dt.timedelta(days=refresh.DAYS)) if "water" in old else rec["first_seen"]
-                return rec, signs.reading(polys[rec["id"]], since, today)
-            except (OSError, APIError) as e:
-                if wait is None:
-                    print(f"  {rec['id']}: skipped, {type(e).__name__}: {str(e)[:120]}; tried again next run")
-                    return rec, False
-                time.sleep(wait)
+        # A retake reads only recent pictures, or it would find the same clear day as before
+        old = rec.get("signs") or {}
+        since = str(today - dt.timedelta(days=refresh.DAYS)) if "water" in old else rec["first_seen"]
+        try:
+            return rec, patient(lambda: signs.reading(polys[rec["id"]], since, today), SIGNS_RETRY_WAITS)
+        except LOST as e:
+            print(f"  {rec['id']}: skipped, {type(e).__name__}: {str(e)[:120]}; tried again next run")
+            return rec, False
 
     # Each reading spends most of its time waiting on Earth Search, so several run at once
     with ThreadPoolExecutor(workers) as pool:
@@ -404,8 +399,8 @@ def make_signs(today: dt.date, limit: int, workers: int = 4):
                     rec["signs"] = {"missing": True, "checked": str(today)}
                 rec["likely_galamsey"] = signs.likely_galamsey(rec["licence"], rec["signs"].get("water"))
             if n % 20 == 0:
-                _write_json(index_path, index)  # save as we go: a long run that dies keeps its readings
-    _write_json(index_path, index)
+                write_json(index_path(), index)  # save as we go: a long run that dies keeps its readings
+    write_json(index_path(), index)
 
 
 def readings_as_of(window_end: dt.date, today: dt.date) -> tuple[list[dt.date], bool]:
@@ -418,9 +413,23 @@ def needs_point(point: dict | None, tiles: list[str], readings: int) -> bool:
     Readings arrive about once a month, so most weekly runs skip the trend entirely. A month that lacks a reading for
     some tile is also redone, once, if it was made when the search for readings went back fewer days than now.
     """
-    if point and "granules" in point and len(point["granules"]) < len(tiles) * readings and point.get("lookback_days", 0) < LOOKBACK_DAYS:
+    if not point or point.get("covered") != sorted(tiles):
         return True
-    return not point or point.get("covered") != sorted(tiles) or point.get("readings", len(SETTLE_OFFSETS_MONTHS) if point.get("settled") else -1) < readings
+    if "granules" in point and len(point["granules"]) < len(tiles) * readings and point.get("lookback_days", 0) < LOOKBACK_DAYS:
+        return True
+    had = point.get("readings", len(SETTLE_OFFSETS_MONTHS) if point.get("settled") else -1)
+    return had < readings
+
+
+def months_to_count(points: dict, tiles: list[str], start: str, today: dt.date) -> list[dt.date]:
+    """The window ends (the 22nd of each month since `start`) whose point is missing or out of date."""
+    months = []
+    month = dt.date.fromisoformat(start + "-22")
+    while days := readings_as_of(month, today)[0]:
+        if needs_point(points.get(f"{month:%Y-%m}"), tiles, len(days)):
+            months.append(month)
+        month = (month.replace(day=1) + dt.timedelta(days=32)).replace(day=22)
+    return months
 
 
 def drop_stale(points: dict, tiles: list[str]) -> dict:
@@ -434,20 +443,15 @@ def trend(today: dt.date, start: str = "2024-01"):
     A point is provisional until all its later readings exist, and is recomputed as each one arrives.
     """
     path = os.path.join(DATA, "trend.json")
-    series = _read_json(path, {"method_version": METHOD_VERSION, "points": {}})
+    series = read_json(path, {"method_version": METHOD_VERSION, "points": {}})
     if series.get("method_version") != METHOD_VERSION:
         series = {"method_version": METHOD_VERSION, "points": {}}
     enabled = enabled_tiles()
     tiles = sorted(enabled)
-    months = []
-    month = dt.date.fromisoformat(start + "-22")
-    while (days := readings_as_of(month, today)[0]):
-        if needs_point(series["points"].get(month.strftime("%Y-%m")), tiles, len(days)):
-            months.append(month)
-        month = (month.replace(day=1) + dt.timedelta(days=32)).replace(day=22)
+    months = months_to_count(series["points"], tiles, start, today)
     if not months:
         series["points"] = drop_stale(series["points"], tiles)
-        _write_json(path, series)
+        write_json(path, series)
         return
 
     # Tile by tile, so one tile's granules stay cached while its months are worked through:
@@ -455,19 +459,15 @@ def trend(today: dt.date, start: str = "2024-01"):
     per_month: dict[dt.date, list] = {m: [] for m in months}
     used: dict[dt.date, list] = {m: [] for m in months}
     covered: dict[dt.date, list] = {m: [] for m in months}
-    settled: dict[dt.date, bool] = {}
-    searches: dict[dt.date, dict] = {}
 
+    @functools.cache
     def granules(day: dt.date) -> dict:
-        if day not in searches:
-            searches[day] = nasa.latest_per_tile(BELT_BBOX, day, LOOKBACK_DAYS)
-        return searches[day]
+        return nasa.latest_per_tile(BELT_BBOX, day, LOOKBACK_DAYS)
 
     for tile in tiles:
         recent: OrderedDict = OrderedDict()
         for m in months:
-            days, settled[m] = readings_as_of(m, today)
-            entries = [g[tile] for g in map(granules, days) if tile in g]
+            entries = [g[tile] for g in map(granules, readings_as_of(m, today)[0]) if tile in g]
             if not entries:
                 continue
             readings = []
@@ -493,15 +493,41 @@ def trend(today: dt.date, start: str = "2024-01"):
         c = zone.counted(per_month[m], enabled, forest)
         c["licence"] = licences.classify(c, lic)
         s = summary.summarise(c.drop(columns="geometry"), top=0)
+        days, settled = readings_as_of(m, today)
         series["points"][m.strftime("%Y-%m")] = {
             "date": str(m), "total_ha": s["total_ha"], "no_licence_to_mine": s["no_licence_to_mine"],
             # A tile with no granule for the month leaves the point incomplete: drop_stale removes it and a later
             # run redoes it, rather than a lasting false dip in the chart
-            "covered": sorted(covered[m]), "settled": settled[m], "readings": len(readings_as_of(m, today)[0]),
+            "covered": sorted(covered[m]), "settled": settled, "readings": len(days),
             "lookback_days": LOOKBACK_DAYS, "granules": used[m]}
-        print(f"trend {m:%Y-%m}: {s['total_ha']} ha{'' if settled[m] else ' (provisional)'}")
+        print(f"trend {m:%Y-%m}: {s['total_ha']} ha{'' if settled else ' (provisional)'}")
     series["points"] = drop_stale(series["points"], tiles)
-    _write_json(path, series)
+    write_json(path, series)
+
+
+def do(a: argparse.Namespace, today: dt.date) -> dict:
+    """Runs the step asked for, and returns what it adds to its entry in status.json."""
+    match a.command:
+        case "weekly":
+            tiles, data_date = weekly(today)
+            return {"data_date": data_date, "tiles": tiles}
+        case "chips":
+            make_chips(today, a.limit)
+        case "signs":
+            make_signs(today, a.limit, a.workers)
+        case "trend":
+            trend(today)
+        case "rivers" if a.places:
+            river_fields()
+        case "rivers":
+            for slug in [a.river] if a.river else list(rivers.config() if a.course else rivers.walks()):
+                if a.course:
+                    rivers.make_course(slug)
+                else:
+                    rivers.build(slug, today, os.path.join(a.cache, slug) if a.cache else None)
+        case "spread":
+            return {"places": spread.build(today, sorted(enabled_tiles()), licence_layer(today), a.workers)}
+    return {}
 
 
 def main():
@@ -518,47 +544,27 @@ def main():
     a = p.parse_args()
     today = dt.date.fromisoformat(a.today)
     status_path = os.path.join(DATA, "status.json")
-    mine = {**_read_json(status_path, {}).get(a.command, {}),
+    mine = {**read_json(status_path, {}).get(a.command, {}),
             "last_attempt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
 
     def save():  # re-read first, so another command that finished meanwhile keeps its entry
-        status = _read_json(status_path, {})
+        status = read_json(status_path, {})
         status[a.command] = mine
         status["method_version"] = METHOD_VERSION
-        _write_json(status_path, status)
+        write_json(status_path, status)
 
     try:
-        if a.command == "weekly":
-            tiles, data_date = weekly(today)
-            mine.update({"last_success": mine["last_attempt"], "data_date": data_date, "tiles": tiles, "outcome": "ok"})
-        elif a.command == "chips":
-            make_chips(today, a.limit)
-            mine["outcome"] = "ok"
-        elif a.command == "signs":
-            make_signs(today, a.limit, a.workers)
-            mine["outcome"] = "ok"
-        elif a.command == "rivers" and a.places:
-            river_fields()
-            mine["outcome"] = "ok"
-        elif a.command == "rivers":
-            for slug in [a.river] if a.river else list(rivers.config() if a.course else rivers.walks()):
-                if a.course:
-                    rivers.make_course(slug)
-                else:
-                    rivers.build(slug, today, os.path.join(a.cache, slug) if a.cache else None)
-            mine.update({"last_success": mine["last_attempt"], "outcome": "ok"})
-        elif a.command == "spread":
-            mine["places"] = spread.build(today, sorted(enabled_tiles()), licence_layer(today), a.workers)
-            mine.update({"last_success": mine["last_attempt"], "outcome": "ok"})
-        else:
-            trend(today)
-            mine["outcome"] = "ok"
+        mine.update(do(a, today))
+        if a.command in ("weekly", "spread") or (a.command == "rivers" and not a.places):
+            mine["last_success"] = mine["last_attempt"]
+        mine["outcome"] = "ok"
     except Exception as e:  # noqa: BLE001  recorded so the site can say the update is late, then CI fails
         mine["outcome"] = f"failed: {type(e).__name__}: {e}"
         save()
         traceback.print_exc()
         raise SystemExit(1)
     save()
+
 
 if __name__ == "__main__":
     main()

@@ -189,7 +189,7 @@ def season(monkeypatch, tmp_path):
             return np.full((1, 100, 100), 4, np.uint8) if asset == "scl" else np.moveaxis(pictures[day], -1, 0)
 
         monkeypatch.setattr(spread, "CACHE", str(tmp_path))
-        monkeypatch.setattr(spread, "WAITS", (None,))
+        monkeypatch.setattr(spread, "WAITS", ())
         monkeypatch.setattr(spread.chips, "_read", read)
         monkeypatch.setattr(spread.chips, "search", lambda bbox, start, end, most: [Scene(d) for d in pictures if start <= d <= end])
     return fill

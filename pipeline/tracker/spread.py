@@ -19,7 +19,6 @@ import itertools
 import json
 import os
 import threading
-import time
 from concurrent.futures import ThreadPoolExecutor
 
 import geopandas as gpd
@@ -32,7 +31,7 @@ from rasterio.enums import Resampling
 from rasterio.errors import RasterioIOError
 from shapely.geometry import box
 
-from tracker import chips, places
+from tracker import chips, places, retry
 from tracker.config import CACHE, OUT, WORK_CRS
 from tracker.jsonio import read_json, write_json
 from tracker.licences import NO_LICENCE_TO_MINE
@@ -54,7 +53,7 @@ KEEP, PER_DISTRICT, FEWEST = 12, 2, 4
 MAX_SKIPPED = 5  # squares of the 48 that a lost connection may leave unjudged
 KEEP_DAYS = 14   # how long a replaced set's pictures stay: the live site links to them until a publish works
 SIZES = {"": 810, "-s": 240}  # the large picture, and the small one that picks it
-WAITS = (3, 10, 25, None)
+WAITS = (3, 10, 25)
 MAX_BROKEN = 2  # files of one square and season that may fail: more than that is the connection, not the files
 _searches = threading.Semaphore(3)  # Earth Search refuses bursts
 
@@ -73,13 +72,7 @@ def seasons(today: dt.date) -> list[list[tuple[str, str]]]:
 
 def patient(fn, *args):
     """fn(*args), tried again after a wait when the connection drops."""
-    for wait in WAITS:
-        try:
-            return fn(*args)
-        except (RasterioIOError, APIError):
-            if wait is None:
-                raise
-            time.sleep(wait)
+    return retry.patient(lambda: fn(*args), WAITS, (RasterioIOError, APIError))
 
 
 # --- judging a picture from the picture itself ---
@@ -376,6 +369,7 @@ def save(kept: list[tuple[dict, list]], today: dt.date):
                     f.write(encode(rgb, width))
             shots.append({"date": day, "file": f"{square['id']}-{day}.webp", "small": f"{square['id']}-{day}-s.webp"})
         new.append({**square, "pictures": shots})
+
     def files(places):
         return sorted(s[k] for p in places for s in p["pictures"] for k in ("file", "small"))
 
@@ -401,7 +395,7 @@ def build(today: dt.date, tiles, licences: gpd.GeoDataFrame, workers: int = 4) -
     def attempt(square):
         try:
             four, why = four_of(square, wanted)
-        except (OSError, APIError) as e:  # one square's bad connection must not end the run
+        except retry.LOST as e:  # one square's bad connection must not end the run
             four, why = None, f"skipped, {type(e).__name__}"
             skipped.append(square["id"])
         print(f"  {square['id']} {square['district']}: {why or 'passes, ' + ', '.join(day for day, _ in four)}", flush=True)

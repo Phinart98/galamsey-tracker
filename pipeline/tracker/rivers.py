@@ -19,20 +19,19 @@ import math
 import os
 import re
 import shutil
-import time
 from concurrent.futures import ThreadPoolExecutor
 
 import geopandas as gpd
 import numpy as np
 from PIL import Image
 from pyproj import Transformer
-from pystac_client.exceptions import APIError
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import linemerge, nearest_points, substring
 
 from tracker import chips, places, water, zone
 from tracker.config import CACHE, DATA, OUT, PIPELINE_DIR, WORK_CRS
 from tracker.jsonio import write_json
+from tracker.retry import LOST, patient
 
 STEP_M = 10            # one picture row (and column) per 10 m: Sentinel-2's pixel
 HALF_M = 1000          # 1 km either side of the river
@@ -547,6 +546,15 @@ def crop(lon: float, lat: float, start: dt.date, end: dt.date, prev: str | None)
     return day, rgb
 
 
+def _patient_crop(lon: float, lat: float, start: dt.date, end: dt.date, prev: str | None):
+    """crop(), asked again when the connection drops. None too when it stays down."""
+    try:
+        return patient(lambda: crop(lon, lat, start, end, prev), RETRY_WAITS,
+                       tell=lambda e: print("   retry", type(e).__name__, e, flush=True))
+    except LOST:
+        return None
+
+
 def _sample(rgb, lon, lat, pts_ll):
     h, w = rgb.shape[:2]
     x0, y0, x1, y1 = chips._bbox(lon, lat, CROP_HALF_KM)
@@ -586,20 +594,9 @@ def picture(g: LineString, start: dt.date, end: dt.date, cache: str | None = Non
         shot = _cached(cache, lon, lat)
         if shot is None:
             prev = next((s[0] for s in reversed(shots) if s), None)
-            got = None
             # the last 12 months first; a stretch with no usable day in them (rare) looks back a year more
-            for since in (start, start - dt.timedelta(days=LOOKBACK_DAYS)):
-                for wait in (*RETRY_WAITS, None):
-                    try:
-                        got = crop(lon, lat, since, end, prev)
-                        break
-                    except (OSError, APIError) as e:
-                        if wait is None:
-                            break
-                        print("   retry", type(e).__name__, e, flush=True)
-                        time.sleep(wait)
-                if got:
-                    break
+            got = (_patient_crop(lon, lat, start, end, prev)
+                   or _patient_crop(lon, lat, start - dt.timedelta(days=LOOKBACK_DAYS), end, prev))
             shot = (got[0], got[1], lon, lat) if got else None
             if shot and cache:
                 os.makedirs(cache, exist_ok=True)

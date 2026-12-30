@@ -7,9 +7,10 @@ import os
 
 import geopandas as gpd
 
+from tracker.config import PIPELINE_DIR
 from tracker.licences import NO_LICENCE_TO_MINE
 
-PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "water_plants.geojson")
+PATH = os.path.join(PIPELINE_DIR, "water_plants.geojson")
 
 
 def load() -> gpd.GeoDataFrame:
