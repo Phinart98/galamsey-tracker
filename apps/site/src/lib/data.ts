@@ -44,6 +44,9 @@ export interface Place {
   rivers?: PlaceOnRiver[];
 }
 
+/** A place with both its pictures (hasPair). */
+export type Pictured = Place & { chips: { before: Chip; after: Chip } };
+
 // km is picture km on the walk (its #km-N link), off_m metres across (positive: the left of the picture), river_m
 // how far the patch is from the water, in_picture whether it lies inside the walk's 2 km picture
 export interface PlaceOnRiver { slug: string; km: number; off_m: number; river_m: number; in_picture: boolean }
@@ -112,12 +115,11 @@ export interface SpreadPlace {
 export const spreadPlaces = read<{ places: SpreadPlace[] }>(path.join(REPO, 'pipeline/out/spread/places.json'), { places: [] }).places;
 export const spreadLicensed = read<string[]>(path.join(DATA, 'spread-licensed.json'), []);
 
-export function hasPair(p: Place): p is Place & { chips: { before: Chip; after: Chip } } {
+export function hasPair(p: Place): p is Pictured {
   return hasPictures(p);
 }
 
 export const active = places.filter((p) => p.active).sort((a, b) => b.ha - a.ha);
-export const withPairs = active.filter(hasPair);
 // Copernicus asks for "Contains modified Copernicus Sentinel data [Year]": the years of every picture on the site,
 // inactive places' pages included. Empty when there are no pictures.
 const pictureYearList = places.filter(hasPair).flatMap((p) => [p.chips.before.date, p.chips.after.date])
@@ -128,11 +130,9 @@ export const pictureYears = pictureYearList.length
 // Share cards for places of 3 ha or more (inactive ones keep their page, so they keep their card too).
 // Drawing a card for every small place would make each build much longer; they share the home card.
 export const CARD_MIN_HA = 3;
-export const hasCard = (p: Place): p is Place & { chips: { before: Chip; after: Chip } } => hasPair(p) && p.ha >= CARD_MIN_HA;
+export const hasCard = (p: Place): p is Pictured => hasPair(p) && p.ha >= CARD_MIN_HA;
 // (not for merged places: their page only redirects)
 export const carded = places.filter(hasCard).filter((p) => !redirects.has(p.id));
-
-
 
 export const coverage = Object.values(tiles).map((t) => t.area);
 export const placeNames = Object.values(tiles).map((t) => t.place);
@@ -178,7 +178,7 @@ export const water = (summary?.water ?? []).slice().sort((a, b) => b.ha - a.ha);
 // picture yet, or a bigger town nearby may already show it), so the words never claim it when it is not.
 export function onePictureEach<R>(rows: R[], candidates: (row: R) => Place[], n: number) {
   const used = new Set<string>();
-  const out: { row: R; place: Place & { chips: { before: Chip; after: Chip } }; rank: number; largest: boolean }[] = [];
+  const out: { row: R; place: Pictured; rank: number; largest: boolean }[] = [];
   for (const [rank, row] of rows.entries()) {
     const list = candidates(row);
     const place = list.find((p) => hasPair(p) && !used.has(p.id));

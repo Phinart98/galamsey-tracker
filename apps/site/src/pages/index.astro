@@ -186,29 +186,24 @@ const plantWalk = new Map(water.map((w) => [w.plant, plantOnRiver(w.plant)]));
 
 <script>
   import { count } from '../lib/format';
-  import { matchRank, townKeys, type TownRow } from '../lib/towns';
+  import { loadTowns } from '../lib/town-file';
+  import { matchRank } from '../lib/towns';
   const box = document.querySelector<HTMLElement>('[data-find]');
   if (box) {
     const q = box.querySelector<HTMLInputElement>('[data-find-q]')!;
     const status = box.querySelector<HTMLElement>('[data-find-status]')!;
     const results = box.querySelector<HTMLUListElement>('[data-find-results]')!;
     const fmt = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
-    let towns: Promise<{ rows: TownRow[]; keys: string[] }> | null = null;
-    // A failed download is forgotten, so the next letter typed tries again
-    const load = () => (towns ??= fetch('/towns.json')
-      .then((r) => { if (!r.ok) throw new Error(`towns.json ${r.status}`); return r.json() as Promise<TownRow[]>; })
-      .then((rows) => ({ rows, keys: townKeys(rows) }))
-      .catch((e) => { towns = null; throw e; }));
     box.hidden = false;
-    // Start loading the names early. A failure is forgotten (see load), and the search says so if it happens again
-    q.addEventListener('focus', () => { load().catch(() => {}); });
+    // Start loading the names early. A failure is forgotten (lib/once.ts), and the search says so if it happens again
+    q.addEventListener('focus', () => { loadTowns().catch(() => {}); });
 
     async function search() {
       const term = q.value;
       if (term.replace(/[^\p{L}\p{N}]/gu, '').length < 2) { results.replaceChildren(); status.textContent = ''; return; }
-      let all: { rows: TownRow[]; keys: string[] };
+      let all: Awaited<ReturnType<typeof loadTowns>>;
       try {
-        all = await load();
+        all = await loadTowns();
       } catch {
         status.textContent = 'The list of towns could not be loaded. Check your connection and try again.';
         return;

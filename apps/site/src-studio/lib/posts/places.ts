@@ -1,7 +1,7 @@
 // Posts that show real places: new clearing, the shape of one patch, twelve shapes, check it yourself, licensed to
 // explore, ten towns and the newest patches. Every place they picture or name is Likely galamsey (rules.ts).
 import { summary } from '../../../src/lib/data';
-import { DAY_MS, LICENCE_SENTENCE, count, hectares, longDate, nearLabel, num, placeName, shortDate, tidyDistrict } from '../../../src/lib/format';
+import { DAY_MS, LICENCE_SENTENCE, capital, count, hectares, longDate, nearLabel, num, placeName, shortDate, tidyDistrict } from '../../../src/lib/format';
 import { explorePost, findPost, platePost, shapePost, sheetPost, townPost, townsPost } from '../designs';
 import * as words from '../words';
 import { SITE, WEEK, compose, dataDate, likely, likelyLand, near, newest, outlines, photo, pick, pitches, reviewMonth, townTotals, type Post } from './rules';
@@ -56,7 +56,7 @@ if (shaped.length && summary) {
     slug: 'shape', kind: 'The shape of it', title: `The shape of it: ${hectares(p.ha)} ${near(p)}`,
     alt: `The outline of one cleared patch ${near(p)}, ${hectares(p.ha)}, drawn in pink beside a football pitch at the same scale. The patch is about ${num(pitches(p.ha))} times bigger.`,
     text: compose(words.shape({ where: placeName(p), ha: hectares(p.ha), pitches: num(pitches(p.ha)) }), [`${SITE}/places/${p.id}/`], WEEK),
-    render: () => shapePost({ title: `One patch ${near(p)}`, big: `${num(Math.round(p.ha))} ha`, line: `cleared in one piece, about ${num(pitches(p.ha))} football pitches`, sub: `Its real outline, traced from NASA land-change data. ${standing.charAt(0).toUpperCase() + standing.slice(1)}.`, rings: outlines.get(p.id)! }),
+    render: () => shapePost({ title: `One patch ${near(p)}`, big: `${num(Math.round(p.ha))} ha`, line: `cleared in one piece, about ${num(pitches(p.ha))} football pitches`, sub: `Its real outline, traced from NASA land-change data. ${capital(standing)}.`, rings: outlines.get(p.id)! }),
   });
 }
 

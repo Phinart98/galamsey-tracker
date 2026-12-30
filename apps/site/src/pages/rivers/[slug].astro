@@ -5,7 +5,7 @@ import base from '../../data/water-map.json';
 import { PLANTS } from '../../lib/plants';
 import { alongText, endText, isHardToSee, onwardOf, pictureSpan, riverBySlug, rivers, tileUrl, totals, walkHref, type River } from '../../lib/rivers';
 import { downTo, ending, passedLine } from '../../lib/rivers-geo';
-import { chipSrc, count, Count, hectares, LICENCE_SHORT, longDate, nearText, NO_PICTURE, noLicenceToMine, noPicture, shortDate } from '../../lib/format';
+import { capital, chipSrc, count, Count, hectares, LICENCE_SHORT, longDate, nearText, NO_PICTURE, noLicenceToMine, noPicture } from '../../lib/format';
 import { hasPair } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -25,11 +25,11 @@ const narrow = isHardToSee(r);
 const large = r.visible_km2 > 500;
 const starts = large ? 'where it can be seen from space' : 'where it becomes a river';
 const stops = [
-  { km: 0, label: `${starts.charAt(0).toUpperCase()}${starts.slice(1)}` },
+  { km: 0, label: capital(starts) },
   ...r.joins.filter((j) => j.name).map((j) => ({ km: j.km, label: `The ${j.name} joins` })),
   ...r.towns.filter((t) => t.place !== 'village' && Math.abs(t.off_m) <= 2000).map((t) => ({ km: t.km, label: t.name })),
   ...r.plants.map((p) => ({ km: p.km, label: `${p.name} water plant` })),
-  { km: r.length_km, label: end.kind === 'river' ? `Where it joins ${r.ends}` : `${end.short.charAt(0).toUpperCase()}${end.short.slice(1)}` },
+  { km: r.length_km, label: end.kind === 'river' ? `Where it joins ${r.ends}` : capital(end.short) },
 ].sort((a, b) => a.km - b.km);
 
 // Everything the walk's script needs, in one block of JSON
@@ -46,9 +46,7 @@ const data = {
   rings: places.map((p) => ({
     id: p.id, km: p.on.km, off: p.on.off_m, inside: p.on.in_picture, water: p.on.river_m, ha: p.ha, likely: !!p.likely_galamsey,
     licence: LICENCE_SHORT[p.licence], alarm: noLicenceToMine(p.licence), where: nearText(p), first: longDate(p.first_seen),
-    pair: hasPair(p) ? { src: chipSrc(p.chips.before),
-      beforeLong: longDate(p.chips.before.date), afterLong: longDate(p.chips.after.date),
-      beforeShort: shortDate(p.chips.before.date), afterShort: shortDate(p.chips.after.date) } : null,
+    pair: hasPair(p) ? { src: chipSrc(p.chips.before), before: p.chips.before.date, after: p.chips.after.date } : null,
     nopic: hasPair(p) ? null : NO_PICTURE[noPicture(p)], lat: p.lat, lon: p.lon,
   })),
 };
@@ -147,11 +145,12 @@ const data = {
 
 <script>
   import { joinLine, labelOnLeft, leftOf, pictureKm, kmText, TOWN_ORDER } from '../../lib/rivers-geo';
-  import { hectares, pictureAlt } from '../../lib/format';
+  import { capital, hectares } from '../../lib/format';
+  import { pairFigure } from '../../lib/pair-figure';
 
   type Ring = { id: string; km: number; off: number; inside: boolean; water: number; ha: number; likely: boolean; licence: string; alarm: boolean;
     where: string | null; first: string; lat: number; lon: number; nopic: string | null;
-    pair: null | { src: string; beforeLong: string; afterLong: string; beforeShort: string; afterShort: string } };
+    pair: null | { src: string; before: string; after: string } };
   const D = JSON.parse(document.getElementById('walk-data')!.textContent!) as {
     end: string; length_km: number; river_km: number; km_left: number[]; half_m: number;
     towns: { name: string; place: string; km: number; off_m: number; water_m: number }[]; joins: { name: string | null; slug: string | null; km: number; side: string; walk: boolean; along: string | null }[];
@@ -461,32 +460,10 @@ const data = {
     if (p.likely) { const t = likelyTag.cloneNode(true) as HTMLElement; t.hidden = false; tags.append(t); }
     const where = document.createElement('p');
     const dist = p.water < 60 ? 'on the river itself' : `${Math.round(p.water / 10) * 10} m from the water`;
-    where.textContent = `${p.where ? `${p.where.charAt(0).toUpperCase()}${p.where.slice(1)}. ` : ''}${kmText(left(p.km))} before ${endText}, ${dist}. First seen ${p.first}.`;
+    where.textContent = `${p.where ? `${capital(p.where)}. ` : ''}${kmText(left(p.km))} before ${endText}, ${dist}. First seen ${p.first}.`;
     card.append(head, tags, where);
     if (p.pair) {
-      // A pair the picture viewer understands (components/Viewer.astro), so a tap opens it large
-      const fig = document.createElement('figure');
-      fig.className = 'mini';
-      Object.assign(fig.dataset, { pair: '', title: h.textContent, href: `/places/${p.id}/`, lat: String(p.lat), lon: String(p.lon),
-        before: p.pair.src, after: p.pair.src, beforeDate: p.pair.beforeLong, afterDate: p.pair.afterLong });
-      for (const side of ['before', 'after'] as const) {
-        const a = document.createElement('a');
-        a.href = p.pair.src; a.dataset.open = side;
-        const frame = document.createElement('span');
-        frame.className = 'chip-frame';
-        const img = document.createElement('img');
-        img.src = p.pair.src; img.width = 720; img.height = 720; img.dataset.half = side;
-        img.alt = pictureAlt(side, side === 'before' ? p.pair.beforeLong : p.pair.afterLong);
-        const spot = document.createElement('i');
-        spot.className = 'spot'; spot.setAttribute('aria-hidden', 'true');
-        frame.append(img, spot);
-        const cap = document.createElement('span');
-        cap.className = 'when';
-        cap.textContent = `${side === 'before' ? 'Before' : 'After'}, ${side === 'before' ? p.pair.beforeShort : p.pair.afterShort}`;
-        a.append(frame, cap);
-        fig.append(a);
-      }
-      card.append(fig);
+      card.append(pairFigure({ id: p.id, title: h.textContent, lat: p.lat, lon: p.lon, ...p.pair }));
     } else if (p.nopic) {
       const none = document.createElement('p');
       none.className = 'muted small';

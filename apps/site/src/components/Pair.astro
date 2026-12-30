@@ -1,9 +1,9 @@
 ---
-import type { Chip, Place } from '../lib/data';
+import type { Pictured } from '../lib/data';
 import { chipSrc, hectares, longDate, pictureAlt, placeName, shortDate } from '../lib/format';
 
 interface Props {
-  place: Place & { chips: { before: Chip; after: Chip } };
+  place: Pictured;
   variant?: 'lead' | 'row' | 'page';
   eager?: boolean;
 }

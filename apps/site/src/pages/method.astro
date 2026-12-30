@@ -7,7 +7,7 @@ import Src from '../components/Src.astro';
 import TrendChart from '../components/TrendChart.astro';
 import { coverage, lastSuccessDate, summary, trendNow } from '../lib/data';
 import { WEEKLY } from '../lib/site';
-import { count, longDate } from '../lib/format';
+import { capital, count, longDate } from '../lib/format';
 import { CONTACT_EMAIL } from '../lib/site';
 import { moreUnmeasured } from '../lib/news';
 import { rivers } from '../lib/rivers';
@@ -85,7 +85,7 @@ const addedDay = summary?.added?.T30NVM;
     <CoveredMap />
     <p>That land is made up of {coverage.length === 1 ? 'one area' : `${count(coverage.length)} areas`} of the southern gold belt:</p>
     <ul>
-      {coverage.map((a) => <li>{a.charAt(0).toUpperCase() + a.slice(1)}</li>)}
+      {coverage.map((a) => <li>{capital(a)}</li>)}
     </ul>
 
     <h3 id="not-measured">Where galamsey is reported but we cannot measure it yet</h3>

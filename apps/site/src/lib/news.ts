@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import names from '../data/ghana-names.json';
 import reporting from '../data/reporting.json';
-import { active, hasPair, read, DATA, type Chip, type Place } from './data';
+import { active, hasPair, read, DATA, type Pictured, type Place } from './data';
 import { noLicenceToMine } from './format';
 import { namesSomeone, notMeasured, placeText, saysPlace, type Where } from './reports.mjs';
 import { placesOn, rivers } from './rivers';
@@ -34,7 +34,6 @@ export const reports = news.reports
   .filter((r) => r.date >= from && !listed.has(r.link) && !removed.has(r.link) && /^https:\/\//.test(r.link))
   .sort((a, b) => b.date.localeCompare(a.date));
 
-type Pictured = Place & { chips: { before: Chip; after: Chip } };
 export interface InNews { name: string; reports: Report[]; ha: number; where: string; href: string | null; picture: Pictured | null }
 
 // Our patches in a place with no licence to mine, largest first. None for a forest (we have no outlines of them) or a river we do

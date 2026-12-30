@@ -6,7 +6,7 @@
 //    to explore), the same figures as the main site. Licensed mining is never shown or counted.
 // 2. Every picture, outline and named place in a post is Likely galamsey: no licence to mine AND open water in or
 //    right beside the patch, as in mining pits. Posts call this "signs of mining", in plain words.
-import { active, hasPair, onePictureEach, placeById, summary, towns, type Chip, type Place, type Town } from '../../../src/lib/data';
+import { active, hasPair, onePictureEach, placeById, summary, towns, type Pictured, type Place, type Town } from '../../../src/lib/data';
 import { PITCH_HA, longDate, nearText, noLicenceToMine, placeName } from '../../../src/lib/format';
 import { SITE } from '../../../src/lib/site';
 import { outlines } from '../../../src/lib/outlines';
@@ -36,7 +36,7 @@ export const pick = <T>(list: T[], salt = 0): T => list[(WEEK + salt) % list.len
 // For kinds that come round every `every` weeks: a number that moves on by one each time they do
 export const round = (every: number) => Math.floor(WEEK / every);
 
-export type Pictured = Place & { chips: { before: Chip; after: Chip } };
+export type { Pictured };
 export const galamsey = (p: Place) => noLicenceToMine(p.licence);
 export const likelyLand = (p: Place) => galamsey(p) && !!p.likely_galamsey;
 // A place a post may picture: Likely galamsey, with a before and after picture

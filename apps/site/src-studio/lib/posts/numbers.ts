@@ -1,7 +1,7 @@
 // Posts built around a number: football pitches a day, the licence split, a district in the spotlight, districts
 // compared, patch sizes, the map of every patch, the water test, and the month in review
 import { coverage, summary, type Licence } from '../../../src/lib/data';
-import { LICENCE_SHORT, NO_LICENCE_TO_MINE, PITCH_HA, count, hectares, nearText, num, pct, placeName, shortDate, tidyDistrict } from '../../../src/lib/format';
+import { LICENCE_SHORT, NO_LICENCE_TO_MINE, PITCH_HA, capital, count, hectares, nearText, num, pct, placeName, shortDate, tidyDistrict } from '../../../src/lib/format';
 import { barsPost, districtPost, licencePost, mapPost, ratePost, statPost } from '../designs';
 import * as words from '../words';
 import { SITE, compose, dataDate, districtTotals, likely, likelyLand, near, newest, photo, pick, pitches, reviewMonth, unlicensed, type Post } from './rules';
@@ -120,7 +120,7 @@ if (unlicensed.length) {
     slug: 'map', kind: 'Where it is', title: 'Every patch with no licence to mine, on one map',
     alt: `A map of southern Ghana with ${num(unlicensed.length)} pink dots, one for each patch of land cleared with no licence to mine, bigger dots for bigger patches.`,
     text: compose(words.dotsMap({ n: num(unlicensed.length) }), [`${SITE}/map?licence=alarm`]),
-    render: () => mapPost({ title: 'No licence to mine, one dot each', big: num(unlicensed.length), line: 'patches of land cleared in 12 months', sub: `Bigger dots are bigger patches. ${AREAS.charAt(0).toUpperCase() + AREAS.slice(1)}, in the 12 months leading up to ${dataDate}.`, frame: waterMap.frame, land: waterMap.land as number[][][][], abroad: waterMap.wide.abroad as number[][][][], dots: unlicensed.map((p) => ({ lon: p.lon, lat: p.lat, ha: p.ha })) }),
+    render: () => mapPost({ title: 'No licence to mine, one dot each', big: num(unlicensed.length), line: 'patches of land cleared in 12 months', sub: `Bigger dots are bigger patches. ${capital(AREAS)}, in the 12 months leading up to ${dataDate}.`, frame: waterMap.frame, land: waterMap.land as number[][][][], abroad: waterMap.wide.abroad as number[][][][], dots: unlicensed.map((p) => ({ lon: p.lon, lat: p.lat, ha: p.ha })) }),
   });
 }
 

@@ -4,14 +4,13 @@ import Pair from './Pair.astro';
 import { hectares, nearText, shortDate } from '../lib/format';
 import type { pictured } from '../lib/news';
 
-interface Props { place: (typeof pictured)[number]; lead?: boolean }
-const { place, lead = false } = Astro.props;
-const Name = lead ? 'h2' : 'h3';
+interface Props { place: (typeof pictured)[number] }
+const { place } = Astro.props;
 const near = nearText(place.picture);
 ---
-<article class:list={{ lead }}>
-  <Name class="name">{place.name}</Name>
-  <Pair place={place.picture} variant={lead ? 'lead' : 'row'} eager={lead}>
+<article>
+  <h3 class="name">{place.name}</h3>
+  <Pair place={place.picture}>
     <figcaption>
       <p class="ha"><strong>{hectares(place.ha)}</strong> cleared {place.where} with no licence to mine. <a href={place.href}>{place.href!.startsWith('/rivers') ? 'Follow the river' : 'See the map'}</a></p>
       <p class="pic">Pictured: <a href={`/places/${place.picture.id}/`}>{hectares(place.picture.ha)}{near && `, ${near}`}</a></p>
@@ -25,9 +24,7 @@ const near = nearText(place.picture);
 
 <style>
   .name { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px; }
-  .lead .name { font-size: clamp(1.5rem, 3vw, 2rem); }
   figcaption { display: grid; gap: 4px; margin-top: 10px; font-size: 0.9375rem; line-height: 1.45; }
-  .lead figcaption { font-size: 1.0625rem; }
   p { margin: 0; }
   .ha strong { color: var(--signal); }
   .ha a { white-space: nowrap; }

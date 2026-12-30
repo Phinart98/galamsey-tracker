@@ -120,7 +120,7 @@ const withoutPic = active.find((p) => !hasPair(p));
       <h2 id="list-h" data-list-h>Largest first</h2>
       <p class="muted small"><span data-list-note aria-live="polite">Showing {num(Math.min(LIST, active.length))} of {num(active.length)} patches, largest first.</span> <a href="/places.csv">Download all of them</a>.</p>
       <LabelKey />
-      <ul class="list" data-list data-date={summary?.data_date}>{active.slice(0, LIST).map((p) => <PlaceRow place={p} />)}</ul>
+      <ul class="list" data-list data-date={summary?.data_date} data-page={LIST}>{active.slice(0, LIST).map((p) => <PlaceRow place={p} />)}</ul>
       <button class="btn" type="button" data-more hidden={active.length <= LIST}>Show {LIST} more</button>
       {withPic && <template data-row="pic"><PlaceRow place={withPic} /></template>}
       {withoutPic && <template data-row="nopic"><PlaceRow place={withoutPic} /></template>}
@@ -131,8 +131,11 @@ const withoutPic = active.find((p) => !hasPair(p));
 <script>
   import type { Map as MLMap, GeoJSONSource, ExpressionSpecification } from 'maplibre-gl';
   import { LICENCE_SHORT, NO_LICENCE_TO_MINE, NO_PICTURE, googleMaps, hectares, longDate, num, pictureAlt, shortDate, type NoPicture } from '../lib/format';
+  import { json, once } from '../lib/once';
+  import { pairFigure } from '../lib/pair-figure';
   import { SIZES, nearestCircle } from '../lib/circles';
-  import { findTown, townKeys, type TownRow } from '../lib/towns';
+  import { loadTowns } from '../lib/town-file';
+  import { findTown } from '../lib/towns';
 
   const el = document.querySelector<HTMLElement>('[data-map]')!;
   const frame = document.querySelector<HTMLElement>('[data-frame]')!;
@@ -153,11 +156,7 @@ const withoutPic = active.find((p) => !hasPair(p));
   const local = (u: string) => (u.startsWith(site) ? u.slice(site.length) : u);
 
   // One download of the places file, shared by the map and the list: it is large for phones on prepaid data
-  let placesFile: Promise<any> | null = null;
-  // A failed download is forgotten, so the list or a theme switch can try again
-  const placesData = () => (placesFile ??= fetch('/places.geojson')
-    .then((r) => { if (!r.ok) throw new Error(`places.geojson ${r.status}`); return r.json(); })
-    .catch((e) => { placesFile = null; throw e; }));
+  const placesData = once(() => json<any>('/places.geojson'));
   let placesReady = false;
 
   const fill = (m: MLMap) => placesData()
@@ -172,15 +171,16 @@ const withoutPic = active.find((p) => !hasPair(p));
     m.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, promoteId: 'id' });
     fill(m);
     const likely: ExpressionSpecification = ['has', 'likely_galamsey'];
+    const noLicence: ExpressionSpecification = ['in', ['get', 'licence'], ['literal', NO_LICENCE_TO_MINE]];
+    const pickedOrHovered: ExpressionSpecification = ['any', ['boolean', ['feature-state', 'picked'], false], ['boolean', ['feature-state', 'hover'], false]];
     m.addLayer({
       id: 'places', type: 'circle', source: 'places',
       layout: { 'circle-sort-key': ['case', likely, 1, 0] },
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'ha']], ...SIZES.flat()],
-        'circle-color': ['case', likely, css('--ink'), ['in', ['get', 'licence'], ['literal', NO_LICENCE_TO_MINE]], css('--signal'), 'rgba(0,0,0,0)'],
-        'circle-stroke-color': ['case', ['any', ['boolean', ['feature-state', 'picked'], false], ['boolean', ['feature-state', 'hover'], false]], ['case', likely, css('--signal'), css('--ink')],
-          ['in', ['get', 'licence'], ['literal', NO_LICENCE_TO_MINE]], css('--paper'), css('--ink')],
-        'circle-stroke-width': ['case', ['any', ['boolean', ['feature-state', 'picked'], false], ['boolean', ['feature-state', 'hover'], false]], 3, ['in', ['get', 'licence'], ['literal', NO_LICENCE_TO_MINE]], 0.75, 2],
+        'circle-color': ['case', likely, css('--ink'), noLicence, css('--signal'), 'rgba(0,0,0,0)'],
+        'circle-stroke-color': ['case', pickedOrHovered, ['case', likely, css('--signal'), css('--ink')], noLicence, css('--paper'), css('--ink')],
+        'circle-stroke-width': ['case', pickedOrHovered, 3, noLicence, 0.75, 2],
         'circle-opacity': 0.9,
       },
     });
@@ -227,6 +227,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     m.setFeatureState({ source: 'places', id: p.id }, { picked: true });
     detail.replaceChildren();
     const title = `${hectares(p.ha)} cleared ${p.name}`;
+    const [lon, lat] = f.geometry.coordinates as [number, number];
     const head = document.createElement('div');
     head.className = 'dhead';
     const h = document.createElement('h2');
@@ -237,31 +238,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     head.append(h, hide);
     detail.append(head);
     if (p.image) {
-      // A pair the picture viewer understands, so tapping a picture opens it large
-      const pair = document.createElement('figure');
-      pair.className = 'mini';
-      const [plon, plat] = f.geometry.coordinates;
-      Object.assign(pair.dataset, { pair: '', title, href: `/places/${p.id}/`, lat: String(plat), lon: String(plon) });
-      for (const side of ['before', 'after'] as const) {
-        const large = local(p.image);
-        pair.dataset[side] = large;
-        pair.dataset[`${side}Date`] = longDate(p[`${side}_date`]);
-        const a = document.createElement('a');
-        a.href = large; a.dataset.open = side;
-        const img = document.createElement('img');
-        img.src = large; img.width = 720; img.height = 720; img.dataset.half = side;
-        img.alt = pictureAlt(side, longDate(p[`${side}_date`]));
-        const frame = document.createElement('div');
-        frame.className = 'chip-frame';
-        const spot = document.createElement('i');
-        spot.className = 'spot'; spot.setAttribute('aria-hidden', 'true');
-        frame.append(img, spot);
-        const cap = document.createElement('span');
-        cap.textContent = `${side === 'before' ? 'Before' : 'After'}, taken ${shortDate(p[`${side}_date`])}`;
-        a.append(frame, cap);
-        pair.append(a);
-      }
-      detail.append(pair);
+      detail.append(pairFigure({ id: p.id, title, lat, lon, src: local(p.image), before: p.before_date, after: p.after_date }, 'taken '));
     } else {
       const none = document.createElement('p');
       none.className = 'muted small';
@@ -273,7 +250,6 @@ const withoutPic = active.find((p) => !hasPair(p));
     const link = document.createElement('a');
     link.href = `/places/${p.id}/`; link.textContent = 'Open this place';
     link.className = 'btn';
-    const [lon, lat] = f.geometry.coordinates as [number, number];
     const google = document.createElement('a');
     google.href = googleMaps(lat, lon); google.target = '_blank'; google.rel = 'noopener noreferrer';
     google.textContent = 'Closer on Google Maps (may be older)';
@@ -288,7 +264,7 @@ const withoutPic = active.find((p) => !hasPair(p));
     history.replaceState(null, '', `${location.pathname}${location.search}#${p.id}`);
     // On a phone the panel covers the lower half, so centre the place in the part still showing
     m.easeTo({
-      center: f.geometry.coordinates as [number, number], zoom: zoom ?? Math.max(m.getZoom(), 11),
+      center: [lon, lat], zoom: zoom ?? Math.max(m.getZoom(), 11),
       padding: { top: 0, left: phone() ? 0 : detail.offsetWidth + 24, right: 0, bottom: phone() ? detail.offsetHeight : 0 },
       duration: still() ? 0 : 400,
     });
@@ -399,13 +375,12 @@ const withoutPic = active.find((p) => !hasPair(p));
   const listHead = document.querySelector<HTMLElement>('[data-list-h]')!;
   const count = document.querySelector<HTMLElement>('[data-count]')!;
   const mapCount = document.querySelector<HTMLElement>('[data-map-count]')!;
-  const PAGE = 60;
+  const PAGE = Number(list.dataset.page);
   const LICENCES: Record<string, readonly string[]> = {
     alarm: NO_LICENCE_TO_MINE, none: ['no licence'], prospecting: ['prospecting only'], restricted: ['restricted lease'],
     small: ['small-scale licence'], large: ['large-scale lease'],
   };
   let mapFilter: any = null;
-  let places: Promise<Props[]> | null = null;
   let shown: Props[] = [];
   let upTo = PAGE;
   let order = 'largest first';
@@ -414,13 +389,7 @@ const withoutPic = active.find((p) => !hasPair(p));
   let ready = false;
 
   type Town = { key: string; ids: Set<string>; lat: number; lon: number };
-  let towns: Promise<{ rows: TownRow[]; keys: string[] }> | null = null;
   let town: Town | null = null;
-  // A failed download is forgotten, so the next try loads it again
-  const loadTowns = () => (towns ??= fetch('/towns.json')
-    .then((r) => { if (!r.ok) throw new Error(`towns.json ${r.status}`); return r.json() as Promise<TownRow[]>; })
-    .then((rows) => ({ rows, keys: townKeys(rows) }))
-    .catch((e) => { towns = null; throw e; }));
   // The town a typed or linked name means (lib/towns.ts findTown), or null
   async function townFor(typed: string): Promise<Town | null> {
     const { rows, keys } = await loadTowns();
@@ -438,8 +407,8 @@ const withoutPic = active.find((p) => !hasPair(p));
     if (loaded) options.replaceChildren(...loaded.keys.map((k) => Object.assign(document.createElement('option'), { value: k })));
   });
 
-  const load = () => (places ??= placesData().then((fc) => fc.features.map((f: any) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] })))
-    .catch((e) => { places = null; throw e; }));
+  const load = once(async (): Promise<Props[]> => (await placesData()).features
+    .map((f: any) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] })));
 
   function wanted() {
     const f = new FormData(form);
@@ -512,6 +481,17 @@ const withoutPic = active.find((p) => !hasPair(p));
       : 'No patches match.';
   }
 
+  // What the filters found, or why they found nothing
+  function countWords(ha: number, all: number, w: Wanted, townsFailed: boolean) {
+    const n = shown.length;
+    if (town && n) return `${num(n)} ${n === 1 ? 'patch reaches' : 'patches reach'} within 1 km of ${town.key}, ${hectares(ha)}. A big patch can reach the ring even when its dot sits outside it.`;
+    if (n === all) return `Showing all ${num(all)} patches.`;
+    if (n) return `${num(n)} of ${num(all)} patches match, ${hectares(ha)} in all.`;
+    if (townsFailed) return 'The list of towns could not be loaded. Check your connection and try again.';
+    if (w.town && !town) return 'No cleared land within 1 km of a place with that name. Pick a name from the list.';
+    return 'No patches match. Try fewer filters.';
+  }
+
   // Filters can change again while the towns or places load: only the newest change is shown
   let turn = 0;
   async function apply() {
@@ -540,14 +520,7 @@ const withoutPic = active.find((p) => !hasPair(p));
       : (a, b) => b.ha - a.ha);
     const ha = shown.reduce((t, p) => t + p.ha, 0);
     const everything = shown.length === all.length;
-    count.textContent = town && shown.length
-      ? `${num(shown.length)} ${shown.length === 1 ? 'patch reaches' : 'patches reach'} within 1 km of ${town.key}, ${hectares(ha)}. A big patch can reach the ring even when its dot sits outside it.`
-      : everything
-      ? `Showing all ${num(all.length)} patches.`
-      : shown.length
-        ? `${num(shown.length)} of ${num(all.length)} patches match, ${hectares(ha)} in all.`
-        : townsFailed ? 'The list of towns could not be loaded. Check your connection and try again.'
-        : w.town && !town ? 'No cleared land within 1 km of a place with that name. Pick a name from the list.' : 'No patches match. Try fewer filters.';
+    count.textContent = countWords(ha, all.length, w, townsFailed);
     mapCount.textContent = everything ? '' : `${num(shown.length)} shown.`;
     listHead.textContent = w.sort === 'new' ? 'Newest first' : 'Largest first';
     order = w.sort === 'new' ? 'newest first' : 'largest first';
@@ -597,7 +570,6 @@ const withoutPic = active.find((p) => !hasPair(p));
     list.children[first]?.querySelector<HTMLAnchorElement>('h3 a')?.focus();
   });
   const filtered = [...params.keys()].some((k) => form.elements.namedItem(k));
-  // On phones the filters fold away so the list starts near the top
   setOpen(wide.matches);
   markActive();
   if (filtered) apply();
@@ -701,9 +673,9 @@ const withoutPic = active.find((p) => !hasPair(p));
   }
   .detail :global(.mini) { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0; }
   .detail :global(.mini a) { display: block; text-decoration: none; }
-  .detail :global(.mini a:hover span) { text-decoration: underline; }
+  .detail :global(.mini a:hover .when) { text-decoration: underline; }
   .detail :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .detail :global(.mini span) { display: block; font-size: 0.8125rem; font-weight: 700; margin-top: 4px; }
+  .detail :global(.mini .when) { display: block; font-size: 0.8125rem; font-weight: 700; margin-top: 4px; }
   .detail :global(.google) { font-weight: 700; padding: 6px 0; }
   .detail :global(p) { margin: 0; }
   @media (min-width: 960px) {
