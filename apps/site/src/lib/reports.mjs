@@ -61,7 +61,7 @@ export function isReport(title) {
   return near(RUINED, FARM, title) || near(FOULED, WATER, title) || near(RUINED, FOREST, title) || near(RUINED, LAND, title);
 }
 
-const RIVERS = ['Offin', 'Pra', 'Birim', 'Ankobra', 'Densu', 'Ayensu', 'Tano', 'Bia', 'Anum', 'Oda', 'Jimi', 'Bonsa', 'Fena', 'Black Volta', 'White Volta', 'Oti'];
+const RIVERS = ['Offin', 'Pra', 'Birim', 'Ankobra', 'Densu', 'Ayensu', 'Tano', 'Bia', 'Anum', 'Oda', 'Mansi', 'Jimi', 'Bonsa', 'Fena', 'Black Volta', 'White Volta', 'Oti'];
 const REGIONS = ['Ahafo', 'Ashanti', 'Bono East', 'Bono', 'Central', 'Eastern', 'Greater Accra', 'North East', 'Northern', 'Oti', 'Savannah', 'Upper East', 'Upper West', 'Volta', 'Western North', 'Western'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Forest reserves by name (OpenStreetMap, and the reserves of the mining areas it lacks). Only these are named: in a headline with

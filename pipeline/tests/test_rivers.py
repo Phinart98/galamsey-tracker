@@ -202,3 +202,10 @@ def test_a_river_counted_only_where_it_joins_gets_no_pictures():
     for slug, r in rivers.config().items():
         assert os.path.exists(os.path.join(rivers.COURSES, f"{slug}.geojson")), slug
         assert r.get("joins_to") is None or r["joins_to"] in rivers.walks(), slug
+
+
+def test_the_walk_goes_up_the_arm_it_is_told_to_when_the_map_has_no_name_there():
+    # the Mansi and the Opon meet near Bogoso. The Opon drains a little more and neither is named in OpenStreetMap
+    r = pd.DataFrame({"NEXT_DOWN": [0, 1, 1, 2, 4], "UPLAND_SKM": [900, 520, 536, 500, 400]}, index=[1, 2, 3, 4, 5])
+    assert rivers.down_from(r, 4) == {4, 2, 1}
+    assert rivers.main_stem(r, 1, named=rivers.down_from(r, 4)) == [1, 2, 4, 5]   # and on to its source above the point

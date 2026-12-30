@@ -191,8 +191,8 @@ def count_lines(g: LineString) -> dict:
 
 def main_stem(reaches, start, named: set) -> list:
     """HydroRIVERS reach ids from `start` (lowest) up to the source. At each fork the branch on OpenStreetMap's line
-    with the river's name (`named`), else the one draining most; a bigger tributary cannot steal the walk. The walk
-    stops where no named branch is left and the stream drains under 30 km2."""
+    with the river's name or on the arm rivers.json points to (`named`), else the one draining most; a bigger
+    tributary cannot steal the walk. It stops where no named branch is left and the stream drains under 30 km2."""
     ups = reaches.groupby("NEXT_DOWN").groups
     chain, rid = [], start
     while True:
@@ -204,6 +204,15 @@ def main_stem(reaches, start, named: set) -> list:
         rid = max(on or kids, key=lambda k: reaches.loc[k].UPLAND_SKM)
         if not on and reaches.loc[rid].UPLAND_SKM < 30:
             return chain
+
+
+def down_from(reaches, rid) -> set:
+    """HydroRIVERS reach ids from `rid` down to where the river ends."""
+    out = set()
+    while rid in reaches.index:
+        out.add(rid)
+        rid = reaches.loc[rid].NEXT_DOWN
+    return out
 
 
 def trim(course: LineString, start: float, end: list | None, joins: list[dict]) -> tuple[LineString, list[dict]]:
@@ -236,6 +245,8 @@ def make_course(slug: str) -> dict:
         start = r.loc[start].NEXT_DOWN
     guiding = osm is not None and not osm.is_empty and osm.length > 0.5 * r.loc[start].DIST_UP_KM * 1000
     named = set(r.index[r.distance(osm) < 500]) if guiding else set()
+    if cfg.get("via"):   # OpenStreetMap has no name here: a point on the right arm, above the fork
+        named |= down_from(r, r[r.UPLAND_SKM > 300].distance(Point(TO_M.transform(*cfg["via"]))).idxmin())
     chain = main_stem(r, start, named)
     parts = [r.loc[k].geometry for k in reversed(chain)]   # source first
     merged = linemerge(parts)

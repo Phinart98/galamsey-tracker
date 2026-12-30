@@ -1,7 +1,7 @@
 // The posting calendar: one post every weekday at 13:00 GMT, worked out from the date so it needs no upkeep.
 // Monday a stretch of a river. Wednesday a city's water. Tuesday and Thursday a place in the news, or else the next
 // kind from the PLACE list. Friday the next kind from the NUMBERS list, and on the first Friday of a month the month
-// in review. Weekends off. Each list moves on a step a week (PLACE two), so a river returns every 8 to 10 weeks, a city
+// in review. Weekends off. Each list moves on a step a week (PLACE two), so a river returns every 9 to 11 weeks, a city
 // every 5 and a kind of place every 4 or 5 (the four pictures over the years every 2 or 3). Rivers, water, districts and the map of dots come round most often
 // because they were shared most in December 2026.
 import { status as runs } from '../../src/lib/data';
@@ -10,7 +10,7 @@ import { viaGoogle } from './news-links';
 import { sharePosts, type Post } from './posts';
 
 // Rivers with no Likely galamsey patch by them have no post, and the others take turns without them
-const RIVERS = ['river-pra', 'river-tano', 'river-offin', 'river-birim', 'river-bia', 'river-ankobra', 'river-anum', 'river-densu', 'river-oda', 'river-ayensu'];
+const RIVERS = ['river-pra', 'river-tano', 'river-offin', 'river-birim', 'river-bia', 'river-ankobra', 'river-anum', 'river-mansi', 'river-densu', 'river-oda', 'river-ayensu'];
 const WATER = ['water-accra', 'water-kumasi', 'water-takoradi', 'water-winneba', 'plants'];
 // Keep this an odd number: with 8 kinds, two a week, each returns every 4 weeks and only 2 of the 8 towns would ever show
 const PLACE = ['spread', 'new', 'town', 'shape', 'spread', 'find', 'explore', 'sheet', 'towns'];
@@ -24,7 +24,7 @@ const KIND: Record<string, string> = {
   'water-winneba': 'City water: Winneba', plants: 'All five water plants',
   'river-pra': 'River walk: the Pra', 'river-offin': 'River walk: the Offin', 'river-birim': 'River walk: the Birim',
   'river-oda': 'River walk: the Oda', 'river-anum': 'River walk: the Anum', 'river-tano': 'River walk: the Tano', 'river-bia': 'River walk: the Bia',
-  'river-ankobra': 'River walk: the Ankobra', 'river-densu': 'River walk: the Densu', 'river-ayensu': 'River walk: the Ayensu',
+  'river-ankobra': 'River walk: the Ankobra', 'river-mansi': 'River walk: the Mansi', 'river-densu': 'River walk: the Densu', 'river-ayensu': 'River walk: the Ayensu',
   spread: 'Over the years', new: 'New clearing', shape: 'The shape of it', find: 'Check it yourself', explore: 'Licensed to explore, not to mine',
   sheet: 'Newest patches', towns: 'Ten towns', rate: 'Football pitches a day', licence: 'Licence split',
   districts: 'Districts compared', 'explain-pictures': 'How to read the pictures', sizes: 'Patch sizes', map: 'Where it is',
