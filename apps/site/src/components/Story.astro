@@ -13,7 +13,7 @@ const { photo } = story;
     <strong>{story.headline ?? story.place}</strong>
     {story.also && <span class="place">{story.also}</span>}
     <span class="by">{story.outlet}, <span class="day">{longDate(story.date)}</span></span>
-    {story.unmeasured && <span class="by">We do not measure this area.</span>}
+    {story.unmeasured && <span class="by">We cannot measure this area from space yet.</span>}
   </span>
 </a>
 

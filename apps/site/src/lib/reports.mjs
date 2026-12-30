@@ -157,9 +157,9 @@ export function whereFinder(districts) {
 /** Is the story about illegal mining at all? Search results and tags are looser than that. */
 export const isGalamsey = (text) => /galamsey|illegal (?:small-scale )?(?:gold )?min(?:ing|ers?)|NAIMOS/i.test(text);
 
-// Under this share of a district, what we count is a sliver along its edge, so we do not measure the district
+// Under this share of a district, what we count is a sliver along its edge, so we cannot say we measure the district
 const MEASURED = 0.01;
-/** Is the story from a place we do not measure? `shares` is how much of each district we count, `regionOf` maps a district
+/** Is the story from a place we cannot measure yet? `shares` is how much of each district we count, `regionOf` maps a district
  * to its region. A river or forest is never marked: it can run through land we count and land we do not. `ha` is what the
  * site shows for the place, and a place with hectares is never marked. */
 export function notMeasured({ kind, name }, shares, regionOf, ha = 0) {

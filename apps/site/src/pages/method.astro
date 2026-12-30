@@ -9,6 +9,7 @@ import { coverage, lastSuccessDate, summary, trendNow } from '../lib/data';
 import { WEEKLY } from '../lib/site';
 import { count, longDate } from '../lib/format';
 import { CONTACT_EMAIL } from '../lib/site';
+import { newerUnmeasured } from '../lib/news';
 import { rivers } from '../lib/rivers';
 import { startsAt } from '../lib/rivers-geo';
 import { spreads } from '../lib/spread';
@@ -87,8 +88,8 @@ const addedDay = summary?.added?.T30NVM;
       {coverage.map((a) => <li>{a.charAt(0).toUpperCase() + a.slice(1)}</li>)}
     </ul>
 
-    <h3 id="not-measured">Where galamsey is reported and we do not measure it</h3>
-    <p>If our map is empty somewhere, that does not mean there is no galamsey there. Newsrooms have reported it in these regions, on land we do not measure:</p>
+    <h3 id="not-measured">Where galamsey is reported but we cannot measure it yet</h3>
+    <p>If our map is empty somewhere, that does not mean there is no galamsey there. Newsrooms have reported it in these regions, on land where we have not yet found a reliable way to spot it from space:</p>
     <dl class="reported">
       <dt>Savannah</dt><dd>In <Src id="reported-bole">Bole district</Src> in October 2026, and at Kpali in <Src id="reported-kpali">Sawla-Tuna-Kalba district</Src> in August 2026.</dd>
       <dt>Bono East</dt><dd>On the Black Volta in Kintampo North, in <Src id="reported-kintampo-2025">August 2025</Src> and again in <Src id="reported-kintampo-2026">March 2026</Src>.</dd>
@@ -98,9 +99,15 @@ const addedDay = summary?.added?.T30NVM;
       <dt>North East</dt><dd>At Nangruma, where five people died in a pit in <Src id="reported-nangruma">September 2022</Src>.</dd>
     </dl>
     <p>We gathered these in December 2026. They are examples, not a full list. For the Northern Region we found no report that names a place, but the government's task force against illegal mining, NAIMOS, <Src id="naimos-operations-2026">listed it</Src> in October 2026 among the areas where it had worked in the four months before.</p>
-    <p>Some regions are said to have none. The President said so about <Src id="none-oti">Oti</Src> in November 2026, and a security consultant said so about <Src id="none-volta-accra">Volta and Greater Accra</Src> in October 2025. One <Src id="africa-center-map-2026">map of illegal mining</Src> from July 2026 marks places in Oti and Volta all the same. We measure neither of those two, and only part of Greater Accra, so we cannot say who is right.</p>
-    <h3>Why we do not measure it there</h3>
-    <p>Satellites show us land that lost its plants, and most of the clearing we looked at north of the forest, in the Afram Plains and on the coastal plain near Kasoa and Winneba was not mining. It was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. We tried other ways to find mining in the north, and <a href="#tried">none worked well enough</a>.</p>
+    {newerUnmeasured.length > 0 && <>
+    <p>Our weekly reading of <a href="/news">the news</a> has found these since:</p>
+    <ul>
+      {newerUnmeasured.map((s) => <li><a href={s.link} rel="noopener">{s.place}</a>, {s.outlet}, {longDate(s.date)}</li>)}
+    </ul>
+    </>}
+    <p>Some regions are said to have none. The President said so about <Src id="none-oti">Oti</Src> in November 2026, and a security consultant said so about <Src id="none-volta-accra">Volta and Greater Accra</Src> in October 2025. One <Src id="africa-center-map-2026">map of illegal mining</Src> from July 2026 marks places in Oti and Volta all the same. We cannot measure those two yet, and only part of Greater Accra, so we cannot say who is right.</p>
+    <h3>Why we cannot measure it there yet</h3>
+    <p>Satellites show us land that lost its plants, and most of the clearing we looked at north of the forest, in the Afram Plains and on the coastal plain near Kasoa and Winneba was not mining. It was farms, burnt bush and building sites. Farmers there clear and burn land every dry season. The satellites cannot tell that apart from mining, so counting it would bury the mining. We need a way that is right most of the time and runs by itself every week. We tried three other ways in the north, and <a href="#tried">none worked well enough</a>. When we find one that does, we can add these places.</p>
 
     <h3 id="cannot-see">What we miss inside the land we count</h3>
     <ul>

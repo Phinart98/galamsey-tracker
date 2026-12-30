@@ -1,6 +1,6 @@
 ---
 // Ghana with the land we count filled in, drawn at build time as plain SVG. The outline is the one the weekly run writes, so a new
-// area shows by itself. The names are the regions the text beside it lists: galamsey is reported there and we do not measure it.
+// area shows by itself. The names are the regions the text beside it lists: galamsey is reported there and we cannot measure it yet.
 import fs from 'node:fs';
 import path from 'node:path';
 import shapes from '../data/regions.json';
@@ -32,7 +32,7 @@ const labels = [
 <figure class="covered">
   <div class="frame">
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-labelledby="cov-title">
-      <title id="cov-title">Map of Ghana's regions. The land we count is filled in. It covers most of the south, except the south-east and the coast near Accra. Nothing north of it is counted. The regions named on the map have galamsey reported on land we do not count: {labels.map((l) => l.text).join(', ')}.</title>
+      <title id="cov-title">Map of Ghana's regions. The land we count is filled in. It covers most of the south, except the south-east and the coast near Accra. Nothing north of it is counted. The regions named on the map have galamsey reported on land we cannot measure yet: {labels.map((l) => l.text).join(', ')}.</title>
       {regions.map((r) => <path class="region" d={r.map(ring).join('')} />)}
       <path class="counted" fill-rule="evenodd" d={counted.flat().map(ring).join('')} />
       <path class="borders" d={regions.flat().map(ring).join('')} />
@@ -45,7 +45,7 @@ const labels = [
   <figcaption>
     <ul>
       <li><span class="sw on"></span>Land we count</li>
-      <li><span class="sw"></span>Land we do not measure. The names are regions where galamsey is reported.</li>
+      <li><span class="sw"></span>Land we cannot measure yet. The names are regions where galamsey is reported.</li>
     </ul>
     <p>Region borders from <Src id="geoboundaries-gha-adm2">geoBoundaries</Src>.</p>
   </figcaption>

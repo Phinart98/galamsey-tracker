@@ -78,5 +78,8 @@ export const stories = reports.map((r) => {
   return { ...r, place, headline, also: headline && !saysPlace(headline, r.where) ? place : null, photo: photoOf(r.link), unmeasured: notMeasured(r.where, shares, regionOf, measured.find((p) => p.name === place)?.ha) };
 });
 export type Story = (typeof stories)[number];
+// /method lists examples checked by hand on this day. Later reports from places we cannot measure are added under them by themselves
+const EXAMPLES_CHECKED = '2026-12-30';
+export const newerUnmeasured = stories.filter((s) => s.unmeasured && s.date > EXAMPLES_CHECKED).slice(0, 6);
 /** What we measured in a story's place. */
 export const placeOf = (story: Story) => all.find((p) => p.name === story.place)!;
