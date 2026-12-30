@@ -3,7 +3,7 @@
 // (src/lib/pictures.mjs shardOf). River walks and the pictures over the years are on <project-name> itself.
 // Each place with both pictures is published as one pair file (scripts/pairs.mjs), except places retired from
 // the site two years after their last change. Older runs also made single, 360 px and AVIF copies: never published.
-// Usage: node scripts/deploy-pictures.mjs <project-name>   (after `npx wrangler@4 login` once, or with
+// Usage: node scripts/deploy-pictures.mjs <project-name>   (after `npm run wrangler -- login` once, or with
 // CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID set, as in the weekly workflow).
 // The projects were made once (the first on 2026-10-29) with `wrangler pages project create <name> --production-branch main --force`:
 // newer wrangler versions otherwise try to make a Workers project instead of a classic Pages one.
@@ -19,7 +19,7 @@ const project = process.argv[2] ?? 'galamsey-tracker-pictures';
 const LIMIT = 19000; // Pages refuses more than 20,000: stop with a clear message before that happens
 const site = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(site, '../../pipeline/out');
-const wrangler = process.env.WRANGLER ?? 'npx --yes wrangler@4';
+const wrangler = process.env.WRANGLER ?? 'npm run --silent wrangler --';
 
 const index = JSON.parse(fs.readFileSync(path.join(out, 'places/index.json'), 'utf8'));
 const dataDate = JSON.parse(fs.readFileSync(path.resolve(site, '../../data/summary/latest.json'), 'utf8')).data_date;

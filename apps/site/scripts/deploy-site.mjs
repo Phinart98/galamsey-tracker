@@ -1,5 +1,5 @@
 // Build the site and publish it on Cloudflare Pages.
-// Usage: npm run deploy:site -- <project-name>   (after `npx wrangler@4 login` once)
+// Usage: npm run deploy:site -- <project-name>   (after `npm run wrangler -- login` once)
 // PREVIEW=1 makes a hidden test copy instead: kept out of search engines, and it does not promise weekly updates.
 // The noindex files are written into dist only, never into the source.
 // On a slow upload link wrangler's 40 MB batches get cut off: set WRANGLER to a copy patched for smaller batches.
@@ -42,7 +42,7 @@ console.log(`site: ${files} files${preview ? ' (hidden preview)' : ''}`);
 // A warning on the run page long before the hard stop
 if (files > 16000) console.log(`::warning::${files} site files, close to Cloudflare Pages' 20,000. Put more pages in each bundle (scripts/bundle.mjs PER_BUNDLE).`);
 if (files > 19000) throw new Error(`${files} files is over 19,000: Cloudflare Pages takes at most 20,000 per site`);
-run(`${process.env.WRANGLER ?? 'npx --yes wrangler@4'} pages deploy dist --project-name ${project} --branch main --commit-dirty=true`);
+run(`${process.env.WRANGLER ?? 'npm run --silent wrangler --'} pages deploy dist --project-name ${project} --branch main --commit-dirty=true`);
 
 // Place pages and cards come through a script, so ask the published site for one of each and for a place it does not
 // have. A new version can take a minute to reach every Cloudflare city, so each gets a few tries. The old version

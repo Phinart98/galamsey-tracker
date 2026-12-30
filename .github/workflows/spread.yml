@@ -7,8 +7,6 @@ name: The same land over the years
 on:
   schedule:
     - cron: "47 4 20,27 4 *"  # 20 April, after the dry season (November to March), and a week later if that failed
-  # By hand: not on a Monday morning. A late start of the weekly run can take the place of the publishing run this one
-  # asks for, and the new pictures would then wait a week
   workflow_dispatch:
 
 concurrency:

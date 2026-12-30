@@ -5,6 +5,9 @@ on:
     branches: [master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   # Saving and restoring the pipeline's working files, against a folder that stands in for the GitHub release
   scripts:

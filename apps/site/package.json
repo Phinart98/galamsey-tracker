@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "node scripts/prepare-data.mjs && astro check",
     "test": "node --test \"tests/*.test.mjs\"",
+    "wrangler": "npx --yes wrangler@4.177.0",
     "deploy:site": "node scripts/deploy-site.mjs",
     "deploy:pictures": "node scripts/deploy-pictures.mjs"
   },

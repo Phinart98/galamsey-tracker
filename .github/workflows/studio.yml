@@ -75,6 +75,11 @@ jobs:
           cache: npm
           cache-dependency-path: apps/site/package-lock.json
 
+      # Without the secrets in reach
+      - if: steps.check.outputs.go == 'true'
+        working-directory: apps/site
+        run: npm ci
+
       - name: Build and publish the posting studio
         if: steps.check.outputs.go == 'true'
         working-directory: apps/site
@@ -84,6 +89,5 @@ jobs:
           CHIPS_BASE_URL: https://${{ env.PICTURES_PROJECT }}.pages.dev
           STUDIO_PROJECT: ${{ secrets.STUDIO_PROJECT }}
         run: |
-          npm ci
           npm run build:studio
-          npx --yes wrangler@4 pages deploy dist-studio --project-name "$STUDIO_PROJECT" --branch main --commit-dirty=true
+          npm run --silent wrangler -- pages deploy dist-studio --project-name "$STUDIO_PROJECT" --branch main --commit-dirty=true

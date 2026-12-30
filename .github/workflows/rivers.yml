@@ -92,12 +92,12 @@ jobs:
     # also after some rivers failed (fail-fast is off), but not after a bad river name or a cancel
     if: ${{ !cancelled() && needs.rivers.result == 'success' }}
     runs-on: ubuntu-latest
-    # Its own group: in the weekly run's group a newer queued weekly run would cancel it while it waits, and the new
-    # tiles would be lost with the artifacts. Only this job writes the release. A weekly run reading it meanwhile gets
+    # One at a time, and all of them wait their turn (queue: max): a waiting job that GitHub cancels would lose its new
+    # tiles with the artifacts. Only this job writes the release. A weekly run reading it meanwhile gets
     # the old or the new archive whole (each run starts by restoring it) and publishes that set with its pages
     concurrency:
       group: rivers-publish
-      cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4

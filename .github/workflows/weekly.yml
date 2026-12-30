@@ -29,9 +29,11 @@ on:
         type: boolean
         default: false
 
+# One at a time, and every waiting run keeps its turn: by default GitHub keeps only the newest, so a Monday start could
+# throw away a waiting publish_only run (a picture taken down, new river pictures)
 concurrency:
   group: weekly-update
-  cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -54,8 +56,9 @@ env:
   PICTURES_PROJECT: galamsey-tracker-pictures
 
 jobs:
-  # A scheduled start is skipped when today's update already succeeded. Reads the newest status.json from the branch:
-  # a run that waited in the queue would check out the older commit. If the read fails, the update goes ahead
+  # A scheduled start is skipped when today's update is already on the live site. It asks the site, not the data in this
+  # repository: a run can get its data and then fail to publish it, and the next start must try again. If the site
+  # cannot be read, the update goes ahead
   gate:
     runs-on: ubuntu-latest
     outputs:
@@ -63,15 +66,14 @@ jobs:
     steps:
       - id: check
         env:
-          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
         run: |
           last=""
           if [ "$EVENT" = "schedule" ]; then
-            last=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/status.json?ref=$GITHUB_REF_NAME" -H "Accept: application/vnd.github.raw" | jq -r '.weekly.last_success // ""') || last=""
+            last=$(curl -fsS --max-time 30 --retry 2 "https://galamseytracker.org/status.json?run=$GITHUB_RUN_ID" | jq -r '.last_success // ""') || last=""
           fi
           if [ "${last:0:10}" = "$(date -u +%F)" ]; then
-            echo "Today's update already succeeded at $last, so this start is skipped"
+            echo "The live site already has today's update of $last, so this start is skipped"
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
@@ -88,7 +90,11 @@ jobs:
       run:
         working-directory: pipeline
     steps:
+      # The branch as it is now. By default a run gets the commit from when it was asked for, and one that waited behind
+      # another would then publish older numbers over the newer ones
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Check secrets are set
         env:
@@ -182,15 +188,15 @@ jobs:
         run: uv run python -m tracker.run trend
 
       - name: Save places, readings and pictures for next run
-        # Only when the restore worked, so a failed restore can never overwrite good state with nothing
-        if: always() && steps.weekly.outcome != 'skipped'
+        id: save
+        # Only when the weekly step finished: one that stopped halfway may leave a broken place list, and saving that
+        # twice would push out the last good copy
+        if: always() && steps.weekly.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         # The town and district cache saves downloading all of Ghana's map data every week
         run: bash ../.github/scripts/save-release.sh "$STATE_TAG" "$STATE_FILE" out places chips cache/places
 
-      # Always commit status.json, even after a failure: it keeps the repo active so GitHub
-      # does not disable this schedule, and it lets the site say when an update is late.
       # New river pictures may follow a new course: place each patch on the courses now restored
       - name: Places on the new river pictures
         if: ${{ inputs.publish_only }}
@@ -216,25 +222,32 @@ jobs:
           git rev-parse "origin/$GITHUB_REF_NAME:data/news.json" > "$RUNNER_TEMP/news-before"
           node scripts/collect-news.mjs
 
+      # The numbers go with the saved place list, so they are committed only when it was saved. A weekly step that failed
+      # commits status.json alone: it says why, and keeps the repository active so GitHub does not switch off the schedule
       - name: Commit data
-        if: always() && !inputs.publish_only
+        if: always() && !inputs.publish_only && steps.weekly.outcome != 'skipped'
         working-directory: .
         env:
+          WEEKLY: ${{ steps.weekly.outcome }}
+          SAVED: ${{ steps.save.outcome }}
           NEWS: ${{ steps.news.outcome }}
         run: |
+          if [ "$WEEKLY" = "success" ] && [ "$SAVED" != "success" ]; then
+            echo "::error::The place list was not saved, so this week's numbers are not committed either"; exit 1
+          fi
           git config user.name "galamsey-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Others may have pushed since this run checked out its code (a queued run checks out early). This run's
+          # Others may have pushed since this run checked out its code. This run's
           # data/ files are made from the newest saved state, so they are copied whole over the newest branch:
           # no merge, so a file is never a mix of two runs. Files only the branch has are kept.
           cp -r data "$RUNNER_TEMP/data"
           for try in 1 2 3; do
             git fetch origin "$GITHUB_REF_NAME"
             git reset --hard "origin/$GITHUB_REF_NAME"
-            cp -r "$RUNNER_TEMP/data/." data/
+            if [ "$WEEKLY" = "success" ]; then cp -r "$RUNNER_TEMP/data/." data/; else cp "$RUNNER_TEMP/data/status.json" data/; fi
             # The news list is also corrected by hand. If the branch's copy changed since the news step read it, or that step failed,
             # the branch's copy stays. This week's reports are then found again next Monday (it looks back 45 days)
-            if [ "$NEWS" != "success" ] || [ "$(git rev-parse HEAD:data/news.json)" != "$(cat "$RUNNER_TEMP/news-before")" ]; then
+            if [ "$WEEKLY" = "success" ] && { [ "$NEWS" != "success" ] || [ "$(git rev-parse HEAD:data/news.json)" != "$(cat "$RUNNER_TEMP/news-before")" ]; }; then
               git checkout HEAD -- data/news.json
               echo "::warning::This week's news reports were not saved"
             fi
@@ -249,6 +262,7 @@ jobs:
       # Small copies of the newsrooms' own pictures for the News page, kept between runs so each is fetched and judged once. Also on a
       # publish_only run, so a picture taken down in data/news.json is gone the same day. Without them the page shows its stories as text
       - name: Pictures of the newsrooms' reports
+        id: newspics
         timeout-minutes: 12
         continue-on-error: true
         env:
@@ -261,6 +275,11 @@ jobs:
           # KEEP=1: a picture taken down must not stay in an older set
           KEEP=1 bash ../.github/scripts/save-release.sh "$NEWS_TAG" "$NEWS_FILE" out news
 
+      # Without the secrets in reach. Before the pictures, which are joined into before|after pairs with sharp
+      - name: Install the site's packages
+        working-directory: apps/site
+        run: npm ci
+
       # Before the site, so every picture the new site links to is already there. If this fails, the site is not
       # rebuilt and last week's site stays up with last week's pictures.
       - name: Publish the pictures
@@ -268,10 +287,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        # npm ci here, not in the site step: the pictures are joined into before|after pairs with sharp
-        run: |
-          npm ci
-          npm run deploy:pictures -- "$PICTURES_PROJECT"
+        run: npm run deploy:pictures -- "$PICTURES_PROJECT"
 
       - name: Build and publish the site
         working-directory: apps/site
@@ -298,4 +314,10 @@ jobs:
         run: |
           if [ -z "$STUDIO_PROJECT" ]; then echo "No STUDIO_PROJECT secret, studio skipped"; exit 0; fi
           npm run build:studio
-          npx --yes wrangler@4 pages deploy dist-studio --project-name "$STUDIO_PROJECT" --branch main --commit-dirty=true
+          npm run --silent wrangler -- pages deploy dist-studio --project-name "$STUDIO_PROJECT" --branch main --commit-dirty=true
+
+      # The site was published without waiting for it, but a picture that had to come down may still be on the release
+      - name: Say so if the news pictures failed
+        if: always() && steps.newspics.outcome == 'failure'
+        working-directory: .
+        run: echo "::error::The news pictures step failed. If a picture was being taken down, run this again with publish_only"; exit 1
