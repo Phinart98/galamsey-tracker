@@ -1,5 +1,7 @@
+import datetime as dt
 import itertools
 import os
+from types import SimpleNamespace
 
 import geopandas as gpd
 import numpy as np
@@ -209,3 +211,66 @@ def test_the_walk_goes_up_the_arm_it_is_told_to_when_the_map_has_no_name_there()
     r = pd.DataFrame({"NEXT_DOWN": [0, 1, 1, 2, 4], "UPLAND_SKM": [900, 520, 536, 500, 400]}, index=[1, 2, 3, 4, 5])
     assert rivers.down_from(r, 4) == {4, 2, 1}
     assert rivers.main_stem(r, 1, named=rivers.down_from(r, 4)) == [1, 2, 4, 5]   # and on to its source above the point
+
+
+def _scenes(monkeypatch, scenes):
+    """Satellite days for crop(), newest first: each is (green, usable pixels), read without the network. Returns the
+    list of days read."""
+    days = [dt.datetime(2026, 12, 20) - dt.timedelta(days=5 * i) for i in range(len(scenes))]
+    items = [SimpleNamespace(id=str(i), datetime=d) for i, d in enumerate(days)]
+    read = []
+
+    def one(item, *_):
+        read.append(item.id)
+        green, ok = scenes[int(item.id)]
+        rgb = np.zeros((100, 100, 3), np.uint8)
+        rgb[..., 1] = green
+        return rgb, ok & (np.asarray(green) > 0)
+
+    monkeypatch.setattr(rivers.chips, "search", lambda *a, **k: items)
+    monkeypatch.setattr(rivers, "_read_day", one)
+    return read
+
+
+def _crop():
+    return rivers.crop(-2.6, 6.0, dt.date(2025, 12, 29), dt.date(2026, 12, 29), None)
+
+
+def test_ground_missing_from_the_newest_days_is_looked_for_in_older_ones(monkeypatch):
+    every = np.ones((100, 100), bool)
+    half = np.where(np.arange(100) < 50, 80, 0) * np.ones((100, 1), int)   # the pass ends halfway across the crop
+    read = _scenes(monkeypatch, [(half, every)] * 10 + [(np.full((100, 100), 90), every)] * 5)
+    _, rgb = _crop()
+    assert (rgb.max(axis=2) > 0).all()
+    assert len(read) == 11   # and no further than needed
+
+
+def test_two_passes_that_share_no_ground_still_fill_each_other(monkeypatch):
+    every = np.ones((100, 100), bool)
+    west = np.where(np.arange(100) < 50, 80, 0) * np.ones((100, 1), int)
+    east = np.where(np.arange(100) < 50, 0, 80) * np.ones((100, 1), int)
+    _scenes(monkeypatch, [(west, every), (east, every)])
+    assert (_crop()[1].max(axis=2) > 0).all()
+
+
+def test_a_corner_missing_from_a_clear_day_is_filled(monkeypatch):
+    every = np.ones((100, 100), bool)
+    corner = np.full((100, 100), 80)
+    corner[:15, :15] = 0   # outside the middle, so the day still counts as clear
+    _scenes(monkeypatch, [(corner, every), (np.full((100, 100), 90), every)])
+    day, rgb = _crop()
+    assert day == "2026-12-20"
+    assert (rgb.max(axis=2) > 0).all()
+
+
+def test_ground_seen_only_under_cloud_is_shown_with_its_cloud_not_black(monkeypatch):
+    every = np.ones((100, 100), bool)
+    west = np.where(np.arange(100) < 50, 80, 0) * np.ones((100, 1), int)
+    _scenes(monkeypatch, [(west, every), (np.full((100, 100), 200), ~every)])
+    assert (_crop()[1].max(axis=2) > 0).all()
+
+
+def test_a_clear_whole_day_is_enough(monkeypatch):
+    read = _scenes(monkeypatch, [(np.full((100, 100), 80), np.ones((100, 100), bool))] * 5)
+    _crop()
+    assert len(read) == 1

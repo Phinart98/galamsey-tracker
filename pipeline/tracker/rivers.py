@@ -44,7 +44,9 @@ TILE_KM = 5
 GUIDE_K = 81           # 2 km box smoothing (81 points 25 m apart), applied twice
 CLEAR = 0.97           # a day is clear when this share of a crop's middle has no cloud
 SAME_PASS_DAYS = 60    # the piece above's day is kept if it is at most this much older than the newest clear day
-TRIES = 8              # satellite days read per crop at most
+TRIES = 8              # satellite scenes read per crop, usually
+MOST_TRIES = 24        # and at most, while some ground has not been seen clear in any of them
+SPECK = 0.0005         # a share of a crop too small to look for
 NEAR_M = 1000          # places within 1 km of the water are marked on the walk
 LOOKBACK_DAYS = 365
 BORDER_M = 300         # this close to Ghana's edge, the river is the border (the two maps of it differ by 44 m, mostly)
@@ -465,43 +467,54 @@ def _read_day(item, bbox, h=None, w=None):
 
 def crop(lon: float, lat: float, start: dt.date, end: dt.date, prev: str | None):
     """(day, HxWx3) for the 4.6 km crop around a point: the day pick_day chooses, its remaining cloud filled from
-    the other days read (only their clear pixels, scaled to the main day's colour). None if nothing could be read."""
+    the other days read (only their clear pixels, scaled to the main day's colour). A satellite pass can end inside
+    the crop, which leaves black ground: that is always filled, from older days if needed. None if nothing could be
+    read."""
     bbox = chips._bbox(lon, lat, CROP_HALF_KM)
     items = sorted(chips.search(bbox, start, end, 60), key=lambda i: i.datetime, reverse=True)
     items = [i for i in items if str(i.datetime.date()) == prev] + [i for i in items if str(i.datetime.date()) != prev]
     # keyed by scene: a crop near the edge of two satellite tiles can have two scenes from one day, each covering part
-    read, h, w, mid = {}, None, None, None
-    for item in items[:TRIES]:
+    read, h, w, mid, unseen = {}, None, None, None, None   # unseen: ground no scene read so far shows clear
+    for n, item in enumerate(items[:MOST_TRIES]):
+        if n >= TRIES and unseen is not None and unseen.mean() < SPECK:
+            break
         got = _read_day(item, bbox, h, w)
         if got is None:
             continue
         h, w = got[0].shape[:2]
-        mid = _middle(h, w) if mid is None else mid
+        if mid is None:
+            mid = _middle(h, w)
+            unseen = np.ones((h, w), bool)
+        black = got[0].max(axis=2) == 0
+        unseen &= ~(got[1] | (~mid & ~black))   # outside the middle cloud does not matter, only missing ground
         day = str(item.datetime.date())
         read[item.id] = (*got, float((got[1] & mid).sum() / mid.sum()), day)
-        if read[item.id][2] >= CLEAR and day != prev:
+        if read[item.id][2] >= CLEAR and day != prev and unseen.mean() < SPECK:
             break   # newest clear day found (days are read newest first, after the piece above's)
     if items and not read:
         # every day failed to download (a slow or refused connection): an error, so the caller waits and retries
-        raise OSError(f"none of {min(len(items), TRIES)} days could be read")
+        raise OSError(f"none of {min(len(items), MOST_TRIES)} days could be read")
     day = pick_day([(v[3], v[2]) for v in read.values()], prev)
     if day is None:
         return None
     main = max((k for k, v in read.items() if v[3] == day), key=lambda k: read[k][2])
     rgb, ok, _, _ = read[main]
     rgb = rgb.copy()
-    need = ~ok & mid
+    need = (~ok & mid) | (rgb.max(axis=2) == 0)
     for other in sorted(read, key=lambda k: -read[k][2]):
-        if other == main or need.sum() < 0.0005 * h * w:
+        if other == main or need.mean() < SPECK:
             continue
         cand, ok2, _, _ = read[other]
         both = ok & ok2 & mid
-        if both.sum() < 2000:
-            continue
-        gain = np.clip(np.median(rgb[both].astype(float), axis=0) / np.maximum(np.median(cand[both].astype(float), axis=0), 1), 0.6, 1.6)
+        # two passes that share too little ground to compare keep their own colours
+        gain = 1.0 if both.sum() < 2000 else np.clip(
+            np.median(rgb[both].astype(float), axis=0) / np.maximum(np.median(cand[both].astype(float), axis=0), 1), 0.6, 1.6)
         put = need & ok2
         rgb[put] = np.clip(cand[put] * gain, 0, 255).astype(np.uint8)
         need &= ~put
+    for _, (cand, *_rest) in sorted(read.items(), key=lambda kv: -kv[1][2]):   # cloud is better than black
+        put = (rgb.max(axis=2) == 0) & (cand.max(axis=2) > 0)
+        rgb[put] = cand[put]
     return day, rgb
 
 
