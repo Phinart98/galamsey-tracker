@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { riverTileFile } from '../../../src/lib/og';
 import { tileRel } from '../../../src/lib/pictures.mjs';
 import { endText, pictureSpan, placesOn, rivers, walkHref, type River } from '../../../src/lib/rivers';
-import { groundM, kmText, labelOnLeft, leftOf, TOWN_ORDER } from '../../../src/lib/rivers-geo';
+import { groundM, kmText, labelOnLeft, leftOf, stretchText, TOWN_ORDER } from '../../../src/lib/rivers-geo';
 import { count, haNum, NEAR_KM, shortMonth } from '../../../src/lib/format';
 import { RIVER_H, RIVER_W, riverPost } from '../designs';
 import * as words from '../words';
@@ -64,6 +64,7 @@ ready.forEach(({ r, shown }, ri) => {
   const past = towns[0];
   const end = endText(r);
   const leftTop = leftOf(r, k0), leftBottom = leftOf(r, k0 + SLICE_KM);
+  const long = stretchText(leftTop, leftBottom); // of river, which winds, so more than the picture's SLICE_KM
   // The days of the pictures in this slice (each 5 km tile lists its own)
   const days = [...new Set(r.tiles.slice(Math.floor(k0 / r.tile_km), Math.ceil((k0 + SLICE_KM) / r.tile_km)).flatMap((t) => t.days))].sort();
   const haText = haNum(ha);
@@ -75,15 +76,15 @@ ready.forEach(({ r, shown }, ri) => {
     slug: `river-${r.slug}`,
     kind: `River walk: the ${r.name}`,
     title: where,
-    alt: `A satellite picture of ${SLICE_KM} km of the ${r.name}${past ? ` at ${past.name}` : ''}, the river running from top to bottom, 2 km wide. Rings mark ${patches} of land cleared in the last 12 months within 1 km of the water, labelled Likely galamsey, ${haText} hectares in all.`,
+    alt: `A satellite picture of ${long} of the ${r.name}${past ? ` at ${past.name}` : ''}, the river running from top to bottom, 2 km wide. Rings mark ${patches} of land cleared in the last 12 months within 1 km of the water, labelled Likely galamsey, ${haText} hectares in all.`,
     text: compose(words.river({
-      stretch: `${SLICE_KM} km of the ${r.name}${past ? ` at ${past.name}` : `, ${kmText(leftTop)} before ${end}`}`, ha: haText, patches,
+      stretch: `${long} of the ${r.name}${past ? ` at ${past.name}` : `, ${kmText(leftTop)} before ${end}`}`, ha: haText, patches,
     }), [`${SITE}${walkHref(r.slug, k0 + SLICE_KM / 2)}`], turn + ri),
     render: async () => riverPost({
       title: where,
       big: haText,
       line: `cleared in 12 months within 1 km of the water, in ${patches} with signs of mining and no licence to mine`,
-      sub: `${SLICE_KM} km of the ${r.name}, ${kmText(leftTop)} to ${kmText(leftBottom)} before ${end}. The river runs from top to bottom.`,
+      sub: `${long} of the ${r.name}, ${kmText(leftTop)} to ${kmText(leftBottom)} before ${end}. The river runs from top to bottom.`,
       caption: pictureSpan(days, shortMonth), // "Jan 2026 to Oct 2026" fits the picture's width
       slice: await slice(r, Math.round((k0 * 1000) / r.step_m)),
       towns: towns.map((t) => ({ name: t.name, x: x(t.off_m), y: y(t.km), left: labelOnLeft(t.off_m) })),

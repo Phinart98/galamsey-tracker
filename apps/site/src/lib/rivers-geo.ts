@@ -34,6 +34,10 @@ export function groundM(a: { lon: number; lat: number }, b: { lon: number; lat: 
 // Distances read as "4.5 km" under 10 km and "62 km" above
 export const kmText = (k: number) => (k < 10 ? `${k.toFixed(1)} km` : `${Math.round(k)} km`);
 
+// How long a stretch of river is, from the km still to go at its top and its bottom, both as a reader sees them: 5 km of
+// picture can hold 6 km of winding river
+export const stretchText = (top: number, bottom: number) => kmText(parseFloat(kmText(top)) - parseFloat(kmText(bottom))).replace('.0 ', ' ');
+
 // Towns are labelled before villages
 export const TOWN_ORDER: Record<string, number> = { city: 0, town: 1, village: 2 };
 // A town's name runs away from the river, except near the picture's edge, where it turns inward so it is not cut off.

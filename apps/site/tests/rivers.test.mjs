@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { downTo, downstream, ending, hardToSee, joinLine, startsAt } from '../src/lib/rivers-geo.ts';
+import { downTo, downstream, ending, hardToSee, joinLine, startsAt, stretchText } from '../src/lib/rivers-geo.ts';
 
 const tano = { name: 'Tano', ends: 'the Tano Lagoon', joins_to: null };
 const bia = { name: 'Bia', ends: "the border with Côte d'Ivoire", joins_to: null };
@@ -54,4 +54,10 @@ test('where a river ends up comes from the river list, not from pictures that ma
 test('only the rivers that hide under trees say so: the Mansi starts as high up but its valley is bare', () => {
   const list = JSON.parse(fs.readFileSync(new URL('../../../pipeline/rivers.json', import.meta.url), 'utf8'));
   assert.deepEqual(list.filter((r) => hardToSee(r.slug, list)).map((r) => r.slug), ['densu', 'ayensu']);
+});
+
+test('a stretch is as long as the two distances a reader sees, not as long as its picture', () => {
+  assert.equal(stretchText(182.4, 176.3), '6 km');  // 5 km of picture, where the river winds
+  assert.equal(stretchText(81.6, 76.4), '6 km');    // shown as 82 km to 76 km
+  assert.equal(stretchText(5.2, 0), '5.2 km');
 });
