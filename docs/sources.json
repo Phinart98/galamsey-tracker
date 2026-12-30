@@ -948,6 +948,17 @@
    "checked": "2026-11-02"
   },
   {
+   "id": "first-seen",
+   "text": "A place keeps the earliest day any weekly run has seen it cleared. NASA drops a spot after about a year, so a place that is still growing can have been first seen more than 12 months ago",
+   "where": "/map, place pages, /method",
+   "evidence": [
+    "opera-dist-alert",
+    "own-spike-log s13, s45"
+   ],
+   "status": "measured",
+   "checked": "2026-12-30"
+  },
+  {
    "id": "status-codes",
    "text": "Status 6 and 8 mean confirmed loss of at least 50% of plant cover, ongoing or finished",
    "where": "/method",
@@ -1355,7 +1366,7 @@
   },
   {
    "id": "side-rivers",
-   "text": "Where the Mankran, Disue, Boin, Bonsa and Opon join a walked river, the walk gives the patches and hectares first seen cleared in the last 12 months within 1 km of them, on the part that drains 200 km2 or more",
+   "text": "Where the Mankran, Disue, Boin, Bonsa and Opon join a walked river, the walk gives the patches and hectares cleared in the last 12 months within 1 km of them, on the part that drains 200 km2 or more",
    "where": "/rivers/<slug>/",
    "evidence": [
     "opera-dist-alert",

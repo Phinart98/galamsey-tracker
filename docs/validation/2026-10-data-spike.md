@@ -1056,3 +1056,19 @@ yearly satellite data, and another project's detections. None passed the mark se
 **Share counted.** `data/covered.geojson` now holds the share of each of the 260 districts that is land we count. Under 1% is treated as not
 measured. A news story from such a district, or from a region where every district is under 1%, says so. Rivers and forests never do, because
 they can run through both.
+
+## 45. The first-seen dates had drifted (30 December 2026)
+
+**What was wrong.** NASA drops a pixel from the data about 365 days after it was first seen cleared. A patch that keeps growing stays on the
+site, but its oldest pixels leave, so the earliest day the weekly run could see moved forward. On 30 December, 1,663 of the 8,009 places on the site
+showed a first-seen month later than the month in their own id, which is set on the first day and never changes.
+
+**The rule now.** A place keeps the earliest day any run has seen (`identity.match_ids`). So a patch that is still in NASA's data can have been first
+seen more than 12 months ago. The hectares still count only what NASA's data holds.
+
+**How the days came back.** Our own older published copies of the site still held the true days. The earliest day for each place
+was read from them (2,908 places, `data/places/first-seen.json`). No day was estimated. A full weekly run on a copy of the live
+data then gave no date later than before and 1,832 earlier. Five active places stay later than the month in their id, because no copy holds their day.
+
+**Before pictures.** For 129 places the before picture turned out to be from the first-seen day or after it. The site does not show such a pair, and the
+pictures step looks for an earlier one.
