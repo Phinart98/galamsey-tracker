@@ -639,7 +639,7 @@ const withoutPic = active.find((p) => !hasPair(p));
   .mapbox { position: relative; }
   #map { height: 70vh; min-height: 420px; }
   .loading {
-    position: absolute; top: 12px; left: 12px; margin: 0; padding: 8px 12px; font-weight: 700;
+    position: absolute; top: 12px; left: 12px; right: 12px; width: fit-content; margin: 0; padding: 8px 12px; font-weight: 700;
     background: var(--paper); border: 1px solid var(--ink); border-radius: 6px;
   }
   .loading[hidden] { display: none; }
