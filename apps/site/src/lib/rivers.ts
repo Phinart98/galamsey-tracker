@@ -7,7 +7,7 @@ import path from 'node:path';
 import { active, type Place, type PlaceOnRiver } from './data';
 import { chipUrl, count, hectares, monthName } from './format';
 import { tileRel } from './pictures.mjs';
-import { downstream, ending, kmText, leftOf } from './rivers-geo';
+import { downstream, ending, hardToSee, kmText, leftOf } from './rivers-geo';
 
 const REPO = path.resolve(process.cwd(), '../..');
 
@@ -23,7 +23,7 @@ export interface River {
   tiles: { rows: number; days: string[]; cloud: number }[]; dates: string[];
 }
 
-type Listed = Pick<River, 'slug' | 'name' | 'ends'> & { joins_to?: string | null };
+type Listed = Pick<River, 'slug' | 'name' | 'ends'> & { joins_to?: string | null; hard_to_see?: boolean };
 const listed: Listed[] = JSON.parse(fs.readFileSync(path.join(REPO, 'pipeline/rivers.json'), 'utf8'));
 const order = listed.map((r) => r.slug);
 const OUT = path.join(REPO, 'pipeline/out');
@@ -53,6 +53,7 @@ export function onwardOf(r: River): { river: River; km: number; left: number }[]
 // The same way down by the river list alone. It holds even when a river's saved pictures are older than a new walk that
 // joins it, so /rivers/ groups by it
 export const downstreamOf = (r: River) => downstream(r.slug, listed);
+export const isHardToSee = (r: River) => hardToSee(r.slug, listed);
 
 // Active places within 1 km of each river's water, down the river, worked out once per build
 const onEach = new Map<string, (Place & { on: PlaceOnRiver })[]>();

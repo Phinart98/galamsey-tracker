@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { downTo, downstream, ending, joinLine, startsAt } from '../src/lib/rivers-geo.ts';
+import { downTo, downstream, ending, hardToSee, joinLine, startsAt } from '../src/lib/rivers-geo.ts';
 
 const tano = { name: 'Tano', ends: 'the Tano Lagoon', joins_to: null };
 const bia = { name: 'Bia', ends: "the border with Côte d'Ivoire", joins_to: null };
@@ -47,4 +47,9 @@ test('where a river ends up comes from the river list, not from pictures that ma
   assert.deepEqual(ends('anum'), ['pra']);
   assert.deepEqual(ends('tano'), []);
   assert.deepEqual(downstream('oda', [{ slug: 'oda', joins_to: 'offin' }]), []); // a river missing from the list
+});
+
+test('only the rivers that hide under trees say so: the Mansi starts as high up but its valley is bare', () => {
+  const list = JSON.parse(fs.readFileSync(new URL('../../../pipeline/rivers.json', import.meta.url), 'utf8'));
+  assert.deepEqual(list.filter((r) => hardToSee(r.slug, list)).map((r) => r.slug), ['densu', 'ayensu']);
 });

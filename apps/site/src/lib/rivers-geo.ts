@@ -61,6 +61,11 @@ export function downstream<T extends { slug: string; joins_to?: string | null }>
   return next ? [next, ...downstream(next.slug, list)] : [];
 }
 
+// A narrow river mostly hidden under trees, marked in the river list. Where a walk starts does not tell: the Mansi's
+// starts as high up, but its valley is bare
+export const hardToSee = (slug: string, list: { slug: string; hard_to_see?: boolean }[]) =>
+  !!list.find((r) => r.slug === slug)?.hard_to_see;
+
 // The way on from where a walk joins another river, down to the sea: "64 km down the Offin and 110 km down the Pra to the sea"
 export const downTo = (chain: { name: string; left: number }[]) =>
   `${chain.map((c) => `${Math.round(c.left)} km down the ${c.name}`).join(' and ')} to the sea`;

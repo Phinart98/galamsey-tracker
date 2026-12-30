@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import LikelyTag from '../../components/LikelyTag.astro';
 import base from '../../data/water-map.json';
 import { PLANTS } from '../../lib/plants';
-import { alongText, endText, onwardOf, pictureSpan, riverBySlug, rivers, tileUrl, totals, walkHref, type River } from '../../lib/rivers';
+import { alongText, endText, isHardToSee, onwardOf, pictureSpan, riverBySlug, rivers, tileUrl, totals, walkHref, type River } from '../../lib/rivers';
 import { downTo, ending } from '../../lib/rivers-geo';
 import { chipSrc, count, Count, hectares, LICENCE_SHORT, longDate, nearText, NO_PICTURE, noLicenceToMine, noPicture, shortDate } from '../../lib/format';
 import { hasPair } from '../../lib/data';
@@ -20,8 +20,7 @@ const span = pictureSpan(r.dates);
 const taken = `${span.includes(' to ') ? 'from' : 'in'} ${span}`;
 // within 1 km of the water itself
 const near = r.towns.filter((t) => t.water_m <= 1000);
-// Small coastal rivers start lower down (pipeline/rivers.json visible_km2), where they are still narrow
-const narrow = r.visible_km2 < 500;
+const narrow = isHardToSee(r);
 // A river that shows only once it is large starts well below the hills, so it is already a river there
 const large = r.visible_km2 > 500;
 const starts = large ? 'where it can be seen from space' : 'where it becomes a river';
