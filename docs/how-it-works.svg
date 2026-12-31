@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 772" width="600" height="772" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 894" width="600" height="894" role="img" aria-labelledby="t d">
   <title id="t">How the parts of Galamsey Tracker fit together</title>
-  <desc id="d">Free data, news and satellite pictures go into jobs that GitHub runs on a timer. The jobs keep their results on GitHub. The site is built from those results and published at galamseytracker.org.</desc>
+  <desc id="d">Free data, news reports and satellite pictures go into the jobs that GitHub runs every Monday and a few times a year. The jobs keep their results on GitHub. The site is built from those results and published at galamseytracker.org.</desc>
   <style>
     svg { font: 15.5px system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif }
     .paper { fill: #f5f5f3 } .box { fill: #ffffff; stroke: #1c1c1a; stroke-width: 1.5 } text { fill: #1c1c1a }
@@ -14,48 +14,64 @@
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker>
   </defs>
-  <rect class="paper" width="600" height="772" rx="6"/>
+  <rect class="paper" width="600" height="894" rx="6"/>
 
   <!-- What goes in -->
-  <rect class="box" x="24" y="24" width="264" height="158"/>
-  <text x="42" y="52"><tspan class="b">Free data and news</tspan>
-    <tspan x="42" dy="25">NASA: cleared land</tspan><tspan x="42" dy="23">Public register: licences</tspan>
-    <tspan x="42" dy="23">OpenStreetMap: towns</tspan><tspan x="42" dy="23">geoBoundaries: districts</tspan>
-    <tspan x="42" dy="23">Newsrooms: reports</tspan></text>
-  <rect class="box" x="312" y="24" width="264" height="158"/>
-  <text x="330" y="52"><tspan class="b">Free satellite pictures</tspan>
-    <tspan x="330" dy="25">Copernicus Sentinel-2</tspan></text>
+  <rect class="box" x="24" y="24" width="264" height="204"/>
+  <text x="42" y="53"><tspan class="b">Free data and news</tspan>
+    <tspan x="42" dy="26">NASA shows where land was</tspan>
+    <tspan x="42" dy="21">cleared, and the licence register</tspan>
+    <tspan x="42" dy="21">shows where mining is allowed.</tspan>
+    <tspan x="42" dy="21">OpenStreetMap gives the nearest</tspan>
+    <tspan x="42" dy="21">town, geoBoundaries gives the</tspan>
+    <tspan x="42" dy="21">district, and newsrooms add</tspan>
+    <tspan x="42" dy="21">their reports.</tspan></text>
+  <rect class="box" x="312" y="24" width="264" height="204"/>
+  <text x="330" y="53"><tspan class="b">Free satellite pictures</tspan>
+    <tspan x="330" dy="26">Copernicus Sentinel-2 shows</tspan>
+    <tspan x="330" dy="21">what the land looked like before</tspan>
+    <tspan x="330" dy="21">and after it was cleared, and</tspan>
+    <tspan x="330" dy="21">whether there is open water</tspan>
+    <tspan x="330" dy="21">on it now.</tspan></text>
 
-  <path class="line" d="M110 182V248" marker-end="url(#a)"/>
-  <path class="line" d="M370 182V215H200V248" marker-end="url(#a)"/>
-  <path class="line" d="M500 182V248" marker-end="url(#a)"/>
+  <path class="line" d="M110 228V292" marker-end="url(#a)"/>
+  <path class="line" d="M370 228V260H200V292" marker-end="url(#a)"/>
+  <path class="line" d="M500 228V292" marker-end="url(#a)"/>
 
   <!-- The jobs -->
-  <rect class="box" x="24" y="250" width="264" height="158"/>
-  <text x="42" y="278"><tspan class="b">Every Monday</tspan>
-    <tspan x="42" dy="25">Find cleared land</tspan><tspan x="42" dy="23">Check the licence</tspan>
-    <tspan x="42" dy="23">Add pictures</tspan><tspan x="42" dy="23">Look for water</tspan>
-    <tspan x="42" dy="23">Collect news</tspan></text>
-  <rect class="box" x="312" y="250" width="264" height="158"/>
-  <text x="330" y="278"><tspan class="b">A few times a year</tspan>
-    <tspan x="330" dy="25">Every 3 months: pictures</tspan><tspan x="330" dy="21">along the rivers</tspan>
-    <tspan x="330" dy="28">Every April: the same land</tspan><tspan x="330" dy="21">over the years</tspan></text>
+  <rect class="box" x="24" y="294" width="264" height="162"/>
+  <text x="42" y="323"><tspan class="b">Every Monday</tspan>
+    <tspan x="42" dy="26">GitHub runs a job that finds</tspan>
+    <tspan x="42" dy="21">the cleared land, checks the</tspan>
+    <tspan x="42" dy="21">licences, adds the pictures,</tspan>
+    <tspan x="42" dy="21">looks for water and collects</tspan>
+    <tspan x="42" dy="21">the news.</tspan></text>
+  <rect class="box" x="312" y="294" width="264" height="162"/>
+  <text x="330" y="323"><tspan class="b">A few times a year</tspan>
+    <tspan x="330" dy="26">GitHub makes new pictures</tspan>
+    <tspan x="330" dy="21">along the rivers every three</tspan>
+    <tspan x="330" dy="21">months, and every April it</tspan>
+    <tspan x="330" dy="21">shows how the same land has</tspan>
+    <tspan x="330" dy="21">changed over the years.</tspan></text>
 
-  <path class="line" d="M110 410V476" marker-start="url(#a)" marker-end="url(#a)"/>
-  <text x="124" y="448">Reads and updates</text>
-  <path class="line" d="M500 408V476" marker-end="url(#a)"/>
-  <text x="486" y="448" text-anchor="end">Saves</text>
+  <path class="line" d="M110 458V534" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="124" y="491">It starts from last week's
+    <tspan x="124" dy="21">results and saves new ones</tspan></text>
+  <path class="line" d="M500 456V534" marker-end="url(#a)"/>
+  <text x="486" y="491" text-anchor="end">These pictures<tspan x="486" dy="21">are saved too</tspan></text>
 
   <!-- What is kept, and what comes out -->
-  <rect class="box" x="24" y="478" width="552" height="66"/>
-  <text x="42" y="506"><tspan class="b">Results kept on GitHub</tspan>
-    <tspan x="42" dy="25">Numbers in the data folder, pictures on GitHub releases</tspan></text>
-  <path class="line" d="M300 544V578" marker-end="url(#a)"/>
-  <rect class="box" x="24" y="580" width="552" height="66"/>
-  <text x="42" y="608"><tspan class="b">Build and publish</tspan>
-    <tspan x="42" dy="25">The results become web pages</tspan></text>
-  <path class="line" d="M300 646V680" marker-end="url(#a)"/>
-  <rect class="site" x="24" y="682" width="552" height="66"/>
-  <text class="on" x="42" y="710"><tspan class="b">galamseytracker.org</tspan>
-    <tspan x="42" dy="25">On Cloudflare Pages</tspan></text>
+  <rect class="box" x="24" y="536" width="552" height="94"/>
+  <text x="42" y="565"><tspan class="b">The results are kept on GitHub</tspan>
+    <tspan x="42" dy="26">The numbers go into the data folder of this repository, and the</tspan>
+    <tspan x="42" dy="21">pictures are stored as GitHub releases.</tspan></text>
+  <path class="line" d="M300 630V664" marker-end="url(#a)"/>
+  <rect class="box" x="24" y="666" width="552" height="74"/>
+  <text x="42" y="695"><tspan class="b">The site is built from the results</tspan>
+    <tspan x="42" dy="26">After every job, the numbers and pictures become web pages.</tspan></text>
+  <path class="line" d="M300 740V774" marker-end="url(#a)"/>
+  <rect class="site" x="24" y="776" width="552" height="94"/>
+  <text class="on" x="42" y="805"><tspan class="b">galamseytracker.org</tspan>
+    <tspan x="42" dy="26">Cloudflare Pages hosts the finished site, where anyone can</tspan>
+    <tspan x="42" dy="21">see what has changed.</tspan></text>
 </svg>

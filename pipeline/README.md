@@ -38,17 +38,17 @@ machine urs.earthdata.nasa.gov login YOUR_USERNAME password YOUR_PASSWORD
 
 ## The weekly run
 
-[`weekly.yml`](../.github/workflows/weekly.yml) runs every Monday and can be started by hand. It has spare start times, because GitHub can start a job late or drop it, and a spare one stops at once when the site is already updated. A run:
+[`weekly.yml`](../.github/workflows/weekly.yml) runs every Monday, and you can also start it by hand. GitHub sometimes starts a job late or drops it, so there is a second start later the same day, which stops at once if the site already has that week's update. Each run works through these steps in order:
 
-1. restores the last run's working files from the `pipeline-state` release,
-2. runs `weekly`, `chips`, `signs` and `trend`, refreshes the cleared land along the rivers, and collects news reports,
-3. saves the working files and commits `data/`,
-4. publishes the pictures, one file per place with before on the left and after on the right,
-5. builds and publishes the site.
+1. It restores the working files of the last run from the `pipeline-state` release.
+2. It runs `weekly`, `chips`, `signs` and `trend`, then refreshes the cleared land along the rivers and collects new reports from the newsrooms.
+3. It saves the working files for the next run and commits `data/`.
+4. It publishes the pictures, with one file for each place that holds the before picture on the left and the after picture on the right.
+5. It builds the site from the new data and publishes it.
 
-Cloudflare Pages takes at most 20,000 files per project, so place pictures are shared out over four projects, `galamsey-tracker-pictures-1` to `-4`. The river walks and the pictures over the years are on `galamsey-tracker-pictures`. Place pages and their share cards are packed about 20 to a file (`apps/site/scripts/bundle.mjs`), and a small script on Cloudflare hands out the right one, so addresses stay the same. A place leaves the site two years after its land last changed.
+Cloudflare Pages takes at most 20,000 files in one project, and the site has to be arranged to stay under that. The place pictures are shared out over four projects, `galamsey-tracker-pictures-1` to `-4`, while the river walks and the pictures over the years are on `galamsey-tracker-pictures`. The place pages and their share cards are packed about 20 to a file (`apps/site/scripts/bundle.mjs`), and a small script on Cloudflare hands out the right one, so every page keeps its own address. A place leaves the site two years after its land last changed.
 
-It needs these repository secrets: `EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD`, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
+The run needs four repository secrets, which are `EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD`, `CLOUDFLARE_API_TOKEN` (with permission to edit Cloudflare Pages) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Data sources and licences
 
