@@ -23,26 +23,7 @@ The [method page](https://galamseytracker.org/method) explains this in full. The
 
 GitHub starts each job on a timer, keeps the results, and publishes the site from them. Nobody has to press a button.
 
-```mermaid
-flowchart TB
-    facts["<b>Free data and news</b><br>NASA: cleared land<br>Public register: licences<br>OpenStreetMap: towns<br>geoBoundaries: districts<br>Newsrooms: reports"]
-    sentinel["<b>Free satellite pictures</b><br>Copernicus Sentinel-2"]
-
-    weekly["<b>Every Monday</b><br>find cleared land<br>check the licence<br>add pictures<br>look for water<br>collect news"]
-    slower["<b>A few times a year</b><br>rivers, every 3 months<br>change over the years,<br>every April"]
-
-    store[("<b>Results kept on GitHub</b><br>numbers in data/<br>pictures on releases")]
-    build["<b>Build and publish</b><br>results become web pages"]
-    site["<b>galamseytracker.org</b><br>on Cloudflare Pages"]
-
-    facts --> weekly
-    sentinel --> weekly
-    sentinel --> slower
-    weekly <-->|reads and updates| store
-    slower -->|saves| store
-    store --> build
-    build --> site
-```
+![Free data, news and satellite pictures go into jobs that GitHub runs every Monday and a few times a year. The results are kept on GitHub, and the site is built from them.](docs/how-it-works.svg)
 
 If an update is late, the site says so.
 
