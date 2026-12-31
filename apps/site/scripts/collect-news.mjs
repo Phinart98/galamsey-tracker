@@ -2,7 +2,7 @@
 // weekly.yml. Kept: the newsroom's headline as it wrote it, the outlet, date, link, place and the address of its preview picture
 // (pipeline/tracker/newspics.py decides if that may be shown, and makes the small copy). No text of the story.
 // Which stories count, and where they are, is decided in src/lib/reports.mjs. A newsroom that cannot be read is
-// skipped until next week, so nothing here ever stops the update.
+// skipped until next week, with a warning on the run's page on GitHub, so nothing here ever stops the update.
 //   node scripts/collect-news.mjs [--since YYYY-MM-DD]   (how far back to look, 45 days when not given)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +14,7 @@ const FILE = path.resolve(SITE, '../../data/news.json');
 const DAY = 864e5;
 const KEEP_DAYS = 730;
 const MAX_PAGES = 12;
+const MAX_OPENED = 40; // story pages opened for one newsroom in a run, so a run always ends in time
 const AGENT = 'Mozilla/5.0 (compatible; news-link-checker)';
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -31,12 +32,44 @@ export const fromRss = (xml) => [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].m
 });
 export const fromJson = (text) => JSON.parse(text).map((a) => ({ title: clean(a.title.rendered), lead: clean(a.excerpt.rendered), link: a.link, date: String(a.date).slice(0, 10) }));
 
-// Top newsrooms only, free to read, each through a feed its own robots.txt allows. `wait`: seconds it asks for between calls
+// Some newsrooms have no feed of their galamsey stories, only the list of every page they give search engines (a sitemap)
+const ABOUT_MINING = /\b(?:galamsey\w*|naimos|illegal-(?:small-scale-)?(?:gold-)?min(?:ing|ers?|es?)|min(?:ing|e)-pits?)\b/i;
+/** The stories in such a list whose address is about illegal mining. `changed` is the last change, not the day it came out. */
+export const fromList = (xml) => xml.split('<url>').slice(1).map((u) => {
+  const tag = (t) => clean(u.match(new RegExp(`<${t}>([^]*?)</${t}>`))?.[1] ?? '');
+  return { link: tag('loc'), changed: tag('lastmod').slice(0, 10) };
+}).filter((i) => ABOUT_MINING.test(i.link));
+/** A long list comes in numbered files. The two newest, because the last may have only just begun. */
+export const newestLists = (xml) => (xml.includes('<sitemapindex')
+  ? [...xml.matchAll(/<loc>([^<]*article[^<]*)<\/loc>/g)].map(([, l]) => l.trim()).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).slice(-2) : []);
+
+const meta = (html, name) => {
+  for (const [tag] of html.matchAll(/<meta\s[^>]*>/gi)) {
+    if (tag.match(/\b(?:property|name)\s*=\s*["']([^"']*)["']/i)?.[1].toLowerCase() !== name) continue;
+    const value = (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) ?? tag.match(/\bcontent\s*=\s*'([^']*)'/i))?.[1];
+    if (value) return value;
+  }
+  return '';
+};
+/** Headline, day and opening words of a story page. The first 60 words, as a feed gives: further down, other places are named too. */
+export function fromPage(html) {
+  const at = Date.parse(meta(html, 'article:published_time') || (html.match(/<time[^>]*itemprop="datePublished"[^>]*>/)?.[0].match(/datetime="([^"]*)"/)?.[1] ?? ''));
+  const body = html.split(/<[^>]*itemprop="articleBody"[^>]*>/)[1]?.slice(0, 20000).replace(/<(script|style)\b[^]*?<\/\1>/gi, ' ');
+  return { title: clean(meta(html, 'og:title')), lead: clean(body ?? meta(html, 'og:description')).split(' ').slice(0, 60).join(' '), date: Number.isNaN(at) ? '' : day(at) };
+}
+
+// Top newsrooms only, free to read, each through a feed or list its own robots.txt allows. `wait`: seconds it asks for between calls
 const OUTLETS = [
   { outlet: '3News', host: '3news.com', page: (n) => `https://3news.com/tag/galamsey/feed/${n > 1 ? `?paged=${n}` : ''}`, read: fromRss, wait: 1 },
   { outlet: 'MyJoyOnline', host: 'myjoyonline.com', page: (n) => `https://www.myjoyonline.com/tag/galamsey/feed/${n > 1 ? `?paged=${n}` : ''}`, read: fromRss, wait: 1 },
   { outlet: 'Citi Newsroom', host: 'citinewsroom.com', page: (n) => `https://citinewsroom.com/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 1 },
   { outlet: 'Mongabay', host: 'mongabay.com', page: (n) => `https://news.mongabay.com/feed/?post_type=post&location=ghana${n > 1 ? `&paged=${n}` : ''}`, read: fromRss, wait: 10 },
+  { outlet: 'GBC', host: 'gbcghanaonline.com', page: (n) => `https://www.gbcghanaonline.com/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 1 },
+  { outlet: 'Ghanaian Times', host: 'ghanaiantimes.com.gh', page: (n) => `https://ghanaiantimes.com.gh/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 1 },
+  { outlet: 'Starr FM', host: 'starrfm.com.gh', page: (n) => `https://starrfm.com.gh/tag/galamsey/feed/${n > 1 ? `?paged=${n}` : ''}`, read: fromRss, wait: 1 },
+  { outlet: 'Graphic Online', host: 'graphic.com.gh', list: 'https://www.graphic.com.gh/component/osmap/?view=xml&id=1&format=xml', wait: 8 },
+  { outlet: 'Business & Financial Times', host: 'thebftonline.com', list: 'https://thebftonline.com/sitemap.xml', wait: 1 },
+  { outlet: 'The Fourth Estate', host: 'thefourthestategh.com', list: 'https://thefourthestategh.com/sitemap.xml', wait: 1 },
 ];
 // A link is shown on the site, so it must be a web page of the newsroom it came from
 export const ownLink = (link, host) => {
@@ -46,7 +79,7 @@ export const ownLink = (link, host) => {
 };
 
 async function get(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(30000) });
+  const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(60000) });
   if (!res.ok) throw new Error(`answered ${res.status}`);
   return res.text();
 }
@@ -55,35 +88,54 @@ async function get(url) {
 export const isPaywalled = (html) => /"isAccessibleForFree"\s*:\s*"?false/i.test(html);
 /** The picture a newsroom gives each story for link previews (og:image), or null. */
 export function previewPicture(html) {
-  for (const [tag] of html.matchAll(/<meta\s[^>]*>/gi)) {
-    if (!/\b(?:property|name)\s*=\s*["']og:image(?::secure_url)?["']/i.test(tag)) continue;
-    const url = (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) ?? tag.match(/\bcontent\s*=\s*'([^']*)'/i))?.[1].replace(/&(?:amp|#0*38);/g, '&').trim();
-    if (url && URL.canParse(url) && new URL(url).protocol === 'https:') return url;
-  }
-  return null;
+  const url = (meta(html, 'og:image') || meta(html, 'og:image:secure_url')).replace(/&(?:amp|#0*38);/g, '&').trim();
+  return url && URL.canParse(url) && new URL(url).protocol === 'https:' ? url : null;
 }
+const look = (html) => (isPaywalled(html) ? { free: false } : { free: true, image: previewPicture(html) });
 async function open(link) {
-  try {
-    const html = await get(link);
-    return isPaywalled(html) ? { free: false } : { free: true, image: previewPicture(html) };
-  } catch { return { free: false }; }
+  try { return look(await get(link)); } catch { return { free: false }; }
 }
 
-async function stories({ outlet, host, page, read, wait }, since) {
-  const all = [];
+async function fromFeed({ page, read, wait }, since, ask) {
+  const items = [];
+  let problem = null;
   try {
     for (let n = 1; n <= MAX_PAGES; n++) {
       if (n > 1) await sleep(wait * 1000);
-      const items = read(await get(page(n))).filter((i) => i.date);
-      const fresh = items.filter((i) => !all.some((a) => a.link === i.link));
-      all.push(...fresh);
+      const fresh = read(await ask(page(n))).filter((i) => i.date && !items.some((a) => a.link === i.link));
+      items.push(...fresh);
       if (!fresh.length || fresh.every((i) => i.date < since)) break;
     }
-  } catch (e) {
-    // The pages read before it stopped still count (asking for a page past the last one is also an error)
-    console.log(`${outlet}: stopped after ${all.length} stories, ${e.message}`);
+  } catch (e) { problem = e.message; }
+  // The pages read before it stopped still count (asking for a page past the last one is also an error)
+  return { items, problem: items.length ? null : problem ?? 'no stories in its answer' };
+}
+
+async function fromLinks({ host, list, wait }, since, skip, ask) {
+  let links = [], opened = 0, problem = null;
+  const items = [];
+  try {
+    const first = await ask(list), more = newestLists(first);
+    links = fromList(first);
+    for (const l of more.filter((x) => ownLink(x, host))) { await sleep(wait * 1000); links.push(...fromList(await ask(l))); }
+  } catch (e) { problem = e.message; }
+  if (!links.length) return { items, problem: problem ?? 'no stories in its answer' };
+  const next = links.filter((i) => ownLink(i.link, host) && !skip.has(i.link) && (!i.changed || i.changed >= since)).sort((a, b) => b.changed.localeCompare(a.changed));
+  for (const { link } of next.slice(0, MAX_OPENED)) {
+    await sleep(wait * 1000);
+    try {
+      const html = await ask(link);
+      opened++;
+      items.push({ ...fromPage(html), link, page: look(html) });
+    } catch (e) { problem = e.message; }
   }
-  return all.filter((i) => i.date >= since && i.date <= day(Date.now() + DAY) && ownLink(i.link, host)).map((i) => ({ ...i, outlet }));
+  return { items, problem: opened ? null : problem };
+}
+
+/** A newsroom's stories since a day. `problem` says why, when it could not be read at all. */
+export async function stories(o, since, skip, ask = get) {
+  const { items, problem } = await (o.list ? fromLinks(o, since, skip, ask) : fromFeed(o, since, ask));
+  return { problem, items: items.filter((i) => i.date >= since && i.date <= day(Date.now() + DAY) && ownLink(i.link, o.host)).map((i) => ({ ...i, outlet: o.outlet })) };
 }
 
 /** The reports among `items` that are not told already, oldest first. */
@@ -114,11 +166,17 @@ async function main() {
   const chosen = new Set(listed), skip = new Set([...removed, ...listed]);
   const { districts } = JSON.parse(fs.readFileSync(path.join(SITE, 'src/data/ghana-names.json'), 'utf8'));
   const findPlace = whereFinder(districts);
-  const found = (await Promise.all(OUTLETS.map((o) => stories(o, since)))).flat().filter((i) => !skip.has(i.link));
+  const have = new Set([...skip, ...known.map((k) => k.link)]);
+  const found = (await Promise.all(OUTLETS.map(async (o) => {
+    const { items, problem } = await stories(o, since, have);
+    // GitHub shows a line that starts like this at the top of the run
+    if (problem) console.log(`${process.env.GITHUB_ACTIONS ? '::warning title=A newsroom could not be read::' : ''}${o.outlet} could not be read this week: ${problem}`);
+    return items;
+  }))).flat().filter((i) => !skip.has(i.link));
 
   // Each round opens the pages of the reports it would add. A page that does not open drops out, which can let
   // another newsroom's report of the same event in, so that one is opened too
-  const checked = new Map();
+  const checked = new Map(found.filter((i) => i.page).map((i) => [i.link, i.page]));
   let fresh;
   for (;;) {
     fresh = pick(found.filter((i) => checked.get(i.link)?.free !== false), known, findPlace);

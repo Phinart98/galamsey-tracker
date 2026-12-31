@@ -591,6 +591,66 @@
    "checked": "2026-12-27"
   },
   {
+   "id": "news-gbc",
+   "title": "GBC stories that mention galamsey (search)",
+   "publisher": "Ghana Broadcasting Corporation",
+   "url": "https://www.gbcghanaonline.com/wp-json/wp/v2/posts?search=galamsey",
+   "link": "https://www.gbcghanaonline.com/wp-json/wp/v2/posts?search=galamsey",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "news-ghanaian-times",
+   "title": "Ghanaian Times stories that mention galamsey (search)",
+   "publisher": "New Times Corporation",
+   "url": "https://ghanaiantimes.com.gh/wp-json/wp/v2/posts?search=galamsey",
+   "link": "https://ghanaiantimes.com.gh/wp-json/wp/v2/posts?search=galamsey",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "news-starr",
+   "title": "Starr FM galamsey stories (feed)",
+   "publisher": "EIB Network",
+   "url": "https://starrfm.com.gh/tag/galamsey/feed/",
+   "link": "https://starrfm.com.gh/tag/galamsey/feed/",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "news-graphic",
+   "title": "Graphic Online stories (its list of pages for search engines)",
+   "publisher": "Graphic Communications Group",
+   "url": "https://www.graphic.com.gh/component/osmap/?view=xml&id=1&format=xml",
+   "link": "https://www.graphic.com.gh/component/osmap/?view=xml&id=1&format=xml",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "news-bft",
+   "title": "Business & Financial Times stories (its list of pages for search engines)",
+   "publisher": "Business & Financial Times",
+   "url": "https://thebftonline.com/sitemap.xml",
+   "link": "https://thebftonline.com/sitemap.xml",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "news-fourth-estate",
+   "title": "The Fourth Estate stories (its list of pages for search engines)",
+   "publisher": "Media Foundation for West Africa",
+   "url": "https://thefourthestategh.com/sitemap.xml",
+   "link": "https://thefourthestategh.com/sitemap.xml",
+   "used_for": "The News page: headline, outlet, date, link and place of reports of illegal mining, and a small copy of the picture the newsroom gives the story for link previews, when it may be shown (claim news-pictures)",
+   "status": "verified",
+   "checked": "2026-12-31"
+  },
+  {
    "id": "reading-sky-2026-miners",
    "title": "What gold has done to the land (our words, not their title)",
    "publisher": "Sky News",

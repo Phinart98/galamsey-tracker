@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { fromJson, fromRss, isPaywalled, ownLink, pick, previewPicture } from '../scripts/collect-news.mjs';
+import { fromJson, fromList, fromPage, fromRss, isPaywalled, newestLists, ownLink, pick, previewPicture, stories } from '../scripts/collect-news.mjs';
 import { copyNewsPictures } from '../scripts/news-pictures.mjs';
 import { countsIn, districtFinder, isReport, namesSomeone, notMeasured, placeText, sameEvent, saysPlace, whereFinder } from '../src/lib/reports.mjs';
 import { standsAlone, townFinder } from '../src/lib/town-match.mjs';
@@ -92,6 +92,60 @@ test('feeds are read, entities and all', () => {
   assert.deepEqual(a, { title: "Farmers' land & water", lead: 'Lead.', link: 'https://3news.com/a', date: '2026-10-01' });
   assert.equal(fromRss('<item><title>No date</title></item>')[0].date, '');
   assert.equal(fromJson('[{"title":{"rendered":"A"},"excerpt":{"rendered":"<p>B</p>"},"link":"l","date":"2026-10-01T08:00:00"}]')[0].lead, 'B');
+});
+test('a list of links gives the stories whose address is about illegal mining', () => {
+  const xml = `<urlset><url><loc><![CDATA[https://www.graphic.com.gh/news/eight-arrested-over-illegal-mining.html]]></loc><lastmod>2026-12-09T17:32:16+00:00</lastmod></url>
+    <url><loc>https://x.com/article/galamsey-ravages-lands</loc></url><url><loc>https://x.com/article/mining-week-opens</loc><lastmod>2026-12-01</lastmod></url>
+    <url><loc>https://x.com/article/a-day-to-remember-naimosa</loc></url></urlset>`;
+  assert.deepEqual(fromList(xml), [{ link: 'https://www.graphic.com.gh/news/eight-arrested-over-illegal-mining.html', changed: '2026-12-09' }, { link: 'https://x.com/article/galamsey-ravages-lands', changed: '' }]);
+});
+test('a list of lists leads to its newest article files, a plain list to none', () => {
+  const index = (names) => `<sitemapindex>${names.map((n) => `<sitemap><loc>https://x.com/${n}.xml</loc></sitemap>`).join('')}</sitemapindex>`;
+  assert.deepEqual(newestLists(index(['core', 'articles-0', 'articles-2', 'articles-10', 'articles-9'])), ['https://x.com/articles-9.xml', 'https://x.com/articles-10.xml']);
+  assert.deepEqual(newestLists('<urlset><url><loc>https://x.com/articles-1</loc></url></urlset>'), []);
+});
+test('a story page gives its headline, day and opening', () => {
+  assert.deepEqual(fromPage('<meta property="og:title" content="Galamsey ravages Osino&#8217;s land"/><meta property="og:description" content="In the Eastern Region."/><meta property="article:published_time" content="2026-10-23T03:00:02.070Z"/>'),
+    { title: "Galamsey ravages Osino's land", lead: 'In the Eastern Region.', date: '2026-10-23' });
+  // Graphic: its description is about the newspaper, so the story's own first words are used, and only those
+  const body = `<meta name="og:title" content="Eight arrested"><meta name="og:description" content="Daily news from Ghana"><time datetime="2026-12-09T17:32:16+00:00" itemprop="datePublished">
+    <div itemprop="articleBody"><script>var a = "Bole District";</script><p><strong>Held in the Pra Anum Forest Reserve.</strong></p><p>${'word '.repeat(80)}Atewa Forest</p></div>`;
+  const page = fromPage(body);
+  assert.equal(page.date, '2026-12-09');
+  assert.match(page.lead, /^Held in the Pra Anum Forest Reserve\. word/);
+  assert.doesNotMatch(page.lead, /Bole|Atewa|Daily news/);
+  assert.equal(fromPage('<p>nothing</p>').date, '');
+});
+const LISTED = { outlet: 'X', host: 'x.com', list: 'https://x.com/map.xml', wait: 0 };
+const listOf = (...links) => `<urlset>${links.map(([l, d]) => `<url><loc>https://x.com/${l}</loc><lastmod>${d}</lastmod></url>`).join('')}</urlset>`;
+const pageOf = (title, date) => `<meta property="og:title" content="${title}"><meta property="article:published_time" content="${date}T00:00:00Z"><meta property="og:image" content="https://x.com/a.jpg">`;
+test('a newsroom without a feed is read from its list, and stories we have are not opened again', async () => {
+  const asked = [], web = {
+    'https://x.com/map.xml': listOf(['galamsey-new', '2026-12-20'], ['galamsey-known', '2026-12-20'], ['galamsey-old', '2026-01-01'], ['galamsey-edited', '2026-12-21']),
+    'https://x.com/galamsey-new': pageOf('Galamsey pit collapses', '2026-12-19'),
+    'https://x.com/galamsey-edited': pageOf('An old story, changed lately', '2024-02-01'),
+  };
+  const { items, problem } = await stories(LISTED, '2026-12-01', new Set(['https://x.com/galamsey-known']), async (u) => { asked.push(u); return web[u]; });
+  assert.deepEqual(items.map((i) => [i.title, i.date, i.outlet, i.page]), [['Galamsey pit collapses', '2026-12-19', 'X', { free: true, image: 'https://x.com/a.jpg' }]]);
+  assert.equal(problem, null);
+  assert.ok(!asked.includes('https://x.com/galamsey-known') && !asked.includes('https://x.com/galamsey-old'));
+});
+test('a newsroom that cannot be read is reported, and never stops the others', async () => {
+  const refuse = async () => { throw new Error('answered 403'); };
+  const feed = { outlet: 'Y', host: 'y.com', page: (n) => `https://y.com/${n}`, read: fromRss, wait: 0 };
+  for (const o of [LISTED, feed]) assert.deepEqual(await stories(o, '2026-12-01', new Set(), refuse), { items: [], problem: 'answered 403' });
+  // Answers that hold no stories mean the feed has changed
+  for (const o of [LISTED, feed]) assert.equal((await stories(o, '2026-12-01', new Set(), async () => '<html></html>')).problem, 'no stories in its answer');
+  // The list opens but no story page does
+  const half = await stories(LISTED, '2026-12-01', new Set(), async (u) => (u.endsWith('.xml') ? listOf(['galamsey-a', '2026-12-20']) : refuse()));
+  assert.equal(half.problem, 'answered 403');
+});
+test('the end of a feed is not a problem', async () => {
+  const item = '<item><title>Galamsey raid</title><link>https://y.com/a</link><pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate></item>';
+  const feed = { outlet: 'Y', host: 'y.com', page: (n) => String(n), read: fromRss, wait: 0 };
+  const { items, problem } = await stories(feed, '2026-12-01', new Set(), async (u) => { if (u === '1') return item; throw new Error('answered 400'); });
+  assert.equal(items.length, 1);
+  assert.equal(problem, null);
 });
 test('only the newsroom’s own web pages, free to read', () => {
   assert.ok(ownLink('https://www.citinewsroom.com/x', 'citinewsroom.com'));
