@@ -115,6 +115,9 @@ test('two events are never one line because of a headline when the places may di
   for (const [a, b] of [
     ['Police arrest illegal miners at Droso', 'Illegal miners attack police at Droso'],
     ['Soldiers arrest illegal miners in Ghana', 'Police arrest illegal miners in Ghana'],
+    ['Two Dead In Ashanti Region Galamsey Pit Collapse', 'Two Killed In Ashanti Region Galamsey Pit Collapse'],
+    ['Two Dead In Pit Collapse At Obuasi', 'Two Killed In Pit Collapse At Konongo'],
+    ["Three Killed in Ghana's Illegal Mining Pit Collapse", "Three Dead in Ghana's Galamsey Pit Collapse"],
     ['Guns, excavators seized on Monday', 'Man dies in pit collapse on Monday'],
     ['NAIMOS Seizes Guns, Excavators At Manso Mining Site', 'Guns, excavators seized near Edwinase'],
   ]) assert.ok(!sameEvent(told('GBC', a, bekwai), told('Starr FM', b, central)), `${a} | ${b}`);
