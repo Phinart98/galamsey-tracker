@@ -15,6 +15,8 @@ const DAY = 864e5;
 const KEEP_DAYS = 730;
 const MAX_PAGES = 12;
 const MAX_OPENED = 40; // story pages opened for one newsroom in a run, so a run always ends in time
+// One newsroom may take this long. The step in weekly.yml is stopped after 10 minutes, and the file is only written at the end
+const MAX_MS = 6 * 60e3;
 const AGENT = 'Mozilla/5.0 (compatible; news-link-checker)';
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -43,14 +45,10 @@ export const fromList = (xml) => xml.split('<url>').slice(1).map((u) => {
 export const newestLists = (xml) => (xml.includes('<sitemapindex')
   ? [...xml.matchAll(/<loc>([^<]*article[^<]*)<\/loc>/g)].map(([, l]) => l.trim()).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).slice(-2) : []);
 
-const meta = (html, name) => {
-  for (const [tag] of html.matchAll(/<meta\s[^>]*>/gi)) {
-    if (tag.match(/\b(?:property|name)\s*=\s*["']([^"']*)["']/i)?.[1].toLowerCase() !== name) continue;
-    const value = (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) ?? tag.match(/\bcontent\s*=\s*'([^']*)'/i))?.[1];
-    if (value) return value;
-  }
-  return '';
-};
+const metas = (html, name) => [...html.matchAll(/<meta\s[^>]*>/gi)]
+  .filter(([tag]) => [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']*)["']/gi)].some(([, n]) => n.toLowerCase() === name))
+  .map(([tag]) => (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) ?? tag.match(/\bcontent\s*=\s*'([^']*)'/i))?.[1]).filter(Boolean);
+const meta = (html, name) => metas(html, name)[0] ?? '';
 /** Headline, day and opening words of a story page. The first 60 words, as a feed gives: further down, other places are named too. */
 export function fromPage(html) {
   const at = Date.parse(meta(html, 'article:published_time') || (html.match(/<time[^>]*itemprop="datePublished"[^>]*>/)?.[0].match(/datetime="([^"]*)"/)?.[1] ?? ''));
@@ -64,7 +62,7 @@ const OUTLETS = [
   { outlet: 'MyJoyOnline', host: 'myjoyonline.com', page: (n) => `https://www.myjoyonline.com/tag/galamsey/feed/${n > 1 ? `?paged=${n}` : ''}`, read: fromRss, wait: 1 },
   { outlet: 'Citi Newsroom', host: 'citinewsroom.com', page: (n) => `https://citinewsroom.com/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 1 },
   { outlet: 'Mongabay', host: 'mongabay.com', page: (n) => `https://news.mongabay.com/feed/?post_type=post&location=ghana${n > 1 ? `&paged=${n}` : ''}`, read: fromRss, wait: 10 },
-  { outlet: 'GBC', host: 'gbcghanaonline.com', page: (n) => `https://www.gbcghanaonline.com/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 1 },
+  { outlet: 'GBC', host: 'gbcghanaonline.com', page: (n) => `https://www.gbcghanaonline.com/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 10 },
   { outlet: 'Ghanaian Times', host: 'ghanaiantimes.com.gh', page: (n) => `https://ghanaiantimes.com.gh/wp-json/wp/v2/posts?search=galamsey&per_page=100&page=${n}&_fields=date,link,title,excerpt`, read: fromJson, wait: 1 },
   { outlet: 'Starr FM', host: 'starrfm.com.gh', page: (n) => `https://starrfm.com.gh/tag/galamsey/feed/${n > 1 ? `?paged=${n}` : ''}`, read: fromRss, wait: 1 },
   { outlet: 'Graphic Online', host: 'graphic.com.gh', list: 'https://www.graphic.com.gh/component/osmap/?view=xml&id=1&format=xml', wait: 8 },
@@ -79,7 +77,7 @@ export const ownLink = (link, host) => {
 };
 
 async function get(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(60000) });
+  const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(45000) });
   if (!res.ok) throw new Error(`answered ${res.status}`);
   return res.text();
 }
@@ -88,54 +86,59 @@ async function get(url) {
 export const isPaywalled = (html) => /"isAccessibleForFree"\s*:\s*"?false/i.test(html);
 /** The picture a newsroom gives each story for link previews (og:image), or null. */
 export function previewPicture(html) {
-  const url = (meta(html, 'og:image') || meta(html, 'og:image:secure_url')).replace(/&(?:amp|#0*38);/g, '&').trim();
-  return url && URL.canParse(url) && new URL(url).protocol === 'https:' ? url : null;
+  return [...metas(html, 'og:image'), ...metas(html, 'og:image:secure_url')].map((u) => u.replace(/&(?:amp|#0*38);/g, '&').trim())
+    .find((u) => URL.canParse(u) && new URL(u).protocol === 'https:') ?? null;
 }
 const look = (html) => (isPaywalled(html) ? { free: false } : { free: true, image: previewPicture(html) });
 async function open(link) {
   try { return look(await get(link)); } catch { return { free: false }; }
 }
 
-async function fromFeed({ page, read, wait }, since, ask) {
+const LATE = 'it took too long';
+async function fromFeed({ page, read, wait }, since, ask, end) {
   const items = [];
   let problem = null;
   try {
     for (let n = 1; n <= MAX_PAGES; n++) {
       if (n > 1) await sleep(wait * 1000);
+      if (Date.now() > end) { problem = LATE; break; }
       const fresh = read(await ask(page(n))).filter((i) => i.date && !items.some((a) => a.link === i.link));
       items.push(...fresh);
       if (!fresh.length || fresh.every((i) => i.date < since)) break;
     }
   } catch (e) { problem = e.message; }
-  // The pages read before it stopped still count (asking for a page past the last one is also an error)
-  return { items, problem: items.length ? null : problem ?? 'no stories in its answer' };
+  // The pages read before it stopped still count. Asking for a page past the last one is answered 400 or 404
+  return items.length ? { items, problem: null, partly: /^answered 40[04]$/.test(problem ?? '') ? null : problem } : { items, problem: problem ?? 'no stories in its answer', partly: null };
 }
 
-async function fromLinks({ host, list, wait }, since, skip, ask) {
-  let links = [], opened = 0, problem = null;
+async function fromLinks({ host, list, wait }, since, skip, ask, end) {
+  let links = [], opened = 0, problem = null, partly = null;
   const items = [];
   try {
     const first = await ask(list), more = newestLists(first);
     links = fromList(first);
     for (const l of more.filter((x) => ownLink(x, host))) { await sleep(wait * 1000); links.push(...fromList(await ask(l))); }
   } catch (e) { problem = e.message; }
-  if (!links.length) return { items, problem: problem ?? 'no stories in its answer' };
+  if (!links.length) return { items, problem: problem ?? 'no stories in its answer', partly };
   const next = links.filter((i) => ownLink(i.link, host) && !skip.has(i.link) && (!i.changed || i.changed >= since)).sort((a, b) => b.changed.localeCompare(a.changed));
   for (const { link } of next.slice(0, MAX_OPENED)) {
     await sleep(wait * 1000);
+    if (Date.now() > end) { partly = LATE; break; }
     try {
-      const html = await ask(link);
+      const html = await ask(link), told = fromPage(html);
       opened++;
-      items.push({ ...fromPage(html), link, page: look(html) });
-    } catch (e) { problem = e.message; }
+      if (told.title && told.date) items.push({ ...told, link, page: look(html) });
+    } catch (e) { partly = e.message; }
   }
-  return { items, problem: opened ? null : problem };
+  // A list with a file missing hides the newest stories, so that is a problem even when some were read
+  if (!items.length) problem ??= opened ? 'its story pages give no headline or day' : partly;
+  return { items, problem, partly };
 }
 
-/** A newsroom's stories since a day. `problem` says why, when it could not be read at all. */
-export async function stories(o, since, skip, ask = get) {
-  const { items, problem } = await (o.list ? fromLinks(o, since, skip, ask) : fromFeed(o, since, ask));
-  return { problem, items: items.filter((i) => i.date >= since && i.date <= day(Date.now() + DAY) && ownLink(i.link, o.host)).map((i) => ({ ...i, outlet: o.outlet })) };
+/** A newsroom's stories since a day. `problem` says why it could not be read, `partly` why some of its stories are missing. */
+export async function stories(o, since, skip, ask = get, ms = MAX_MS) {
+  const end = Date.now() + ms, { items, problem, partly } = await (o.list ? fromLinks(o, since, skip, ask, end) : fromFeed(o, since, ask, end));
+  return { problem, partly, items: items.filter((i) => i.date >= since && i.date <= day(Date.now() + DAY) && ownLink(i.link, o.host)).map((i) => ({ ...i, outlet: o.outlet })) };
 }
 
 /** The reports among `items` that are not told already, oldest first. */
@@ -168,9 +171,10 @@ async function main() {
   const findPlace = whereFinder(districts);
   const have = new Set([...skip, ...known.map((k) => k.link)]);
   const found = (await Promise.all(OUTLETS.map(async (o) => {
-    const { items, problem } = await stories(o, since, have);
+    const { items, problem, partly } = await stories(o, since, have);
     // GitHub shows a line that starts like this at the top of the run
     if (problem) console.log(`${process.env.GITHUB_ACTIONS ? '::warning title=A newsroom could not be read::' : ''}${o.outlet} could not be read this week: ${problem}`);
+    else if (partly) console.log(`${o.outlet} was read only in part: ${partly}`);
     return items;
   }))).flat().filter((i) => !skip.has(i.link));
 

@@ -1,5 +1,5 @@
 export interface Where { kind: 'river' | 'forest' | 'district' | 'region'; name: string; region: string | null }
-export interface Told { date: string; where: Where; counts?: number[] }
+export interface Told { date: string; where: Where; counts?: number[]; outlet?: string; title?: string }
 export function isReport(title: string): boolean;
 export function isGalamsey(text: string): boolean;
 export function whereFinder(districts: Record<string, string>): (title: string, summary: string) => Where | null;

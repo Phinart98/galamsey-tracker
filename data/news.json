@@ -13,6 +13,30 @@
    }
   },
   {
+   "date": "2026-12-09",
+   "outlet": "Graphic Online",
+   "title": "Eight arrested over illegal mining in Pra Anum Forest Reserve",
+   "link": "https://www.graphic.com.gh/news/general-news/eight-arrested-over-illegal-mining-in-pra-anum-forest-reserve.html",
+   "image": "https://www.graphic.com.gh/images/2026/Dec/09/gd.jpeg",
+   "where": {
+    "kind": "forest",
+    "name": "Pra Anum",
+    "region": "Eastern"
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "outlet": "Graphic Online",
+   "title": "Illegal mining activities: Body of security guard retrieved from Pra River",
+   "link": "https://www.graphic.com.gh/news/general-news/illegal-mining-activities-body-of-security-guard-retrieved-from-pra-river.html",
+   "image": "https://www.graphic.com.gh/images/2026/Nov/29/body.jpg",
+   "where": {
+    "kind": "river",
+    "name": "Pra",
+    "region": "Central"
+   }
+  },
+  {
    "date": "2026-11-11",
    "outlet": "Citi Newsroom",
    "title": "Galamsey: Two reportedly killed, two NAIMOS officers injured in violent clash at Dome Keniago",
@@ -25,6 +49,18 @@
    }
   },
   {
+   "date": "2026-11-10",
+   "outlet": "Ghanaian Times",
+   "title": "Galamsey shuts down Kyebi Water Treatment Plant • Thousands forced to rely on boreholes and wells",
+   "link": "https://ghanaiantimes.com.gh/galamsey-shuts-down-kyebi-water-treatment-plant-thousands-forced-to-rely-on-boreholes-and-wells/",
+   "image": "https://ghanaiantimes.com.gh/wp-content/uploads/2026/11/Galamsey-shuts-down-Kyebi-water-Dr-Shafic-Sulemana-third-from-right-and-officials-from-the-PURC-GWCL-and-other-stakeholders-inspecting-the-Kyebi-Water-Treatment-Plant.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Birim",
+    "region": null
+   }
+  },
+  {
    "date": "2026-11-03",
    "outlet": "Citi Newsroom",
    "title": "One killed, four arrested in anti-galamsey operation at Atiwa Forest",
@@ -34,6 +70,18 @@
     "kind": "forest",
     "name": "Atewa",
     "region": null
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "outlet": "Starr FM",
+   "title": "NAIMOS arrests suspected miners as armed group obstructs operation at Subin Akwaboaso",
+   "link": "https://starrfm.com.gh/naimos-arrests-suspected-illegal-miners-subin-akwaboaso/",
+   "image": "https://starrfm.com.gh/wp-content/uploads/2026/11/IMG_7257.png",
+   "where": {
+    "kind": "region",
+    "name": "Central",
+    "region": "Central"
    }
   },
   {
@@ -70,6 +118,18 @@
     "kind": "district",
     "name": "Bole",
     "region": "Savannah"
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "outlet": "Business & Financial Times",
+   "title": "Galamsey ravages lands in Osino",
+   "link": "https://thebftonline.com/article/galamsey-ravages-lands-in-osino",
+   "image": "https://thebftonline.com/og/article/galamsey-ravages-lands-in-osino.jpg?v=69462-lf4cdc",
+   "where": {
+    "kind": "region",
+    "name": "Eastern",
+    "region": "Eastern"
    }
   },
   {
@@ -136,6 +196,18 @@
     "kind": "river",
     "name": "Densu",
     "region": null
+   }
+  },
+  {
+   "date": "2026-08-25",
+   "outlet": "Ghanaian Times",
+   "title": "21-year-old found dead in galamsey pit at Twumkrom",
+   "link": "https://ghanaiantimes.com.gh/21-year-old-found-dead-in-galamsey-pit-at-twumkrom/",
+   "image": "https://ghanaiantimes.com.gh/wp-content/uploads/2026/08/Galamsey-pit.jpg",
+   "where": {
+    "kind": "region",
+    "name": "Bono",
+    "region": "Bono"
    }
   },
   {
@@ -292,6 +364,18 @@
    }
   },
   {
+   "date": "2026-06-01",
+   "outlet": "Ghanaian Times",
+   "title": "Farming communities in Sunyani under siege …as armed galamsey operators invade farmlands",
+   "link": "https://ghanaiantimes.com.gh/farming-communities-in-sunyani-under-siege-as-armed-galamsey-operators-invade-farmlands/",
+   "image": "https://ghanaiantimes.com.gh/wp-content/uploads/2026/06/Farming-communities-An-excavator-at-Yawsan-community-for-illegal-mining-activities.jpg",
+   "where": {
+    "kind": "district",
+    "name": "Sunyani Municipal",
+    "region": "Bono"
+   }
+  },
+  {
    "date": "2026-05-28",
    "outlet": "Citi Newsroom",
    "title": "Four miners killed after galamsey pit collapses near Gyaman-Nkwanta",
@@ -385,6 +469,21 @@
     "kind": "region",
     "name": "Ashanti",
     "region": "Ashanti"
+   }
+  },
+  {
+   "date": "2026-05-02",
+   "outlet": "GBC",
+   "title": "NAIMOS dawn operation at Adiewoso leads to arrest of 49 suspected illegal miners after ambush attempt",
+   "link": "https://www.gbcghanaonline.com/general/naimos-adiewoso-miners/2026/",
+   "counts": [
+    49
+   ],
+   "image": "https://www.gbcghanaonline.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-02-at-4.53.48-PM-1.jpeg",
+   "where": {
+    "kind": "district",
+    "name": "Ahanta West Municipal",
+    "region": "Western"
    }
   },
   {
@@ -614,6 +713,21 @@
     "kind": "district",
     "name": "Mpohor",
     "region": "Western"
+   }
+  },
+  {
+   "date": "2026-02-04",
+   "outlet": "Starr FM",
+   "title": "NAIMOS, National Security dismantle hidden galamsey network, destroy 275 equipment on Pra River",
+   "link": "https://starrfm.com.gh/naimos-national-security-galamsey-pra-river/",
+   "counts": [
+    275
+   ],
+   "image": "https://starrfm.com.gh/wp-content/uploads/2026/02/7a40e28d-3b5f-4624-b9ef-e32eb474f06b.jpeg",
+   "where": {
+    "kind": "river",
+    "name": "Pra",
+    "region": null
    }
   },
   {

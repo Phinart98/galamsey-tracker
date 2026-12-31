@@ -37,7 +37,7 @@ const RAIDERS = 'NAIMOS|police|task ?force|military|soldiers?|army|marine police
 const RAID = any(['raid(?:s|ed)?', 'seiz(?:e|es|ed)', 'impound(?:s|ed)?', 'confiscat(?:e|es|ed)', 'dismantl(?:e|es|ed)', 'flush(?:es|ed)? out', 'storm(?:s|ed)?', 'bust(?:s|ed)?', 'smash(?:es|ed)?', 'demolish(?:es|ed)?']);
 const BURNT = any(['destroy(?:s|ed)?', 'burn(?:s|t|ed)?', 'torch(?:es|ed)?', 'immobili[sz]e[sd]?', 'disabl(?:e|es|ed)']);
 const MACHINES = any(['excavators?', 'chang?fan(?:gs?|s)?(?: machines?)?', 'dredg\\w+', 'pump(?:s|ing machines?)', 'water pumps?', 'machines?', 'machinery', 'equipment', 'bulldozers?', 'rafts?', 'generators?', 'structures', 'camps?', 'sites?']);
-const ARREST = any(['arrest(?:s|ed)', 'nabbed', 'nabs?', 'rounded up', 'apprehend(?:s|ed)?', 'grabbed', 'grabs?', 'picked up']);
+const ARREST = any(['arrest(?:s|ed)', 'nabbed', 'nabs?', 'rounded up', 'apprehend(?:s|ed)?', 'grabbed', '(?<!land )grabs?', 'picked up']);
 const WATER = /\b(?:rivers?|streams?|water(?: bod(?:y|ies)| treatment| supply| plants?)?|Pra|Offin|Birim|Ankobra|Densu|Ayensu|Tano|taps?)\b/i;
 const FOULED = any(['pollut(?:e|es|ed|ing|ion)', 'contaminat(?:e|es|ed|ing|ion)', 'poison(?:s|ed|ing)?', 'turbid(?:ity)?', 'mudd(?:y|ied)', 'destroy(?:s|ed|ing)?', 'destruction', 'shut(?:s|ting)? ?down', 'shuts?', 'chok(?:e|es|ed|ing)', 'brown', 'mercury', 'cut(?:s|ting)?', 'cripples?', 'devastat(?:e|es|ed|ing)']);
 const FARM = any(['farms?', 'farmlands?', 'cocoa', 'crops?', 'plantations?']);
@@ -175,15 +175,30 @@ export function notMeasured({ kind, name, region }, shares, regionOf, ha = 0) {
 const DAY = 864e5;
 /** The counts in a headline ("destroys 86 machines"), kept so two reports of one raid can be told to be the same. */
 export const countsIn = (title) => [...title.matchAll(/\b\d[\d,]*\b(?![- ]?(?:years?|months?|day)\b)/g)].map(([n]) => +n.replace(/,/g, '')).filter((n) => n > 9 && (n < 1990 || n > 2100));
+// Words most headlines about a raid have, so sharing them says nothing
+const USUAL = /^(?:naimos|galamsey\w*|anti|illegal|suspected|alleged|min(?:e|es|ers?|ing)|arrest\w*|raid\w*|operations?|sites?|police|soldiers?|military|task|force|taskforce|destroy\w*|machines?|equipment|chang?fangs?|people|persons?|river|forest|reserve|region|district|municipal|the|and|for|over|near|along|after|during|with|from|into)$/;
+const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const wordsOf = (title) => title.toLowerCase().split(/[^\p{L}\d]+/u);
+const numbersIn = (title) => wordsOf(title).map((w) => (NUMBERS.includes(w) ? NUMBERS.indexOf(w) + 1 : /^\d+$/.test(w) ? +w : 0)).filter(Boolean);
+const tellingWords = (title) => new Set(wordsOf(title).filter((w) => w.length > 2 && !USUAL.test(w)).map((w) => w.replace(/(?:es|ed|s|e)$/, '')));
+// Two newsrooms that tell one raid from the same statement, each with another of its places first. Not when each headline names its
+// own place, or gives other numbers
+const sameWords = (a, b) => {
+  if (!a.title || !b.title || a.outlet === b.outlet || (saysPlace(a.title, a.where) && saysPlace(b.title, b.where))) return false;
+  const n = numbersIn(a.title), m = numbersIn(b.title);
+  if (n.length && m.length && !n.some((x) => m.includes(x))) return false;
+  const one = tellingWords(a.title), two = tellingWords(b.title), shared = [...one].filter((w) => two.has(w)).length;
+  return shared >= 3 && shared >= 0.6 * Math.min(one.size, two.size);
+};
 /** Would the two make one line said twice? The same place within 10 days, or, within 3 days, one naming only the region
- * of the other, or the same count (one report names the river, the other the district). */
+ * of the other, the same count (one report names the river, the other the district), or nearly the same headline. */
 export const sameEvent = (a, b) => {
   const days = Math.abs(Date.parse(a.date) - Date.parse(b.date)) / DAY;
   if (a.where.kind === b.where.kind && a.where.name === b.where.name) return days <= 10;
   if (days > 3) return false;
   if (a.where.region && a.where.region === b.where.region && [a, b].some((r) => r.where.kind === 'region')) return true;
   if (a.where.region && b.where.region && a.where.region !== b.where.region) return false; // two raids can burn as many machines
-  return (a.counts ?? []).some((n) => (b.counts ?? []).includes(n));
+  return (a.counts ?? []).some((n) => (b.counts ?? []).includes(n)) || sameWords(a, b);
 };
 
 // The site never names a company or a person as a miner. Such a headline is not shown, the place stands in for it. A name with no

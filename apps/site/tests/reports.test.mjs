@@ -31,6 +31,7 @@ for (const h of [
   'Galamsey: Two police officers arrested for aiding miners',
   'Soldiers arrested at galamsey site',
   'Two arrested for cocaine at airport',
+  'Ayensuano faces land grabs, displacement from illegal mining', // nobody was grabbed
 ]) test(`not a report: ${h}`, () => assert.equal(isReport(h), false));
 
 test('the place is the river, forest, district or region the story names', () => {
@@ -74,6 +75,23 @@ test('one event told twice is one line', () => {
   assert.ok(!sameEvent({ date: '2026-10-01', where: pra }, { date: '2026-10-12', where: pra }));
   assert.ok(sameEvent({ date: '2026-10-01', where: west, counts: [86] }, { date: '2026-10-02', where: pra, counts: [86] }));
   assert.ok(!sameEvent({ date: '2026-10-01', where: west }, { date: '2026-10-02', where: pra }));
+});
+
+test('one raid under two districts is one line when two newsrooms use nearly the same headline', () => {
+  const at = (name, region) => ({ kind: 'district', name, region });
+  const citi = { date: '2026-02-16', outlet: 'Citi Newsroom', title: 'Guns, excavators seized as NAIMOS raids galamsey sites in Ashanti Region', where: at('Bekwai Municipal', 'Ashanti') };
+  const gbc = { date: '2026-02-16', outlet: 'GBC', title: 'NAIMOS seize guns and excavators in recent galamsey sites raids', where: at('Amansie Central', 'Ashanti') };
+  assert.ok(sameEvent(citi, gbc));
+  assert.ok(!sameEvent(citi, { ...gbc, date: '2026-02-20' }), 'days apart');
+  assert.ok(!sameEvent(citi, { ...gbc, outlet: citi.outlet }), 'one newsroom telling two raids');
+  assert.ok(!sameEvent(citi, { ...gbc, where: at('Mpohor', 'Western') }), 'two regions');
+  assert.ok(!sameEvent({ ...citi, title: 'Guns, 86 excavators seized as NAIMOS raids galamsey sites' }, { ...gbc, title: 'NAIMOS seize guns and 92 excavators' }), 'two counts');
+  const raid = (outlet, town) => ({ date: '2026-02-16', outlet, title: `NAIMOS raids galamsey sites in ${town}, seizes guns and excavators`, where: at(town, 'Ashanti') });
+  assert.ok(!sameEvent(raid('GBC', 'Amansie Central'), raid('Starr FM', 'Bosome Freho')), 'each headline names its own place');
+  assert.ok(!sameEvent({ ...citi, title: 'NAIMOS arrests 6 Chinese nationals in armed galamsey operation on Nyaase River' }, { ...gbc, title: '19 arrested at Droso in NAIMOS crackdown on galamsey' }), 'only the usual words');
+  assert.ok(!sameEvent({ ...citi, title: 'NAIMOS arrests suspected illegal miners at Manso' }, { ...gbc, title: 'NAIMOS arrests suspected illegal miners at Droso' }), 'the usual words, even many of them');
+  assert.ok(!sameEvent({ ...citi, title: 'Three excavators, guns seized near Edwinase' }, { ...gbc, title: 'NAIMOS seizes 5 excavators and guns' }), 'two small numbers');
+  assert.ok(sameEvent({ ...citi, title: 'Galamsey: Ahafo Security Council disbands illegal mining site, seizes five excavators' }, { ...gbc, title: 'Ahafo security council dismantles galamsey site, seizes five excavators' }));
 });
 
 test('the job keeps only the headline, outlet, date, link and place, and never adds a story twice', () => {
@@ -133,7 +151,7 @@ test('a newsroom without a feed is read from its list, and stories we have are n
 test('a newsroom that cannot be read is reported, and never stops the others', async () => {
   const refuse = async () => { throw new Error('answered 403'); };
   const feed = { outlet: 'Y', host: 'y.com', page: (n) => `https://y.com/${n}`, read: fromRss, wait: 0 };
-  for (const o of [LISTED, feed]) assert.deepEqual(await stories(o, '2026-12-01', new Set(), refuse), { items: [], problem: 'answered 403' });
+  for (const o of [LISTED, feed]) assert.deepEqual(await stories(o, '2026-12-01', new Set(), refuse), { items: [], problem: 'answered 403', partly: null });
   // Answers that hold no stories mean the feed has changed
   for (const o of [LISTED, feed]) assert.equal((await stories(o, '2026-12-01', new Set(), async () => '<html></html>')).problem, 'no stories in its answer');
   // The list opens but no story page does
@@ -146,6 +164,29 @@ test('the end of a feed is not a problem', async () => {
   const { items, problem } = await stories(feed, '2026-12-01', new Set(), async (u) => { if (u === '1') return item; throw new Error('answered 400'); });
   assert.equal(items.length, 1);
   assert.equal(problem, null);
+});
+test('a newsroom read only in part says so', async () => {
+  const item = '<item><title>Galamsey raid</title><link>https://y.com/a</link><pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate></item>';
+  const feed = { outlet: 'Y', host: 'y.com', page: (n) => String(n), read: fromRss, wait: 0 };
+  const cut = await stories(feed, '2026-12-01', new Set(), async (u) => { if (u === '1') return item; throw new Error('answered 500'); });
+  assert.deepEqual([cut.items.length, cut.problem, cut.partly], [1, null, 'answered 500']);
+  // One story page that does not open is only noted, but a missing file of the list hides every new story
+  const page = pageOf('Galamsey pit collapses', '2026-12-19'), fail = () => { throw new Error('answered 500'); };
+  const one = await stories(LISTED, '2026-12-01', new Set(), async (u) => (u.endsWith('.xml') ? listOf(['galamsey-a', '2026-12-20'], ['galamsey-b', '2026-12-20']) : u.endsWith('-a') ? page : fail()));
+  assert.deepEqual([one.items.length, one.problem, one.partly], [1, null, 'answered 500']);
+  const lists = '<sitemapindex><loc>https://x.com/articles-1.xml</loc><loc>https://x.com/articles-2.xml</loc></sitemapindex>';
+  const half = await stories(LISTED, '2026-12-01', new Set(), async (u) => (u.endsWith('map.xml') ? lists : u.endsWith('-1.xml') ? listOf(['galamsey-a', '2026-12-20']) : u.endsWith('-2.xml') ? fail() : page));
+  assert.deepEqual([half.items.length, half.problem], [1, 'answered 500']);
+});
+test('story pages that open but give no headline or day are a problem', async () => {
+  const { problem } = await stories(LISTED, '2026-12-01', new Set(), async (u) => (u.endsWith('.xml') ? listOf(['galamsey-a', '2026-12-20']) : '<p>a new design</p>'));
+  assert.equal(problem, 'its story pages give no headline or day');
+});
+test('a slow newsroom is stopped in time, and what was read is kept', async () => {
+  const slow = async (u) => { await new Promise((done) => setTimeout(done, 30)); return u.endsWith('.xml') ? listOf(...'abcdefgh'.split('').map((x) => [`galamsey-${x}`, '2026-12-20'])) : pageOf('Galamsey pit collapses', '2026-12-19'); };
+  const { items, partly } = await stories(LISTED, '2026-12-01', new Set(), slow, 100);
+  assert.ok(items.length >= 1 && items.length < 8, String(items.length));
+  assert.equal(partly, 'it took too long');
 });
 test('only the newsroom’s own web pages, free to read', () => {
   assert.ok(ownLink('https://www.citinewsroom.com/x', 'citinewsroom.com'));
@@ -193,6 +234,12 @@ test('the preview picture is read from a story page, https only', () => {
   assert.equal(previewPicture("<meta content='https://a.com/y.jpg' property='og:image'>"), 'https://a.com/y.jpg');
   assert.equal(previewPicture('<meta property="og:image:width" content="800"><meta property="og:image" content="http://a.com/x.jpg">'), null);
   assert.equal(previewPicture('<p>none</p>'), null);
+});
+test('the picture is found in any of the ways a page may give it', () => {
+  assert.equal(previewPicture('<meta property="og:image" content="http://x.com/a.jpg"><meta property="og:image:secure_url" content="https://x.com/b.jpg">'), 'https://x.com/b.jpg');
+  assert.equal(previewPicture('<meta property="og:image" content="/a.jpg"><meta property="og:image" content="https://x.com/c.jpg">'), 'https://x.com/c.jpg');
+  assert.equal(previewPicture('<meta name="image" property="og:image" content="https://x.com/d.jpg">'), 'https://x.com/d.jpg');
+  assert.equal(fromPage('<meta name="title" property="og:title" content="Galamsey raid">').title, 'Galamsey raid');
 });
 test('the films and stories chosen for the page are complete', () => {
   const list = JSON.parse(fs.readFileSync(new URL('../src/data/reporting.json', import.meta.url), 'utf8'));
