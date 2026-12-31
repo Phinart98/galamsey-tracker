@@ -36,9 +36,19 @@ You need a free NASA Earthdata account in `~/.netrc` (Windows: `~/_netrc`):
 machine urs.earthdata.nasa.gov login YOUR_USERNAME password YOUR_PASSWORD
 ```
 
-## GitHub secrets for the weekly workflow
+## The weekly run
 
-`EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD`, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
+[`weekly.yml`](../.github/workflows/weekly.yml) runs every Monday and can be started by hand. It has spare start times, because GitHub can start a job late or drop it, and a spare one stops at once when the site is already updated. A run:
+
+1. restores the last run's working files from the `pipeline-state` release,
+2. runs `weekly`, `chips`, `signs` and `trend`, refreshes the cleared land along the rivers, and collects news reports,
+3. saves the working files and commits `data/`,
+4. publishes the pictures, one file per place with before on the left and after on the right,
+5. builds and publishes the site.
+
+Cloudflare Pages takes at most 20,000 files per project, so place pictures are shared out over four projects, `galamsey-tracker-pictures-1` to `-4`. The river walks and the pictures over the years are on `galamsey-tracker-pictures`. Place pages and their share cards are packed about 20 to a file (`apps/site/scripts/bundle.mjs`), and a small script on Cloudflare hands out the right one, so addresses stay the same. A place leaves the site two years after its land last changed.
+
+It needs these repository secrets: `EARTHDATA_USERNAME`, `EARTHDATA_PASSWORD`, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Data sources and licences
 
