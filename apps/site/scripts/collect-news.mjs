@@ -15,8 +15,10 @@ const DAY = 864e5;
 const KEEP_DAYS = 730;
 const MAX_PAGES = 12;
 const MAX_OPENED = 40; // story pages opened for one newsroom in a run, so a run always ends in time
-// One newsroom may take this long. The step in weekly.yml is stopped after 10 minutes, and the file is only written at the end
+// The step in weekly.yml is stopped after 10 minutes, and the file is only written at the end. So one newsroom may take this long,
+// and no story page is opened later than this after the start
 const MAX_MS = 6 * 60e3;
+const MAX_RUN_MS = 8 * 60e3;
 const AGENT = 'Mozilla/5.0 (compatible; news-link-checker)';
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -157,7 +159,29 @@ export function pick(items, known, findPlace) {
   return out;
 }
 
+/** The new reports, each opened to see that anyone can read it, and what was seen (`checked`). Those not opened by `end` wait for
+ * next week, which looks back far enough to find them again. */
+export async function openPicked(found, known, findPlace, end, openPage = open, outlets = OUTLETS) {
+  // Each round opens the pages of the reports it would add. A page that does not open drops out, which can let
+  // another newsroom's report of the same event in, so that one is opened too
+  const checked = new Map(found.filter((i) => i.page).map((i) => [i.link, i.page]));
+  for (;;) {
+    const fresh = pick(found.filter((i) => checked.get(i.link)?.free !== false), known, findPlace);
+    const next = fresh.filter((r) => !checked.has(r.link));
+    if (!next.length) return { fresh, checked };
+    await Promise.all(outlets.map(async ({ outlet, wait }) => {
+      for (const r of next.filter((x) => x.outlet === outlet)) {
+        if (Date.now() <= end) await sleep(wait * 1000);
+        const late = Date.now() > end;
+        checked.set(r.link, late ? { free: false } : await openPage(r.link));
+        if (!checked.get(r.link).free) console.log(`left out, ${late ? 'no time left this week' : 'does not open for everyone'}: ${r.link}`);
+      }
+    }));
+  }
+}
+
 async function main() {
+  const end = Date.now() + MAX_RUN_MS;
   const at = process.argv.indexOf('--since');
   const since = at > 0 ? process.argv[at + 1] : day(Date.now() - 45 * DAY);
   // A file that is there but cannot be read stops the job here, so it is never replaced by a nearly empty one
@@ -178,25 +202,9 @@ async function main() {
     return items;
   }))).flat().filter((i) => !skip.has(i.link));
 
-  // Each round opens the pages of the reports it would add. A page that does not open drops out, which can let
-  // another newsroom's report of the same event in, so that one is opened too
-  const checked = new Map(found.filter((i) => i.page).map((i) => [i.link, i.page]));
-  let fresh;
-  for (;;) {
-    fresh = pick(found.filter((i) => checked.get(i.link)?.free !== false), known, findPlace);
-    const next = fresh.filter((r) => !checked.has(r.link));
-    if (!next.length) break;
-    await Promise.all(OUTLETS.map(async ({ outlet, wait }) => {
-      for (const r of next.filter((x) => x.outlet === outlet)) {
-        await sleep(wait * 1000);
-        checked.set(r.link, await open(r.link));
-        if (!checked.get(r.link).free) console.log(`left out, does not open for everyone: ${r.link}`);
-      }
-    }));
-  }
-
+  const { fresh: picked, checked } = await openPicked(found, known, findPlace, end);
   // The place in the file stays the same: image after link
-  fresh = fresh.map(({ where, ...r }) => ({ ...r, ...(checked.get(r.link).image && { image: checked.get(r.link).image }), where }));
+  const fresh = picked.map(({ where, ...r }) => ({ ...r, ...(checked.get(r.link).image && { image: checked.get(r.link).image }), where }));
 
   const oldest = day(Date.now() - KEEP_DAYS * DAY);
   const reports = [...known, ...fresh].filter((r) => r.date >= oldest && !chosen.has(r.link)).sort((a, b) => b.date.localeCompare(a.date) || a.link.localeCompare(b.link));

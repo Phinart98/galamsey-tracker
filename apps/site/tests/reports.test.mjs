@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { fromJson, fromList, fromPage, fromRss, isPaywalled, newestLists, ownLink, pick, previewPicture, stories } from '../scripts/collect-news.mjs';
+import { fromJson, fromList, fromPage, fromRss, isPaywalled, newestLists, ownLink, openPicked, pick, previewPicture, stories } from '../scripts/collect-news.mjs';
 import { copyNewsPictures } from '../scripts/news-pictures.mjs';
 import { countsIn, districtFinder, isReport, namesSomeone, notMeasured, placeText, sameEvent, saysPlace, whereFinder } from '../src/lib/reports.mjs';
 import { standsAlone, townFinder } from '../src/lib/town-match.mjs';
@@ -92,6 +92,18 @@ test('one raid under two districts is one line when two newsrooms use nearly the
   assert.ok(!sameEvent({ ...citi, title: 'NAIMOS arrests suspected illegal miners at Manso' }, { ...gbc, title: 'NAIMOS arrests suspected illegal miners at Droso' }), 'the usual words, even many of them');
   assert.ok(!sameEvent({ ...citi, title: 'Three excavators, guns seized near Edwinase' }, { ...gbc, title: 'NAIMOS seizes 5 excavators and guns' }), 'two small numbers');
   assert.ok(sameEvent({ ...citi, title: 'Galamsey: Ahafo Security Council disbands illegal mining site, seizes five excavators' }, { ...gbc, title: 'Ahafo security council dismantles galamsey site, seizes five excavators' }));
+});
+
+test('two events are never one line because of a headline when the places may differ', () => {
+  const told = (outlet, title, where, date = '2026-02-16') => ({ outlet, title, where, date });
+  const at = (name, region) => ({ kind: 'district', name, region });
+  const chirano = told('MyJoyOnline', 'Man dies in galamsey pit collapse at Chirano', at('Bibiani-Anhwiaso-Bekwai Municipal', 'Western North'));
+  assert.ok(!sameEvent(chirano, told('Citi Newsroom', 'Man killed as galamsey pit collapses at Juaso', at('Bodi', 'Western North'))), 'two deaths');
+  assert.ok(!sameEvent(chirano, told('Citi Newsroom', 'Man dies in galamsey pit collapse', at('Bodi', 'Western North'))), 'the usual words of a death');
+  assert.ok(!sameEvent(told('GBC', 'NAIMOS seizes guns and excavators at Manso', at('Bekwai Municipal', 'Ashanti')), told('Starr FM', 'Guns, excavators seized near Edwinase', at('Amansie Central', 'Ashanti'))), 'two towns');
+  assert.ok(!sameEvent(told('Citi Newsroom', 'NAIMOS seizes guns, excavators on Tano River', { kind: 'river', name: 'Tano', region: null }), told('GBC', 'NAIMOS seizes guns and excavators', at('Amansie Central', 'Ashanti'))), 'a region not known');
+  // One raid of 21 May, filed under a district by one and under a river by the other: the headlines are nearly the same
+  assert.ok(sameEvent(told('MyJoyOnline', 'Galamsey: Ahafo Security Council disbands illegal mining site, seizes five excavators', at('Tano North Municipal', 'Ahafo')), told('Citi Newsroom', 'Ahafo security council dismantles galamsey site, seizes five excavators', { kind: 'river', name: 'Tano', region: null })));
 });
 
 test('the job keeps only the headline, outlet, date, link and place, and never adds a story twice', () => {
@@ -187,6 +199,17 @@ test('a slow newsroom is stopped in time, and what was read is kept', async () =
   const { items, partly } = await stories(LISTED, '2026-12-01', new Set(), slow, 100);
   assert.ok(items.length >= 1 && items.length < 8, String(items.length));
   assert.equal(partly, 'it took too long');
+});
+test('opening the picked reports stops in time, and the rest wait for next week', async () => {
+  const story = (n, river) => ({ title: `Galamsey: ${n} arrested on ${river} River`, lead: '', link: `https://citinewsroom.com/${n}`, date: '2026-10-01', outlet: 'Citi Newsroom' });
+  const found = [story(5, 'Birim'), story(6, 'Offin'), story(7, 'Pra')], opened = [];
+  const slow = async (link) => { opened.push(link); await new Promise((done) => setTimeout(done, 60)); return { free: true, image: null }; };
+  const outlets = [{ outlet: 'Citi Newsroom', wait: 0 }];
+  assert.equal((await openPicked(found, [], where, Date.now() + 50, slow, outlets)).fresh.length, 1);
+  assert.equal(opened.length, 1);
+  assert.equal((await openPicked(found, [], where, Date.now() + 5000, slow, outlets)).fresh.length, 3);
+  // One that does not open for everyone stays out
+  assert.equal((await openPicked(found, [], where, Date.now() + 5000, async (l) => ({ free: !l.endsWith('5'), image: null }), outlets)).fresh.length, 2);
 });
 test('only the newsroom’s own web pages, free to read', () => {
   assert.ok(ownLink('https://www.citinewsroom.com/x', 'citinewsroom.com'));

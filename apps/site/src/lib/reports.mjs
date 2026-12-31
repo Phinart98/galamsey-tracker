@@ -175,20 +175,24 @@ export function notMeasured({ kind, name, region }, shares, regionOf, ha = 0) {
 const DAY = 864e5;
 /** The counts in a headline ("destroys 86 machines"), kept so two reports of one raid can be told to be the same. */
 export const countsIn = (title) => [...title.matchAll(/\b\d[\d,]*\b(?![- ]?(?:years?|months?|day)\b)/g)].map(([n]) => +n.replace(/,/g, '')).filter((n) => n > 9 && (n < 1990 || n > 2100));
-// Words most headlines about a raid have, so sharing them says nothing
-const USUAL = /^(?:naimos|galamsey\w*|anti|illegal|suspected|alleged|min(?:e|es|ers?|ing)|arrest\w*|raid\w*|operations?|sites?|police|soldiers?|military|task|force|taskforce|destroy\w*|machines?|equipment|chang?fangs?|people|persons?|river|forest|reserve|region|district|municipal|the|and|for|over|near|along|after|during|with|from|into)$/;
+// Words most headlines about a raid or a death have, so sharing them says nothing
+const USUAL = /^(?:naimos|galamsey\w*|anti|illegal|suspected|alleged|min(?:e|es|ers?|ing)|arrest\w*|raid\w*|operations?|sites?|police|soldiers?|military|task|force|taskforce|destroy\w*|machines?|equipment|chang?fangs?|people|persons?|man|men|woman|women|boys?|girls?|bod(?:y|ies)|dead|deaths?|die[sd]?|kill(?:s|ed)?|pits?|collaps\w*|trapped|drown\w*|river|forest|reserve|region|district|municipal|the|and|for|over|near|along|after|during|with|from|into)$/;
 const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const wordsOf = (title) => title.toLowerCase().split(/[^\p{L}\d]+/u);
 const numbersIn = (title) => wordsOf(title).map((w) => (NUMBERS.includes(w) ? NUMBERS.indexOf(w) + 1 : /^\d+$/.test(w) ? +w : 0)).filter(Boolean);
+// The towns a headline puts its story in: "at Manso", "near New Edubiase". A region is told apart elsewhere
+const townsIn = (title) => [...title.matchAll(/\b(?:[Aa]t|[Ii]n|[Nn]ear|[Oo]n|[Aa]round) ((?:[A-Z][\w'’-]+ ?)+)/g)].map(([, name]) => name.trim()).filter((name) => !/Region$/.test(name));
 const tellingWords = (title) => new Set(wordsOf(title).filter((w) => w.length > 2 && !USUAL.test(w)).map((w) => w.replace(/(?:es|ed|s|e)$/, '')));
 // Two newsrooms that tell one raid from the same statement, each with another of its places first. Not when each headline names its
-// own place, or gives other numbers
+// own place or gives other numbers. When a region is not known, more words must be shared: a line said twice is better than one lost
 const sameWords = (a, b) => {
   if (!a.title || !b.title || a.outlet === b.outlet || (saysPlace(a.title, a.where) && saysPlace(b.title, b.where))) return false;
+  const here = townsIn(a.title), there = townsIn(b.title);
+  if (here.length && there.length && !here.some((t) => there.includes(t))) return false;
   const n = numbersIn(a.title), m = numbersIn(b.title);
   if (n.length && m.length && !n.some((x) => m.includes(x))) return false;
   const one = tellingWords(a.title), two = tellingWords(b.title), shared = [...one].filter((w) => two.has(w)).length;
-  return shared >= 3 && shared >= 0.6 * Math.min(one.size, two.size);
+  return shared >= (a.where.region && a.where.region === b.where.region ? 3 : 5) && shared >= 0.6 * Math.min(one.size, two.size);
 };
 /** Would the two make one line said twice? The same place within 10 days, or, within 3 days, one naming only the region
  * of the other, the same count (one report names the river, the other the district), or nearly the same headline. */
