@@ -64,7 +64,7 @@
   <rect class="box" x="24" y="536" width="552" height="94"/>
   <text x="42" y="565"><tspan class="b">The results are kept on GitHub</tspan>
     <tspan x="42" dy="26">The numbers go into the data folder of this repository, and the</tspan>
-    <tspan x="42" dy="21">pictures are stored as GitHub releases.</tspan></text>
+    <tspan x="42" dy="21">original pictures are stored as GitHub releases.</tspan></text>
   <path class="line" d="M300 630V664" marker-end="url(#a)"/>
   <rect class="box" x="24" y="666" width="552" height="74"/>
   <text x="42" y="695"><tspan class="b">The site is built from the results</tspan>
@@ -72,6 +72,6 @@
   <path class="line" d="M300 740V774" marker-end="url(#a)"/>
   <rect class="site" x="24" y="776" width="552" height="94"/>
   <text class="on" x="42" y="805"><tspan class="b">galamseytracker.org</tspan>
-    <tspan x="42" dy="26">Cloudflare Pages hosts the finished site, where anyone can</tspan>
-    <tspan x="42" dy="21">see what has changed.</tspan></text>
+    <tspan x="42" dy="26">Cloudflare Pages keeps a copy of the finished pages and</tspan>
+    <tspan x="42" dy="21">pictures, and shows them to visitors.</tspan></text>
 </svg>
