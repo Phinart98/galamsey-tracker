@@ -2,14 +2,10 @@ name: Weekly update
 
 on:
   schedule:
-    # Mondays 05:17 UTC. Off the hour: GitHub delays runs set on the hour most. It can still start them many hours
-    # late or drop them (2 Nov 2026 started 9 h late, 9 Nov 2026 not at all by 13:45), so four more chances around it before
-    # the 13:00 post. The gate job below skips any of them once that Monday's run has succeeded
+    # Mondays, off the hour: GitHub delays runs set on the hour most. It can still start them many hours late, or drop
+    # them (9 Nov 2026), so there is one spare. The gate job below stops it once this week's update is on the live site
     - cron: "17 3 * * 1"
-    - cron: "17 5 * * 1"
-    - cron: "47 7 * * 1"
     - cron: "47 9 * * 1"
-    - cron: "37 11 * * 1"
   workflow_dispatch:
     inputs:
       chips_limit:
@@ -56,9 +52,9 @@ env:
   PICTURES_PROJECT: galamsey-tracker-pictures
 
 jobs:
-  # A scheduled start is skipped when today's update is already on the live site. It asks the site, not the data in this
-  # repository: a run can get its data and then fail to publish it, and the next start must try again. If the site
-  # cannot be read, the update goes ahead
+  # A scheduled start is skipped when the live site was updated since this Monday (not "today": GitHub can start the
+  # spare after midnight). It asks the site, not the data in this repository: a run can get its data and then fail to
+  # publish it, and the next start must try again. If the site cannot be read, the update goes ahead
   gate:
     runs-on: ubuntu-latest
     outputs:
@@ -72,8 +68,9 @@ jobs:
           if [ "$EVENT" = "schedule" ]; then
             last=$(curl -fsS --max-time 30 --retry 2 "https://galamseytracker.org/status.json?run=$GITHUB_RUN_ID" | jq -r '.last_success // ""') || last=""
           fi
-          if [ "${last:0:10}" = "$(date -u +%F)" ]; then
-            echo "The live site already has today's update of $last, so this start is skipped"
+          monday=$(date -u -d "$(( $(date -u +%u) - 1 )) days ago" +%F)
+          if [[ -n "$last" && ! "${last:0:10}" < "$monday" ]]; then
+            echo "The live site already has this week's update of $last, so this start is skipped"
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
