@@ -179,7 +179,7 @@ export const countsIn = (title) => [...title.matchAll(/\b\d[\d,]*\b(?![- ]?(?:ye
 const USUAL = /^(?:naimos|galamsey\w*|anti|illegal|suspected|alleged|min(?:e|es|ers?|ing)|arrest\w*|raid\w*|operations?|sites?|police|soldiers?|military|task|force|taskforce|destroy\w*|machines?|equipment|chang?fangs?|people|persons?|river|forest|reserve|region|district|municipal|the|and|for|over|near|along|after|during|with|from|into)$/;
 // The same for a death, except in one named town, where two such headlines are about one death
 const HARM = /^(?:man|men|woman|women|boys?|girls?|bod(?:y|ies)|dead|deaths?|die[sd]?|kill(?:s|ed)?|pits?|collaps\w*|trapped|drown\w*)$/;
-const NOT_TOWN = /\bghana\b|^(?:\w+day|january|february|march|april|may|june|july|august|september|october|november|december)$/;
+const NOT_TOWN = /\bghana\b|^(?:abandoned|disused|night|dawn|early|joint|major)\b|^(?:\w+day|january|february|march|april|may|june|july|august|september|october|november|december)$/;
 const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const wordsOf = (title) => title.toLowerCase().split(/[^\p{L}\d]+/u);
 const numbersIn = (title) => wordsOf(title).map((w) => (NUMBERS.includes(w) ? NUMBERS.indexOf(w) + 1 : /^\d+$/.test(w) ? +w : 0)).filter(Boolean);
@@ -197,7 +197,9 @@ const tellingWords = (title, town) => new Set(wordsOf(title).filter((w) => w.len
 const sameWords = (a, b) => {
   if (!a.title || !b.title || a.outlet === b.outlet || (saysPlace(a.title, a.where) && saysPlace(b.title, b.where))) return false;
   const here = townsIn(a.title), there = townsIn(b.title);
-  const town = here.some((t) => there.some((u) => sameTown(t, u)));
+  // Every town of the one must be in the other, so a word wrongly read as a town never hides that the towns differ
+  const within = (x, y) => x.length > 0 && x.every((t) => y.some((u) => sameTown(t, u)));
+  const town = within(here, there) || within(there, here);
   if (here.length && there.length && !town) return false;
   const n = numbersIn(a.title), m = numbersIn(b.title);
   if (n.length && m.length && !n.some((x) => m.includes(x))) return false;
