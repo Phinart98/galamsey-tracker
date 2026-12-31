@@ -112,6 +112,12 @@ test('two events are never one line because of a headline when the places may di
     ['Man dies in galamsey pit collapse at Manso', 'Man killed in galamsey pit collapse at Manso'],
     [guns, guns, { kind: 'river', name: 'Offin', region: null }],
   ]) assert.ok(sameEvent(told('GBC', a, bekwai), told('Citi Newsroom', b, there)), `${a} | ${b}`);
+  for (const [a, b] of [
+    ['Police arrest illegal miners at Droso', 'Illegal miners attack police at Droso'],
+    ['Soldiers arrest illegal miners in Ghana', 'Police arrest illegal miners in Ghana'],
+    ['Guns, excavators seized on Monday', 'Man dies in pit collapse on Monday'],
+    ['NAIMOS Seizes Guns, Excavators At Manso Mining Site', 'Guns, excavators seized near Edwinase'],
+  ]) assert.ok(!sameEvent(told('GBC', a, bekwai), told('Starr FM', b, central)), `${a} | ${b}`);
   // One raid of 21 May, filed under a district by one and under a river by the other: the headlines are nearly the same
   assert.ok(sameEvent(told('MyJoyOnline', 'Galamsey: Ahafo Security Council disbands illegal mining site, seizes five excavators', at('Tano North Municipal', 'Ahafo')), told('Citi Newsroom', 'Ahafo security council dismantles galamsey site, seizes five excavators', { kind: 'river', name: 'Tano', region: null })));
 });

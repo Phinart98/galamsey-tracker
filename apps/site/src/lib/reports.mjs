@@ -175,20 +175,25 @@ export function notMeasured({ kind, name, region }, shares, regionOf, ha = 0) {
 const DAY = 864e5;
 /** The counts in a headline ("destroys 86 machines"), kept so two reports of one raid can be told to be the same. */
 export const countsIn = (title) => [...title.matchAll(/\b\d[\d,]*\b(?![- ]?(?:years?|months?|day)\b)/g)].map(([n]) => +n.replace(/,/g, '')).filter((n) => n > 9 && (n < 1990 || n > 2100));
-// Words most headlines about a raid or a death have, so sharing them says nothing
-const USUAL = /^(?:naimos|galamsey\w*|anti|illegal|suspected|alleged|min(?:e|es|ers?|ing)|arrest\w*|raid\w*|operations?|sites?|police|soldiers?|military|task|force|taskforce|destroy\w*|machines?|equipment|chang?fangs?|people|persons?|man|men|woman|women|boys?|girls?|bod(?:y|ies)|dead|deaths?|die[sd]?|kill(?:s|ed)?|pits?|collaps\w*|trapped|drown\w*|river|forest|reserve|region|district|municipal)$/;
-const SMALL = /^(?:the|and|for|over|near|along|after|during|with|from|into)$/;
+// Words most headlines about a raid have, so sharing them says nothing
+const USUAL = /^(?:naimos|galamsey\w*|anti|illegal|suspected|alleged|min(?:e|es|ers?|ing)|arrest\w*|raid\w*|operations?|sites?|police|soldiers?|military|task|force|taskforce|destroy\w*|machines?|equipment|chang?fangs?|people|persons?|river|forest|reserve|region|district|municipal|the|and|for|over|near|along|after|during|with|from|into)$/;
+// The same for a death, except in one named town, where two such headlines are about one death
+const HARM = /^(?:man|men|woman|women|boys?|girls?|bod(?:y|ies)|dead|deaths?|die[sd]?|kill(?:s|ed)?|pits?|collaps\w*|trapped|drown\w*)$/;
+const NOT_TOWN = /^(?:ghana|\w+day|january|february|march|april|may|june|july|august|september|october|november|december)$/;
 const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const wordsOf = (title) => title.toLowerCase().split(/[^\p{L}\d]+/u);
 const numbersIn = (title) => wordsOf(title).map((w) => (NUMBERS.includes(w) ? NUMBERS.indexOf(w) + 1 : /^\d+$/.test(w) ? +w : 0)).filter(Boolean);
 // The towns a headline puts its story in: "at Manso", "near New Edubiase". Rivers, forests and regions are told apart elsewhere
 const townsIn = (title) => [...title.matchAll(/\b(?:[Aa]t|[Ii]n|[Nn]ear|[Oo]n|[Aa]round) ((?:(?!(?:In|At|On|As|By|Near|Around|Over|Along|During|With|From|Into|After|And|For|The)\b)[A-Z][\w'’-]+ ?)+)/g)]
-  .map(([, name]) => name.trim().toLowerCase()).filter((name) => !/ (?:region|river|forest|reserve)$/.test(name) && !REGIONS.some((r) => r.toLowerCase() === name) && !name.split(' ').some((w) => USUAL.test(w)));
+  .map(([, name]) => name.trim().toLowerCase()).filter((name) => !/ (?:region|river|forest|reserve)$/.test(name) && !REGIONS.some((r) => r.toLowerCase() === name))
+  // "At Manso Mining Site" is Manso
+  .map((name) => { const w = name.split(' '), cut = w.findIndex((x) => USUAL.test(x)); return w.slice(0, cut < 0 ? w.length : cut).join(' '); })
+  .filter((name) => name && !NOT_TOWN.test(name));
 const sameTown = (a, b) => `${a} `.startsWith(`${b} `) || `${b} `.startsWith(`${a} `);
-const tellingWords = (title, all) => new Set(wordsOf(title).filter((w) => w.length > 2 && !SMALL.test(w) && (all || !USUAL.test(w))).map((w) => w.replace(/(?:es|ed|s|e)$/, '')));
+const tellingWords = (title, town) => new Set(wordsOf(title).filter((w) => w.length > 2 && !USUAL.test(w) && (town || !HARM.test(w))).map((w) => w.replace(/(?:es|ed|s|e)$/, '')));
 // Two newsrooms that tell one raid from the same statement, each with another of its places first. Not when each headline names its
-// own place or gives other numbers. In one named town every word counts, elsewhere the usual ones do not, and when a region is not
-// known more must be shared: a line said twice is better than one lost
+// own place or gives other numbers. When neither the town nor the region is known to be the same, more words must be shared: a
+// line said twice is better than one lost
 const sameWords = (a, b) => {
   if (!a.title || !b.title || a.outlet === b.outlet || (saysPlace(a.title, a.where) && saysPlace(b.title, b.where))) return false;
   const here = townsIn(a.title), there = townsIn(b.title);
