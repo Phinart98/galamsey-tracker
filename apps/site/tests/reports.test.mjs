@@ -102,6 +102,16 @@ test('two events are never one line because of a headline when the places may di
   assert.ok(!sameEvent(chirano, told('Citi Newsroom', 'Man dies in galamsey pit collapse', at('Bodi', 'Western North'))), 'the usual words of a death');
   assert.ok(!sameEvent(told('GBC', 'NAIMOS seizes guns and excavators at Manso', at('Bekwai Municipal', 'Ashanti')), told('Starr FM', 'Guns, excavators seized near Edwinase', at('Amansie Central', 'Ashanti'))), 'two towns');
   assert.ok(!sameEvent(told('Citi Newsroom', 'NAIMOS seizes guns, excavators on Tano River', { kind: 'river', name: 'Tano', region: null }), told('GBC', 'NAIMOS seizes guns and excavators', at('Amansie Central', 'Ashanti'))), 'a region not known');
+  assert.ok(!sameEvent(told('GBC', 'NAIMOS raids galamsey site at Manso', at('Bekwai Municipal', 'Ashanti')), told('Starr FM', 'Galamsey: Man dies in pit at Manso', at('Amansie Central', 'Ashanti'))), 'a raid and a death in one town');
+  const bekwai = at('Bekwai Municipal', 'Ashanti'), central = at('Amansie Central', 'Ashanti'), guns = 'NAIMOS seizes guns, excavators at Manso';
+  for (const [a, b, there = central] of [
+    ['NAIMOS Seizes Guns And Excavators At Manso In Night Raid', guns],
+    [guns, 'Guns, excavators seized at Manso Nkwanta'],
+    ['NAIMOS seizes guns, excavators in Ashanti', guns],
+    ['NAIMOS seizes guns, excavators on Offin River', guns],
+    ['Man dies in galamsey pit collapse at Manso', 'Man killed in galamsey pit collapse at Manso'],
+    [guns, guns, { kind: 'river', name: 'Offin', region: null }],
+  ]) assert.ok(sameEvent(told('GBC', a, bekwai), told('Citi Newsroom', b, there)), `${a} | ${b}`);
   // One raid of 21 May, filed under a district by one and under a river by the other: the headlines are nearly the same
   assert.ok(sameEvent(told('MyJoyOnline', 'Galamsey: Ahafo Security Council disbands illegal mining site, seizes five excavators', at('Tano North Municipal', 'Ahafo')), told('Citi Newsroom', 'Ahafo security council dismantles galamsey site, seizes five excavators', { kind: 'river', name: 'Tano', region: null })));
 });
